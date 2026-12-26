@@ -1,8 +1,1 @@
-{
- "parent": "block/outer_stairs",
- "textures": {
-  "bottom": "spacecraft:block/moon_rock",
-  "top": "spacecraft:block/moon_rock",
-  "side": "spacecraft:block/moon_rock"
- }
-}
+{"parent": "minecraft:block/outer_stairs", "textures": {"top": "spacecraft:block/moon_rock", "bottom": "spacecraft:block/moon_rock", "side": "spacecraft:block/moon_rock"}}

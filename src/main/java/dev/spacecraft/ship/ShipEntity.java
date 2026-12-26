@@ -124,8 +124,9 @@ public class ShipEntity extends Entity {
         boolean water = !s.getFluidState().isEmpty();
         double force = v * (1 - Math.max(0, agl) / 16);
         int map = s.getMapColor(level(), new BlockPos(getBlockX(), gy - 1, getBlockZ())).col;
-        // clareia: a poeira no ar pega mais luz que o chao
-        int dust = Mth.color((((map >> 16 & 255) + 190) / 2) / 255F, (((map >> 8 & 255) + 188) / 2) / 255F, (((map & 255) + 184) / 2) / 255F) | 0xFF000000;
+        // quase so claridade, com um resto da cor do chao: capim nao vira fumaca verde
+        float grey = ((map >> 16 & 255) + (map >> 8 & 255) + (map & 255)) / 765F * 0.35F + 0.6F;
+        int dust = Mth.color(grey * 0.78F + (map >> 16 & 255) / 255F * 0.22F, grey * 0.8F + (map >> 8 & 255) / 255F * 0.16F, grey * 0.76F + (map & 255) / 255F * 0.2F) | 0xFF000000;
         boolean air = level().dimension() != ModWorld.COSMOS || Universe.surfaceAt(getX(), getZ()) != null && Universe.surfaceAt(getX(), getZ()).pressure() > 0.001;
         int n = (int) (force * 26);
         for (int i = 0; i < n; i++) {

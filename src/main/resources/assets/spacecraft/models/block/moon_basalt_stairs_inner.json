@@ -1,8 +1,1 @@
-{
- "parent": "block/inner_stairs",
- "textures": {
-  "bottom": "spacecraft:block/moon_basalt",
-  "top": "spacecraft:block/moon_basalt",
-  "side": "spacecraft:block/moon_basalt"
- }
-}
+{"parent": "minecraft:block/inner_stairs", "textures": {"top": "spacecraft:block/moon_basalt", "bottom": "spacecraft:block/moon_basalt", "side": "spacecraft:block/moon_basalt"}}

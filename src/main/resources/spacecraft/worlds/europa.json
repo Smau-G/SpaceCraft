@@ -1,40 +1,343 @@
 {
- "id":"europa","name":{"pt":"Europa","en":"Europa"},"system":"sol","kind":"moon","parent":"jupiter","tier":3,
- "theme":"Casca de gelo riscada e, embaixo, um oceano preto cheio de vida.",
- "wow":"A broca atravessa o último bloco de gelo e embaixo há um oceano escuro que acende em azul quando você cai nele.",
- "orbit":{"radius_u":1500,"period_days":4,"body_radius_u":110,"tilt_deg":0},
- "gravity":0.13,"day_ticks":85000,
- "atmosphere":{"breathable":false,"pressure":0,"wind":0,"sound":"Gelo que estala e geme longe; embaixo d'água, cantos."},
- "temperature":{"day":-130,"night":-170},"radiation":3,
- "sky":{"top":"#04060C","horizon":"#060A14","fog":"#0A1220","fog_end_chunks":28,"stars_by_day":true,"sun_scale":0.22,"bodies":[{"id":"jupiter","scale":14,"note":"Enorme e parado, com a Grande Mancha girando; ilumina a noite de laranja fraco."},{"id":"io","scale":0.9,"note":"Passa na frente de Júpiter e deixa sombra."}]},
- "descent":"Júpiter toma a janela inteira; a nave vira e aparece uma bola branca toda riscada de ferrugem.",
- "palette":["#0A1830","#1F4A78","#6FA8C8","#C4E0EA","#F2F8FA","#9A5B3C"],
- "terrain":{"y":[-128,256],"base_y":130,"amplitude":18,"recipe":"Gelo quase plano com linhas longas (cristas duplas de 3 a 6 de altura, vale vermelho no meio) que se cruzam. Áreas de caos: placas de 10 a 30 inclinadas. Casca de 40 a 60 blocos; oceano do y 80 ao y -100; fundo de rocha com chaminés quentes.","caves":"Fendas que descem até o mar; bolsões de ar sob o gelo."},
- "biomes":[
-  {"id":"europa_lineae","name":"Linhas de Ferrugem","share":0.5,"surface":"europa_ice","under":"europa_deep_ice","features":["cristas duplas","gelo vermelho"],"mood":"limpo e gráfico"},
-  {"id":"europa_chaos","name":"Terreno do Caos","share":0.3,"surface":"europa_ice","under":"europa_deep_ice","features":["placas tombadas","casca fina"],"mood":"quebrado"},
-  {"id":"europa_ocean","name":"Oceano Escondido","share":0.2,"surface":"europa_seabed","under":"europa_seabed","features":["chaminés","floresta de luz","recifes de tubo"],"mood":"preto com luz viva","note":"Fica embaixo dos outros dois, em toda parte; share vale para as zonas de vida."}],
- "blocks":[
-  {"id":"europa_ice","name":"Gelo de Europa","kind":"ice","colors":["#F2F8FA","#DCECF2","#C4E0EA","#FFFFFF"],"look":"Branco azulado com fissuras finas.","hardness":0.6},
-  {"id":"europa_deep_ice","name":"Gelo Profundo","kind":"ice","colors":["#6FA8C8","#5A94B8","#86BAD4","#3F7AA2"],"look":"Azul cada vez mais forte com a profundidade (3 variantes).","hardness":1.0},
-  {"id":"europa_red_ice","name":"Gelo Ferrugem","kind":"ice","colors":["#9A5B3C","#B4714C","#D6A184","#7E4630"],"look":"Sais avermelhados em redemoinho.","hardness":0.6},
-  {"id":"europa_seabed","name":"Leito de Europa","kind":"stone","colors":["#22303C","#2C3E4C","#1A2630","#3A5060"],"look":"Rocha escura com crosta mineral.","hardness":2.2,"family":["bricks","polished","stairs","slab"]}],
- "plants":[
-  {"id":"glow_kelp","name":"Alga-Luz","look":"Fita azul-verde de até 20 blocos, pontas acesas em onda.","use":"Dá biolume_gel e comida.","light":9},
-  {"id":"vent_tube","name":"Tubo da Chaminé","look":"Tubos brancos com pluma vermelha que se recolhe se você chega perto.","use":"Planta que gera oxigênio em tanque."}],
- "ores":[
-  {"block":"europa_deuterium_ore","drops":"deuterium_ice","host":"europa_deep_ice","y":[80,125],"vein":6,"per_chunk":7,"tool":"iron","look":"Gelo com bolhas violeta."},
-  {"block":"europa_salt_ore","drops":"sodium_salt","host":"europa_ice","y":[110,150],"vein":8,"per_chunk":5,"tool":"stone","look":"Cristais cúbicos rosados."}],
- "creatures":[
-  {"id":"lantern_shoal","name":"Cardume-Lanterna","look":"Peixinhos-folha transparentes com um ponto de luz ciano.","size":[0.4,0.3],"hp":3,"damage":0,"temper":"pacífico","behavior":"Cardumes de 20 que desenham formas; apagam todos juntos quando vem predador. É o seu aviso.","spawn":"Oceano, 12 a 24","drops":[{"item":"biolume_gel","count":[1,1],"chance":0.6}],"anim":"Vira em bloco com 2 a 5 ticks de atraso entre peixes."},
-  {"id":"choir_ray","name":"Cantor do Abismo","look":"Animal longo de 9 blocos, meio arraia meio baleia, linhas de luz que acompanham o canto.","size":[4.0,2.0],"hp":120,"damage":0,"temper":"pacífico","behavior":"Canta 5 notas. Repetir com o bloco musical faz ele guiar você até a Pérola do Abismo.","spawn":"Oceano fundo, 1","drops":[{"item":"biolume_gel","count":[4,8],"chance":1.0}],"anim":"Asa inteira ondula, 5 s por batida; luz corre da cabeça à cauda."},
-  {"id":"under_ice_hunter","name":"Caçador do Gelo","look":"Lagostim-enguia branco de 6 blocos, sem olhos, mandíbula dupla, garras no teto de gelo.","size":[2.0,1.4],"hp":90,"damage":11,"temper":"hostil","behavior":"Caça por som, de ponta-cabeça sob o gelo. Motor e broca chamam; luz não.","spawn":"Sob a casca, 1","drops":[{"item":"hunter_chitin","count":[2,4],"chance":1.0}],"anim":"Corre de cabeça para baixo; bote em S de 8 ticks."}],
- "hazards":[
-  {"id":"jupiter_radiation","name":"Radiação de Júpiter","trigger":"Na superfície, sempre","effect":"Sem blindagem, morte em 2 minutos.","warning":"Contador estala e a tela ganha pontos brancos.","counter":"10 blocos de gelo acima, ou `radiation_lining`."},
-  {"id":"ice_quake","name":"Maré de gelo","trigger":"A cada volta em Júpiter","effect":"Fendas novas abrem e fecham.","warning":"Gemido grave 15 s antes; rachadura branca corre pelo chão.","counter":"Ficar longe das linhas vermelhas."}],
- "structures":[
-  {"id":"ice_drill_station","name":"Estação da Broca","look":"Torre de perfuração abandonada com poço aberto até o mar.","rarity":"1 a cada 250 chunks","loot":["fuel_cell","mission_log_europa","deuterium_ice"]},
-  {"id":"black_monolith_europa","name":"Laje Negra Submersa","look":"Bloco preto perfeito, 1 por 4 por 9, no fundo do mar. Não quebra. Vibra perto de sinal de rádio.","rarity":"1 por mundo","loot":["star_chart_fragment"]}],
- "rare":{"item":"abyssal_pearl","where":"Dentro de uma concha gigante no ponto mais fundo, 1 a cada 400 chunks; só abre com o canto certo.","use":"Núcleo do cérebro de bordo, que guarda o mapa mesmo quando a energia cai.","look":"Esfera azul-noite com um céu estrelado dentro."},
- "music":"Coro grave e água."
+ "id": "europa",
+ "name": {
+  "pt": "Europa",
+  "en": "Europa"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "jupiter",
+ "tier": 3,
+ "theme": "Casca de gelo riscada e, embaixo, um oceano preto cheio de vida.",
+ "wow": "A broca atravessa o último bloco de gelo e embaixo há um oceano escuro que acende em azul quando você cai nele.",
+ "orbit": {
+  "radius_u": 1500,
+  "period_days": 4,
+  "body_radius_u": 110,
+  "tilt_deg": 0
+ },
+ "gravity": 0.13,
+ "day_ticks": 85000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Gelo que estala e geme longe; embaixo d'água, cantos."
+ },
+ "temperature": {
+  "day": -130,
+  "night": -170
+ },
+ "radiation": 3,
+ "sky": {
+  "top": "#04060C",
+  "horizon": "#060A14",
+  "fog": "#0A1220",
+  "fog_end_chunks": 28,
+  "stars_by_day": true,
+  "sun_scale": 0.22,
+  "bodies": [
+   {
+    "id": "jupiter",
+    "scale": 14,
+    "note": "Enorme e parado, com a Grande Mancha girando; ilumina a noite de laranja fraco."
+   },
+   {
+    "id": "io",
+    "scale": 0.9,
+    "note": "Passa na frente de Júpiter e deixa sombra."
+   }
+  ]
+ },
+ "descent": "Júpiter toma a janela inteira; a nave vira e aparece uma bola branca toda riscada de ferrugem.",
+ "palette": [
+  "#0A1830",
+  "#1F4A78",
+  "#6FA8C8",
+  "#C4E0EA",
+  "#F2F8FA",
+  "#9A5B3C"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   256
+  ],
+  "base_y": 130,
+  "amplitude": 18,
+  "recipe": "Gelo quase plano com linhas longas (cristas duplas de 3 a 6 de altura, vale vermelho no meio) que se cruzam. Áreas de caos: placas de 10 a 30 inclinadas. Casca de 40 a 60 blocos; oceano do y 80 ao y -40; fundo de rocha com chaminés quentes até o y -64.",
+  "caves": "Fendas que descem até o mar; bolsões de ar sob o gelo."
+ },
+ "biomes": [
+  {
+   "id": "europa_lineae",
+   "name": "Linhas de Ferrugem",
+   "share": 0.5,
+   "surface": "europa_ice",
+   "under": "europa_deep_ice",
+   "features": [
+    "cristas duplas",
+    "gelo vermelho"
+   ],
+   "mood": "limpo e gráfico"
+  },
+  {
+   "id": "europa_chaos",
+   "name": "Terreno do Caos",
+   "share": 0.3,
+   "surface": "europa_ice",
+   "under": "europa_deep_ice",
+   "features": [
+    "placas tombadas",
+    "casca fina"
+   ],
+   "mood": "quebrado"
+  },
+  {
+   "id": "europa_ocean",
+   "name": "Oceano Escondido",
+   "share": 0.2,
+   "surface": "europa_seabed",
+   "under": "europa_seabed",
+   "features": [
+    "chaminés",
+    "floresta de luz",
+    "recifes de tubo"
+   ],
+   "mood": "preto com luz viva",
+   "note": "Fica embaixo dos outros dois, em toda parte; share vale para as zonas de vida."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "europa_ice",
+   "name": "Gelo de Europa",
+   "kind": "ice",
+   "colors": [
+    "#F2F8FA",
+    "#DCECF2",
+    "#C4E0EA",
+    "#FFFFFF"
+   ],
+   "look": "Branco azulado com fissuras finas.",
+   "hardness": 0.6
+  },
+  {
+   "id": "europa_deep_ice",
+   "name": "Gelo Profundo",
+   "kind": "ice",
+   "colors": [
+    "#6FA8C8",
+    "#5A94B8",
+    "#86BAD4",
+    "#3F7AA2"
+   ],
+   "look": "Azul cada vez mais forte com a profundidade (3 variantes).",
+   "hardness": 1.0
+  },
+  {
+   "id": "europa_red_ice",
+   "name": "Gelo Ferrugem",
+   "kind": "ice",
+   "colors": [
+    "#9A5B3C",
+    "#B4714C",
+    "#D6A184",
+    "#7E4630"
+   ],
+   "look": "Sais avermelhados em redemoinho.",
+   "hardness": 0.6
+  },
+  {
+   "id": "europa_seabed",
+   "name": "Leito de Europa",
+   "kind": "stone",
+   "colors": [
+    "#22303C",
+    "#2C3E4C",
+    "#1A2630",
+    "#3A5060"
+   ],
+   "look": "Rocha escura com crosta mineral.",
+   "hardness": 2.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  }
+ ],
+ "plants": [
+  {
+   "id": "glow_kelp",
+   "name": "Alga-Luz",
+   "look": "Fita azul-verde de até 20 blocos, pontas acesas em onda.",
+   "use": "Dá biolume_gel e comida.",
+   "light": 9
+  },
+  {
+   "id": "vent_tube",
+   "name": "Tubo da Chaminé",
+   "look": "Tubos brancos com pluma vermelha que se recolhe se você chega perto.",
+   "use": "Planta que gera oxigênio em tanque."
+  }
+ ],
+ "ores": [
+  {
+   "block": "europa_deuterium_ore",
+   "drops": "deuterium_ice",
+   "host": "europa_deep_ice",
+   "y": [
+    80,
+    125
+   ],
+   "vein": 6,
+   "per_chunk": 7,
+   "tool": "iron",
+   "look": "Gelo com bolhas violeta."
+  },
+  {
+   "block": "europa_salt_ore",
+   "drops": "sodium_salt",
+   "host": "europa_ice",
+   "y": [
+    110,
+    150
+   ],
+   "vein": 8,
+   "per_chunk": 5,
+   "tool": "stone",
+   "look": "Cristais cúbicos rosados."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "lantern_shoal",
+   "name": "Cardume-Lanterna",
+   "look": "Peixinhos-folha transparentes com um ponto de luz ciano.",
+   "size": [
+    0.4,
+    0.3
+   ],
+   "hp": 3,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cardumes de 20 que desenham formas; apagam todos juntos quando vem predador. É o seu aviso.",
+   "spawn": "Oceano, 12 a 24",
+   "drops": [
+    {
+     "item": "biolume_gel",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Vira em bloco com 2 a 5 ticks de atraso entre peixes."
+  },
+  {
+   "id": "choir_ray",
+   "name": "Cantor do Abismo",
+   "look": "Animal longo de 9 blocos, meio arraia meio baleia, linhas de luz que acompanham o canto.",
+   "size": [
+    4.0,
+    2.0
+   ],
+   "hp": 120,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Canta 5 notas. Repetir com o bloco musical faz ele guiar você até a Pérola do Abismo.",
+   "spawn": "Oceano fundo, 1",
+   "drops": [
+    {
+     "item": "biolume_gel",
+     "count": [
+      4,
+      8
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Asa inteira ondula, 5 s por batida; luz corre da cabeça à cauda."
+  },
+  {
+   "id": "under_ice_hunter",
+   "name": "Caçador do Gelo",
+   "look": "Lagostim-enguia branco de 6 blocos, sem olhos, mandíbula dupla, garras no teto de gelo.",
+   "size": [
+    2.0,
+    1.4
+   ],
+   "hp": 90,
+   "damage": 11,
+   "temper": "hostil",
+   "behavior": "Caça por som, de ponta-cabeça sob o gelo. Motor e broca chamam; luz não.",
+   "spawn": "Sob a casca, 1",
+   "drops": [
+    {
+     "item": "hunter_chitin",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Corre de cabeça para baixo; bote em S de 8 ticks."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "jupiter_radiation",
+   "name": "Radiação de Júpiter",
+   "trigger": "Na superfície, sempre",
+   "effect": "Sem blindagem, morte em 2 minutos.",
+   "warning": "Contador estala e a tela ganha pontos brancos.",
+   "counter": "10 blocos de gelo acima, ou `radiation_module`."
+  },
+  {
+   "id": "ice_quake",
+   "name": "Maré de gelo",
+   "trigger": "A cada volta em Júpiter",
+   "effect": "Fendas novas abrem e fecham.",
+   "warning": "Gemido grave 15 s antes; rachadura branca corre pelo chão.",
+   "counter": "Ficar longe das linhas vermelhas."
+  }
+ ],
+ "structures": [
+  {
+   "id": "ice_drill_station",
+   "name": "Estação da Broca",
+   "look": "Torre de perfuração abandonada com poço aberto até o mar.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "battery_cell",
+    "mission_log_europa",
+    "deuterium_ice"
+   ]
+  },
+  {
+   "id": "black_monolith_europa",
+   "name": "Laje Negra Submersa",
+   "look": "Bloco preto perfeito, 1 por 4 por 9, no fundo do mar. Não quebra. Vibra perto de sinal de rádio.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "star_chart_fragment"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "abyssal_pearl",
+  "where": "Dentro de uma concha gigante no ponto mais fundo, 1 a cada 400 chunks; só abre com o canto certo.",
+  "use": "Núcleo do cérebro de bordo, que guarda o mapa mesmo quando a energia cai.",
+  "look": "Esfera azul-noite com um céu estrelado dentro."
+ },
+ "music": "Coro grave e água.",
+ "disc": {
+  "item": "music_disc_europa",
+  "structure": "ice_drill_station",
+  "where": "No fundo do poço, já embaixo d'água: o Cantor do Abismo conhece a melodia."
+ }
 }

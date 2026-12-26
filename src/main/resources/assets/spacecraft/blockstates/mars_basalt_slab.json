@@ -1,13 +1,1 @@
-{
- "variants": {
-  "type=bottom": {
-   "model": "spacecraft:block/mars_basalt_slab"
-  },
-  "type=top": {
-   "model": "spacecraft:block/mars_basalt_slab_top"
-  },
-  "type=double": {
-   "model": "spacecraft:block/mars_basalt"
-  }
- }
-}
+{"variants": {"type=bottom": {"model": "spacecraft:block/mars_basalt_slab"}, "type=double": {"model": "spacecraft:block/mars_basalt"}, "type=top": {"model": "spacecraft:block/mars_basalt_slab_top"}}}

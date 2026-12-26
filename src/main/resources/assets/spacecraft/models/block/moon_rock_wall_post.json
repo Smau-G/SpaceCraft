@@ -1,6 +1,1 @@
-{
- "parent": "block/template_wall_post",
- "textures": {
-  "wall": "spacecraft:block/moon_rock"
- }
-}
+{"parent": "minecraft:block/template_wall_post", "textures": {"wall": "spacecraft:block/moon_rock"}}

@@ -1,6 +1,1 @@
-{
- "parent": "block/wall_inventory",
- "textures": {
-  "wall": "spacecraft:block/mars_sandstone_side"
- }
-}
+{"parent": "minecraft:block/wall_inventory", "textures": {"wall": "spacecraft:block/mars_sandstone_side"}}

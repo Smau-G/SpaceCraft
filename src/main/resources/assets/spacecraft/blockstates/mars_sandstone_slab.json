@@ -1,13 +1,1 @@
-{
- "variants": {
-  "type=bottom": {
-   "model": "spacecraft:block/mars_sandstone_slab"
-  },
-  "type=top": {
-   "model": "spacecraft:block/mars_sandstone_slab_top"
-  },
-  "type=double": {
-   "model": "spacecraft:block/mars_sandstone"
-  }
- }
-}
+{"variants": {"type=bottom": {"model": "spacecraft:block/mars_sandstone_slab"}, "type=double": {"model": "spacecraft:block/mars_sandstone"}, "type=top": {"model": "spacecraft:block/mars_sandstone_slab_top"}}}

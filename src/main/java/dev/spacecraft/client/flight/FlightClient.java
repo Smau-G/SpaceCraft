@@ -591,14 +591,14 @@ public final class FlightClient {
     private void panorama(double dt) {
         Body b = ground();
         double alt = altitude(), want = 0;
-        boolean climb = boost > 0.4 && alt > 70, sink = b != null && vel.y < -6 && alt > 60;
+        boolean climb = boost > 0.25 && alt > 40, sink = b != null && vel.y < -6 && alt > 60;
         if (b != null && (climb || sink)) {
             double pitch = Math.asin(Math.clamp(camRot.transform(new Vector3d(0, 0, -1)).y, -1, 1));
             // quanto mais alto, mais baixo fica o horizonte visto da nave
             double r = b.surfaceRadius(), horizon = -Math.acos(r / (r + Math.max(1, alt)));
             want = Math.min(0, (climb ? horizon - 0.12 : Math.max(-1.0, horizon - 0.3)) - pitch);
         }
-        double k = 1 - Math.exp(-dt * (want == 0 ? 0.55 : 0.75));
+        double k = 1 - Math.exp(-dt * (want == 0 ? 0.55 : 1.2));
         tilt += (want - tilt) * k;
         cameraRot.rotateX(tilt);
     }

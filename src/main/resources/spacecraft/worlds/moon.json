@@ -1,41 +1,391 @@
 {
- "id":"moon","name":{"pt":"Lua","en":"Moon"},"system":"sol","kind":"moon","parent":"earth","tier":1,
- "theme":"Silêncio cinza com a Terra pendurada no céu.",
- "wow":"Você pousa sem som nenhum, a poeira sobe em arco e cai devagar, e a Terra azul inteira aparece atrás da borda da cratera.",
- "orbit":{"radius_u":1400,"period_days":28,"body_radius_u":120,"tilt_deg":5},
- "gravity":0.17,"day_ticks":192000,
- "atmosphere":{"breathable":false,"pressure":0,"wind":0,"sound":"Só passos abafados, respiração e rádio."},
- "temperature":{"day":120,"night":-150},"radiation":1,
- "sky":{"top":"#05060A","horizon":"#05060A","fog":"#0B0C12","fog_end_chunks":32,"stars_by_day":true,"sun_scale":1.0,"bodies":[{"id":"earth","scale":3.6,"note":"Fica parada no céu, com fases e luzes de cidade no lado escuro."}]},
- "descent":"Crateras crescem de pontinhos a paredões; nos últimos 40 blocos o motor levanta um anel de poeira que se espalha reto, sem nuvem.",
- "palette":["#2E2F33","#4A4B50","#6F7075","#96979B","#BFC0C2","#E3E2DD"],
- "terrain":{"y":[-64,320],"base_y":70,"amplitude":28,"recipe":"Ruído suave de colinas + crateras de 3 tamanhos (raio 6 a 14 comum, 24 a 48 média, 90 a 160 rara). Cratera = tigela com borda 15% mais alta que o chão e pico central nas grandes. Nunca apagar as pequenas dentro das grandes.","caves":"Tubos de lava: túneis redondos de 9 a 15 blocos de largura, longos, com teto desabado em alguns pontos."},
- "biomes":[
-  {"id":"lunar_highlands","name":"Terras Altas","share":0.5,"surface":"moon_regolith","under":"moon_rock","features":["crateras densas","pedregulhos"],"mood":"claro e áspero"},
-  {"id":"lunar_mare","name":"Mar da Tranquilidade","share":0.35,"surface":"moon_dark_regolith","under":"moon_basalt","features":["planície","entradas de tubo de lava"],"mood":"escuro, liso, fácil de pousar"},
-  {"id":"lunar_shadow_crater","name":"Cratera da Sombra Eterna","share":0.15,"surface":"moon_frosted_regolith","under":"moon_rock","features":["gelo no fundo","sol nunca entra"],"mood":"negro com brilho azul"}],
- "blocks":[
-  {"id":"moon_regolith","name":"Regolito Lunar","kind":"falling_soft","colors":["#96979B","#8A8B90","#A9AAAD","#7B7C81"],"look":"Pó fino com pedrinhas de 1 pixel. Pegada de bota fica marcada por cima (bloco de camada).","hardness":0.5},
-  {"id":"moon_dark_regolith","name":"Regolito Escuro","kind":"falling_soft","colors":["#4A4B50","#55565B","#404146","#606167"],"look":"Igual ao claro, com brilhos raros de vidro.","hardness":0.5},
-  {"id":"moon_frosted_regolith","name":"Regolito Congelado","kind":"soft","colors":["#6F7075","#8FA3B3","#B9D3E0","#55565B"],"look":"Pó cinza com cristais azulados nos cantos.","hardness":0.8},
-  {"id":"moon_rock","name":"Rocha Lunar","kind":"stone","colors":["#6F7075","#64656A","#7D7E83","#57585D"],"look":"Pedra com manchas arredondadas de impacto.","hardness":1.8,"family":["bricks","polished","stairs","slab","wall"]},
-  {"id":"moon_basalt","name":"Basalto Lunar","kind":"stone","colors":["#2E2F33","#38393E","#26272B","#45464B"],"look":"Escuro, com furinhos de bolha.","hardness":2.2,"family":["bricks","polished","stairs","slab","wall"]},
-  {"id":"lunar_glass","name":"Vidro de Impacto","kind":"glass","colors":["#E08A3C","#C46A2A","#F2B469"],"look":"Contas de vidro laranja, como o solo laranja achado na Apollo 17.","hardness":0.4}],
- "ores":[
-  {"block":"moon_ilmenite_ore","drops":"ilmenite","host":"moon_basalt","y":[-40,70],"vein":7,"per_chunk":8,"tool":"iron","look":"Placas pretas com brilho roxo."},
-  {"block":"helium3_regolith","drops":"helium3_dust","host":"moon_dark_regolith","y":[60,100],"vein":5,"per_chunk":3,"tool":"iron","look":"Pó com pontos amarelo-claros que piscam de leve."},
-  {"block":"moon_ice_ore","drops":"lunar_ice","host":"moon_rock","y":[20,80],"vein":9,"per_chunk":6,"tool":"iron","only_biome":"lunar_shadow_crater","look":"Gelo azul em veios finos."},
-  {"block":"moon_iron_ore","drops":"minecraft:raw_iron","host":"moon_rock","y":[-64,60],"vein":6,"per_chunk":6,"tool":"stone","look":"Como o ferro do jogo, na rocha lunar."}],
- "creatures":[
-  {"id":"dust_hopper","name":"Saltapó","look":"Bolinha cinza de pelo mineral, duas pernas longas dobradas para trás, um olho preto grande. Quase some parado no chão.","size":[0.6,0.7],"hp":8,"damage":0,"temper":"pacífico","behavior":"Pula até 9 blocos em arco lento, foge em bando, cava e some no pó. Segue quem segura vidro de impacto.","spawn":"Mares, bandos de 3 a 6","drops":[{"item":"dust_fur","count":[1,2],"chance":1.0}],"anim":"Encolhe 6 ticks, estica no ar com as pernas abertas, pousa com nuvem de poeira."},
-  {"id":"tube_stalker","name":"Espreitador do Tubo","look":"Aranha baixa e larga de vidro escuro, 6 patas finas, linhas laranja por dentro que acendem ao atacar.","size":[1.6,0.9],"hp":28,"damage":5,"temper":"hostil","behavior":"Anda no teto dos tubos de lava, sente vibração: correr chama, agachar engana. Cai em cima.","spawn":"Tubos de lava, 1 a 2","drops":[{"item":"glass_fang","count":[1,2],"chance":0.8},{"item":"lunar_glass","count":[1,3],"chance":0.5}],"anim":"Patas em onda; antes de cair, as linhas acendem por 15 ticks."},
-  {"id":"shade_wisp","name":"Vulto Frio","look":"Véu azul translúcido com cristais de gelo girando no centro.","size":[0.8,1.6],"hp":18,"damage":3,"temper":"territorial","behavior":"Vive na sombra eterna. Rouba calor: baixa a temperatura do traje. Foge de tocha elétrica e da luz do Sol.","spawn":"Cratera da Sombra, 1 a 3","drops":[{"item":"lunar_ice","count":[1,2],"chance":1.0}],"anim":"Flutua com atraso nas pontas do véu; cristais aceleram ao atacar."}],
- "hazards":[
-  {"id":"micrometeor","name":"Chuva de micrometeoros","trigger":"A cada 1 a 3 dias da Terra, por 90 s","effect":"Riscos brancos furam o chão (crateras de 1 a 3 blocos) e racham vidro; 4 de dano se acertar.","warning":"Traje apita 20 s antes e o chão treme.","counter":"Entrar em tubo de lava ou ter teto de 3 blocos."},
-  {"id":"long_night","name":"Noite lunar","trigger":"80 minutos de noite","effect":"-150 °C, painel solar para.","warning":"Sombra das montanhas avança visivelmente.","counter":"Bateria, aquecedor ou viver na borda do polo, onde sempre há sol."}],
- "structures":[
-  {"id":"old_lander","name":"Módulo Antigo","look":"Módulo dourado de quatro pés, bandeira desbotada e pegadas que nunca somem.","rarity":"1 a cada 60 chunks de mar","loot":["electronic_parts","minecraft:gold_ingot","mission_log_moon"]},
-  {"id":"dark_side_antenna","name":"Antena do Lado Oculto","look":"Prato de rádio dentro de uma cratera, meio enterrado.","rarity":"1 a cada 300 chunks","loot":["star_chart_fragment","electronic_parts","signal_recorder"]}],
- "rare":{"item":"lunar_tear","where":"Um único bloco no centro do gelo das crateras maiores da sombra eterna, guardado por Vultos Frios; cerca de 1 a cada 500 chunks.","use":"Lente do primeiro sextante estelar: navega sem mapa.","look":"Gota de gelo prateado com um ponto de luz dentro."},
- "music":"Piano isolado, notas longas, muito espaço."
+ "id": "moon",
+ "name": {
+  "pt": "Lua",
+  "en": "Moon"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "earth",
+ "tier": 1,
+ "theme": "Silêncio cinza com a Terra pendurada no céu.",
+ "wow": "Você pousa sem som nenhum, a poeira sobe em arco e cai devagar, e a Terra azul inteira aparece atrás da borda da cratera.",
+ "orbit": {
+  "radius_u": 1400,
+  "period_days": 28,
+  "body_radius_u": 120,
+  "tilt_deg": 5
+ },
+ "gravity": 0.17,
+ "day_ticks": 192000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Só passos abafados, respiração e rádio."
+ },
+ "temperature": {
+  "day": 120,
+  "night": -150
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#05060A",
+  "horizon": "#05060A",
+  "fog": "#0B0C12",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 1.0,
+  "bodies": [
+   {
+    "id": "earth",
+    "scale": 3.6,
+    "note": "Fica parada no céu, com fases e luzes de cidade no lado escuro."
+   }
+  ]
+ },
+ "descent": "Crateras crescem de pontinhos a paredões; nos últimos 40 blocos o motor levanta um anel de poeira que se espalha reto, sem nuvem.",
+ "palette": [
+  "#2E2F33",
+  "#4A4B50",
+  "#6F7075",
+  "#96979B",
+  "#BFC0C2",
+  "#E3E2DD"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 70,
+  "amplitude": 28,
+  "recipe": "Ruído suave de colinas + crateras de 3 tamanhos (raio 6 a 14 comum, 24 a 48 média, 90 a 160 rara). Cratera = tigela com borda 15% mais alta que o chão e pico central nas grandes. Nunca apagar as pequenas dentro das grandes.",
+  "caves": "Tubos de lava: túneis redondos de 9 a 15 blocos de largura, longos, com teto desabado em alguns pontos."
+ },
+ "biomes": [
+  {
+   "id": "lunar_highlands",
+   "name": "Terras Altas",
+   "share": 0.5,
+   "surface": "moon_regolith",
+   "under": "moon_rock",
+   "features": [
+    "crateras densas",
+    "pedregulhos"
+   ],
+   "mood": "claro e áspero"
+  },
+  {
+   "id": "lunar_mare",
+   "name": "Mar da Tranquilidade",
+   "share": 0.35,
+   "surface": "moon_dark_regolith",
+   "under": "moon_basalt",
+   "features": [
+    "planície",
+    "entradas de tubo de lava"
+   ],
+   "mood": "escuro, liso, fácil de pousar"
+  },
+  {
+   "id": "lunar_shadow_crater",
+   "name": "Cratera da Sombra Eterna",
+   "share": 0.15,
+   "surface": "moon_frosted_regolith",
+   "under": "moon_rock",
+   "features": [
+    "gelo no fundo",
+    "sol nunca entra"
+   ],
+   "mood": "negro com brilho azul"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "moon_regolith",
+   "name": "Regolito Lunar",
+   "kind": "falling_soft",
+   "colors": [
+    "#96979B",
+    "#8A8B90",
+    "#A9AAAD",
+    "#7B7C81"
+   ],
+   "look": "Pó fino com pedrinhas de 1 pixel. Pegada de bota fica marcada por cima (bloco de camada).",
+   "hardness": 0.5
+  },
+  {
+   "id": "moon_dark_regolith",
+   "name": "Regolito Escuro",
+   "kind": "falling_soft",
+   "colors": [
+    "#4A4B50",
+    "#55565B",
+    "#404146",
+    "#606167"
+   ],
+   "look": "Igual ao claro, com brilhos raros de vidro.",
+   "hardness": 0.5
+  },
+  {
+   "id": "moon_frosted_regolith",
+   "name": "Regolito Congelado",
+   "kind": "soft",
+   "colors": [
+    "#6F7075",
+    "#8FA3B3",
+    "#B9D3E0",
+    "#55565B"
+   ],
+   "look": "Pó cinza com cristais azulados nos cantos.",
+   "hardness": 0.8
+  },
+  {
+   "id": "moon_rock",
+   "name": "Rocha Lunar",
+   "kind": "stone",
+   "colors": [
+    "#6F7075",
+    "#64656A",
+    "#7D7E83",
+    "#57585D"
+   ],
+   "look": "Pedra com manchas arredondadas de impacto.",
+   "hardness": 1.8,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "moon_basalt",
+   "name": "Basalto Lunar",
+   "kind": "stone",
+   "colors": [
+    "#2E2F33",
+    "#38393E",
+    "#26272B",
+    "#45464B"
+   ],
+   "look": "Escuro, com furinhos de bolha.",
+   "hardness": 2.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "lunar_glass",
+   "name": "Vidro de Impacto",
+   "kind": "glass",
+   "colors": [
+    "#E08A3C",
+    "#C46A2A",
+    "#F2B469"
+   ],
+   "look": "Contas de vidro laranja, como o solo laranja achado na Apollo 17.",
+   "hardness": 0.4
+  }
+ ],
+ "ores": [
+  {
+   "block": "moon_ilmenite_ore",
+   "drops": "ilmenite",
+   "host": "moon_basalt",
+   "y": [
+    -40,
+    70
+   ],
+   "vein": 7,
+   "per_chunk": 8,
+   "tool": "iron",
+   "look": "Placas pretas com brilho roxo."
+  },
+  {
+   "block": "helium3_regolith",
+   "drops": "helium3_dust",
+   "host": "moon_dark_regolith",
+   "y": [
+    60,
+    100
+   ],
+   "vein": 5,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Pó com pontos amarelo-claros que piscam de leve."
+  },
+  {
+   "block": "moon_ice_ore",
+   "drops": "lunar_ice",
+   "host": "moon_rock",
+   "y": [
+    20,
+    80
+   ],
+   "vein": 9,
+   "per_chunk": 6,
+   "tool": "iron",
+   "only_biome": "lunar_shadow_crater",
+   "look": "Gelo azul em veios finos."
+  },
+  {
+   "block": "moon_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "moon_rock",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 6,
+   "tool": "stone",
+   "look": "Como o ferro do jogo, na rocha lunar."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "dust_hopper",
+   "name": "Saltapó",
+   "look": "Bolinha cinza de pelo mineral, duas pernas longas dobradas para trás, um olho preto grande. Quase some parado no chão.",
+   "size": [
+    0.6,
+    0.7
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pula até 9 blocos em arco lento, foge em bando, cava e some no pó. Segue quem segura vidro de impacto.",
+   "spawn": "Mares, bandos de 3 a 6",
+   "drops": [
+    {
+     "item": "dust_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Encolhe 6 ticks, estica no ar com as pernas abertas, pousa com nuvem de poeira."
+  },
+  {
+   "id": "tube_stalker",
+   "name": "Espreitador do Tubo",
+   "look": "Aranha baixa e larga de vidro escuro, 6 patas finas, linhas laranja por dentro que acendem ao atacar.",
+   "size": [
+    1.6,
+    0.9
+   ],
+   "hp": 28,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Anda no teto dos tubos de lava, sente vibração: correr chama, agachar engana. Cai em cima.",
+   "spawn": "Tubos de lava, 1 a 2",
+   "drops": [
+    {
+     "item": "glass_fang",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    },
+    {
+     "item": "lunar_glass",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Patas em onda; antes de cair, as linhas acendem por 15 ticks."
+  },
+  {
+   "id": "shade_wisp",
+   "name": "Vulto Frio",
+   "look": "Véu azul translúcido com cristais de gelo girando no centro.",
+   "size": [
+    0.8,
+    1.6
+   ],
+   "hp": 18,
+   "damage": 3,
+   "temper": "territorial",
+   "behavior": "Vive na sombra eterna. Rouba calor: baixa a temperatura do traje. Foge de tocha elétrica e da luz do Sol.",
+   "spawn": "Cratera da Sombra, 1 a 3",
+   "drops": [
+    {
+     "item": "lunar_ice",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Flutua com atraso nas pontas do véu; cristais aceleram ao atacar."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "micrometeor",
+   "name": "Chuva de micrometeoros",
+   "trigger": "A cada 1 a 3 dias da Terra, por 90 s",
+   "effect": "Riscos brancos furam o chão (crateras de 1 a 3 blocos) e racham vidro; 4 de dano se acertar.",
+   "warning": "Traje apita 20 s antes e o chão treme.",
+   "counter": "Entrar em tubo de lava ou ter teto de 3 blocos."
+  },
+  {
+   "id": "long_night",
+   "name": "Noite lunar",
+   "trigger": "80 minutos de noite",
+   "effect": "-150 °C, painel solar para.",
+   "warning": "Sombra das montanhas avança visivelmente.",
+   "counter": "Bateria, aquecedor ou viver na borda do polo, onde sempre há sol."
+  }
+ ],
+ "structures": [
+  {
+   "id": "old_lander",
+   "name": "Módulo Antigo",
+   "look": "Módulo dourado de quatro pés, bandeira desbotada e pegadas que nunca somem.",
+   "rarity": "1 a cada 60 chunks de mar",
+   "loot": [
+    "basic_circuit",
+    "minecraft:gold_ingot",
+    "mission_log_moon"
+   ]
+  },
+  {
+   "id": "dark_side_antenna",
+   "name": "Antena do Lado Oculto",
+   "look": "Prato de rádio dentro de uma cratera, meio enterrado.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "basic_circuit",
+    "signal_recorder"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "lunar_tear",
+  "where": "Um único bloco no centro do gelo das crateras maiores da sombra eterna, guardado por Vultos Frios; cerca de 1 a cada 500 chunks.",
+  "use": "Lente do primeiro sextante estelar: navega sem mapa.",
+  "look": "Gota de gelo prateado com um ponto de luz dentro."
+ },
+ "music": "Piano isolado, notas longas, muito espaço.",
+ "disc": {
+  "item": "music_disc_moon",
+  "structure": "dark_side_antenna",
+  "where": "Dentro do prato da antena, no Lado Oculto. A antena só ouvia uma coisa."
+ }
 }
