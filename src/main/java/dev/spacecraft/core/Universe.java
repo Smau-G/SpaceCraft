@@ -48,6 +48,13 @@ public final class Universe {
         return best;
     }
 
+    /** Sistema de um corpo so, fora do mapa, para cenas de teste. */
+    public static StarSystem lone(String id, Body.Kind kind, double radius, int... palette) {
+        StarSystem s = new StarSystem(-1, id, new Vector3d(0, PLANE_Y, -SYSTEM_CELL));
+        add(s, id, kind, null, 0, 0, radius, 0, 0, palette);
+        return s;
+    }
+
     private static Body add(StarSystem s, String id, Body.Kind kind, Body parent, double orbit, double angleDeg, double radius,
                             double rin, double rout, int... palette) {
         WorldDef def = WorldDef.get(id);
