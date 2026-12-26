@@ -20,7 +20,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
@@ -89,13 +88,11 @@ final class FlightEvents {
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(ModShips.SPARROW.get(), dev.spacecraft.client.ship.ShipRenderer::new);
             ShipClientHooks.local = s -> FlightClient.get() != null && FlightClient.get().isLocal(s);
+            Net.onEarth = m -> dev.spacecraft.client.sky.EarthMap.set(m.rgb());
             Net.onArm = FlightClient::arm;
             Net.onCorrect = FlightClient::correct;
         }
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { e.register(Keys.FREE_LOOK); }
         @SubscribeEvent static void layers(RegisterGuiLayersEvent e) { e.registerAboveAll(SpaceCraft.id("flight"), FlightHud::draw); }
-        @SubscribeEvent static void reload(RegisterClientReloadListenersEvent e) {
-            e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) m -> ShipDraw.reload());
-        }
     }
 }

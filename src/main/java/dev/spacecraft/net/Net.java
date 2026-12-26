@@ -46,7 +46,32 @@ public final class Net {
         @Override public Type<Correct> type() { return TYPE; }
     }
 
+    /** O Overworld visto de cima, 512x256, centrado na ancora. Cores repetem muito, entao viaja como paleta e indices comprimidos. */
+    public record Earth(byte[] packed) implements CustomPacketPayload {
+        public static final Type<Earth> TYPE = new Type<>(SpaceCraft.id("earth_map"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Earth> CODEC = StreamCodec.composite(ByteBufCodecs.byteArray(900_000), Earth::packed, Earth::new);
+        @Override public Type<Earth> type() { return TYPE; }
+
+        public static Earth of(int[] rgb) {
+            var out = new java.io.ByteArrayOutputStream();
+            try (var d = new java.io.DataOutputStream(new java.util.zip.DeflaterOutputStream(out))) {
+                // canais separados e em diferenca: comprime bem melhor que cor crua
+                for (int s = 16; s >= 0; s -= 8) { int last = 0; for (int c : rgb) { int v = c >> s & 255; d.writeByte(v - last); last = v; } }
+            } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+            return new Earth(out.toByteArray());
+        }
+
+        public int[] rgb() {
+            int[] o = new int[512 * 256];
+            try (var d = new java.io.DataInputStream(new java.util.zip.InflaterInputStream(new java.io.ByteArrayInputStream(packed)))) {
+                for (int s = 16; s >= 0; s -= 8) { int last = 0; for (int i = 0; i < o.length; i++) { last = last + d.readByte() & 255; o[i] |= last << s; } }
+            } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+            return o;
+        }
+    }
+
     /** Preenchidos so no cliente. */
+    public static java.util.function.Consumer<Earth> onEarth = m -> {};
     public static java.util.function.Consumer<Arm> onArm = a -> {};
     public static java.util.function.Consumer<Correct> onCorrect = c -> {};
 
@@ -54,6 +79,7 @@ public final class Net {
         var r = e.registrar("1");
         r.playToServer(State.TYPE, State.CODEC, ShipServer::state);
         r.playToServer(SwapRequest.TYPE, SwapRequest.CODEC, ShipServer::swap);
+        r.playToClient(Earth.TYPE, Earth.CODEC, (p, c) -> onEarth.accept(p));
         r.playToClient(Arm.TYPE, Arm.CODEC, (p, c) -> onArm.accept(p));
         r.playToClient(Correct.TYPE, Correct.CODEC, (p, c) -> onCorrect.accept(p));
     }

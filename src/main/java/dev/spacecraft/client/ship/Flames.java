@@ -5,6 +5,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
+import java.util.List;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
@@ -20,25 +22,23 @@ final class Flames {
     private static final float PX = 1 / 16F;
     private static final int[] AIR = {0xFFF6D0, 0xFFD060, 0xFF9428, 0xE04A18, 0x8A2010}, VOID = {0xF0FAFF, 0xA8DCFF, 0x5AA8FF, 0x3468E8, 0x2038A0};
 
-    static void draw(PoseStack ps, MultiBufferSource buf, BoneModel m, ShipPose p) {
+    /** ps nos eixos do modelo; cada lista leva do casco ate a boca do motor. */
+    static void jets(PoseStack ps, MultiBufferSource buf, List<ModelPart> left, List<ModelPart> right, List<List<ModelPart>> vtol, ShipPose p) {
         VertexConsumer vc = buf.getBuffer(FIRE);
         int frame = (int) (p.seconds * 20);
-        for (String s : new String[] {"nozzle_main_left", "nozzle_main_right"}) if (p.mainThrust > 0.02F && m.bone(s) != null) {
+        if (p.mainThrust > 0.02F) for (var path : List.of(left, right)) {
             ps.pushPose();
-            m.enter(ps, s);
-            ps.translate(0, 0, 4 * PX);
-            jet(ps, vc, p.mainThrust, p.air, 3, 34, frame + s.length() * 31);
+            for (ModelPart m : path) m.translateAndRotate(ps);
+            jet(ps, vc, p.mainThrust, p.air, 4, 38, frame + (path == left ? 31 : 62));
             ps.popPose();
         }
-        for (int i = 1; i <= 4; i++) if (p.verticalThrust > 0.04F && m.bone("nozzle_vtol_" + i) != null) {
+        if (p.verticalThrust > 0.04F) for (int i = 0; i < vtol.size(); i++) {
             ps.pushPose();
-            m.enter(ps, "nozzle_vtol_" + i);
-            ps.translate(0, -2 * PX, 0);
-            ps.mulPose(Axis.XP.rotationDegrees(90));
-            jet(ps, vc, p.verticalThrust, p.air, 2, 17, frame + i * 17);
+            for (ModelPart m : vtol.get(i)) m.translateAndRotate(ps);
+            ps.mulPose(Axis.XP.rotationDegrees(-90));
+            jet(ps, vc, p.verticalThrust, p.air, 2, 18, frame + i * 17);
             ps.popPose();
         }
-        if (p.heat > 0.02F) plasma(ps, vc, p.heat, p.seconds);
     }
 
     /** Jato saindo para +Z; radius e length em pixels. */
@@ -65,7 +65,10 @@ final class Flames {
     }
 
     /** Rastros de brasa que correm do nariz para tras. */
-    private static void plasma(PoseStack ps, VertexConsumer vc, float heat, float sec) {
+    static void plasma(PoseStack ps, MultiBufferSource buf, ShipPose p) {
+        float heat = p.heat, sec = p.seconds;
+        if (heat < 0.02F) return;
+        VertexConsumer vc = buf.getBuffer(FIRE);
         for (int i = 0; i < 90; i++) {
             float seed = hash(i * 91), life = (sec * (2.2F + hash(i * 37)) + seed) % 1, a = (float) (hash(i * 53) * Math.PI * 2);
             float z = -3.5F + life * 9.5F, spread = 0.5F + (float) Math.sqrt(Math.max(0, life)) * 2.1F + hash(i * 71) * 0.35F;

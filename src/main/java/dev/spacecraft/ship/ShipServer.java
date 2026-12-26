@@ -44,6 +44,7 @@ public final class ShipServer {
             PacketDistributor.sendToPlayer(p, new Net.Correct(from));
             return;
         }
+        if (s.phase() == ShipEntity.Phase.PARKED && m.phase() == ShipEntity.Phase.IGNITION.ordinal() && s.level().dimension() == Level.OVERWORLD) EarthPainter.send(p);
         s.setPos(m.pos());
         s.setRot(m.rot());
         s.setDeltaMovement(m.vel().scale(0.05));

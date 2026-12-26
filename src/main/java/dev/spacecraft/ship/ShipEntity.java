@@ -34,7 +34,7 @@ import org.joml.Vector3f;
 public class ShipEntity extends Entity {
     public static final double PIVOT = 1.6;
     /** Olhos do piloto no referencial da nave, a partir do pivo. */
-    public static final float EYE_X = 0, EYE_Y = 0.72F, EYE_Z = -1.15F;
+    public static final float EYE_X = 0, EYE_Y = 1.15F, EYE_Z = -0.56F;
 
     public enum Phase { PARKED, IGNITION, LIFTOFF, FLIGHT }
 
