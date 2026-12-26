@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/venus_sulfur_ore"
+   },
+   {
+    "model": "spacecraft:block/venus_sulfur_ore_1"
+   }
+  ]
+ }
+}

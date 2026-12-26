@@ -32,8 +32,11 @@ public final class SkyViews {
     /** null em dimensoes que nao sao nossas (Nether, End, outros mods). */
     public static SkyView current(Camera camera, float partial) {
         if (override != null) return override;
+        var flight = dev.spacecraft.client.flight.FlightClient.get();
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || !camera.isInitialized()) return null;
+        // pilotando, quem manda e a nave, para a imagem nao mudar na travessia
+        if (flight != null) return flight.skyView();
         Vec3 c = camera.getPosition();
         double time = level.getDayTime() + (level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT) ? partial : 0), seconds = Util.getMillis() / 1000.0;
         if (level.dimension() == Level.OVERWORLD) {

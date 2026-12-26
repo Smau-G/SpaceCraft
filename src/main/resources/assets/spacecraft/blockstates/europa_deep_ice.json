@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/europa_deep_ice"
+   },
+   {
+    "model": "spacecraft:block/europa_deep_ice_1"
+   },
+   {
+    "model": "spacecraft:block/europa_deep_ice_2"
+   }
+  ]
+ }
+}

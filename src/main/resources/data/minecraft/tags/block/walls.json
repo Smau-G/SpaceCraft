@@ -1,0 +1,9 @@
+{
+ "values": [
+  "spacecraft:mars_rock_wall",
+  "spacecraft:mars_sandstone_wall",
+  "spacecraft:moon_basalt_wall",
+  "spacecraft:moon_rock_wall",
+  "spacecraft:venus_rock_wall"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "values": [
+  "spacecraft:asteroid_metal_stairs",
+  "spacecraft:asteroid_rock_stairs",
+  "spacecraft:europa_seabed_stairs",
+  "spacecraft:mars_basalt_stairs",
+  "spacecraft:mars_rock_stairs",
+  "spacecraft:mars_sandstone_stairs",
+  "spacecraft:moon_basalt_stairs",
+  "spacecraft:moon_rock_stairs",
+  "spacecraft:venus_rock_stairs",
+  "spacecraft:venus_tessera_rock_stairs"
+ ]
+}

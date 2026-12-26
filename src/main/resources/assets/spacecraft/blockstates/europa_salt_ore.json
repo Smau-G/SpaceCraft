@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/europa_salt_ore"
+   },
+   {
+    "model": "spacecraft:block/europa_salt_ore_1"
+   }
+  ]
+ }
+}

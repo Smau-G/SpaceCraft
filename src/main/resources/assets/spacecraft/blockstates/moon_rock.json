@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "spacecraft:block/moon_rock"
+      },
+      {
+        "model": "spacecraft:block/moon_rock_1"
+      },
+      {
+        "model": "spacecraft:block/moon_rock_2"
+      },
+      {
+        "model": "spacecraft:block/moon_rock_3"
+      }
+    ]
+  }
+}

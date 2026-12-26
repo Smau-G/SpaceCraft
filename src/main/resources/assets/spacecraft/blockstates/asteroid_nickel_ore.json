@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/asteroid_nickel_ore"
+   },
+   {
+    "model": "spacecraft:block/asteroid_nickel_ore_1"
+   }
+  ]
+ }
+}

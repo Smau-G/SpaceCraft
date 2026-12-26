@@ -2,7 +2,6 @@ package dev.spacecraft.client.dev;
 
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.client.flight.FlightClient;
-import dev.spacecraft.client.flight.ViewState;
 import dev.spacecraft.core.Body;
 import dev.spacecraft.core.Universe;
 import dev.spacecraft.ship.ShipEntity;
@@ -41,7 +40,7 @@ public final class FlightScenes {
         if (log == null || e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         Minecraft mc = Minecraft.getInstance();
         long now = Util.getNanos();
-        var v = ViewState.current(e.getCamera(), e.getPartialTick().getGameTimeDeltaPartialTick(true));
+        var v = dev.spacecraft.client.sky.SkyViews.current(e.getCamera(), e.getPartialTick().getGameTimeDeltaPartialTick(true));
         Quaterniond q = v.toLocal().conjugate(new Quaterniond()).mul(new Quaterniond(e.getCamera().rotation()));
         FlightClient f = FlightClient.get();
         String s = mc.level.dimension().location().getPath() + (v.ground() == null ? ":space" : ":" + v.ground().id);
