@@ -50,6 +50,11 @@ public record ShipSpec(String id, String kind, double width, double height, doub
         return new ShipSpec(id, kind, width, height, pivot, eyeX, eyeY, eyeZ, draft, seats, cargo, mass, thrust, turn, cruise, lowSpeed, camera, ignite, ceiling, fuel, sound, main, vertical, json);
     }
 
+    /** Copia com outras medidas, para naves montadas bloco a bloco. */
+    public ShipSpec sized(double width, double height, double pivot, double eyeX, double eyeY, double eyeZ, double draft, double camera, int seats) {
+        return new ShipSpec(id, kind, width, height, pivot, eyeX, eyeY, eyeZ, draft, seats, cargo, mass, thrust, turn, cruise, lowSpeed, camera, ignite, ceiling, fuel, sound, main, vertical, json);
+    }
+
     private static Map<String, ShipSpec> load() {
         Map<String, ShipSpec> all = new LinkedHashMap<>();
         Path dir = ModList.get().getModFileById(SpaceCraft.ID).getFile().findResource("spacecraft", "ships");

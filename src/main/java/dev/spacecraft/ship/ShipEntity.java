@@ -19,7 +19,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
@@ -79,11 +81,12 @@ public class ShipEntity extends Entity {
     public ShipSpec spec() { return spec != null ? spec : (spec = ShipSpec.stats.apply(ShipSpec.of(shipId()), parts())); }
     /** Nao mexer no que vem daqui: copie, mude e devolva por setParts, senao o cliente nao fica sabendo. */
     public CompoundTag parts() { return entityData.get(PARTS); }
-    public void setParts(CompoundTag t) { entityData.set(PARTS, t); spec = null; }
+    public void setParts(CompoundTag t) { entityData.set(PARTS, t); spec = null; refreshDimensions(); }
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> k) {
         super.onSyncedDataUpdated(k);
-        if (PARTS.equals(k)) spec = null;
+        if (PARTS.equals(k)) { spec = null; refreshDimensions(); }
     }
+    @Override public EntityDimensions getDimensions(Pose p) { return EntityDimensions.scalable((float) spec().width(), (float) spec().height()); }
     public double fuel() { return level().isClientSide ? entityData.get(FUEL) : fuel; }
     public void setFuel(double mb) {
         fuel = Math.clamp(mb, 0, spec().fuel());
@@ -116,7 +119,7 @@ public class ShipEntity extends Entity {
         engineO.set(engine());
         super.tick();
         if (level().isClientSide) {
-            if (lerpSteps > 0 && !ShipClientHooks.isLocal(this)) {
+            if (lerpSteps > 0 && !ShipClientHooks.isSteered(this)) {
                 setPos(Mth.lerp(1.0 / lerpSteps, getX(), lerpX), Mth.lerp(1.0 / lerpSteps, getY(), lerpY), Mth.lerp(1.0 / lerpSteps, getZ(), lerpZ));
                 lerpSteps--;
             }
@@ -167,7 +170,7 @@ public class ShipEntity extends Entity {
     }
 
     @Override public void lerpTo(double x, double y, double z, float yr, float xr, int steps) {
-        if (ShipClientHooks.isLocal(this)) return;
+        if (ShipClientHooks.isSteered(this)) return;
         if (distanceToSqr(x, y, z) > 200 * 200) { setPos(x, y, z); lerpSteps = 0; return; }
         lerpX = x; lerpY = y; lerpZ = z;
         lerpSteps = 3;

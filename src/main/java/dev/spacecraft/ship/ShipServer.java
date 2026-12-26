@@ -57,6 +57,14 @@ public final class ShipServer {
         if (s.tickCount % 10 == 0 || m.jumped()) prepare(s);
     }
 
+    public static void leave(Net.Leave m, IPayloadContext c) {
+        ServerPlayer p = (ServerPlayer) c.player();
+        if (!(p.getVehicle() instanceof ShipEntity s) || s.getId() != m.ship() || s.phase() != ShipEntity.Phase.PARKED) return;
+        s.swapping = true;
+        p.stopRiding();
+        s.swapping = false;
+    }
+
     /** So conta batida que combina com a velocidade que o servidor viu. */
     public static void impact(Net.Impact m, IPayloadContext c) {
         ShipEntity s = shipOf((ServerPlayer) c.player(), m.ship());
@@ -145,7 +153,7 @@ public final class ShipServer {
             return;
         }
         s.setAnchor(anchor);
-        PacketDistributor.sendToPlayer(p, new Net.Arm(m.toSpace(), anchor.getX(), anchor.getZ()));
+        for (var e : s.getPassengers()) if (e instanceof ServerPlayer q) PacketDistributor.sendToPlayer(q, new Net.Arm(m.toSpace(), anchor.getX(), anchor.getZ()));
         s.swapping = true;
         s.changeDimension(new DimensionTransition(to, dest, Vec3.ZERO, p.getYRot(), p.getXRot(), DimensionTransition.DO_NOTHING));
     }

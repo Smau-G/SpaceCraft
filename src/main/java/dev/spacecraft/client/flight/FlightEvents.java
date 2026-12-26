@@ -80,7 +80,7 @@ final class FlightEvents {
         ps.translate(f.pos.x - cam.x, f.pos.y + f.spec.pivot() - cam.y, f.pos.z - cam.z);
         int light = LevelRenderer.getLightColor(mc.level, BlockPos.containing(f.pos.x, f.pos.y + 2, f.pos.z));
         var buf = mc.renderBuffers().bufferSource();
-        ShipDraw.draw(f.spec, f.parts, ps, buf, f.rot, f.pose(), light, f.cockpit() ? null : mc.player);
+        ShipDraw.draw(f.spec, f.parts, ps, buf, f.rot, f.pose(), light, f.cockpit() || !f.seated() ? null : mc.player);
         buf.endBatch();
     }
 
@@ -89,6 +89,7 @@ final class FlightEvents {
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             for (var t : ModShips.TYPES.values()) e.registerEntityRenderer(t.get(), dev.spacecraft.client.ship.ShipRenderer::new);
             ShipClientHooks.soil = dev.spacecraft.client.ship.JetDust::soil;
+            ShipClientHooks.steered = s -> FlightClient.get() != null && FlightClient.get().steers(s);
             ShipClientHooks.local = s -> FlightClient.get() != null && FlightClient.get().isLocal(s);
             Net.onEarth = m -> dev.spacecraft.client.sky.EarthMap.set(m.rgb());
             Net.onArm = FlightClient::arm;

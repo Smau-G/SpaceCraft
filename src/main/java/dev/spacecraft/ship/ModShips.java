@@ -57,9 +57,8 @@ public final class ModShips {
             if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) SHIPS.values().forEach(e::accept);
         });
         NeoForge.EVENT_BUS.addListener((EntityMountEvent e) -> {
-            // agachar em voo nao joga o piloto para fora
-            if (e.isDismounting() && e.getEntityBeingMounted() instanceof ShipEntity s && s.phase() != ShipEntity.Phase.PARKED
-                    && !s.swapping && !s.isRemoved() && e.getEntityMounting().isAlive() && e.getEntityMounting().isShiftKeyDown()) e.setCanceled(true);
+            // agachar nao joga ninguem para fora: quem sai avisa por Net.Leave, no fim da animacao
+            if (e.isDismounting() && e.getEntityBeingMounted() instanceof ShipEntity s && !s.swapping && !s.isRemoved() && e.getEntityMounting().isAlive() && e.getEntityMounting().isShiftKeyDown()) e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {
             var en = e.getEntity();

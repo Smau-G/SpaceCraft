@@ -177,6 +177,7 @@ public final class FlightClient {
         p.setYRot(180); p.yRotO = 180; p.yBodyRot = 180; p.yBodyRotO = 180; p.yHeadRot = 180; p.yHeadRotO = 180;
         p.setXRot(0); p.xRotO = 0;
         if (s == null) return;
+        if (rider) { s.positionRider(p); return; }
         apply(s);
         s.positionRider(p);
         PacketDistributor.sendToServer(new Net.State(shipId, new Vec3(pos.x, pos.y, pos.z), new Quaternionf(rot), new Vec3(vel.x, vel.y, vel.z),
@@ -194,6 +195,8 @@ public final class FlightClient {
     }
 
     boolean isLocal(ShipEntity s) { return s.getId() == shipId; }
+    /** So quem pilota ignora a posicao que vem do servidor. */
+    boolean steers(ShipEntity s) { return isLocal(s) && !rider; }
 
     // ---------------------------------------------------------------- onde estamos
 
@@ -243,11 +246,34 @@ public final class FlightClient {
         dt = Math.min(dt, 0.12);
         seconds += dt;
         tickClock(dt);
-        controls.read(mc);
-        int n = Math.max(1, (int) Math.ceil(dt / 0.034));
-        for (int i = 0; i < n; i++) step(dt / n);
+        ShipEntity s = shipEntity();
+        rider = s != null ? s.pilot() != mc.player : rider;
+        if (rider) follow(s, dt);
+        else {
+            controls.read(mc);
+            int n = Math.max(1, (int) Math.ceil(dt / 0.034));
+            for (int i = 0; i < n; i++) step(dt / n);
+        }
         fadeEarth();
         camera(dt);
+        choreography(dt);
+    }
+
+    /** Passageiro: a nave vem do servidor e aqui so se assiste. */
+    private boolean rider;
+
+    private void follow(ShipEntity s, double dt) {
+        if (s == null) return;
+        Vector3d to = new Vector3d(s.getX(), s.getY(), s.getZ());
+        vel.set(s.getDeltaMovement().x, s.getDeltaMovement().y, s.getDeltaMovement().z).mul(20);
+        double k = 1 - Math.exp(-dt * 12);
+        if (pos.distance(to) > 60) { pos.set(to); rot.set(s.rot()); }
+        else { pos.fma(dt, vel); pos.lerp(to, k); rot.slerp(new Quaterniond(s.rot()), k).normalize(); }
+        aim.set(rot);
+        if (phase != s.phase()) go(s.phase());
+        phaseTime += dt;
+        main = s.engine().x; vertical = s.engine().y; gear = s.engine().z; heat = s.heat();
+        if (phase == Phase.PARKED) leave(mc.screen == null && mc.options.keyShift.isDown());
     }
 
     private void tickClock(double dt) {
@@ -276,6 +302,7 @@ public final class FlightClient {
                 if (space) { go(Phase.FLIGHT); break; }
                 throttle = 0;
                 vel.zero();
+                if (leave(mc.screen == null && mc.options.keyShift.isDown())) break;
                 if (controls.up && upReleased && mc.player.getVehicle() instanceof ShipEntity) {
                     go(Phase.IGNITION);
                     upReleased = false;
@@ -654,7 +681,49 @@ public final class FlightClient {
         return new SkyView(off.add(p.pos()), p.rot().conjugate(new Quaterniond()), Universe.systemAt(p.pos().x, p.pos().z), b, alt, clock, seconds, overworld());
     }
 
-    public ShipPose pose() {
+    // ---------------------------------------------------------------- entrar e sair
+
+    private double boarding, leaving = -1;
+    private Boarding.Shot shot;
+    private ShipPose posed;
+
+    /** Verdadeiro enquanto a saida esta acontecendo. */
+    private boolean leave(boolean asked) {
+        if (leaving < 0 && asked) leaving = 0;
+        return leaving >= 0;
+    }
+
+    private void choreography(double dt) {
+        Boarding b = Boarding.script[0];
+        ShipEntity s = shipEntity();
+        shot = null;
+        posed = null;
+        if (leaving >= 0) {
+            ShipPose p = still();
+            shot = b == null || s == null ? null : b.exit(s, mc.player, leaving, p);
+            if (shot != null) posed = p;
+            // sem resposta em 2 s pede de novo
+            else if (left < 0 || leaving - left > 2) { left = leaving; PacketDistributor.sendToServer(new Net.Leave(shipId)); }
+            leaving += dt;
+        } else if (b != null && s != null && boarding >= 0) {
+            ShipPose p = still();
+            shot = phase == Phase.PARKED ? b.enter(s, mc.player, boarding, p) : null;
+            if (shot != null) { posed = p; boarding += dt; } else boarding = -1;
+        }
+        if (shot != null) {
+            cameraRot.set(shot.rotation());
+            camPos.set(shot.camera());
+            camPos.sub(pivot(), camOffset);
+            enter = 1;
+        }
+    }
+    private double left = -1;
+    /** Falso enquanto o corpo do jogador e desenhado pela animacao, fora do assento. */
+    boolean seated() { return shot == null || shot.pilot(); }
+
+    public ShipPose pose() { return posed != null ? posed : still(); }
+
+    private ShipPose still() {
         ShipPose o = new ShipPose();
         Body b = ground();
         o.mainThrust = (float) main;

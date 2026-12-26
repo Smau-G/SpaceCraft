@@ -31,6 +31,13 @@ public final class Net {
         @Override public Type<Impact> type() { return TYPE; }
     }
 
+    /** Fim da animacao de saida: pode desmontar. */
+    public record Leave(int ship) implements CustomPacketPayload {
+        public static final Type<Leave> TYPE = new Type<>(SpaceCraft.id("ship_leave"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Leave> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Leave::ship, Leave::new);
+        @Override public Type<Leave> type() { return TYPE; }
+    }
+
     /** Piloto pede para passar do Overworld ao espaco ou de volta; repetido ate acontecer. */
     public record SwapRequest(int ship, boolean toSpace, int anchorX, int anchorZ) implements CustomPacketPayload {
         public static final Type<SwapRequest> TYPE = new Type<>(SpaceCraft.id("swap_request"));
@@ -87,6 +94,7 @@ public final class Net {
         var r = e.registrar("1");
         r.playToServer(State.TYPE, State.CODEC, ShipServer::state);
         r.playToServer(Impact.TYPE, Impact.CODEC, ShipServer::impact);
+        r.playToServer(Leave.TYPE, Leave.CODEC, ShipServer::leave);
         r.playToServer(SwapRequest.TYPE, SwapRequest.CODEC, ShipServer::swap);
         r.playToClient(Earth.TYPE, Earth.CODEC, (p, c) -> onEarth.accept(p));
         r.playToClient(Arm.TYPE, Arm.CODEC, (p, c) -> onArm.accept(p));
