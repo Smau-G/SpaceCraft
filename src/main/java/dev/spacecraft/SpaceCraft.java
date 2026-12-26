@@ -1,0 +1,17 @@
+package dev.spacecraft;
+
+import dev.spacecraft.world.ModWorld;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+
+@Mod(SpaceCraft.ID)
+public final class SpaceCraft {
+    public static final String ID = "spacecraft";
+
+    public SpaceCraft(IEventBus bus) {
+        ModWorld.init(bus);
+    }
+
+    public static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }
+}

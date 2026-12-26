@@ -1,0 +1,45 @@
+{
+ "id":"mars","name":{"pt":"Marte","en":"Mars"},"system":"sol","kind":"planet","parent":"sun","tier":2,
+ "theme":"Deserto enferrujado de cânions gigantes e pôr do sol azul.",
+ "wow":"Você chega à beira de um cânion de 150 blocos de fundo na hora em que o sol se põe azul e a poeira brilha.",
+ "orbit":{"radius_u":12500,"period_days":96,"body_radius_u":240,"tilt_deg":25},
+ "gravity":0.38,"day_ticks":24660,
+ "atmosphere":{"breathable":false,"pressure":0.01,"wind":0.6,"sound":"Vento fino e agudo, passos secos."},
+ "temperature":{"day":15,"night":-90},"radiation":1,
+ "sky":{"top":"#8A5A3C","horizon":"#E0A878","fog":"#D99B6C","fog_end_chunks":18,"sunset":["#3C6FA8","#8FB4D8"],"stars_by_day":false,"sun_scale":0.65,"bodies":[{"id":"phobos","scale":0.6,"note":"Cruza o céu depressa, duas vezes por dia, nascendo no oeste."},{"id":"deimos","scale":0.2,"note":"Pontinho lento."}]},
+ "descent":"O disco vermelho mostra a cicatriz do cânion; a cápsula corta uma camada fina de poeira laranja, com brasa no vidro, e o vento só se ouve no fim.",
+ "palette":["#4A2018","#7A3420","#A84E2C","#C96F42","#E0A070","#F0CFA8"],
+ "terrain":{"y":[-64,384],"base_y":95,"amplitude":60,"recipe":"Planaltos com degraus de 4 a 7 blocos (camadas de cor) cortados por cânions de 40 a 120 de largura e até 150 de fundo. Um vulcão-escudo raro de 500 blocos de base e topo no y 340 com cratera plana.","caves":"Cavernas de sal largas e baixas; fendas verticais."},
+ "biomes":[
+  {"id":"mars_dunes","name":"Dunas Vermelhas","share":0.35,"surface":"mars_sand","under":"mars_sandstone","features":["dunas em meia-lua","redemoinhos de poeira"],"mood":"aberto e quente na cor"},
+  {"id":"mars_canyon","name":"Vales Marineris","share":0.25,"surface":"mars_rock","under":"mars_layered_rock","features":["paredes listradas","deslizamentos"],"mood":"vertical, vertigem"},
+  {"id":"mars_polar","name":"Calota Polar","share":0.15,"surface":"mars_dry_ice","under":"minecraft:packed_ice","features":["espirais de gelo","gêiseres de CO2 na primavera"],"mood":"branco e rosa"},
+  {"id":"mars_volcanic","name":"Monte Olimpo","share":0.1,"surface":"mars_basalt","under":"mars_basalt","features":["cratera no topo","tubos"],"mood":"escuro, enorme"},
+  {"id":"mars_ancient_lake","name":"Lago Antigo","share":0.15,"surface":"mars_clay","under":"mars_sandstone","features":["leito rachado","veios de opala","fósseis"],"mood":"calmo, triste"}],
+ "blocks":[
+  {"id":"mars_sand","name":"Areia de Marte","kind":"falling","colors":["#C96F42","#BC6239","#D67E50","#AD5631"],"look":"Areia com ondinhas diagonais curtas.","hardness":0.5},
+  {"id":"mars_sandstone","name":"Arenito de Marte","kind":"stone","colors":["#A84E2C","#B95D38","#964325","#C96F42"],"look":"Faixas horizontais como o arenito do jogo.","hardness":1.0,"family":["cut","chiseled","stairs","slab","wall"]},
+  {"id":"mars_rock","name":"Rocha de Marte","kind":"stone","colors":["#7A3420","#6C2C1B","#8B4029","#5B2416"],"look":"Pedra com rachaduras curtas e pó claro nas frestas.","hardness":1.8,"family":["bricks","polished","stairs","slab","wall"]},
+  {"id":"mars_layered_rock","name":"Rocha em Camadas","kind":"stone","colors":["#7A3420","#A84E2C","#E0A070","#4A2018"],"look":"4 variantes que trocam com a altura e formam listras longas no paredão.","hardness":1.8},
+  {"id":"mars_basalt","name":"Basalto de Marte","kind":"stone","colors":["#3A2A2A","#4A3432","#2C2020","#5A3E38"],"look":"Quase preto com fundo vinho.","hardness":2.2,"family":["bricks","polished","stairs","slab"]},
+  {"id":"mars_clay","name":"Argila Rachada","kind":"soft","colors":["#F0CFA8","#DDB68C","#C49A72","#A07A58"],"look":"Placas poligonais que ligam entre blocos.","hardness":0.6},
+  {"id":"mars_dry_ice","name":"Gelo Seco","kind":"ice","colors":["#F4F0F2","#E6D8DE","#D8C2CC","#FFFFFF"],"look":"Branco rosado; solta vapor ao ser quebrado.","hardness":0.5}],
+ "ores":[
+  {"block":"mars_iron_ore","drops":"minecraft:raw_iron","host":"mars_rock","y":[-64,140],"vein":10,"per_chunk":18,"tool":"stone","look":"Manchas de ferrugem viva."},
+  {"block":"mars_cobalt_ore","drops":"raw_cobalt","host":"mars_rock","y":[-64,30],"vein":6,"per_chunk":6,"tool":"iron","look":"Cristais azul-forte, contraste com o vermelho."},
+  {"block":"perchlorate_crust","drops":"perchlorate","host":"mars_sand","y":[70,130],"vein":8,"per_chunk":4,"tool":"stone","look":"Crosta branca em flocos sobre a areia."},
+  {"block":"mars_buried_ice","drops":"minecraft:ice","host":"mars_sandstone","y":[40,80],"vein":12,"per_chunk":5,"tool":"stone","look":"Lente de gelo suja de vermelho."}],
+ "creatures":[
+  {"id":"rust_strider","name":"Andarilho de Ferrugem","look":"Bicho alto como lhama, 4 pernas de palito, corpo de placas de ferrugem, vela dorsal translúcida que abre no vento.","size":[1.2,2.4],"hp":30,"damage":4,"temper":"neutro","behavior":"Manadas de 4 a 8 atravessam dunas a favor do vento. Montável depois de domado com sal: corre 11 blocos por segundo e plana com a vela.","spawn":"Dunas","drops":[{"item":"rust_plate","count":[1,3],"chance":1.0}],"anim":"Passada longa de girafa; a vela enche e estala com rajada."},
+  {"id":"canyon_ray","name":"Arraia do Cânion","look":"Arraia fina cor de poeira, borda clara, cauda de fita.","size":[2.2,0.4],"hp":14,"damage":0,"temper":"pacífico","behavior":"Plana nas correntes que sobem dos cânions; pousa nas paredes de noite.","spawn":"Cânions, 2 a 5","drops":[{"item":"glide_membrane","count":[1,1],"chance":0.7}],"anim":"Onda lenta da frente para trás nas asas."},
+  {"id":"dune_maw","name":"Boca da Duna","look":"Verme curto e largo, casca de arenito, boca de 4 pétalas com dentes claros.","size":[2.0,2.0],"hp":60,"damage":8,"temper":"hostil","behavior":"Nada sob a areia atrás de passos ritmados: andar de jeito irregular ou sobre rocha escapa. Atacou, fica exposto 3 s.","spawn":"Dunas, à noite, 1","drops":[{"item":"maw_tooth","count":[1,2],"chance":1.0},{"item":"raw_cobalt","count":[1,3],"chance":0.4}],"anim":"Rastro de areia levantada, sobe em pétalas abertas, tomba de lado."}],
+ "hazards":[
+  {"id":"global_dust_storm","name":"Tempestade de poeira global","trigger":"A cada 6 a 12 dias, dura 1 a 2 dias","effect":"Visão cai para 12 blocos, painel solar rende 10%, bússola e mapa falham.","warning":"Parede marrom no horizonte 2 minutos antes; chiado no rádio.","counter":"Farol de base, energia guardada, corda-guia."},
+  {"id":"dust_devil","name":"Redemoinho","trigger":"De dia nas dunas","effect":"Joga 8 a 14 blocos para cima.","warning":"Coluna visível de longe.","counter":"Desviar, ou usar para subir."}],
+ "structures":[
+  {"id":"silent_rover","name":"Jipe Silencioso","look":"Robô de seis rodas coberto de pó, com o rastro terminando nele.","rarity":"1 a cada 120 chunks","loot":["electronic_parts","solar_cell","mission_log_mars"]},
+  {"id":"botanist_base","name":"Base do Botânico","look":"Cúpula de lona rasgada com uma horta de batatas ainda viva e um rádio velho.","rarity":"1 a cada 500 chunks","loot":["minecraft:potato","oxygen_tank","star_chart_fragment"]},
+  {"id":"mars_fossil_bed","name":"Fóssil do Lago","look":"Espinha enorme meio enterrada na argila.","rarity":"1 a cada 200 chunks de lago","loot":["mars_opal","minecraft:bone_block"]}],
+ "rare":{"item":"mars_opal","where":"Veios finos no fundo rachado dos lagos antigos, só abaixo do y 20; cerca de 1 a cada 180 chunks.","use":"Prisma do computador de navegação de nível 3.","look":"Pedra leitosa com fogo azul, verde e laranja."},
+ "music":"Violão grave e vento."
+}

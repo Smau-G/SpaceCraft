@@ -1,0 +1,39 @@
+{
+ "id":"venus","name":{"pt":"Vênus","en":"Venus"},"system":"sol","kind":"planet","parent":"sun","tier":2,
+ "theme":"Panela de pressão: chão em brasa embaixo, cidades possíveis só nas nuvens.",
+ "wow":"Você atravessa 200 blocos de nuvem dourada de ácido e, de repente, vê embaixo um chão rachado brilhando em laranja.",
+ "orbit":{"radius_u":5000,"period_days":31,"body_radius_u":330,"tilt_deg":177},
+ "gravity":0.9,"day_ticks":480000,
+ "atmosphere":{"breathable":false,"pressure":90,"wind":0.3,"sound":"Tudo grave e abafado, como debaixo d'água; trovões longos."},
+ "temperature":{"day":464,"night":460},"radiation":0,
+ "sky":{"top":"#C98A2E","horizon":"#F0C060","fog":"#D9962F","fog_end_chunks":7,"stars_by_day":false,"sun_scale":1.4,"bodies":[],"note":"Acima do y 250 o céu abre: creme claro, sol forte, mar de nuvens embaixo. O Sol nasce no oeste."},
+ "descent":"Nuvens em três camadas (creme, dourado, marrom); gotas de ácido correm no vidro e evaporam, o casco range com a pressão.",
+ "palette":["#2A1710","#5A2E18","#96501E","#D9962F","#F0C060","#FFE8B0"],
+ "terrain":{"y":[-64,384],"base_y":60,"amplitude":45,"recipe":"Planícies de lava rachada, domos-panqueca (discos de 30 a 70 de raio, 12 de altura, topo plano) e tesselas (cristas cruzadas em grade). Entre y 250 e 300 ilhas de nuvem densa onde dá para construir com `aerostat_platform`.","caves":"Canais de lava compridos e sinuosos, abertos em cima."},
+ "biomes":[
+  {"id":"venus_lava_plains","name":"Planície de Brasa","share":0.45,"surface":"venus_cracked_rock","under":"venus_rock","features":["rachaduras acesas","canais de lava"],"mood":"sufocante"},
+  {"id":"venus_pancake","name":"Domos-Panqueca","share":0.2,"surface":"venus_rock","under":"venus_rock","features":["discos sobrepostos"],"mood":"estranho, redondo"},
+  {"id":"venus_tessera","name":"Tesselas","share":0.2,"surface":"venus_tessera_rock","under":"venus_rock","features":["cristas em grade","tungstênio à vista"],"mood":"labirinto"},
+  {"id":"venus_metal_peaks","name":"Picos de Neve Metálica","share":0.15,"surface":"galena_frost","under":"venus_rock","features":["neve de metal acima do y 150"],"mood":"prateado sob céu dourado"}],
+ "blocks":[
+  {"id":"venus_rock","name":"Rocha de Vênus","kind":"stone","colors":["#5A2E18","#4C2613","#6B3A20","#3D1E10"],"look":"Lascas chatas empilhadas.","hardness":2.0,"family":["bricks","polished","stairs","slab","wall"]},
+  {"id":"venus_cracked_rock","name":"Rocha em Brasa","kind":"stone","colors":["#3D1E10","#2A1710","#E8701A","#FFB03A"],"look":"Pedra escura com rachaduras acesas, animada em 4 quadros. Emite luz 5 e queima sem bota térmica.","hardness":1.6,"light":5},
+  {"id":"venus_tessera_rock","name":"Pedra de Tessela","kind":"stone","colors":["#96501E","#83451A","#A96026","#6E3914"],"look":"Linhas cruzadas em losango.","hardness":2.4,"family":["polished","stairs","slab"]},
+  {"id":"galena_frost","name":"Neve Metálica","kind":"soft","colors":["#B8BCC8","#D5D9E2","#8C90A0","#F2F4F8"],"look":"Flocos quadrados prateados com brilho frio.","hardness":0.6}],
+ "ores":[
+  {"block":"venus_tungsten_ore","drops":"raw_tungsten","host":"venus_rock","y":[-64,60],"vein":5,"per_chunk":6,"tool":"diamond","look":"Barras cinza-aço em pé."},
+  {"block":"venus_sulfur_ore","drops":"sulfur","host":"venus_rock","y":[0,120],"vein":12,"per_chunk":12,"tool":"stone","look":"Agulhas amarelas."}],
+ "fluids":[{"id":"sulfuric_acid","name":"Ácido Sulfúrico","bucket":"acid_bucket","colors":["#C8D040","#A0A828","#E8F070"],"where":"Coletado das nuvens com `cloud_condenser` acima do y 250; embaixo evapora antes de cair.","effect":"4 de dano por segundo e gasta armadura."}],
+ "creatures":[
+  {"id":"ember_crab","name":"Caranguejo-Brasa","look":"Caranguejo chato de placas pretas com brilho laranja nas juntas.","size":[1.4,0.8],"hp":34,"damage":6,"temper":"neutro","behavior":"Come enxofre, anda de lado em grupo. Batido, fecha a casca e esquenta o chão ao redor.","spawn":"Planície de Brasa, 2 a 4","drops":[{"item":"ember_shell","count":[1,2],"chance":0.9}],"anim":"Passos laterais em 6 patas; juntas pulsam como carvão soprado."},
+  {"id":"cloud_whale","name":"Baleia das Nuvens","look":"Baleia-balão cor de creme de 14 blocos, barriga translúcida, longas barbas que filtram o ácido.","size":[6.0,4.5],"hp":160,"damage":0,"temper":"pacífico","behavior":"Nada no mar de nuvens e canta. Dá para pousar nas costas dela; mergulha se atacada.","spawn":"Acima do y 250, 1","drops":[{"item":"buoyant_membrane","count":[2,4],"chance":1.0}],"anim":"Ciclo de nado de 6 s, corpo todo em onda; gotas caem das barbas."},
+  {"id":"pressure_golem","name":"Prensado","look":"Bloco baixo e torto de rocha comprimida, braços curtos, um risco de lava como olho.","size":[1.8,1.6],"hp":80,"damage":10,"temper":"hostil","behavior":"Lento. O soco cria onda de pressão que empurra 6 blocos. Racha e fica mole perto de gelo.","spawn":"Tesselas, 1","drops":[{"item":"raw_tungsten","count":[2,4],"chance":0.8}],"anim":"Peso de verdade: 10 ticks de preparo, impacto com poeira em anel."}],
+ "hazards":[
+  {"id":"crushing_pressure","name":"Pressão esmagadora","trigger":"Sempre abaixo do y 200","effect":"Traje sem `pressure_frame` perde 5% por segundo; nave de nível 2 aguenta 8 minutos no chão.","warning":"Vidro do capacete ganha rachaduras nos cantos, som de metal.","counter":"Módulo de pressão, visitas curtas."},
+  {"id":"acid_rain","name":"Chuva de ácido","trigger":"Entre y 200 e 300","effect":"Corrói blocos de ferro e cobre à vista.","warning":"Nuvem escurece para marrom.","counter":"Vidro, titânio ou teto."}],
+ "structures":[
+  {"id":"venus_probe","name":"Sonda Derretida","look":"Esfera de metal amassada com antena torta, tampa de lente caída ao lado.","rarity":"1 a cada 150 chunks","loot":["electronic_parts","minecraft:iron_ingot","mission_log_venus"]},
+  {"id":"sky_outpost","name":"Posto das Nuvens","look":"Três balões velhos segurando um laboratório inclinado.","rarity":"1 a cada 400 chunks, no y 270","loot":["star_chart_fragment","acid_bucket","buoyant_membrane"]}],
+ "rare":{"item":"phosphine_pearl","where":"Dentro das nuvens mais escuras, em bolhas que só a Baleia das Nuvens rodeia; cerca de 1 a cada 250 chunks.","use":"Filtro vivo que recicla o ar: oxigênio quase infinito no traje avançado.","look":"Pérola verde-clara com névoa girando dentro."},
+ "music":"Sintetizador grave, sino distante."
+}
