@@ -132,7 +132,8 @@ public final class FlightScenes {
             if (f != null) f.controls = in;
             int age = t - at;
             switch (stage) {
-                case 0 -> { in.up = true; next(t, 1); }
+                // segura ate acender: com poucos quadros por segundo, um toque de um tick se perde
+                case 0 -> { in.up = true; if (f.phase != ShipEntity.Phase.PARKED) next(t, 1); }
                 case 1 -> {
                     in.up = false;
                     if (f.phase == ShipEntity.Phase.IGNITION && age == 45) Scene.shot("voo_ignicao");
