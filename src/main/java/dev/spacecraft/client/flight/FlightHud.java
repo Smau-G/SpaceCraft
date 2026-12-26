@@ -90,7 +90,7 @@ final class FlightHud {
                 g.fill(cx, Math.min(cy, cy - sgy * 3), cx + 1, Math.max(cy, cy - sgy * 3) + 1, c);
             }
             if (focus) {
-                int ty = r < h / 3 ? sy + r + 4 : h / 2 + h / 5;
+                int ty = Math.max(10, sy - r - 24); // em cima: embaixo a propria nave taparia
                 g.drawCenteredString(font, name(b), sx, ty, TEXT);
                 g.drawCenteredString(font, dist > 10000 ? String.format("%.0f mil u", dist / 1000) : (int) dist + " u", sx, ty + 10, DIM);
             }

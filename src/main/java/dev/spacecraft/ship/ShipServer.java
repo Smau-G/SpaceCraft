@@ -131,12 +131,11 @@ public final class ShipServer {
             if (e.y > earth.baseY() + Frames.SWAP_ALTITUDE + 200) return;
             dest = new Vec3(anchor.getX() + e.x, e.y - ShipEntity.PIVOT, anchor.getZ() + e.z);
         }
-        ChunkPos cp = new ChunkPos(BlockPos.containing(dest));
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++)
-            if (to.getChunkSource().getChunkNow(cp.x + x, cp.z + z) == null) {
-                hold(to, dest.x, dest.z, 3);
-                return;
-            }
+        // so ter o chunk nao basta: ate ele ticar entidades a nave fica invisivel no nivel novo e o piloto a perde
+        if (!to.isPositionEntityTicking(BlockPos.containing(dest))) {
+            hold(to, dest.x, dest.z, 3);
+            return;
+        }
         s.setAnchor(anchor);
         PacketDistributor.sendToPlayer(p, new Net.Arm(m.toSpace(), anchor.getX(), anchor.getZ()));
         s.swapping = true;

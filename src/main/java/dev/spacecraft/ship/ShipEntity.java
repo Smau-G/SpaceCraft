@@ -51,6 +51,8 @@ public class ShipEntity extends Entity {
     public final Vector3f engineO = new Vector3f(0, 0, 1);
     /** Verdadeiro no meio de uma troca de lado, para liberar o desembarque forcado que o jogo faz. */
     public boolean swapping;
+    /** Quanto a nave afunda quando boia. */
+    public static final double DRAFT = 0.7;
     private int lerpSteps;
     private double lerpX, lerpY, lerpZ;
 
@@ -107,6 +109,7 @@ public class ShipEntity extends Entity {
         Vector3f e = engine();
         if (e.x > 0 || e.y > 0 || e.z < 1) setEngine(e.x < 0.02 ? 0 : e.x * 0.8F, e.y < 0.02 ? 0 : e.y * 0.8F, Math.min(1, e.z + 0.05F));
         if (inSpace() || !level().hasChunkAt(blockPosition())) { setDeltaMovement(Vec3.ZERO); return; }
+        if (!level().getFluidState(BlockPos.containing(getX(), getY() + DRAFT - 0.05, getZ())).isEmpty()) { setDeltaMovement(Vec3.ZERO); return; }
         setDeltaMovement(0, Math.max(-0.6, getDeltaMovement().y - 0.03), 0);
         move(MoverType.SELF, getDeltaMovement());
         if (onGround()) setDeltaMovement(Vec3.ZERO);

@@ -491,6 +491,8 @@ public final class FlightClient {
         ClientLevel l = mc.level;
         Vec3 r = d;
         if (pos.y + d.y < l.getMaxBuildHeight() + 2 && pos.y > l.getMinBuildHeight() - 8) r = Entity.collideBoundingBox(shipEntity(), d, box, l, List.of());
+        double swim = space() ? -1e9 : waterline(l);
+        if (pos.y >= swim - 1e-6 && pos.y + r.y < swim) r = new Vec3(r.x, swim - pos.y, r.z);
         pos.add(r.x, r.y, r.z);
         boolean hitX = Math.abs(r.x - d.x) > 1e-7, hitY = Math.abs(r.y - d.y) > 1e-7, hitZ = Math.abs(r.z - d.z) > 1e-7;
         if (!hitX && !hitY && !hitZ) return;
@@ -500,6 +502,14 @@ public final class FlightClient {
         if (hitZ) vel.z *= -0.2;
         if (hitY) vel.y *= -0.2;
         if (impact > 8 && !hitY) { shake = Math.min(3, shake + impact * 0.05); sound.play("ship.damage", 0.6); }
+    }
+
+    /** Altura em que a nave boia sobre agua ou lava, ou bem baixo se embaixo dela ha chao seco. */
+    private double waterline(ClientLevel l) {
+        int x = Mth.floor(pos.x), z = Mth.floor(pos.z);
+        if (!l.hasChunk(x >> 4, z >> 4)) return -1e9;
+        int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+        return l.getFluidState(new BlockPos(x, y, z)).isEmpty() ? -1e9 : y + 1 - ShipEntity.DRAFT;
     }
 
     private void touchDown(double down, double speed) {

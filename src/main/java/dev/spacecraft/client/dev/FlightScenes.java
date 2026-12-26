@@ -182,17 +182,27 @@ public final class FlightScenes {
             }
             if (f != null && t % 40 == 0) System.out.printf("CENA: t=%d fase=%d %s alt=%.0f agl=%.0f vel=%.1f dist=%.0f fps=%d%n", t, stage, f.phase, f.altitude(), f.agl(), f.vel.length(),
                     f.space() ? to.pos.distance(f.pos) - to.radius : -1, mc.getFps());
-            if (f != null && stage == 4 && t % 40 == 0) debug(mc);
+            if (f != null && stage == 4 && (t % 40 == 0 || at > t - 12)) debug(mc);
             if (stage == 100 || t > 7000) { log.close(); log = null; return true; }
             return false;
+        }
+
+        private static String count(Iterable<net.minecraft.world.entity.Entity> all) {
+            StringBuilder b = new StringBuilder();
+            for (var e : all) if (e instanceof ShipEntity) b.append(e.getId()).append('@').append(e.blockPosition().toShortString()).append(' ');
+            return b.toString();
         }
 
         private static void debug(Minecraft mc) {
             var server = mc.getSingleplayerServer();
             var c = mc.player.chunkPosition();
-            System.out.println("CENA: chunks cliente=" + mc.level.getChunkSource().gatherStats() + " aqui=" + mc.level.getChunkSource().hasChunk(c.x, c.z) + " " + c);
+            System.out.println("CENA: chunks cliente=" + mc.level.getChunkSource().gatherStats() + " aqui=" + mc.level.getChunkSource().hasChunk(c.x, c.z) + " " + c + " montado=" + mc.player.getVehicle() + " naves=" + count(mc.level.entitiesForRendering()));
             server.execute(() -> {
                 var p = server.getPlayerList().getPlayers().get(0);
+                System.out.println("CENA: naves no servidor=" + count(p.serverLevel().getAllEntities()) + " passageiros=" + (p.getVehicle() == null ? null : p.getVehicle().getPassengers()));
+                var v = p.getVehicle();
+                if (v != null) System.out.println("CENA: nave removida=" + v.getRemovalReason() + " noNivel=" + v.isAddedToLevel() + " porId=" + p.serverLevel().getEntity(v.getId()) + " porUuid=" + p.serverLevel().getEntity(v.getUUID())
+                        + " entidades=" + p.serverLevel().areEntitiesLoaded(v.chunkPosition().toLong()) + " ticando=" + p.serverLevel().isPositionEntityTicking(v.blockPosition()) + " nivel=" + p.serverLevel().dimension().location() + "/" + v.level().dimension().location());
                 System.out.println("CENA: servidor " + p.position() + " veiculo=" + p.getVehicle() + " visao=" + p.getChunkTrackingView() + " pronto="
                         + (p.serverLevel().getChunkSource().getChunkNow(p.chunkPosition().x, p.chunkPosition().z) != null) + " pendente=" + p.connection.chunkSender.isPending(p.chunkPosition().toLong())
                         + " tick=" + server.getAverageTickTimeNanos() / 1e6 + "ms");
