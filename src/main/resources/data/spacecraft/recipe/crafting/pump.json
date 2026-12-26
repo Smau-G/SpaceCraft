@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CVC",
+  " M ",
+  "CVC"
+ ],
+ "key": {
+  "C": {
+   "item": "spacecraft:copper_plate"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  }
+ },
+ "result": {
+  "id": "spacecraft:pump",
+  "count": 1
+ }
+}

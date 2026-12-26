@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MBM",
+  "T T",
+  "C C"
+ ],
+ "key": {
+  "M": {
+   "item": "spacecraft:electric_motor"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "T": {
+   "item": "spacecraft:titanium_plate"
+  },
+  "C": {
+   "item": "spacecraft:battery_cell"
+  }
+ },
+ "result": {
+  "id": "spacecraft:exo_legs",
+  "count": 1
+ }
+}

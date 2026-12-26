@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SGS",
+  "G G",
+  "SGS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  }
+ },
+ "result": {
+  "id": "spacecraft:fluid_tank",
+  "count": 1
+ }
+}

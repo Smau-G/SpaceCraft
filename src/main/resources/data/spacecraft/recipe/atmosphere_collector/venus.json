@@ -1,0 +1,19 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "atmosphere_collector",
+ "outputs": [
+  {
+   "id": "spacecraft:sulfur",
+   "count": 1
+  }
+ ],
+ "ticks": 200,
+ "energy": 30,
+ "fluid_out": [
+  {
+   "id": "spacecraft:oxygen",
+   "amount": 80
+  }
+ ],
+ "body": "venus"
+}

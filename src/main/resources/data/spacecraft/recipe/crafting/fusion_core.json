@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "UMU",
+  "HQH",
+  "UMU"
+ ],
+ "key": {
+  "U": {
+   "item": "spacecraft:superalloy_plate"
+  },
+  "M": {
+   "item": "spacecraft:natural_magnet"
+  },
+  "H": {
+   "item": "spacecraft:helium3_dust"
+  },
+  "Q": {
+   "item": "spacecraft:quantum_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:fusion_core",
+  "count": 1
+ }
+}

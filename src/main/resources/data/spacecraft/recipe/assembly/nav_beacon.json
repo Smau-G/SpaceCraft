@@ -1,0 +1,59 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 3,
+ "result": {
+  "id": "spacecraft:nav_beacon",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "haste",
+   "ticks": 600,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:cobalt_plate",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "luz",
+   "ticks": 600,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:lunar_glass",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:mars_opal",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "rádio",
+   "ticks": 600,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:radar_dish",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:advanced_circuit",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:solar_cell",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}

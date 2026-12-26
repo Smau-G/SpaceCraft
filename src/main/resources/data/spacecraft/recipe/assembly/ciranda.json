@@ -1,0 +1,132 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 6,
+ "result": {
+  "id": "spacecraft:ciranda",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "eixo",
+   "ticks": 18000,
+   "energy": 800,
+   "items": [
+    {
+     "item": "spacecraft:harpy",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:singularity_core",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:iridium_alloy_plate",
+     "count": 128
+    },
+    {
+     "item": "spacecraft:raw_niobium",
+     "count": 64
+    }
+   ]
+  },
+  {
+   "name": "anel",
+   "ticks": 18000,
+   "energy": 800,
+   "items": [
+    {
+     "item": "spacecraft:aerospace_frame",
+     "count": 144
+    },
+    {
+     "item": "spacecraft:exotic_glass",
+     "count": 12
+    },
+    {
+     "item": "spacecraft:star_carbon",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 18000,
+   "energy": 1000,
+   "items": [
+    {
+     "item": "spacecraft:warp_coil",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:flare_heart",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:dobra_crystal",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "name": "peso",
+   "ticks": 12000,
+   "energy": 800,
+   "items": [
+    {
+     "item": "spacecraft:gravity_lens",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:tide_pearl",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:gravity_plate",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "doze casas",
+   "ticks": 24000,
+   "energy": 600,
+   "items": [
+    {
+     "item": "spacecraft:life_support_core",
+     "count": 12
+    },
+    {
+     "item": "spacecraft:hydroponic_bay",
+     "count": 12
+    },
+    {
+     "item": "spacecraft:hull_window",
+     "count": 48
+    },
+    {
+     "item": "spacecraft:raw_rhenium",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 12000,
+   "energy": 1000,
+   "items": [
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:sevenfold_prism",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:mission_data_stars",
+     "count": 6
+    }
+   ]
+  }
+ ]
+}

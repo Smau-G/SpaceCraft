@@ -1,0 +1,55 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 3,
+ "result": {
+  "id": "spacecraft:mole_drone",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "corpo",
+   "ticks": 900,
+   "energy": 90,
+   "items": [
+    {
+     "item": "spacecraft:tungsten_plate",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:electric_motor",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "broca",
+   "ticks": 900,
+   "energy": 90,
+   "items": [
+    {
+     "item": "spacecraft:chromium_plate",
+     "count": 6
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 600,
+   "energy": 90,
+   "items": [
+    {
+     "item": "spacecraft:advanced_circuit",
+     "count": 3
+    },
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

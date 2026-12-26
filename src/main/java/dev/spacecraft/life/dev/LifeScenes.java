@@ -1,0 +1,262 @@
+package dev.spacecraft.life.dev;
+
+import dev.spacecraft.SpaceCraft;
+import dev.spacecraft.client.dev.Scene;
+import dev.spacecraft.client.dev.Scenes;
+import dev.spacecraft.core.Body;
+import dev.spacecraft.core.Surface;
+import dev.spacecraft.core.Universe;
+import dev.spacecraft.life.LifeContent;
+import dev.spacecraft.life.env.Air;
+import dev.spacecraft.life.env.AirZone;
+import dev.spacecraft.life.env.Vitals;
+import dev.spacecraft.life.machine.AssemblerEntity;
+import dev.spacecraft.life.machine.DistributorEntity;
+import dev.spacecraft.life.machine.MachineBlock;
+import dev.spacecraft.life.machine.MachineEntity;
+import dev.spacecraft.life.machine.MachineKind;
+import dev.spacecraft.life.suit.Suit;
+import dev.spacecraft.life.suit.SuitItem;
+import dev.spacecraft.world.ModWorld;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+
+/** ./gradlew runClient -Pcena=vida : monta uma base na Lua, confere cada sistema e fotografa. O resultado sai no log como [VIDA]. */
+@EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+public final class LifeScenes {
+    @SubscribeEvent static void setup(FMLClientSetupEvent e) { Scenes.ALL.put("vida", LifeScenes.Run::new); }
+
+    record Step(int delay, Consumer<Run> act) {}
+
+    static final class Run implements Scene {
+        final List<Step> steps = new ArrayList<>();
+        int i, next = 5, ok, bad, x, y, z;
+        ServerLevel l;
+        ServerPlayer p;
+
+        void then(int wait, Consumer<Run> act) { steps.add(new Step(wait, act)); }
+        /** Roda na thread do servidor. */
+        void srv(int wait, Runnable r) { then(wait, s -> Minecraft.getInstance().getSingleplayerServer().submit(r).join()); }
+        void shot(int wait, String n) { then(wait, s -> Scene.shot("vida_" + n)); }
+        void check(String what, boolean yes, Object info) {
+            if (yes) ok++; else bad++;
+            org.slf4j.LoggerFactory.getLogger("VIDA").info("[VIDA] {} {} ({})", yes ? "OK   " : "FALHA", what, info);
+        }
+
+        BlockPos at(int dx, int dy, int dz) { return new BlockPos(x + dx, y + dy, z + dz); }
+        Block block(String id) { return BuiltInRegistries.BLOCK.get(SpaceCraft.id(id)); }
+        void set(BlockPos b, BlockState s) { l.setBlock(b, s, 3); }
+        void set(int dx, int dy, int dz, String id) { set(at(dx, dy, dz), block(id).defaultBlockState()); }
+        MachineEntity put(int dx, int dy, int dz, MachineKind k, Direction f) {
+            set(at(dx, dy, dz), LifeContent.MACHINES.get(k).get().defaultBlockState().setValue(MachineBlock.FACING, f));
+            return (MachineEntity) l.getBlockEntity(at(dx, dy, dz));
+        }
+        MachineEntity m(int dx, int dy, int dz) { return (MachineEntity) l.getBlockEntity(at(dx, dy, dz)); }
+        ItemStack st(String id, int n) { return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id.contains(":") ? id : "spacecraft:" + id)), n); }
+        void tp(double dx, double dy, double dz, float yaw, float pitch) { p.teleportTo(l, x + dx, y + dy, z + dz, yaw, pitch); }
+        void wear(boolean on) {
+            for (var e : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) p.setItemSlot(e, ItemStack.EMPTY);
+            if (!on) return;
+            p.setItemSlot(EquipmentSlot.HEAD, st("space_suit_helmet", 1));
+            p.setItemSlot(EquipmentSlot.CHEST, LifeContent.charged((SuitItem) LifeContent.item("space_suit_chestplate")));
+            p.setItemSlot(EquipmentSlot.LEGS, st("space_suit_leggings", 1));
+            p.setItemSlot(EquipmentSlot.FEET, st("space_suit_boots", 1));
+        }
+        Vitals body() { return p.getData(LifeContent.VITALS); }
+        void open(int dx, int dy, int dz) { p.openMenu(m(dx, dy, dz), at(dx, dy, dz)); }
+
+        Run() {
+            srv(1, () -> {
+                p = Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+                l = p.server.getLevel(ModWorld.COSMOS);
+                Body moon = Universe.SOL.body("moon");
+                x = (int) moon.originX(); z = (int) moon.originZ(); y = Surface.of(moon).height(0, 0) + 1;
+                p.setGameMode(GameType.CREATIVE);
+                p.teleportTo(l, x + 0.5, y + 1, z + 0.5, 0, 0);
+            });
+            then(1, s -> { Minecraft.getInstance().options.hideGui = false; Scene.command("time set 40000"); });
+            srv(80, this::build);
+            srv(60, () -> {
+                tp(0.5, 0, -2.5, 0, 8);
+                for (int a = 0; a < 2; a++) m(-3, 0, 2).tanks[0].fill(new FluidStack(LifeContent.OXYGEN_FLUID.get(), 8000), FluidAction.EXECUTE);
+            });
+            srv(200, () -> {
+                AirZone a = zone();
+                check("sala vedada", a.state() == AirZone.State.SEALED, a.state() + " volume " + a.volume());
+                check("sala cheia de ar", a.pressure > 0.95, a.pressure);
+                check("regulador segura 21 graus", Math.abs(a.temperature - 21) < 4, a.temperature);
+                check("da para respirar dentro", Air.breathable(l, at(0, 1, 0)), "");
+                check("nao da para respirar fora", !Air.breathable(l, at(0, 1, -12)), "");
+                wear(false);
+                p.setGameMode(GameType.SURVIVAL);
+                p.setHealth(20);
+            });
+            srv(100, () -> check("vivo sem traje dentro da base", p.getHealth() >= 20 && body().air, p.getHealth()));
+            shot(5, "01_sala_vedada");
+            srv(10, () -> open(-3, 0, 2));
+            shot(15, "02_tela_distribuidor");
+            then(5, s -> Minecraft.getInstance().player.closeContainer());
+            // furo
+            srv(5, () -> { l.destroyBlock(at(4, 1, 0), false); tp(-1.5, 0, 0.5, -90, 5); });
+            srv(40, () -> {
+                AirZone a = zone();
+                check("acha o vazamento", a.state() == AirZone.State.LEAKING && at(4, 1, 0).equals(a.leak()), a.state() + " " + a.leak() + " furo real " + at(4, 1, 0));
+                check("ar caindo", a.pressure < 0.95 && a.pressure > 0, a.pressure);
+            });
+            shot(20, "03_vazamento");
+            srv(5, () -> { p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st("seal_patch", 1)); tp(1.5, 0, 0.5, -90, 5); });
+            srv(5, () -> p.gameMode.useItem(p, l, p.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND));
+            srv(60, () -> {
+                check("remendo tapa o furo", l.getBlockState(at(4, 1, 0)).is(LifeContent.HULL.get()), l.getBlockState(at(4, 1, 0)));
+                check("sala volta a vedar", zone().state() == AirZone.State.SEALED, zone().state());
+            });
+            // porta aberta continua vedando
+            srv(5, () -> { var d = at(0, 0, -4); ((DoorBlock) LifeContent.AIRLOCK.get()).setOpen(null, l, l.getBlockState(d), d, true); l.scheduleTick(d, LifeContent.AIRLOCK.get(), 40); });
+            srv(30, () -> check("escotilha aberta nao vaza", zone().state() == AirZone.State.SEALED, ""));
+            srv(40, () -> check("escotilha fecha sozinha", !l.getBlockState(at(0, 0, -4)).getValue(DoorBlock.OPEN), l.getBlockState(at(0, 0, -4))));
+            // fora, sem traje
+            srv(5, () -> { p.setHealth(20); tp(0.5, 0, -12, 0, 0); });
+            srv(150, () -> check("vacuo machuca sem traje", p.getHealth() < 20, p.getHealth()));
+            shot(1, "04_sem_traje");
+            srv(5, () -> { wear(true); p.setHealth(20); p.setAirSupply(300); });
+            srv(100, () -> {
+                Suit s = Suit.of(p);
+                check("traje segura o vacuo", p.getHealth() >= 20, p.getHealth());
+                check("traje gasta ar", s.oxygen() < 1200 && s.oxygen() > 1180, s.oxygen());
+            });
+            shot(5, "05_com_traje");
+            srv(5, () -> tp(0.5, 0, -7.5, 180, 0));
+            then(1, s -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            shot(20, "051_traje_de_frente");
+            then(3, s -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            // cadeia de maquinas
+            srv(5, () -> { p.setGameMode(GameType.CREATIVE); machines(); tp(19, 0, -7, 0, 12); });
+            srv(440, () -> {
+                check("gerador sem ar pede oxigenio", m(10, 0, 0).gui().getString("s").equals("no_oxygen"), m(10, 0, 0).gui().getString("s"));
+                check("triturador faz 2 pos", m(12, 0, 0).items.getStackInSlot(1).getCount() == 4, m(12, 0, 0).items.getStackInSlot(1));
+                check("forno faz aco e nao so ferro", m(14, 0, 0).items.getStackInSlot(4).is(LifeContent.item("steel_ingot")), m(14, 0, 0).items.getStackInSlot(4));
+                check("prensa faz placa", m(16, 0, 0).items.getStackInSlot(2).is(LifeContent.item("iron_plate")), m(16, 0, 0).items.getStackInSlot(2));
+                check("montador faz circuito", m(18, 0, 0).items.getStackInSlot(4).is(LifeContent.item("basic_circuit")), m(18, 0, 0).items.getStackInSlot(4));
+                check("gelo vira agua e agua vira oxigenio pelo cano", m(24, 0, 0).tanks[0].getFluid().is(LifeContent.OXYGEN_FLUID.get()) , m(24, 0, 0).tanks[0].getFluid());
+                check("estufa cultiva", m(26, 0, 0).gui().getInt("p") > 0, m(26, 0, 0).gui());
+                check("energia chega pelo cabo", m(12, 0, 0).energy.getEnergyStored() > 0, m(12, 0, 0).energy.getEnergyStored());
+            });
+            shot(5, "06_maquinas");
+            int n = 7;
+            for (int[] c : new int[][]{{14, 0}, {20, 0}, {22, 0}, {10, 0}, {28, 0}}) {
+                srv(5, () -> { tp(c[0] + 0.5, 0, -2, 0, 12); open(c[0], 0, 0); });
+                shot(15, "1" + n++ + "_tela");
+                then(3, s -> Minecraft.getInstance().player.closeContainer());
+            }
+            // hangar: o peito antigo passa modulo e ar para o novo
+            srv(5, () -> {
+                tp(16.5, 0, 4.2, 0, 10);
+                var a = (AssemblerEntity) put(16, 0, 8, MachineKind.ASSEMBLER, Direction.NORTH);
+                a.energy.set(200000);
+                ItemStack old = LifeContent.charged((SuitItem) LifeContent.item("space_suit_chestplate"));
+                old.set(LifeContent.MODULES, List.of("jet_module"));
+                a.serverTick();
+                for (int k = 0; k < 40 && !a.gui().getString("project").endsWith("explorer_suit_chestplate"); k++) a.button(p, AssemblerEntity.NEXT);
+                a.items.setStackInSlot(0, old);
+                String[] parts = {"carbon_fiber", "thermal_fabric", "advanced_circuit", "battery_cell", "pump"};
+                for (int k = 0; k < parts.length; k++) a.items.setStackInSlot(k + 1, st(parts[k], 8));
+                a.button(p, AssemblerEntity.START);
+            });
+            shot(330, "20_hangar");
+            srv(5, () -> open(16, 0, 8));
+            shot(15, "21_tela_hangar");
+            then(3, s -> Minecraft.getInstance().player.closeContainer());
+            srv(200, () -> {
+                ItemStack out = m(16, 0, 8).items.getStackInSlot(12);
+                check("hangar monta o traje explorador", out.is(LifeContent.item("explorer_suit_chestplate")), out);
+                check("modulo passa para o traje novo", out.getOrDefault(LifeContent.MODULES, List.of()).contains("jet_module"), out.getComponentsPatch());
+            });
+            // peso: 200 maquinas e 1000 cabos
+            srv(5, () -> {
+                for (int a = 0; a < 20; a++) for (int b = 0; b < 60; b++) {
+                    if (b % 6 == 5) { put(-30 - a, 6, b, MachineKind.ARC_FURNACE, Direction.NORTH).energy.set(40000); m(-30 - a, 6, b).items.setStackInSlot(0, st("iron_dust", 64)); }
+                    else set(at(-30 - a, 6, b), LifeContent.CABLE.get().defaultBlockState());
+                }
+                put(-29, 6, 0, MachineKind.BATTERY, Direction.NORTH).energy.set(2_000_000);
+            });
+            srv(200, () -> check("200 maquinas e 1000 cabos sem travar", p.server.getAverageTickTimeNanos() < 25_000_000, p.server.getAverageTickTimeNanos() / 1000 + " us por tick"));
+            then(5, s -> org.slf4j.LoggerFactory.getLogger("VIDA").info("[VIDA] FIM ok={} falhas={}", ok, bad));
+        }
+
+        AirZone zone() { return ((DistributorEntity) m(-3, 0, 2)).zone(); }
+
+        void build() {
+            for (int a = -4; a <= 4; a++) for (int b = -4; b <= 4; b++) for (int h = -1; h <= 4; h++) {
+                boolean wall = Math.abs(a) == 4 || Math.abs(b) == 4 || h == -1 || h == 4;
+                boolean glass = h >= 1 && h <= 2 && (Math.abs(a) == 4 && Math.abs(b) <= 2 && b != 0 || b == 4 && Math.abs(a) <= 2);
+                set(at(a, h, b), !wall ? Blocks.AIR.defaultBlockState() : glass ? LifeContent.WINDOW.get().defaultBlockState() : LifeContent.HULL.get().defaultBlockState());
+            }
+            BlockState d = LifeContent.AIRLOCK.get().defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH);
+            set(at(0, 1, -4), Blocks.AIR.defaultBlockState());
+            l.setBlock(at(0, 0, -4), d, 2);
+            l.setBlock(at(0, 1, -4), d.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), 3);
+            set(0, 3, 0, "led_lamp"); set(-2, 3, 2, "led_lamp"); set(2, 3, 2, "led_lamp");
+            put(-3, 0, 2, MachineKind.DISTRIBUTOR, Direction.NORTH);
+            put(-1, 0, 2, MachineKind.THERMAL, Direction.NORTH);
+            put(1, 0, 2, MachineKind.STATION, Direction.NORTH);
+            put(3, 0, 2, MachineKind.BATTERY, Direction.NORTH).energy.set(2_000_000);
+            put(-2, 0, 2, MachineKind.HYDROPONICS, Direction.NORTH);
+            put(2, 0, 2, MachineKind.HYDROPONICS, Direction.NORTH);
+            for (int a = -3; a <= 3; a++) set(a, 0, 3, "power_cable");
+        }
+
+        void machines() {
+            for (int a = 7; a <= 32; a++) for (int b = -14; b <= 12; b++) for (int h = -1; h <= 14; h++)
+                set(at(a, h, b), (h >= 0 ? Blocks.AIR : (a + b) % 4 == 0 && b % 4 == 0 ? LifeContent.LAMP.get() : LifeContent.HULL.get()).defaultBlockState());
+            MachineKind[] row = {MachineKind.COMBUSTION, MachineKind.CRUSHER, MachineKind.ARC_FURNACE, MachineKind.PRESS, MachineKind.CIRCUITS, MachineKind.MELTER, MachineKind.ELECTROLYZER, MachineKind.TANK, MachineKind.HYDROPONICS, MachineKind.STATION};
+            for (int k = 0; k < row.length; k++) { put(10 + k * 2, 0, 0, row[k], Direction.NORTH); }
+            for (int a = 10; a <= 28; a++) set(a, 0, 1, "power_cable");
+            for (int a = 20; a <= 26; a++) set(a, 1, 0, "gas_pipe");
+            put(9, 0, 1, MachineKind.BATTERY, Direction.NORTH).energy.set(2_000_000);
+            for (int a = 0; a < 5; a++) put(22 + a, 0, 3, MachineKind.SOLAR, Direction.NORTH);
+            m(10, 0, 0).items.setStackInSlot(0, st("minecraft:coal", 8));
+            m(12, 0, 0).items.setStackInSlot(0, st("raw_bauxite", 2));
+            m(14, 0, 0).items.setStackInSlot(0, st("minecraft:iron_ingot", 8)); m(14, 0, 0).items.setStackInSlot(1, st("minecraft:coal", 8));
+            m(16, 0, 0).items.setStackInSlot(0, st("minecraft:iron_ingot", 8));
+            m(18, 0, 0).items.setStackInSlot(0, st("silicon_wafer", 2)); m(18, 0, 0).items.setStackInSlot(1, st("copper_wire", 8)); m(18, 0, 0).items.setStackInSlot(2, st("minecraft:redstone", 8));
+            m(20, 0, 0).items.setStackInSlot(0, st("minecraft:ice", 16));
+            m(26, 0, 0).items.setStackInSlot(0, st("minecraft:wheat_seeds", 8));
+            ItemStack chest = LifeContent.charged((SuitItem) LifeContent.item("space_suit_chestplate"));
+            chest.set(LifeContent.OXYGEN, 300);
+            chest.set(LifeContent.MODULES, List.of("solar_module"));
+            m(28, 0, 0).items.setStackInSlot(0, chest);
+            m(28, 0, 0).items.setStackInSlot(1, st("jet_module", 1));
+        }
+
+        @Override public boolean tick(int t, Minecraft mc) {
+            if (--next > 0) return false;
+            if (i >= steps.size()) return true;
+            try { steps.get(i).act.accept(this); } catch (Throwable e) { check("passo " + i, false, e); org.slf4j.LoggerFactory.getLogger("VIDA").error("[VIDA]", e); }
+            i++;
+            if (i < steps.size()) next = steps.get(i).delay;
+            return false;
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FFF",
+  "S S",
+  " A "
+ ],
+ "key": {
+  "F": {
+   "item": "spacecraft:pressure_fabric"
+  },
+  "S": {
+   "item": "minecraft:string"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  }
+ },
+ "result": {
+  "id": "spacecraft:parachute",
+  "count": 1
+ }
+}

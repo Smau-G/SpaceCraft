@@ -1,11 +1,13 @@
 {
- "values": [
-  "spacecraft:asteroid_ice_ore",
-  "spacecraft:europa_salt_ore",
-  "spacecraft:mars_buried_ice",
-  "spacecraft:mars_iron_ore",
-  "spacecraft:moon_iron_ore",
-  "spacecraft:perchlorate_crust",
-  "spacecraft:venus_sulfur_ore"
- ]
+  "values": [
+    "spacecraft:asteroid_ice_ore",
+    "spacecraft:europa_salt_ore",
+    "spacecraft:mars_buried_ice",
+    "spacecraft:mars_iron_ore",
+    "spacecraft:moon_iron_ore",
+    "spacecraft:perchlorate_crust",
+    "spacecraft:venus_sulfur_ore",
+    "spacecraft:bauxite_ore",
+    "spacecraft:deepslate_bauxite_ore"
+  ]
 }

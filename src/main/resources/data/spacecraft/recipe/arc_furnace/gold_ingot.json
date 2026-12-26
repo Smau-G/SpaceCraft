@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "spacecraft:gold_dust",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "minecraft:gold_ingot",
+   "count": 1
+  }
+ ],
+ "ticks": 100,
+ "energy": 30
+}

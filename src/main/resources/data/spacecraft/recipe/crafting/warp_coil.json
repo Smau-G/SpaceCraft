@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LQL",
+  "DCD",
+  "LQL"
+ ],
+ "key": {
+  "L": {
+   "item": "spacecraft:iridium_alloy_plate"
+  },
+  "Q": {
+   "item": "spacecraft:quantum_circuit"
+  },
+  "D": {
+   "item": "spacecraft:pressed_diamond"
+  },
+  "C": {
+   "item": "spacecraft:antimatter_cell"
+  }
+ },
+ "result": {
+  "id": "spacecraft:warp_coil",
+  "count": 1
+ }
+}

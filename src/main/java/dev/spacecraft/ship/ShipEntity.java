@@ -99,7 +99,10 @@ public class ShipEntity extends Entity {
                 lerpSteps--;
             }
             groundDust();
-        } else if (!isVehicle()) idle();
+        } else {
+            for (Entity e : getPassengers()) dev.spacecraft.life.env.Air.addShelter(e);
+            if (!isVehicle()) idle();
+        }
     }
 
     /** Sem piloto: desliga e, se estiver no ar sobre um chao carregado, desce sozinha. */

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SVS",
+  "BCB",
+  "SNS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "B": {
+   "item": "minecraft:bricks"
+  },
+  "C": {
+   "item": "minecraft:copper_block"
+  },
+  "N": {
+   "item": "spacecraft:rocket_nozzle"
+  }
+ },
+ "result": {
+  "id": "spacecraft:combustion_chamber",
+  "count": 1
+ }
+}

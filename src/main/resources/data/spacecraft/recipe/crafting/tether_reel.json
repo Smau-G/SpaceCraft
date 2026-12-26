@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:steel_ingot"
+  },
+  {
+   "item": "spacecraft:steel_ingot"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:electric_motor"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:tether_reel",
+  "count": 1
+ }
+}

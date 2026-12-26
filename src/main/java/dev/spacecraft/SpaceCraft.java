@@ -5,6 +5,7 @@ import dev.spacecraft.world.ModWorld;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(SpaceCraft.ID)
 public final class SpaceCraft {
@@ -16,6 +17,12 @@ public final class SpaceCraft {
         ModShips.init(bus);
         dev.spacecraft.music.Music.init(bus);
         dev.spacecraft.creature.ModCreatures.init(bus);
+        dev.spacecraft.life.Life.init(bus);
+        // o Vulto rouba calor do traje em vez de ferir direto
+        NeoForge.EVENT_BUS.addListener((dev.spacecraft.creature.HeatStealEvent e) -> {
+            dev.spacecraft.life.env.Survival.stealHeat(e.getPlayer(), e.getDegrees());
+            e.setCanceled(true);
+        });
     }
 
     public static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }

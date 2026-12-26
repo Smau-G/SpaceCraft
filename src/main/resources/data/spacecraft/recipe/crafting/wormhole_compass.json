@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:ridge_relic"
+  },
+  {
+   "item": "spacecraft:monolith_shard"
+  },
+  {
+   "item": "spacecraft:quantum_circuit"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:wormhole_compass",
+  "count": 1
+ }
+}

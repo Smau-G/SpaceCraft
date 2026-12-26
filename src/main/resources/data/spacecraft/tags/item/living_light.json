@@ -1,0 +1,46 @@
+{
+ "values": [
+  "minecraft:glowstone_dust",
+  "minecraft:glow_ink_sac",
+  {
+   "id": "spacecraft:biolume_gel",
+   "required": false
+  },
+  {
+   "id": "spacecraft:brine_gland",
+   "required": false
+  },
+  {
+   "id": "spacecraft:pilgrim_light",
+   "required": false
+  },
+  {
+   "id": "spacecraft:haze_wisp",
+   "required": false
+  },
+  {
+   "id": "spacecraft:leviathan_oil",
+   "required": false
+  },
+  {
+   "id": "spacecraft:otter_oil",
+   "required": false
+  },
+  {
+   "id": "spacecraft:pale_wick",
+   "required": false
+  },
+  {
+   "id": "spacecraft:blue_wick",
+   "required": false
+  },
+  {
+   "id": "spacecraft:gland_glow",
+   "required": false
+  },
+  {
+   "id": "spacecraft:core_mote",
+   "required": false
+  }
+ ]
+}

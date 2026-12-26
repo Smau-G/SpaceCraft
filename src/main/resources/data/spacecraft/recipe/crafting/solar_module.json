@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  " B ",
+  "AWA"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:solar_cell"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  }
+ },
+ "result": {
+  "id": "spacecraft:solar_module",
+  "count": 1
+ }
+}

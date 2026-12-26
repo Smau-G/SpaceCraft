@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "spacecraft:chromium_dust",
+   "count": 1
+  },
+  {
+   "tag": "spacecraft:carbon",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:chromium_ingot",
+   "count": 1
+  }
+ ],
+ "ticks": 400,
+ "energy": 60
+}

@@ -1,0 +1,29 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 4,
+ "result": {
+  "id": "spacecraft:diamond_net",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:carbon_fiber",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:steel_ingot",
+     "count": 2
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

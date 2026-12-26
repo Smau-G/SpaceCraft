@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:nutrient_paste"
+  },
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "minecraft:carrot"
+  },
+  {
+   "item": "spacecraft:polymer"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:space_ration",
+  "count": 2
+ }
+}

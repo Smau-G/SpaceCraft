@@ -1,0 +1,28 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "refinery",
+ "inputs": [
+  {
+   "item": "spacecraft:methane_bucket",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "minecraft:bucket",
+   "count": 1
+  }
+ ],
+ "ticks": 160,
+ "energy": 40,
+ "fluid_in": {
+  "id": "spacecraft:hydrogen",
+  "amount": 250
+ },
+ "fluid_out": [
+  {
+   "id": "spacecraft:rocket_fuel",
+   "amount": 1500
+  }
+ ]
+}

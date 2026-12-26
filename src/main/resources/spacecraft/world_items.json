@@ -1,0 +1,1657 @@
+[
+ {
+  "id": "abyss_blue",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "abyssal_pearl",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "acid_bucket",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "aerostat_platform",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "alien_meat",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ammonia_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ancient_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "antimatter_trace",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "armadillo_rover",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "aurora_shard",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "bio_metal_scale",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "biolume_gel",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "black_box_navigator",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "blue_wick",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "bone_hook",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "brimstone_quill",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "brine_gland",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "brine_heart",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "buoyant_membrane",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "carbon_dust",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "carbon_magma_bucket",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "ceramic_limb",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "charged_down",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "chime_thread",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "chitin_plate",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "chrono_anchor",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "ciranda",
+  "stack": 1,
+  "rarity": "rare"
+ },
+ {
+  "id": "clear_membrane",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "closed_loop",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "cloud_fur",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "comet_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "comet_veil",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "companion_robot",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "core_mote",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "corona_thread",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "cream_fur",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "crest_fin",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "cryo_orchid",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "dandelion_probe",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "dark_dust",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "dark_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "deep_drive",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "degenerate_diamond",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "deimos_pebble",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "deuterium_canister",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "deuterium_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "diamond_net",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "dobra_crystal",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "double_dawn_gem",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "dust_fur",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "dust_wool",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "echo_glass",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "echo_horn",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "echo_scale",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "elastic_hide",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ember_shell",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "event_dust",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "exotic_glass",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "facet_shell",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "feather_stone",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "ferry_scute",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ferryman_coin",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "firefly_probe",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "first_seed",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "flare_heart",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "flare_resin",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "flex_glass",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "focus_lens_shell",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "fractured_quartz",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "frost_thread",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "frozen_breath",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "frozen_light",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "gale_wing",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "geyser_heart",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "gland_glow",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "glass_fang",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "glide_membrane",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "glint_scale",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "golden_leaf",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "grav_anchor",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "gravity_lens",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "gravity_plate",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "gulper_bladder",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "hard_wax",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "harpy",
+  "stack": 1,
+  "rarity": "rare"
+ },
+ {
+  "id": "hawk",
+  "stack": 1,
+  "rarity": "rare"
+ },
+ {
+  "id": "haze_silk",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "haze_wisp",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "helium3_dust",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "helium_flash_gem",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "heron_quill",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "hex_petal",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "hibernation_pod",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "hollow_visor",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "home_beacon",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "hum_crystal",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "hunter_chitin",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ilmenite",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ion_filament",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ionite",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "jet_feather",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "kintsugi_plate",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "kitling_fluff",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "lamprey_tooth",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "leviathan_oil",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "lift_bladder",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "light_thread",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "light_visor",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "living_alloy",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "living_gravel",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "living_obsidian",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "long_eye",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "lunar_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "lunar_tear",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "lurker_bark",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "macaw",
+  "stack": 1,
+  "rarity": "rare"
+ },
+ {
+  "id": "magnetic_trap",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mantle_film",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "mapmaker_heart",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "mars_opal",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "matte_hide",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "maw_tooth",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "metallic_hydrogen",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "methane_bucket",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mirror_scale",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_data_edge",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_data_inner",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_data_orbit",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_data_outer",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_data_stars",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_belt",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_callisto",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_ceres",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_charon",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_daybreak",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_deimos",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_draugr",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_enceladus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_endless_shelf",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_europa",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_farewell",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_ganymede",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_gargantua_hole",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_hardcloud",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_hd_189733_b",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_iapetus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_io",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_janssen",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_jupiter",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_kuiper_belt",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_mars",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_mercury",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_miranda",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_moon",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_neptune",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_phobos",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_planet_nine",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_pluto",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_poltergeist",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_proxima_b",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_saturn",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_shallows",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_sirius_mirror",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_sun",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_titan",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_trappist_1e",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_trappist_1f",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_triton",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_twinshade",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_uranus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mission_log_venus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "mole_drone",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "monolith_shard",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "music_disc_asteroid_belt",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_callisto",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_ceres",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_charon",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_daybreak",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_deimos",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_draugr",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_earth",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_enceladus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_endless_shelf",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_europa",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_farewell",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_ganymede",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_gargantua_hole",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_hardcloud",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_hd_189733_b",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_iapetus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_io",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_janssen",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_jupiter",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_kuiper_belt",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_mars",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_mercury",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_miranda",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_moon",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_neptune",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_phobos",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_planet_nine",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_pluto",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_poltergeist",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_proxima_b",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_saturn",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_shallows",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_sirius_mirror",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_sun",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_titan",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_trappist_1e",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_trappist_1f",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_triton",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_twinshade",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_uncharted",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_uranus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_venus",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "natural_magnet",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "nav_beacon",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "net_shell",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "neutron_matter",
+  "stack": 64,
+  "rarity": "epic"
+ },
+ {
+  "id": "never_ice_chip",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ninth_ember",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "nitrogen_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "oar_beak",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "origin_stone",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "otter_oil",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "pale_wick",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "pallasite_gem",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "parasol_leather",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "perchlorate",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "phosphine_pearl",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "pilgrim_light",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "plasma_collector",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "plume_tail",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "pluto_heart",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "polar_antler",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "power_satellite",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "pressed_diamond",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "pressure_module",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "primordial_amber",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "prowler_fang",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "pure_graphite",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "rain_glass",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_bauxite",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_beryllium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_chromium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_cobalt",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_gadolinium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_hafnium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_iridium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_lithium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_neodymium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_nickel",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_niobium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_osmium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_platinum",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_rhenium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_rhodium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_scandium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_technetium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_thorium",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_tungsten",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "raw_zinc",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "red_tholin",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "refractory_module",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "relay_satellite",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "restless_core",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "restless_thread",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "retrograde_stone",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "ribbon_feather",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ridge_relic",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "right_angle_horn",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ring_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "ring_pearl",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "roller_plate",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "rust_plate",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "salt_hide",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "sevenfold_prism",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "shadow_cloth",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "shield_generator",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "signal_recorder",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "silica_pearl",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "singing_shard",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "singularity_shard",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "skipper_spring",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "sleeper_wool",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "snare_silk",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "sodium_salt",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "solar_plasma",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "solar_sail",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "soot_silk",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "sounding_rocket",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "sparrow",
+  "stack": 1,
+  "rarity": "rare"
+ },
+ {
+  "id": "star_carbon",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "star_chart_fragment",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "star_seed",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "star_sextant",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "starless_hide",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "static_dust",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "station_core",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "steam_pouch",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "still_second",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "stilt_leg",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "storm_core",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "storm_sapphire",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "storm_scale",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "strange_matter",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "strider_pad",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "sulfur",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "sun_diamond",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "superionic_ice",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "supernova_seed",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "survey_satellite",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "swallow",
+  "stack": 1,
+  "rarity": "rare"
+ },
+ {
+  "id": "terrace_shell",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "tether_reel",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "tholin",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "tide_pearl",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "titan_marrow",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "twin_salt",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "twin_sun_opal",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "two_tone_pelt",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "verona_crystal",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "void_amber",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "wanderer_probe",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "warm_leather",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "weather_satellite",
+  "stack": 1,
+  "rarity": "uncommon"
+ },
+ {
+  "id": "white_ember",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
+  "id": "wind_ribbon",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "wormhole_compass",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "woven_fur",
+  "stack": 64,
+  "rarity": "common"
+ }
+]

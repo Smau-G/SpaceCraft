@@ -1,0 +1,59 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 2,
+ "result": {
+  "id": "spacecraft:relay_satellite",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "corpo",
+   "ticks": 600,
+   "energy": 40,
+   "items": [
+    {
+     "item": "spacecraft:aluminum_plate",
+     "count": 12
+    },
+    {
+     "item": "spacecraft:gold_plate",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "energia",
+   "ticks": 400,
+   "energy": 40,
+   "items": [
+    {
+     "item": "spacecraft:solar_cell",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "rádio",
+   "ticks": 600,
+   "energy": 40,
+   "items": [
+    {
+     "item": "spacecraft:radar_dish",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:basic_circuit",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:gyroscope",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

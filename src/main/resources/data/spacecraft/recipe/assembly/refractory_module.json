@@ -1,0 +1,29 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 6,
+ "result": {
+  "id": "spacecraft:refractory_module",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 240,
+   "items": [
+    {
+     "item": "spacecraft:raw_niobium",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:tungsten_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:double_dawn_gem",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

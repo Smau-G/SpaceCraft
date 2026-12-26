@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AFA",
+  "PCP",
+  "AFA"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "F": {
+   "item": "spacecraft:oxygen_filter"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "C": {
+   "item": "spacecraft:advanced_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:recycler_module",
+  "count": 1
+ }
+}

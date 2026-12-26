@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "refinery",
+ "inputs": [
+  {
+   "item": "spacecraft:helium3_dust",
+   "count": 2
+  }
+ ],
+ "ticks": 200,
+ "energy": 80,
+ "fluid_in": {
+  "id": "spacecraft:hydrogen",
+  "amount": 500
+ },
+ "fluid_out": [
+  {
+   "id": "spacecraft:deuterium_fuel",
+   "amount": 250
+  }
+ ]
+}

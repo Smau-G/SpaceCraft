@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FGF",
+  "TST",
+  "FGF"
+ ],
+ "key": {
+  "F": {
+   "item": "spacecraft:pressure_fabric"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "T": {
+   "item": "spacecraft:titanium_dust"
+  },
+  "S": {
+   "item": "spacecraft:silicon"
+  }
+ },
+ "result": {
+  "id": "spacecraft:thermal_fabric",
+  "count": 2
+ }
+}

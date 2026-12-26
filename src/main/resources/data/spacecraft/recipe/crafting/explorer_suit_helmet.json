@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CTC",
+  "THT",
+  " R "
+ ],
+ "key": {
+  "C": {
+   "item": "spacecraft:carbon_fiber"
+  },
+  "T": {
+   "item": "spacecraft:thermal_fabric"
+  },
+  "H": {
+   "item": "spacecraft:space_suit_helmet"
+  },
+  "R": {
+   "item": "spacecraft:advanced_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:explorer_suit_helmet",
+  "count": 1
+ }
+}

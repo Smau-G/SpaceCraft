@@ -1,0 +1,28 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "hydroponic_bay",
+ "inputs": [
+  {
+   "item": "spacecraft:algae",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:algae",
+   "count": 3
+  }
+ ],
+ "ticks": 600,
+ "energy": 12,
+ "fluid_in": {
+  "id": "minecraft:water",
+  "amount": 200
+ },
+ "fluid_out": [
+  {
+   "id": "spacecraft:oxygen",
+   "amount": 75
+  }
+ ]
+}

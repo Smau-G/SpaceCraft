@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "spacecraft:nickel_dust",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:nickel_ingot",
+   "count": 1
+  }
+ ],
+ "ticks": 300,
+ "energy": 50
+}

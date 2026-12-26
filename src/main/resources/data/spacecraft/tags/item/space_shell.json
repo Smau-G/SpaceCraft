@@ -1,0 +1,147 @@
+{
+ "values": [
+  "minecraft:brick",
+  "minecraft:armadillo_scute",
+  "minecraft:turtle_scute",
+  {
+   "id": "spacecraft:rust_plate",
+   "required": false
+  },
+  {
+   "id": "spacecraft:maw_tooth",
+   "required": false
+  },
+  {
+   "id": "spacecraft:glass_fang",
+   "required": false
+  },
+  {
+   "id": "spacecraft:ember_shell",
+   "required": false
+  },
+  {
+   "id": "spacecraft:mirror_scale",
+   "required": false
+  },
+  {
+   "id": "spacecraft:focus_lens_shell",
+   "required": false
+  },
+  {
+   "id": "spacecraft:roller_plate",
+   "required": false
+  },
+  {
+   "id": "spacecraft:hunter_chitin",
+   "required": false
+  },
+  {
+   "id": "spacecraft:polar_antler",
+   "required": false
+  },
+  {
+   "id": "spacecraft:echo_scale",
+   "required": false
+  },
+  {
+   "id": "spacecraft:ferry_scute",
+   "required": false
+  },
+  {
+   "id": "spacecraft:brimstone_quill",
+   "required": false
+  },
+  {
+   "id": "spacecraft:skipper_spring",
+   "required": false
+  },
+  {
+   "id": "spacecraft:hex_petal",
+   "required": false
+  },
+  {
+   "id": "spacecraft:right_angle_horn",
+   "required": false
+  },
+  {
+   "id": "spacecraft:lamprey_tooth",
+   "required": false
+  },
+  {
+   "id": "spacecraft:bone_hook",
+   "required": false
+  },
+  {
+   "id": "spacecraft:storm_scale",
+   "required": false
+  },
+  {
+   "id": "spacecraft:net_shell",
+   "required": false
+  },
+  {
+   "id": "spacecraft:oar_beak",
+   "required": false
+  },
+  {
+   "id": "spacecraft:echo_glass",
+   "required": false
+  },
+  {
+   "id": "spacecraft:prowler_fang",
+   "required": false
+  },
+  {
+   "id": "spacecraft:hollow_visor",
+   "required": false
+  },
+  {
+   "id": "spacecraft:kintsugi_plate",
+   "required": false
+  },
+  {
+   "id": "spacecraft:echo_horn",
+   "required": false
+  },
+  {
+   "id": "spacecraft:facet_shell",
+   "required": false
+  },
+  {
+   "id": "spacecraft:ceramic_limb",
+   "required": false
+  },
+  {
+   "id": "spacecraft:crest_fin",
+   "required": false
+  },
+  {
+   "id": "spacecraft:glint_scale",
+   "required": false
+  },
+  {
+   "id": "spacecraft:lurker_bark",
+   "required": false
+  },
+  {
+   "id": "spacecraft:terrace_shell",
+   "required": false
+  },
+  {
+   "id": "spacecraft:stilt_leg",
+   "required": false
+  },
+  {
+   "id": "spacecraft:chitin_plate",
+   "required": false
+  },
+  {
+   "id": "spacecraft:living_gravel",
+   "required": false
+  },
+  {
+   "id": "spacecraft:bio_metal_scale",
+   "required": false
+  }
+ ]
+}

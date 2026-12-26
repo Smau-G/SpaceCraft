@@ -1,0 +1,8 @@
+{
+ "values": [
+  "spacecraft:vacuum",
+  "spacecraft:space_cold",
+  "spacecraft:space_heat",
+  "spacecraft:radiation"
+ ]
+}

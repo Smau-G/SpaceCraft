@@ -1,0 +1,29 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 4,
+ "result": {
+  "id": "spacecraft:shield_generator",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:aurora_shard",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:natural_magnet",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:fusion_core",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

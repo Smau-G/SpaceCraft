@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:ring_pearl"
+  },
+  {
+   "item": "spacecraft:gyroscope"
+  },
+  {
+   "item": "spacecraft:gyroscope"
+  },
+  {
+   "item": "spacecraft:gyroscope"
+  },
+  {
+   "item": "spacecraft:gyroscope"
+  },
+  {
+   "item": "spacecraft:quantum_circuit"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:gravity_plate",
+  "count": 1
+ }
+}

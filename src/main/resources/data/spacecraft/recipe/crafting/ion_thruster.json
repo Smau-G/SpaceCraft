@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "OCO",
+  "TNT",
+  "OBO"
+ ],
+ "key": {
+  "O": {
+   "item": "spacecraft:cobalt_plate"
+  },
+  "C": {
+   "item": "spacecraft:advanced_circuit"
+  },
+  "T": {
+   "item": "spacecraft:tungsten_plate"
+  },
+  "N": {
+   "item": "spacecraft:rocket_nozzle"
+  },
+  "B": {
+   "item": "spacecraft:battery_cell"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ion_thruster",
+  "count": 1
+ }
+}

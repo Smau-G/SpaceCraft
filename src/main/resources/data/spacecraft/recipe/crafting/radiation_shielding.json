@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TPT",
+  "PCP",
+  "TPT"
+ ],
+ "key": {
+  "T": {
+   "item": "spacecraft:tungsten_plate"
+  },
+  "P": {
+   "item": "spacecraft:polymer"
+  },
+  "C": {
+   "item": "spacecraft:carbon_fiber"
+  }
+ },
+ "result": {
+  "id": "spacecraft:radiation_shielding",
+  "count": 1
+ }
+}

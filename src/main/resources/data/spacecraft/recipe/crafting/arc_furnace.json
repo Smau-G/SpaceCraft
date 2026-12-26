@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "BFB",
+  "PRP"
+ ],
+ "key": {
+  "P": {
+   "item": "spacecraft:iron_plate"
+  },
+  "C": {
+   "item": "minecraft:copper_block"
+  },
+  "B": {
+   "item": "minecraft:bricks"
+  },
+  "F": {
+   "item": "minecraft:blast_furnace"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "id": "spacecraft:arc_furnace",
+  "count": 1
+ }
+}

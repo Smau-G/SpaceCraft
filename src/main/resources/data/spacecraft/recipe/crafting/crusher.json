@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FFF",
+  "PRP",
+  "IBI"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:flint"
+  },
+  "P": {
+   "item": "spacecraft:iron_plate"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "B": {
+   "item": "minecraft:piston"
+  }
+ },
+ "result": {
+  "id": "spacecraft:crusher",
+  "count": 1
+ }
+}

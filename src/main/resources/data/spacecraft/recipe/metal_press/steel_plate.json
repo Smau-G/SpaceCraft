@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "metal_press",
+ "inputs": [
+  {
+   "item": "spacecraft:steel_ingot",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:steel_plate",
+   "count": 1
+  }
+ ],
+ "ticks": 100,
+ "energy": 20
+}

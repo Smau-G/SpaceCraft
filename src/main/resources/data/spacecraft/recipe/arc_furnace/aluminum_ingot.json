@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "spacecraft:aluminum_dust",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:aluminum_ingot",
+   "count": 1
+  }
+ ],
+ "ticks": 120,
+ "energy": 30
+}

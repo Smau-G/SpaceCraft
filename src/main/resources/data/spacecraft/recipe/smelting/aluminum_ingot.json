@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "spacecraft:raw_bauxite"
+ },
+ "result": {
+  "id": "spacecraft:aluminum_ingot"
+ },
+ "experience": 0.7,
+ "cookingtime": 400
+}

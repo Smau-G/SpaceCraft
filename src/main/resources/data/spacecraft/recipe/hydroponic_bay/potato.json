@@ -1,0 +1,28 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "hydroponic_bay",
+ "inputs": [
+  {
+   "item": "minecraft:potato",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "minecraft:potato",
+   "count": 3
+  }
+ ],
+ "ticks": 1200,
+ "energy": 12,
+ "fluid_in": {
+  "id": "minecraft:water",
+  "amount": 200
+ },
+ "fluid_out": [
+  {
+   "id": "spacecraft:oxygen",
+   "amount": 150
+  }
+ ]
+}

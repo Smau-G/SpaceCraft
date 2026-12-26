@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "SCS",
+  "S S"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "C": {
+   "item": "spacecraft:copper_plate"
+  }
+ },
+ "result": {
+  "id": "spacecraft:rocket_nozzle",
+  "count": 1
+ }
+}

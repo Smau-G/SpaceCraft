@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "crusher",
+ "inputs": [
+  {
+   "item": "spacecraft:raw_nickel",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:nickel_dust",
+   "count": 2
+  }
+ ],
+ "ticks": 160,
+ "energy": 20
+}

@@ -1,0 +1,33 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 7,
+ "result": {
+  "id": "spacecraft:deep_drive",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 280,
+   "items": [
+    {
+     "item": "spacecraft:singularity_shard",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:neutron_matter",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:strange_matter",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:singularity_core",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

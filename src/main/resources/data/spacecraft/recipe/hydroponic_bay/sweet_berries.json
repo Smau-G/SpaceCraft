@@ -1,0 +1,28 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "hydroponic_bay",
+ "inputs": [
+  {
+   "item": "minecraft:sweet_berries",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "minecraft:sweet_berries",
+   "count": 3
+  }
+ ],
+ "ticks": 1000,
+ "energy": 12,
+ "fluid_in": {
+  "id": "minecraft:water",
+  "amount": 200
+ },
+ "fluid_out": [
+  {
+   "id": "spacecraft:oxygen",
+   "amount": 125
+  }
+ ]
+}
