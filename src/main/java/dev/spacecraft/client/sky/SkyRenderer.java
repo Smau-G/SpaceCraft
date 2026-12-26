@@ -204,6 +204,9 @@ public final class SkyRenderer {
         s.safeGetUniform("AirHor").set(a.horizon());
         s.safeGetUniform("AirNear").set(a.near());
         s.safeGetUniform("AirFar").set(a.far());
+        float low = b == v.ground() && !v.overworld() && a.exists() ? (float) (1 - Noise3.step(24, 90, v.altitude())) : 0;
+        Vector3f mist = low > 0 ? mist(v, a, Minecraft.getInstance().gameRenderer.getMainCamera().getLookVector()) : new Vector3f();
+        s.safeGetUniform("Mist").set(mist.x, mist.y, mist.z, low);
         host(s, host);
         double reach = a.exists() ? Math.max(1 + 9 / a.scale(), clouds == null ? 1 : 1.06) : 1;
         billboard(s, mat, q, k <= reach ? 9 : Math.asin(reach / k));
@@ -219,6 +222,13 @@ public final class SkyRenderer {
             host(r, host);
             billboard(r, mat, q, k <= b.ringOut ? 9 : Math.asin(b.ringOut / k));
         }
+    }
+
+    /** Cor da nevoa que o chao real usa quando se olha para la. */
+    static Vector3f mist(SkyView v, AirLook a, Vector3f look) {
+        Vector3d sun = v.toLocal().transform(AirLook.sunFrom(v.ground()));
+        double l = Math.max(1e-4, Math.hypot(look.x, look.z)), m = Math.max(1e-4, Math.hypot(sun.x, sun.z));
+        return a.fog(SkyViews.sunHeight(v), (look.x * sun.x + look.z * sun.z) / l / m * Math.sqrt(Math.max(0, 1 - sun.y * sun.y)));
     }
 
     private static void palette(ShaderInstance s, int[] p) {

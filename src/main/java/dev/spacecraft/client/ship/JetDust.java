@@ -1,5 +1,6 @@
 package dev.spacecraft.client.ship;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -8,6 +9,7 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Rolo de poeira: nasce pequeno e rapido, incha ate uns 3 blocos, freia no ar e se desfaz. */
 public final class JetDust extends TextureSheetParticle {
@@ -26,6 +28,21 @@ public final class JetDust extends TextureSheetParticle {
         setColor(c.getRed() * k, c.getGreen() * k, c.getBlue() * k);
         roll = oRoll = random.nextInt(4) * Mth.HALF_PI;
         setSpriteFromAge(sprites);
+    }
+
+    private static final java.util.Map<BlockState, Integer> SOIL = new java.util.IdentityHashMap<>();
+
+    public static int soil(BlockState b) {
+        return SOIL.computeIfAbsent(b, k -> {
+            var t = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getParticleIcon(k);
+            int w = t.contents().width(), h = t.contents().height(), n = w * h;
+            long red = 0, green = 0, blue = 0;
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+                int c = t.getPixelRGBA(0, x, y);
+                red += c & 255; green += c >> 8 & 255; blue += c >> 16 & 255;
+            }
+            return (int) (red / n) << 16 | (int) (green / n) << 8 | (int) (blue / n);
+        });
     }
 
     @Override public void tick() {

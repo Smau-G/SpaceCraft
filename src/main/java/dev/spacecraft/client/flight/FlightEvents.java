@@ -88,6 +88,7 @@ final class FlightEvents {
     static final class Setup {
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(ModShips.SPARROW.get(), dev.spacecraft.client.ship.ShipRenderer::new);
+            ShipClientHooks.soil = dev.spacecraft.client.ship.JetDust::soil;
             ShipClientHooks.local = s -> FlightClient.get() != null && FlightClient.get().isLocal(s);
             Net.onEarth = m -> dev.spacecraft.client.sky.EarthMap.set(m.rgb());
             Net.onArm = FlightClient::arm;

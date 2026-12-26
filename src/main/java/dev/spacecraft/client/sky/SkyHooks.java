@@ -83,10 +83,7 @@ public final class SkyHooks {
             if (w <= 0) return;
             Vector3f c = new Vector3f();
             if (v.ground() != null && AirLook.of(v.ground()).exists()) {
-                Vector3f look = e.getCamera().getLookVector();
-                Vector3d sun = v.toLocal().transform(AirLook.sunFrom(v.ground()));
-                double l = Math.max(1e-4, Math.hypot(look.x, look.z)), m = Math.max(1e-4, Math.hypot(sun.x, sun.z));
-                c = AirLook.of(v.ground()).fog(SkyViews.sunHeight(v), (look.x * sun.x + look.z * sun.z) / l / m * Math.sqrt(Math.max(0, 1 - sun.y * sun.y)));
+                c = SkyRenderer.mist(v, AirLook.of(v.ground()), e.getCamera().getLookVector());
             }
             e.setRed(e.getRed() + (c.x - e.getRed()) * w);
             e.setGreen(e.getGreen() + (c.y - e.getGreen()) * w);

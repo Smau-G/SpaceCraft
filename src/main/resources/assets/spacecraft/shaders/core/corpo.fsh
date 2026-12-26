@@ -22,6 +22,7 @@ uniform vec3 AirHor;
 uniform vec3 AirNear;
 uniform vec3 AirFar;
 uniform float Cities;
+uniform vec4 Mist;       // cor da nevoa do chao e quanto ela cobre: perto do solo o globo some atras dela
 uniform float Behind;
 in vec3 dir;
 out vec4 fragColor;
@@ -131,5 +132,6 @@ void main() {
         c = vec4(s.rgb * k + c.rgb * (1.0 - k * s.a), 1.0 - (1.0 - c.a) * (1.0 - k * s.a));
         c.rgb += (hash(vec3(gl_FragCoord.xy, 1.0)) - 0.5) / 255.0 * c.a;
     }
+    if (r.ground) c.rgb = mix(c.rgb, Mist.rgb, Mist.a);
     fragColor = Behind > 0.5 ? throughHost(c, d) : c;
 }
