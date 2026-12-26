@@ -1,0 +1,305 @@
+package dev.spacecraft.client.dev;
+
+import dev.spacecraft.SpaceCraft;
+import dev.spacecraft.core.Body;
+import dev.spacecraft.core.Universe;
+import dev.spacecraft.creature.Steps;
+import dev.spacecraft.creature.entity.SpaceCreature;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
+import java.util.function.IntConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** Filma e mede os bichos: ./gradlew runClient -Pcena=bichos:hopper,stalker */
+@EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+public final class CreatureScenes implements Scene {
+    /** Altura do palco: um piso solto no ar, em cima da origem do mundo. */
+    private static final int Y = 200;
+    private static final String M = "spacecraft:";
+
+    @SubscribeEvent
+    static void setup(FMLClientSetupEvent e) {
+        String n = System.getProperty("spacecraft.cena", "");
+        if (n.startsWith("bichos:")) Scenes.ALL.put(n, () -> new CreatureScenes(n.substring(7).split(",")));
+    }
+
+    private record Take(String name, String world, double hour, int warm, int film, Runnable build, IntConsumer act) {}
+
+    private final Deque<Take> takes = new ArrayDeque<>();
+    private static ArmorStand stand;
+    private Take now;
+    private int t;
+    private double ox, oz;
+    private Vec3 cam, look;
+    private String follow;
+    private int shots;
+
+    private CreatureScenes(String[] names) { for (String s : names) takes.add(take(s)); }
+
+    private static void c(String s) { Scene.command(s); }
+    private String at(double x, double y, double z) { return String.format(java.util.Locale.ROOT, "%.2f %.2f %.2f", ox + x, Y + y, oz + z); }
+    private String b(int x, int y, int z) { return (int) (ox + x) + " " + (Y + y) + " " + (int) (oz + z); }
+    private void floor(String block, int r) { c("fill " + b(-r, -4, -r) + " " + b(r, -1, r) + " " + M + block); }
+    private void mob(String id, double x, double y, double z, String nbt) { c("summon " + M + id + " " + at(x, y, z) + " " + nbt); }
+    private void camera(double x, double y, double z, double lx, double ly, double lz) { cam = new Vec3(ox + x, Y + y, oz + z); look = new Vec3(ox + lx, Y + ly, oz + lz); }
+    private void player(double x, double y, double z, float yaw, String mode) { c("gamemode " + mode); c("tp @s " + at(x, y, z) + " " + yaw + " 0"); }
+    private void walk(boolean on, boolean sprint) { var o = Minecraft.getInstance().options; o.keyUp.setDown(on); o.keySprint.setDown(sprint); }
+
+    /** real-mundo-lugar-hora[-bicho]: o que nasce sozinho no terreno de verdade. A camera espera o bicho pedido, ou o primeiro que aparecer, e vai atras. */
+    private Take real(String n) {
+        String[] a = n.split("-");
+        return new Take(n, a[1], Integer.parseInt(a[3]) / 100.0, 60, 900, () -> {
+            Body w = body(a[1]);
+            var g = (dev.spacecraft.core.terrain.Terrain) dev.spacecraft.core.Surface.of(w);
+            double[] l = g.landmarks().getOrDefault(a[2], new double[] {0, 0});
+            ox += Math.floor(l[0]) + 0.5; oz += Math.floor(l[1]) + 0.5;
+            c("gamemode creative");
+            c("effect give @s night_vision 1000 0 true");
+            c("tp @s " + at(0, g.height(l[0], l[1]) + 2 - Y, 0));
+            System.out.println("BICHO lugar " + n + " bioma " + g.biomes.get(g.biome(l[0], l[1])) + " y " + g.height(l[0], l[1]) + " lugares " + g.landmarks().keySet());
+        }, i -> {
+            if (i == 1) {
+                if (a[2].startsWith("tubo")) Minecraft.getInstance().getSingleplayerServer().execute(() -> {
+                    var p = Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+                    var at = p.blockPosition().mutable().move(0, -6, 0);
+                    while (at.getY() > -60 && !(p.serverLevel().getBlockState(at).isAir() && !p.serverLevel().getBlockState(at.below()).isAir() && p.serverLevel().getBlockState(at.above(3)).isAir())) at.move(0, -1, 0);
+                    p.teleportTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+                    System.out.println("BICHO tubo y " + at.getY());
+                });
+                c("gamerule doMobSpawning true");
+            }
+            Minecraft mc = Minecraft.getInstance();
+            // isca: anda na direcao do bicho; a Boca da Duna so ouve passo seguido
+            boolean go = follow != null && !mc.player.isCreative() && (shots % 120 < 45 || follow.equals("dune_maw"));
+            Entity prey = go ? first(mc, follow) : null;
+            if (prey != null && prey.distanceTo(mc.player) > 6) mc.player.setYRot((float) Math.toDegrees(Math.atan2(prey.getZ() - mc.player.getZ(), prey.getX() - mc.player.getX())) - 90);
+            walk(go, false);
+            if (follow == null) for (Entity e : mc.level.entitiesForRendering()) if (e instanceof SpaceCreature && (a.length < 5 || net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath().equals(a[4]))) {
+                follow = net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath();
+                look = e.position(); cam = look.add(3, 2, 6);
+                stage(mc);
+                shots = 0;
+                if (e instanceof net.minecraft.world.entity.monster.Enemy) {
+                    c("gamemode survival");
+                    c("effect give @s resistance 1000 4 true");
+                }
+                break;
+            }
+        });
+    }
+
+    private Take take(String n) {
+        if (n.startsWith("real-")) return real(n);
+        return switch (n) {
+            case "hopper" -> new Take(n, "moon", 0.25, 60, 240, () -> {
+                floor("moon_regolith", 24);
+                player(-20, 0, 0, -90, "creative");
+                for (int i = 0; i < 4; i++) mob("dust_hopper", 1 + i * 1.3, 0, (i % 2) * 1.6 - 1, "{}");
+                camera(3, 1.5, 7, 3, 1.1, 0);
+            }, i -> { if (i == 30) { player(-3.5, 0, 0, -90, "survival"); } if (i == 120) follow = "dust_hopper"; });
+            case "lure" -> new Take(n, "moon", 0.25, 20, 160, () -> {
+                floor("moon_regolith", 24);
+                player(-9, 0, 0, -90, "survival");
+                c("item replace entity @s weapon.mainhand with " + M + "lunar_glass");
+                for (int i = 0; i < 3; i++) mob("dust_hopper", 5 + i * 1.5, 0, i * 1.5 - 1.5, "{}");
+                camera(-2, 2.5, 11, -2, 1, 0);
+            }, i -> {});
+            case "stalker" -> new Take(n, "moon", 0.25, 8, 440, () -> {
+                floor("moon_basalt", 24);
+                c("fill " + b(-24, 9, -7) + " " + b(24, 12, 7) + " " + M + "moon_basalt");
+                c("fill " + b(-24, 0, -7) + " " + b(24, 8, -6) + " " + M + "moon_basalt");
+                c("fill " + b(2, 7, -7) + " " + b(4, 8, 7) + " " + M + "moon_basalt");
+                player(-2, 0, 0, -90, "survival");
+                c("effect give @s resistance 1000 4 true");
+                mob("tube_stalker", 9, 8.05, 0, "{State:1b,NoGravity:1b}");
+                camera(3, 2.2, 9, 5, 4.5, 0);
+                c("effect give @s night_vision 1000 0 true");
+            }, i -> { if (i == 10) walk(true, false); if (i == 50) walk(false, false); if (i == 90) follow = "tube_stalker"; });
+            case "wisp" -> new Take(n, "moon", 0.75, 40, 200, () -> {
+                floor("moon_frosted_regolith", 24);
+                player(0, 0, 0, -90, "survival");
+                mob("shade_wisp", 6, 0.6, 0, "{}");
+                mob("shade_wisp", 7, 0.6, 3, "{}");
+                camera(1, 2, 7, 1, 1, 0);
+                c("effect give @s night_vision 1000 0 true");
+            }, i -> { if (i == 130) c("setblock " + b(1, 0, 1) + " torch"); });
+            case "strider" -> new Take(n, "mars", 0.25, 60, 260, () -> {
+                floor("mars_sand", 40);
+                player(-30, 0, 20, -90, "creative");
+                for (int i = 0; i < 5; i++) mob("rust_strider", i * 3 - 8, 0, i % 2 * 4 - 2, "{}");
+                camera(0, 2.2, 9, 0, 1.6, 0);
+            }, i -> { if (i == 60) follow = "rust_strider"; });
+            case "ride" -> new Take(n, "mars", 0.25, 30, 260, () -> {
+                floor("mars_sand", 60);
+                c("fill " + b(-50, 0, -3) + " " + b(-20, 9, 3) + " " + M + "mars_rock");
+                player(-46, 10, 0, -90, "survival");
+                mob("rust_strider", -45, 10, 0, "{Tame:1b,Saddle:1b,Tags:[\"m\"]}");
+                camera(-20, 8, 18, -30, 8, 0);
+                follow = "rust_strider";
+            }, i -> { if (i == 5) c("ride @s mount @e[tag=m,limit=1]"); if (i == 15) walk(true, false); });
+            case "ray" -> new Take(n, "mars", 0.25, 60, 220, () -> {
+                floor("mars_sand", 40);
+                player(0, 0, 0, 0, "creative");
+                for (int i = 0; i < 3; i++) mob("canyon_ray", i * 2, 12 + i, -3, "{}");
+                camera(0, 13, 0, 0, 13, -10);
+                follow = "canyon_ray";
+            }, i -> {});
+            case "raynight" -> new Take(n, "mars", 0.75, 200, 160, () -> {
+                floor("mars_sand", 30);
+                c("fill " + b(-20, 0, -14) + " " + b(20, 30, -12) + " " + M + "mars_layered_rock");
+                player(0, 0, 25, 0, "creative");
+                c("effect give @s night_vision 1000 0 true");
+                for (int i = 0; i < 3; i++) mob("canyon_ray", i * 3 - 3, 12, 0, "{}");
+                camera(0, 12, 6, 0, 13, -10);
+            }, i -> {});
+            case "maw" -> new Take(n, "mars", 0.75, 30, 330, () -> {
+                floor("mars_sand", 40);
+                player(-22, 0, 0, -90, "survival");
+                c("effect give @s resistance 1000 4 true");
+                c("effect give @s night_vision 1000 0 true");
+                mob("dune_maw", -2, 0, -14, "{PersistenceRequired:1b}");
+                camera(6, 2.6, 8, 0, 0.5, -1);
+            }, i -> { if (i == 85) follow = "dune_maw"; if (i == 1) walk(true, false); if (i == 170) walk(false, false); });
+            // conta o que nasce sozinho em um minuto
+            case "spawnmoon", "spawnmars", "spawnmarsnight" -> new Take(n, n.contains("mars") ? "mars" : "moon", n.endsWith("night") ? 0.75 : 0.25, 60, 1100, () -> {
+                c("gamemode creative");
+                c("gamerule doMobSpawning true");
+                double h = dev.spacecraft.core.Surface.of(body(n.contains("mars") ? "mars" : "moon")).height(0, 0) + 1;
+                c("tp @s " + at(0, h - Y, 0));
+                cam = null;
+            }, i -> {});
+            // solta o que promete: mata dez de cada e conta; doma com sal
+            case "drops" -> new Take(n, "mars", 0.75, 20, 120, () -> {
+                floor("mars_sand", 20);
+                player(0, 0, 0, -90, "creative");
+                cam = null;
+            }, i -> {
+                String[] all = {"dust_hopper", "tube_stalker", "shade_wisp", "rust_strider", "canyon_ray", "dune_maw"};
+                if (i < 60 && i % 10 == 0) for (int k = 0; k < 10; k++) c("loot spawn " + at(i / 10 * 2 - 6, 1, 5) + " loot " + M + "entities/" + all[i / 10]);
+                if (i == 70) Minecraft.getInstance().getSingleplayerServer().execute(() -> {
+                    var p = Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+                    java.util.Map<String, Integer> sum = new java.util.TreeMap<>();
+                    for (var it : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(60)))
+                        sum.merge(it.getItem().getItem().toString(), it.getItem().getCount(), Integer::sum);
+                    System.out.println("BICHO drops " + sum);
+                    var m = dev.spacecraft.creature.ModCreatures.RUST_STRIDER.get().create(p.serverLevel());
+                    m.setPos(p.position().add(2, 0, 0));
+                    p.serverLevel().addFreshEntity(m);
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(SpaceCraft.id("sodium_salt")), 64));
+                    int tries = 0;
+                    while (!m.isTame() && tries < 60) { m.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND); tries++; }
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SADDLE));
+                    m.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                    m.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    System.out.println("BICHO doma tentativas=" + tries + " domado=" + m.isTame() + " selado=" + m.isSaddled() + " montado=" + (p.getVehicle() == m));
+                });
+            });
+            default -> throw new IllegalArgumentException(n);
+        };
+    }
+
+    private static Body body(String id) { return Universe.SOL.body(id); }
+
+    @Override
+    public boolean tick(int tick, Minecraft mc) {
+        if (now == null) {
+            now = takes.poll();
+            if (now == null) return true;
+            t = -now.warm - 110;
+            Body w = body(now.world);
+            ox = w.originX(); oz = w.originZ();
+            follow = null; cam = null; shots = 0;
+            stand = null;
+            walk(false, false);
+            c("gamerule doMobSpawning false");
+            c("gamerule commandModificationBlockLimit 2000000");
+            c("gamerule sendCommandFeedback false");
+            c("gamemode spectator");
+            c("effect clear @s");
+            c("clear @s");
+            c("execute in spacecraft:cosmos run tp @s " + at(0, 5, 0));
+            c("time set " + (long) (w.dayTicks() * now.hour));
+            c("gamerule doDaylightCycle false");
+        }
+        t++;
+        if (t == -now.warm - 60 && !now.name.startsWith("real")) {
+            c("kill @e[type=!player]");
+            c("fill " + b(-60, -4, -60) + " " + b(60, 34, 60) + " air");
+        }
+        if (t == -now.warm - 50) now.build.run();
+        if (t == -now.warm) stage(mc);
+        if (stand != null) {
+            ArmorStand s = stand;
+            Entity f = follow == null ? null : first(mc, follow);
+            if (f != null) {
+                Vec3 to = f.position().add(0, f.getBbHeight() * 0.5, 0);
+                look = look.lerp(to, 0.3);
+                double far = 3.5 + f.getBbWidth() * 2;
+                Vec3 want = to.add(far * 0.35, 0.9, far);
+                var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(to, want, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, f));
+                cam = cam.lerp(to.lerp(hit.getLocation(), 0.92), 0.2);
+            }
+            Vec3 d = look.subtract(cam);
+            s.xo = s.xOld = s.getX(); s.yo = s.yOld = s.getY(); s.zo = s.zOld = s.getZ();
+            s.yRotO = s.getYRot(); s.xRotO = s.getXRot();
+            s.setPos(cam.x, cam.y - s.getEyeHeight(), cam.z);
+            float yaw = (float) Math.toDegrees(Math.atan2(d.z, d.x)) - 90;
+            s.setYRot(s.yRotO + net.minecraft.util.Mth.wrapDegrees(yaw - s.yRotO));
+            s.setXRot((float) -Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())));
+            s.yHeadRotO = s.yHeadRot; s.yHeadRot = s.getYRot();
+        }
+        if (t >= 0) {
+            now.act.accept(t);
+            if (cam != null && ++shots <= 330) Scene.shot(String.format("%s_%04d", now.name, t));
+            if (t % 5 == 0) log(mc);
+            if (t >= now.film || now.name.startsWith("real") && shots >= 300) now = null;
+        }
+        return false;
+    }
+
+    private static Entity first(Minecraft mc, String type) {
+        Entity best = null;
+        for (Entity e : mc.level.entitiesForRendering())
+            if (net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath().equals(type) && (best == null || e.getId() < best.getId())) best = e;
+        return best;
+    }
+
+    /** A camera e um suporte invisivel so do cliente, para o jogador poder aparecer e servir de isca. */
+    private void stage(Minecraft mc) {
+        if (cam == null) return;
+        ArmorStand s = new ArmorStand(mc.level, cam.x, cam.y - 1.7, cam.z);
+        s.setInvisible(true);
+        stand = s;
+    }
+
+    /** So durante o desenho: se o suporte ficasse de camera no tick, o jogador nao andaria. */
+    @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT)
+    static final class Eye {
+        @SubscribeEvent static void pre(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre e) { if (stand != null) Minecraft.getInstance().cameraEntity = stand; }
+        @SubscribeEvent static void post(net.neoforged.neoforge.client.event.RenderFrameEvent.Post e) { if (stand != null) Minecraft.getInstance().cameraEntity = Minecraft.getInstance().player; }
+    }
+
+    private void log(Minecraft mc) {
+        var server = mc.getSingleplayerServer();
+        server.execute(() -> {
+            var p = server.getPlayerList().getPlayers().get(0);
+            List<String> l = new ArrayList<>();
+            for (SpaceCreature e : p.serverLevel().getEntitiesOfClass(SpaceCreature.class, new AABB(p.blockPosition()).inflate(100, 200, 100)))
+                l.add(String.format(java.util.Locale.ROOT, "%s#%d s%d (%.2f %.2f %.2f) hp%.0f%s", net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath(), e.getId() % 1000,
+                        e.state(), e.getX() - ox, e.getY() - Y, e.getZ() - oz, e.getHealth(), e.isInWall() ? " NA_PEDRA" : ""));
+            System.out.printf(java.util.Locale.ROOT, "BICHO %s t=%d jogador(%.2f %.2f %.2f) hp%.1f gelo%d ritmo%.0f ruido%.0f | %s%n", now == null ? "-" : now.name, t,
+                    p.getX() - ox, p.getY() - Y, p.getZ() - oz, p.getHealth(), p.getTicksFrozen(), Steps.of(p).rhythm, Steps.of(p).noise, String.join(" ; ", l));
+        });
+    }
+}

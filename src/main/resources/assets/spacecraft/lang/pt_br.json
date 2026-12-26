@@ -280,5 +280,22 @@
  "item.spacecraft.music_disc_uncharted": "Disco de Música",
  "item.spacecraft.music_disc_uncharted.from": "SpaceCraft - Sinfonia de %s",
  "jukebox_song.spacecraft.uncharted": "SpaceCraft - Sinfonia de um mundo sem mapa",
- "jukebox_song.spacecraft.uncharted.of": "SpaceCraft - Sinfonia de %s"
+ "jukebox_song.spacecraft.uncharted.of": "SpaceCraft - Sinfonia de %s",
+ "entity.spacecraft.dust_hopper": "Saltapó",
+ "item.spacecraft.dust_hopper_spawn_egg": "Ovo de Saltapó",
+ "entity.spacecraft.tube_stalker": "Espreitador do Tubo",
+ "item.spacecraft.tube_stalker_spawn_egg": "Ovo de Espreitador do Tubo",
+ "entity.spacecraft.shade_wisp": "Vulto Frio",
+ "item.spacecraft.shade_wisp_spawn_egg": "Ovo de Vulto Frio",
+ "entity.spacecraft.rust_strider": "Andarilho de Ferrugem",
+ "item.spacecraft.rust_strider_spawn_egg": "Ovo de Andarilho de Ferrugem",
+ "entity.spacecraft.canyon_ray": "Arraia do Cânion",
+ "item.spacecraft.canyon_ray_spawn_egg": "Ovo de Arraia do Cânion",
+ "entity.spacecraft.dune_maw": "Boca da Duna",
+ "item.spacecraft.dune_maw_spawn_egg": "Ovo de Boca da Duna",
+ "item.spacecraft.dust_fur": "Pelo de Poeira",
+ "item.spacecraft.glass_fang": "Presa de Vidro",
+ "item.spacecraft.rust_plate": "Placa de Ferrugem",
+ "item.spacecraft.glide_membrane": "Membrana Planadora",
+ "item.spacecraft.maw_tooth": "Dente da Boca"
 }

@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "spacecraft:mars_sand",
+      "required": false
+    },
+    "#minecraft:sand"
+  ]
+}

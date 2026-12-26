@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:torch",
+    "minecraft:lantern",
+    "minecraft:campfire",
+    "minecraft:jack_o_lantern",
+    "minecraft:lava_bucket",
+    "minecraft:glowstone",
+    "minecraft:shroomlight"
+  ]
+}

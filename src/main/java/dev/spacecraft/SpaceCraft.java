@@ -15,6 +15,7 @@ public final class SpaceCraft {
         ModWorld.init(bus);
         ModShips.init(bus);
         dev.spacecraft.music.Music.init(bus);
+        dev.spacecraft.creature.ModCreatures.init(bus);
     }
 
     public static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }

@@ -280,5 +280,22 @@
  "item.spacecraft.music_disc_uncharted": "Music Disc",
  "item.spacecraft.music_disc_uncharted.from": "SpaceCraft - Symphony of %s",
  "jukebox_song.spacecraft.uncharted": "SpaceCraft - Symphony of an uncharted world",
- "jukebox_song.spacecraft.uncharted.of": "SpaceCraft - Symphony of %s"
+ "jukebox_song.spacecraft.uncharted.of": "SpaceCraft - Symphony of %s",
+ "entity.spacecraft.dust_hopper": "Dust Hopper",
+ "item.spacecraft.dust_hopper_spawn_egg": "Dust Hopper Spawn Egg",
+ "entity.spacecraft.tube_stalker": "Tube Stalker",
+ "item.spacecraft.tube_stalker_spawn_egg": "Tube Stalker Spawn Egg",
+ "entity.spacecraft.shade_wisp": "Shade Wisp",
+ "item.spacecraft.shade_wisp_spawn_egg": "Shade Wisp Spawn Egg",
+ "entity.spacecraft.rust_strider": "Rust Strider",
+ "item.spacecraft.rust_strider_spawn_egg": "Rust Strider Spawn Egg",
+ "entity.spacecraft.canyon_ray": "Canyon Ray",
+ "item.spacecraft.canyon_ray_spawn_egg": "Canyon Ray Spawn Egg",
+ "entity.spacecraft.dune_maw": "Dune Maw",
+ "item.spacecraft.dune_maw_spawn_egg": "Dune Maw Spawn Egg",
+ "item.spacecraft.dust_fur": "Dust Fur",
+ "item.spacecraft.glass_fang": "Glass Fang",
+ "item.spacecraft.rust_plate": "Rust Plate",
+ "item.spacecraft.glide_membrane": "Glide Membrane",
+ "item.spacecraft.maw_tooth": "Maw Tooth"
 }

@@ -431,6 +431,7 @@ public final class FlightClient {
             Vector3d s = Frames.toSurface(b, pivot(), clock);
             Frames.Placed p = Frames.toSpace(b, s.x, s.y, s.z, clock);
             Vector3d carried = Frames.toSpace(b, s.x, s.y, s.z, clock + ddt * 20).pos().sub(p.pos()).div(ddt);
+            carried.mul(1 - towed(b));
             vel.sub(carried);
             slowVel.sub(carried);
             pos.set(ox + s.x, s.y - ShipEntity.PIVOT, oz + s.z);
@@ -447,6 +448,11 @@ public final class FlightClient {
     }
 
     // ---------------------------------------------------------------- limites do mundo
+
+    /** Enquanto espera o servidor abrir o ceu da Terra a nave gira junto com ela, senao o ponto de chegada foge e os chunks nunca ficam prontos. */
+    private double towed(Body b) {
+        return b.isEarth() ? 1 - smooth(800, 1080, (pivot().distance(b.pos) - b.radius) * Frames.SCALE) : 0;
+    }
 
     /** Nunca encostar em chao que ainda nao chegou: a descida freia sozinha e continua quando ele aparece. */
     private void guardGround(double dt, double agl) {
@@ -474,6 +480,12 @@ public final class FlightClient {
         Vector3d p = pivot();
         Body b = Universe.nearest(p);
         if (b == null) return;
+        double tow = towed(b);
+        if (tow > 0) {
+            Vector3d s = Frames.toSurface(b, p, clock);
+            pos.add(Frames.toSpace(b, s.x, s.y, s.z, clock + dt * 20).pos().sub(p).mul(tow));
+            p = pivot();
+        }
         Vector3d out = p.sub(b.pos, new Vector3d());
         double dist = out.length(), room;
         out.div(dist);
