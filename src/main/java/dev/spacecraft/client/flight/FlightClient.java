@@ -209,8 +209,10 @@ public final class FlightClient {
         Body b = ground();
         return b == null ? Double.POSITIVE_INFINITY : pos.y - b.baseY();
     }
+    /** Ponto atras dos motores principais, em blocos do mundo. */
+    public Vector3d nozzle(double behind) { return rot.transform(new Vector3d(0, 0, spec.height() * 0.8 + behind)).add(pivot()); }
     /** 1 = ar da Terra ao nivel do mar, 0 = vacuo. */
-    double air() {
+    public double air() {
         Body b = ground();
         return b == null ? 0 : Math.min(1, b.pressure()) * Math.exp(-Math.max(0, altitude()) / 420);
     }

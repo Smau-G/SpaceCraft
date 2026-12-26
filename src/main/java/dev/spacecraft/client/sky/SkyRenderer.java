@@ -305,7 +305,14 @@ public final class SkyRenderer {
 
     private static void vec(ShaderInstance s, String n, Vector3d v) { s.safeGetUniform(n).set((float) v.x, (float) v.y, (float) v.z); }
 
-    private static RenderTarget fit(RenderTarget t, RenderTarget main) {
+    /** Um efeito de tela inteira, com dir saindo da camera nos eixos do mundo. */
+    static void pass(ShaderInstance s, Matrix4f mat) {
+        begin();
+        cube(s, mat);
+        end();
+    }
+
+    static RenderTarget fit(RenderTarget t, RenderTarget main) {
         if (t == null) return new TextureTarget(main.width, main.height, false, Minecraft.ON_OSX);
         if (t.width != main.width || t.height != main.height) t.resize(main.width, main.height, Minecraft.ON_OSX);
         return t;

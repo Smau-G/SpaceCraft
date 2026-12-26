@@ -26,7 +26,8 @@
  },
  "temperature": {
   "day": 15,
-  "night": -90
+  "night": -90,
+  "swing_s": 20
  },
  "radiation": 1,
  "sky": {
@@ -95,7 +96,11 @@
     "paredes listradas",
     "deslizamentos"
    ],
-   "mood": "vertical, vertigem"
+   "mood": "vertical, vertigem",
+   "temperature": {
+    "day": 20,
+    "night": -65
+   }
   },
   {
    "id": "mars_polar",
@@ -107,7 +112,11 @@
     "espirais de gelo",
     "gêiseres de CO2 na primavera"
    ],
-   "mood": "branco e rosa"
+   "mood": "branco e rosa",
+   "temperature": {
+    "day": -60,
+    "night": -125
+   }
   },
   {
    "id": "mars_volcanic",
@@ -119,7 +128,11 @@
     "cratera no topo",
     "tubos"
    ],
-   "mood": "escuro, enorme"
+   "mood": "escuro, enorme",
+   "temperature": {
+    "day": -20,
+    "night": -110
+   }
   },
   {
    "id": "mars_ancient_lake",
@@ -132,7 +145,11 @@
     "veios de opala",
     "fósseis"
    ],
-   "mood": "calmo, triste"
+   "mood": "calmo, triste",
+   "temperature": {
+    "day": 18,
+    "night": -80
+   }
   }
  ],
  "blocks": [
@@ -385,6 +402,221 @@
     }
    ],
    "anim": "Rastro de areia levantada, sobe em pétalas abertas, tomba de lado."
+  },
+  {
+   "id": "dust_fox",
+   "name": "Raposa do Redemoinho",
+   "look": "Raposa magra cor de ferrugem, orelhas enormes como leques, cauda dupla que levanta poeira.",
+   "size": [
+    0.8,
+    0.9
+   ],
+   "hp": 14,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Corre dentro dos redemoinhos por diversão. Rouba comida da mão e enterra; onde ela cava pode haver coisa velha de sonda.",
+   "spawn": "Dunas Vermelhas, 1 a 3",
+   "drops": [
+    {
+     "item": "desert_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "As orelhas giram para o som antes da cabeça; salta de bico na areia."
+  },
+  {
+   "id": "sail_crab",
+   "name": "Caranguejo-Vela",
+   "look": "Caranguejo do tamanho de um prato, com uma folha seca translúcida presa nas costas.",
+   "size": [
+    0.7,
+    0.8
+   ],
+   "hp": 9,
+   "damage": 1,
+   "temper": "pacífico",
+   "behavior": "Centenas atravessam a duna empurradas pelo vento. Param e se enterram 2 minutos antes da tempestade.",
+   "spawn": "Dunas Vermelhas, 8 a 20",
+   "drops": [
+    {
+     "item": "rust_plate",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "A vela infla, as patas só tocam o chão para corrigir o rumo."
+  },
+  {
+   "id": "cliff_goat",
+   "name": "Cabrito do Paredão",
+   "look": "Cabrito de pedra listrada nas cores do cânion, chifres em degrau, cascos que grudam.",
+   "size": [
+    1.1,
+    1.3
+   ],
+   "hp": 24,
+   "damage": 4,
+   "temper": "neutro",
+   "behavior": "Sobe parede a prumo. O caminho dele é sempre escalável: siga e você sai do fundo do cânion. Dá cabeçada em quem chega perto do filhote.",
+   "spawn": "Vales Marineris, 3 a 6",
+   "drops": [
+    {
+     "item": "canyon_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Salto curto de parede em parede; pedrinhas caem atrasadas."
+  },
+  {
+   "id": "frost_shrimp",
+   "name": "Camarão-Geada",
+   "look": "Bichinho branco-rosado de dez patas, corpo de gelo seco que solta fumaça.",
+   "size": [
+    0.5,
+    0.3
+   ],
+   "hp": 4,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Só vive no frio: longe da calota vira vapor em 1 minuto. Sai em enxame quando os gêiseres de CO2 abrem.",
+   "spawn": "Calota Polar, 6 a 14",
+   "drops": [
+    {
+     "item": "minecraft:ice",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Anda aos trancos, a fumaça desenha o caminho."
+  },
+  {
+   "id": "olympus_tusker",
+   "name": "Presudo do Olimpo",
+   "look": "Mamute largo sem pelo, pele de basalto rachada, quatro presas de cobalto.",
+   "size": [
+    3.4,
+    3.2
+   ],
+   "hp": 140,
+   "damage": 11,
+   "temper": "neutro",
+   "behavior": "Sobe o vulcão uma vez na vida, bem devagar. Raspa a rocha com as presas e deixa cobalto à vista. Atacado, desce em carga e não consegue parar.",
+   "spawn": "Monte Olimpo, 1 a 2",
+   "drops": [
+    {
+     "item": "raw_cobalt",
+     "count": [
+      3,
+      7
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      3,
+      6
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Cada passo tem 14 ticks e poeira; antes da carga, bate as presas três vezes."
+  },
+  {
+   "id": "lake_ghost",
+   "name": "Peixe de Lembrança",
+   "look": "Peixe de poeira brilhante com espinha clara visível, nadando no ar onde já houve água.",
+   "size": [
+    1.4,
+    0.7
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Aparece ao entardecer azul e nada na altura do lago antigo, mostrando onde era a margem. Some com barulho. Circula por cima das opalas.",
+   "spawn": "Lago Antigo, no pôr do sol, 5 a 12",
+   "drops": [],
+   "anim": "Nado lento de carpa; desmancha em pó da cauda para a cabeça."
+  },
+  {
+   "id": "opal_viper",
+   "name": "Víbora-Opala",
+   "look": "Cobra de escamas leitosas com fogo azul e verde por baixo, cabeça chata em pá.",
+   "size": [
+    1.8,
+    0.4
+   ],
+   "hp": 26,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Enrola-se nos veios de opala. O veneno embaça o visor por 15 s em vez de tirar vida. Bater o pé no barro a espanta.",
+   "spawn": "Lago Antigo, perto de opala, 1",
+   "drops": [
+    {
+     "item": "mars_opal",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.04
+    },
+    {
+     "item": "canyon_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "As cores correm da cauda à cabeça antes do bote de 6 ticks."
+  },
+  {
+   "id": "storm_crow",
+   "name": "Corvo da Tempestade",
+   "look": "Ave preta de quatro asas curtas, máscara de osso clara, olhos vermelhos.",
+   "size": [
+    0.9,
+    0.9
+   ],
+   "hp": 18,
+   "damage": 4,
+   "temper": "hostil",
+   "behavior": "Só vem com a tempestade global. O bando arranca luzes e painéis solares soltos, nunca blocos de parede. Luz forte e parada o afasta.",
+   "spawn": "Durante tempestade global, 3 a 7",
+   "drops": [
+    {
+     "item": "storm_feather",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Voa parado contra o vento e mergulha de lado."
   }
  ],
  "hazards": [

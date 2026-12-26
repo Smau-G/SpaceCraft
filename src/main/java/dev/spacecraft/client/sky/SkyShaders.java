@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 
 final class SkyShaders {
-    static ShaderInstance background, star, body, sun, ring, blackHole, dissolve, paste;
+    static ShaderInstance background, star, body, sun, ring, blackHole, dissolve, paste, heat;
 
     private SkyShaders() {}
 
@@ -22,6 +22,7 @@ final class SkyShaders {
         add(e, "buraco_negro", DefaultVertexFormat.POSITION, s -> blackHole = s);
         add(e, "dissolver", DefaultVertexFormat.POSITION, s -> dissolve = s);
         add(e, "colar", DefaultVertexFormat.POSITION, s -> paste = s);
+        add(e, "calor", DefaultVertexFormat.POSITION, s -> heat = s);
     }
 
     static boolean ready() { return paste != null; }

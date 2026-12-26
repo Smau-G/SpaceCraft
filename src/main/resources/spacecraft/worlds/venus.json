@@ -26,7 +26,8 @@
  },
  "temperature": {
   "day": 464,
-  "night": 460
+  "night": 460,
+  "swing_s": 600
  },
  "radiation": 0,
  "sky": {
@@ -103,7 +104,11 @@
    "features": [
     "neve de metal acima do y 150"
    ],
-   "mood": "prateado sob céu dourado"
+   "mood": "prateado sob céu dourado",
+   "temperature": {
+    "day": 380,
+    "night": 375
+   }
   }
  ],
  "blocks": [
@@ -290,6 +295,89 @@
     }
    ],
    "anim": "Peso de verdade: 10 ticks de preparo, impacto com poeira em anel."
+  },
+  {
+   "id": "sulfur_drake",
+   "name": "Dragonete de Enxofre",
+   "look": "Lagarto alado amarelo de garganta inchada, asas grossas e curtas.",
+   "size": [
+    1.3,
+    1.1
+   ],
+   "hp": 30,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Nada no ar denso como peixe, perto do chão. Cospe uma nuvem de enxofre que só vira fogo se encontrar brasa: fique longe das rachaduras.",
+   "spawn": "Planície de Brasa, 1 a 3",
+   "drops": [
+    {
+     "item": "sulfur",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Garganta enche por 12 ticks, asas batem devagar como nadadeiras."
+  },
+  {
+   "id": "acid_petal",
+   "name": "Flor-Balão",
+   "look": "Flor creme de três gomos cheios de gás, raízes penduradas que pingam.",
+   "size": [
+    1.2,
+    1.8
+   ],
+   "hp": 12,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Deriva nas nuvens e bebe ácido; a água que sobra pinga limpa. Um balde embaixo por 1 minuto dá água boa.",
+   "spawn": "Acima do y 200, 4 a 9",
+   "drops": [
+    {
+     "item": "buoyant_membrane",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Sobe e desce com o gás; as raízes enrolam ao toque."
+  },
+  {
+   "id": "galena_yak",
+   "name": "Iaque de Chumbo",
+   "look": "Bovino quadrado coberto de agulhas prateadas, chifres virados para baixo.",
+   "size": [
+    1.9,
+    1.8
+   ],
+   "hp": 58,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Pasta a neve metálica dos picos. As agulhas crescem de novo se você tosar com tesoura.",
+   "spawn": "Picos de Neve Metálica, 2 a 4",
+   "drops": [
+    {
+     "item": "galena_wool",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Sacode-se e as agulhas tilintam em onda."
   }
  ],
  "hazards": [
@@ -345,5 +433,9 @@
   "item": "music_disc_venus",
   "structure": "sky_outpost",
   "where": "No laboratório inclinado, preso na mesa para não escorregar."
+ },
+ "heat_haze": {
+  "strength": 1,
+  "when": "sempre"
  }
 }

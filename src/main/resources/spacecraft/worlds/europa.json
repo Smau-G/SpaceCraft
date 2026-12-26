@@ -26,7 +26,8 @@
  },
  "temperature": {
   "day": -130,
-  "night": -170
+  "night": -170,
+  "swing_s": 20
  },
  "radiation": 3,
  "sky": {
@@ -105,7 +106,11 @@
     "recifes de tubo"
    ],
    "mood": "preto com luz viva",
-   "note": "Fica embaixo dos outros dois, em toda parte; share vale para as zonas de vida."
+   "note": "Fica embaixo dos outros dois, em toda parte; share vale para as zonas de vida.",
+   "temperature": {
+    "day": 2,
+    "night": 2
+   }
   }
  ],
  "blocks": [
@@ -286,6 +291,89 @@
     }
    ],
    "anim": "Corre de cabeça para baixo; bote em S de 8 ticks."
+  },
+  {
+   "id": "vent_crab",
+   "name": "Carangueja de Chaminé",
+   "look": "Caranguejo branco peludo, garras com jardins de bactéria laranja.",
+   "size": [
+    0.9,
+    0.6
+   ],
+   "hp": 18,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Balança as garras perto da chaminé para criar comida. Trocar gel de luz com ela rende sal.",
+   "spawn": "Oceano, chaminés quentes, 4 a 10",
+   "drops": [
+    {
+     "item": "sodium_salt",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.5
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Dança de garras no mesmo compasso do grupo."
+  },
+  {
+   "id": "ribbon_eel",
+   "name": "Enguia de Seda",
+   "look": "Fita transparente de 7 blocos com duas linhas vermelhas de luz.",
+   "size": [
+    2.0,
+    0.5
+   ],
+   "hp": 30,
+   "damage": 5,
+   "temper": "territorial",
+   "behavior": "Enrola-se na alga-luz e apaga a floresta em volta quando se irrita. Não persegue fora dela.",
+   "spawn": "Oceano, floresta de luz, 1 a 3",
+   "drops": [
+    {
+     "item": "biolume_gel",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Onda dupla no corpo; as linhas correm em sentidos opostos."
+  },
+  {
+   "id": "ice_skater",
+   "name": "Patinador de Linha",
+   "look": "Ave-aranha branca de seis pernas longas com lâminas.",
+   "size": [
+    1.2,
+    1.5
+   ],
+   "hp": 20,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Corre pelas cristas da superfície a 12 blocos por segundo. Para de repente antes de uma fenda abrir.",
+   "spawn": "Linhas de Ferrugem, 2 a 4",
+   "drops": [
+    {
+     "item": "hunter_chitin",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Patinada longa, risca o gelo com faíscas brancas."
   }
  ],
  "hazards": [
