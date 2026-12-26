@@ -33,7 +33,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT)
 final class FlightEvents {
     private static final Set<ResourceLocation> HIDDEN = Set.of(VanillaGuiLayers.CROSSHAIR, VanillaGuiLayers.HOTBAR, VanillaGuiLayers.EXPERIENCE_BAR,
-            VanillaGuiLayers.EXPERIENCE_LEVEL, VanillaGuiLayers.JUMP_METER, VanillaGuiLayers.SELECTED_ITEM_NAME);
+            VanillaGuiLayers.EXPERIENCE_LEVEL, VanillaGuiLayers.JUMP_METER, VanillaGuiLayers.SELECTED_ITEM_NAME, VanillaGuiLayers.OVERLAY_MESSAGE);
     private static long last;
 
     @SubscribeEvent static void tick(ClientTickEvent.Post e) { if (!Minecraft.getInstance().isPaused()) FlightClient.tick(); }
@@ -57,7 +57,7 @@ final class FlightEvents {
     @SubscribeEvent static void fov(ViewportEvent.ComputeFov e) {
         FlightClient f = FlightClient.get();
         if (f != null && e.usedConfiguredFov()) e.setFOV(Math.min(120, e.getFOV() + f.fov * Minecraft.getInstance().options.fovEffectScale().get()));
-        FlightHud.fov = e.getFOV();
+        if (e.usedConfiguredFov()) FlightHud.fov = e.getFOV();
     }
 
     @SubscribeEvent static void hand(RenderHandEvent e) { if (FlightClient.get() != null) e.setCanceled(true); }

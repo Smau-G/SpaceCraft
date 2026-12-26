@@ -258,6 +258,8 @@ public final class FlightClient {
         if (!controls.up) upReleased = true;
         switch (phase) {
             case PARKED -> {
+                // largada no espaco nao tem do que decolar: basta sentar
+                if (space) { go(Phase.FLIGHT); break; }
                 throttle = 0;
                 vel.zero();
                 if (controls.up && upReleased && mc.player.getVehicle() instanceof ShipEntity) {
@@ -326,7 +328,7 @@ public final class FlightClient {
             target.set(0, 1.5 + 8.5 * smooth(0, 1.8, phaseTime), 0);
             rate = 2;
         } else if (phase == Phase.FLIGHT) {
-            double top = LOW_SPEED + (HIGH_SPEED - LOW_SPEED) * Math.max(smooth(120, 900, alt), boost * 0.75 + boost * 0.25 * smooth(200, 700, alt));
+            double top = LOW_SPEED + (HIGH_SPEED - LOW_SPEED) * Math.max(smooth(200, 1100, alt), boost * 0.22 + boost * 0.78 * smooth(250, 1150, alt));
             fwd.mul(throttle * top, target);
             if (controls.up && boost < 0.3) target.y += 12 * (1 - boost / 0.3);
             if (controls.down) target.y -= settle || agl < 70 ? Math.clamp(agl * 0.42, 1.6, 22) : Math.min(70, 22 + (agl - 70) * 0.12);
@@ -392,7 +394,9 @@ public final class FlightClient {
         if (!armed()) { stop(); return; }
         clockHold = 2;
         crossed = true;
-        cross(earth(), arm.toSpace(), arm.anchorX(), arm.anchorZ());
+        // na subida a nave andou desde o pedido, entao a longitude 0 e recalculada para o ponto de agora
+        if (arm.toSpace()) cross(earth(), true, pos.x - dx(earth()), pos.z - dz(earth()));
+        else cross(earth(), false, arm.anchorX(), arm.anchorZ());
         now.setNoGravity(true);
         now.moveTo(pos.x, pos.y, pos.z, 180, 0);
         now.setOldPosAndRot();
@@ -539,6 +543,7 @@ public final class FlightClient {
         double sx = (Math.sin(t * 47) + Math.sin(t * 31.7 + 1)) * s, sy = (Math.sin(t * 53 + 2) + Math.sin(t * 28.3)) * s;
         Vector3d pivot = pivot();
         cameraRot.set(cockpit() ? rot : camRot);
+        if (!cockpit()) panorama(dt);
         cameraRot.rotateY(lookYaw).rotateX(lookPitch);
         if (cockpit()) {
             rot.transform(new Vector3d(ShipEntity.EYE_X + sx * 0.3, ShipEntity.EYE_Y + sy * 0.3, ShipEntity.EYE_Z), camOffset);
@@ -568,7 +573,24 @@ public final class FlightClient {
         }
     }
 
+    private double tilt;
     private final Quaterniond cameraRot = new Quaterniond();
+
+    /** Na subida e na descida a camera olha a nave por cima, com o horizonte no quadro: e ai que se ve o mundo virar esfera. */
+    private void panorama(double dt) {
+        Body b = ground();
+        double alt = altitude(), want = 0;
+        boolean climb = boost > 0.4 && alt > 70, sink = b != null && vel.y < -6 && alt > 60;
+        if (b != null && (climb || sink)) {
+            double pitch = Math.asin(Math.clamp(camRot.transform(new Vector3d(0, 0, -1)).y, -1, 1));
+            // quanto mais alto, mais baixo fica o horizonte visto da nave
+            double r = b.surfaceRadius(), horizon = -Math.acos(r / (r + Math.max(1, alt)));
+            want = Math.min(0, (climb ? horizon - 0.12 : Math.max(-1.0, horizon - 0.3)) - pitch);
+        }
+        double k = 1 - Math.exp(-dt * (want == 0 ? 0.55 : 0.75));
+        tilt += (want - tilt) * k;
+        cameraRot.rotateX(tilt);
+    }
     public boolean cockpit() { return mc.options.getCameraType().isFirstPerson(); }
     public Quaternionf cameraRotation() { return new Quaternionf(cameraRot); }
     public Vec3 cameraPosition() { return new Vec3(camPos.x, camPos.y, camPos.z); }

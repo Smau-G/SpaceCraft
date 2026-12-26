@@ -11,23 +11,26 @@ public final class Universe {
     public static final double SYSTEM_CELL = 400_000;
     public static final double PLANE_Y = 160;
     public static final int SURFACE_CELL = 16_384;
-    private static final int CELLS_ACROSS = 3_600;
+    private static final int CELLS_ACROSS = 3_400;
     private static final int BODIES_PER_SYSTEM = 32;
 
     public static final StarSystem SOL = sol();
 
     private Universe() {}
 
-    public static double cellX(int cell) { return (cell % CELLS_ACROSS - CELLS_ACROSS / 2) * (double) SURFACE_CELL + SURFACE_CELL / 2.0; }
+    public static double cellX(int cell) { return column(cell % CELLS_ACROSS) * (double) SURFACE_CELL + SURFACE_CELL / 2.0; }
     public static double cellZ(int cell) { return (cell / CELLS_ACROSS + 1) * (double) SURFACE_CELL + SURFACE_CELL / 2.0; }
+
+    /** 0, -1, 1, -2, 2...: os primeiros sistemas ficam perto do meio do mapa, longe da borda e com mais precisao. */
+    private static int column(int i) { return (i & 1) == 0 ? i / 2 : -(i + 1) / 2; }
 
     public static boolean isSpace(double z) { return z < 0; }
 
     /** Corpo cuja superficie ocupa este ponto do cosmos, ou null. */
     public static Body surfaceAt(double x, double z) {
         if (z < SURFACE_CELL) return null;
-        int cx = (int) Math.floor(x / SURFACE_CELL) + CELLS_ACROSS / 2, cz = (int) Math.floor(z / SURFACE_CELL) - 1;
-        if (cx < 0 || cx >= CELLS_ACROSS) return null;
+        int col = (int) Math.floor(x / SURFACE_CELL), cx = col >= 0 ? col * 2 : -col * 2 - 1, cz = (int) Math.floor(z / SURFACE_CELL) - 1;
+        if (cx >= CELLS_ACROSS) return null;
         int cell = cz * CELLS_ACROSS + cx, sys = cell / BODIES_PER_SYSTEM, i = cell % BODIES_PER_SYSTEM;
         StarSystem s = system(sys);
         return s != null && i < s.bodies.size() && s.bodies.get(i).landable() && !s.bodies.get(i).isEarth() ? s.bodies.get(i) : null;

@@ -30,7 +30,7 @@ final class FlightHud {
         int x = 8, y = h - 58;
         g.fill(x, y, x + 104, y + 50, BACK);
         g.renderOutline(x, y, 104, 50, EDGE);
-        line(g, font, x + 6, y + 6, "altitude", space ? "--" : (int) Math.max(0, Math.min(f.agl(), f.altitude() + 40)) + " m");
+        line(g, font, x + 6, y + 6, "altitude", space ? "--" : (int) Math.max(0, f.waitingGround || f.altitude() > 400 ? f.altitude() : Math.min(f.agl(), f.altitude() + 40)) + " m");
         double sp = f.vel.length();
         line(g, font, x + 6, y + 17, "speed", space ? String.format("%.1f u/s", sp) : (int) sp + " m/s");
         g.drawString(font, Component.translatable("spacecraft.hud.throttle"), x + 6, y + 28, DIM);
@@ -62,7 +62,16 @@ final class FlightHud {
         var view = f.skyView();
         Quaterniond inv = new Quaterniond(f.cameraRotation()).conjugate();
         double k = h / 2.0 / Math.tan(Math.toRadians(fov) / 2);
-        Body near = Universe.nearest(view.cam());
+        // so um nome por vez: o corpo mais perto da mira
+        Body near = null;
+        double best = 60;
+        for (Body b : view.system().bodies) {
+            Vector3d v = inv.transform(new Vector3d(b.pos).sub(view.cam()));
+            if (v.z >= 0) continue;
+            double off = Math.hypot(v.x / -v.z * k, v.y / -v.z * k) - b.radius / -v.z * k * 0.8;
+            if (b.parent != null && b.parent.kind != Body.Kind.STAR && v.length() > 6000) off += 40;
+            if (off < best) { best = off; near = b; }
+        }
         for (Body b : view.system().bodies) {
             Vector3d v = new Vector3d(b.pos).sub(view.cam());
             double dist = v.length() - b.radius;
@@ -71,8 +80,8 @@ final class FlightHud {
             int sx = (int) (w / 2.0 + v.x / -v.z * k), sy = (int) (h / 2.0 - v.y / -v.z * k);
             if (sx < 6 || sy < 6 || sx > w - 6 || sy > h - 6) continue;
             double size = b.radius / -v.z * k;
-            boolean focus = b == near || Math.hypot(sx - w / 2.0, sy - h / 2.0) < Math.max(26, size);
-            // luas so aparecem quando perto, para nao empilhar nomes sobre o planeta
+            boolean focus = b == near;
+            // luas distantes nao ganham moldura, para nao empilhar sobre o planeta
             if (!focus && b.parent != null && b.parent.kind != Body.Kind.STAR && dist > 6000) continue;
             int r = (int) Math.clamp(size + 4, 5, h), c = focus ? TEXT : 0xB09AA3AE;
             if (r < h / 3) for (int sgx = -1; sgx <= 1; sgx += 2) for (int sgy = -1; sgy <= 1; sgy += 2) {

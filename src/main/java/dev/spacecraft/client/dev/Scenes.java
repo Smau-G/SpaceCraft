@@ -60,9 +60,11 @@ public final class Scenes {
             if (mc.screen != null) return;
             scene = ALL.get(NAME).get();
             mc.options.hideGui = true;
+            Scene.command("gamerule sendCommandFeedback false");
             Scene.command("gamerule doWeatherCycle false");
             Scene.command("weather clear");
         }
+        mc.gui.getChat().clearMessages(false);
         if (scene.tick(t++, mc)) mc.stop();
     }
 

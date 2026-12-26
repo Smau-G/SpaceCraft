@@ -32,6 +32,8 @@ public final class FlightScenes {
             Scenes.ALL.put("voo", () -> new Trip("earth", "moon"));
             Scenes.ALL.put("volta", () -> new Trip("moon", "earth"));
             Scenes.ALL.put("nave", Parked::new);
+            // -Pcena=chegar:moon comeca ja perto do corpo, para testar so a descida
+            for (Body b : Universe.SOL.bodies) if (b.landable()) Scenes.ALL.put("chegar:" + b.id, () -> new Trip("mars".equals(b.id) ? "moon" : "mars", b.id).near());
         }
     }
 
@@ -91,7 +93,21 @@ public final class FlightScenes {
 
         Trip(String a, String b) { from = Universe.SOL.body(a); to = Universe.SOL.body(b); }
 
+        private boolean near;
+        Trip near() { near = true; return this; }
+
         @Override public boolean tick(int t, Minecraft mc) {
+            if (near && t < 100) {
+                Vector3d sun = new Vector3d(to.system.star().pos).sub(to.pos).normalize();
+                // chega pelo lado do dia, com o Sol meio de lado
+                Vector3d p = new Vector3d(sun).rotateY(0.6).mul(to.radius + 260).add(to.pos);
+                String at = String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", p.x, p.y, p.z);
+                if (t == 3) { Scene.command("gamemode creative"); Scene.command("execute in spacecraft:cosmos run tp @s " + at); }
+                if (t == 30) Scene.command("summon spacecraft:sparrow " + at + " {Phase:3b,Main:1f}");
+                if (t == 40) mount();
+                if (t == 50) { stage = 3; at(t); FlightClient.get().aim.set(new Quaterniond().lookAlong(new Vector3d(to.pos).sub(p), new Vector3d(0, 1, 0)).conjugate()); }
+                return false;
+            }
             if (t == 3) {
                 if (from.isEarth()) Scene.command("execute in minecraft:overworld run tp @s 0 120 0");
                 else Scene.command("execute in spacecraft:cosmos run tp @s " + (int) from.originX() + " 73 " + (int) from.originZ());
@@ -156,10 +172,23 @@ public final class FlightScenes {
             }
             if (f != null && t % 40 == 0) System.out.printf("CENA: t=%d fase=%d %s alt=%.0f agl=%.0f vel=%.1f dist=%.0f fps=%d%n", t, stage, f.phase, f.altitude(), f.agl(), f.vel.length(),
                     f.space() ? to.pos.distance(f.pos) - to.radius : -1, mc.getFps());
+            if (f != null && stage == 4 && t % 40 == 0) debug(mc);
             if (stage == 100 || t > 7000) { log.close(); log = null; return true; }
             return false;
         }
 
+        private static void debug(Minecraft mc) {
+            var server = mc.getSingleplayerServer();
+            var c = mc.player.chunkPosition();
+            System.out.println("CENA: chunks cliente=" + mc.level.getChunkSource().gatherStats() + " aqui=" + mc.level.getChunkSource().hasChunk(c.x, c.z) + " " + c);
+            server.execute(() -> {
+                var p = server.getPlayerList().getPlayers().get(0);
+                System.out.println("CENA: servidor " + p.position() + " veiculo=" + p.getVehicle() + " visao=" + p.getChunkTrackingView() + " pronto="
+                        + (p.serverLevel().getChunkSource().getChunkNow(p.chunkPosition().x, p.chunkPosition().z) != null) + " pendente=" + p.connection.chunkSender.isPending(p.chunkPosition().toLong())
+                        + " tick=" + server.getAverageTickTimeNanos() / 1e6 + "ms");
+            });
+        }
+        private void at(int t) { at = t; }
         private void next(int t, int s) { System.out.println("CENA: fase " + s + " em t=" + t); stage = s; at = t; }
 
         private static void steer(FlightClient f, Vector3d dir) {

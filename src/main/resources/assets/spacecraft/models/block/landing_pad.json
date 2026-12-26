@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/cube_bottom_top","textures":{"top":"spacecraft:block/landing_pad","side":"spacecraft:block/landing_pad_side","bottom":"spacecraft:block/landing_pad_bottom"}}

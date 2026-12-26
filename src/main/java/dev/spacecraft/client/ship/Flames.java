@@ -52,12 +52,12 @@ final class Flames {
             int count = Math.round(n * reach);
             for (int i = 0; i < count; i++) {
                 float t = i / (float) Math.max(1, count);
-                float narrow = radius * (0.45F + layer * 0.35F) * (1 - t * 0.85F), bell = radius * (0.4F + layer * 0.45F) * (1 + t * (1.1F + layer * 0.9F));
+                float narrow = radius * (0.45F + layer * 0.35F) * (1 - t * 0.85F), bell = radius * (0.4F + layer * 0.35F) * (1 + t * (0.25F + layer * 0.45F));
                 float r = narrow + (bell - narrow) * vac * (layer == 0 ? 0.25F : 1);
                 r = Math.max(1, Math.round(r * 2 + (hash(frame * 7 + i * 13 + layer * 5) - 0.5F))) / 2F;
                 int tone = Math.min(4, (int) (t * 3 + layer * 0.9F));
                 int c = mix(AIR[tone], VOID[tone], vac);
-                float a = (layer == 0 ? 0.95F : layer == 1 ? 0.5F : 0.26F) * (1 - t * t * 0.9F) * Math.min(1, power * 1.6F) * (1 - vac * layer * 0.22F);
+                float a = (layer == 0 ? 0.95F : layer == 1 ? 0.5F : 0.26F) * (1 - (vac > 0.5F ? t : t * t) * 0.95F) * Math.min(1, power * 1.6F) * (1 - vac * layer * 0.22F);
                 if (air > 0.25F && layer < 2 && i % 5 == 3 && t < 0.8F) { a = Math.min(1, a * 1.7F); c = AIR[0]; r += 0.5F; }
                 tube(ps, vc, r * PX, i * step * PX, (i + 1) * step * PX, c, a, i == count - 1);
             }

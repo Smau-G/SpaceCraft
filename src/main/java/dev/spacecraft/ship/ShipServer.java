@@ -58,7 +58,7 @@ public final class ShipServer {
     }
 
     private static boolean finite(Vec3 v) {
-        return Double.isFinite(v.x) && Double.isFinite(v.y) && Double.isFinite(v.z) && Math.abs(v.x) < 2.9e7 && Math.abs(v.z) < 2.9e7 && Math.abs(v.y) < 1e7;
+        return Double.isFinite(v.x) && Double.isFinite(v.y) && Double.isFinite(v.z) && Math.abs(v.x) < 2.999e7 && Math.abs(v.z) < 2.999e7 && Math.abs(v.y) < 1e7;
     }
 
     private static boolean plausibleJump(ShipEntity s, Vec3 to) {
