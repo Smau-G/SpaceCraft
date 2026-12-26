@@ -7,7 +7,6 @@ import dev.spacecraft.core.Body;
 import dev.spacecraft.core.Frames;
 import dev.spacecraft.core.Universe;
 import dev.spacecraft.net.Net;
-import dev.spacecraft.ship.ModShips;
 import dev.spacecraft.ship.ShipEntity;
 import dev.spacecraft.ship.ShipEntity.Phase;
 import dev.spacecraft.world.ModWorld;
@@ -17,7 +16,6 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
@@ -43,6 +41,8 @@ public final class FlightClient {
     /** Velocidade de cruzeiro no espaco, em u/s, e o equivalente no alto da atmosfera, em blocos/s. */
     public static final double CRUISE = 20, HIGH_SPEED = CRUISE * Frames.SCALE, LOW_SPEED = 42;
     private static final double CEILING = 345;
+    /** Segundos de partida ate o fogo pegar; casa com o som ship.sparrow.startup. */
+    private static final double IGNITE = 5;
 
     private static FlightClient instance;
     private static Net.Arm arm;
@@ -99,7 +99,7 @@ public final class FlightClient {
     private final Vector3d enterPos = new Vector3d();
     private final Quaterniond enterRot = new Quaterniond();
     private final Vector3d camPos = new Vector3d(), camOffset = new Vector3d();
-    private EngineSound sound;
+    private final FlightSounds sound = new FlightSounds();
 
     private FlightClient(ShipEntity s) {
         shipId = s.getId();
@@ -150,7 +150,7 @@ public final class FlightClient {
         if (instance == null) return;
         FlightClient f = instance;
         instance = null;
-        if (f.sound != null) f.sound.end();
+        f.sound.end();
         f.mc.options.setCameraType(f.cameraBefore);
         if (f.mc.player != null) {
             Vector3d d = f.aim.transform(new Vector3d(0, 0, -1));
@@ -162,7 +162,7 @@ public final class FlightClient {
     }
 
     private void tickShip(ShipEntity s) {
-        if (sound == null || sound.isStopped()) mc.getSoundManager().play(sound = new EngineSound());
+        sound.tick(this);
         LocalPlayer p = mc.player;
         // o corpo do piloto e desenhado no referencial da nave, onde -Z e a frente
         p.setYRot(180); p.yRotO = 180; p.yBodyRot = 180; p.yBodyRotO = 180; p.yHeadRot = 180; p.yHeadRotO = 180;
@@ -196,6 +196,11 @@ public final class FlightClient {
     public double altitude() {
         Body b = ground();
         return b == null ? Double.POSITIVE_INFINITY : pos.y - b.baseY();
+    }
+    /** 1 = ar da Terra ao nivel do mar, 0 = vacuo. */
+    double air() {
+        Body b = ground();
+        return b == null ? 0 : Math.min(1, b.pressure()) * Math.exp(-Math.max(0, altitude()) / 420);
     }
     public double clock() { return clock; }
     private Vector3d pivot() { return new Vector3d(pos.x, pos.y + ShipEntity.PIVOT, pos.z); }
@@ -265,10 +270,15 @@ public final class FlightClient {
                 if (controls.up && upReleased && mc.player.getVehicle() instanceof ShipEntity) {
                     go(Phase.IGNITION);
                     upReleased = false;
-                    mc.getSoundManager().play(SimpleSoundInstance.forUI(ModShips.IGNITION.get(), 1, 0.9F));
+                    sound.play("ship.sparrow.canopy_close", 0.7);
+                    sound.play("ship.sparrow.startup", 0.8);
                 }
             }
-            case IGNITION -> { vel.zero(); if (phaseTime > 2.9) go(Phase.LIFTOFF); }
+            case IGNITION -> {
+                vel.zero();
+                if (phaseTime >= IGNITE && phaseTime - dt < IGNITE) sound.play("ship.sparrow.ignition", 1);
+                if (phaseTime > IGNITE + 1.6) go(Phase.LIFTOFF);
+            }
             case LIFTOFF -> { if (agl > 13 && phaseTime > 1.5) go(Phase.FLIGHT); }
             case FLIGHT -> { }
         }
@@ -342,13 +352,13 @@ public final class FlightClient {
         if (!space && body != null) fence(body);
 
         // ---- aparencia
-        double air = body == null ? 0 : Math.min(1, body.pressure()) * Math.exp(-Math.max(0, alt) / 420);
+        double air = air();
         double speed = vel.length(), want;
         want = phase == Phase.FLIGHT ? throttle + boost * 0.35 : 0;
         main += (want - main) * Math.min(1, dt * 2.5);
         want = switch (phase) {
             case PARKED -> 0;
-            case IGNITION -> smooth(0.5, 2.9, phaseTime);
+            case IGNITION -> 0.12 * smooth(2.5, 4.5, phaseTime) + 0.88 * smooth(IGNITE - 0.1, IGNITE + 1, phaseTime);
             case LIFTOFF -> 1.1;
             case FLIGHT -> space ? (controls.up ? 0.5 : 0)
                     : Math.clamp((0.35 + 0.35 * body.gravity()) * (1 - speed / 60) + (controls.up ? 0.35 : 0) + (settle ? 0.25 : 0), 0, 1.1) * (1 - boost);
@@ -489,7 +499,7 @@ public final class FlightClient {
         if (hitX) vel.x *= -0.2;
         if (hitZ) vel.z *= -0.2;
         if (hitY) vel.y *= -0.2;
-        if (impact > 8 && !hitY) { shake = Math.min(3, shake + impact * 0.05); mc.getSoundManager().play(SimpleSoundInstance.forUI(ModShips.LAND.get(), 1.3F, 0.5F)); }
+        if (impact > 8 && !hitY) { shake = Math.min(3, shake + impact * 0.05); sound.play("ship.damage", 0.6); }
     }
 
     private void touchDown(double down, double speed) {
@@ -509,7 +519,8 @@ public final class FlightClient {
         upReleased = !controls.up;
         aim.set(level(rot));
         go(Phase.PARKED);
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(ModShips.LAND.get(), 1, 0.8F));
+        sound.play("ship.sparrow.touchdown", 0.5 + 0.4 * air());
+        sound.play("ship.sparrow.shutdown", 0.7);
     }
 
     private ShipEntity shipEntity() { return mc.level.getEntity(shipId) instanceof ShipEntity s ? s : null; }

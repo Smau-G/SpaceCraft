@@ -70,6 +70,7 @@ public final class Scenes {
 
     @SubscribeEvent
     static void frame(RenderFrameEvent.Post e) {
+        Film.frame();
         Minecraft mc = Minecraft.getInstance();
         for (String s : SHOTS) Screenshot.grab(new File("."), s + ".png", mc.getMainRenderTarget(), m -> {});
         SHOTS.clear();

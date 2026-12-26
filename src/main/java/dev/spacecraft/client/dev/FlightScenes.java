@@ -32,6 +32,9 @@ public final class FlightScenes {
             Scenes.ALL.put("voo", () -> new Trip("earth", "moon"));
             Scenes.ALL.put("volta", () -> new Trip("moon", "earth"));
             Scenes.ALL.put("nave", Parked::new);
+            Scenes.ALL.put("filme:decolagem", () -> new Trip("earth", "moon").film("decolagem"));
+            Scenes.ALL.put("filme:lua", () -> new Trip("mars", "moon").near().film("lua"));
+            Scenes.ALL.put("filme:marte", () -> new Trip("moon", "mars").near().film("marte"));
             // -Pcena=chegar:moon comeca ja perto do corpo, para testar so a descida
             for (Body b : Universe.SOL.bodies) if (b.landable()) Scenes.ALL.put("chegar:" + b.id, () -> new Trip("mars".equals(b.id) ? "moon" : "mars", b.id).near());
         }
@@ -51,7 +54,7 @@ public final class FlightScenes {
                 f == null ? -1 : f.vel.length(), f == null ? "-" : f.phase, mc.player.getVehicle() != null);
         last = now;
         if (!s.equals(side)) { if (!side.isEmpty()) burst = 4; side = s; }
-        if (burst > 0) Scene.shot("troca_" + s.replace(':', '_') + "_" + (4 - burst--));
+        if (burst > 0 && !Film.on()) Scene.shot("troca_" + s.replace(':', '_') + "_" + (4 - burst--));
     }
 
     static class Script extends FlightClient.Controls { @Override public void read(Minecraft mc) {} }
@@ -89,10 +92,12 @@ public final class FlightScenes {
         final Script in = new Script();
         int stage, at, shots;
         boolean overworldSeen;
-        double lastAlt = 1e9;
+        double lastAlt = 1e9, spaceAt = 1e9;
 
         Trip(String a, String b) { from = Universe.SOL.body(a); to = Universe.SOL.body(b); }
 
+        private String film;
+        Trip film(String n) { film = n; return this; }
         private boolean near;
         Trip near() { near = true; return this; }
 
@@ -118,8 +123,12 @@ public final class FlightScenes {
             if (t == 80) mount();
             FlightClient f = FlightClient.get();
             if (t < 100) return false;
+            if (film != null && !Film.on() && t == 100) { Scene.command("tick rate 10"); Film.start(film); }
+            // no filme da decolagem corta depois de alguns segundos de espaco
+            if (film != null && (stage == 3 && !near && f != null && f.seconds > spaceAt + 9 || stage == 100)) { Film.stop(); return true; }
+            if (stage < 3 && f != null) spaceAt = f.seconds;
             if (f == null && stage < 90) { System.out.println("CENA: sem controle de voo em t=" + t + " fase " + stage); return t > 140; }
-            if (log == null) try { log = new PrintWriter("voo_" + from.id + ".csv"); last = Util.getNanos(); mc.options.hideGui = false; } catch (Exception e) { throw new RuntimeException(e); }
+            if (log == null) try { log = new PrintWriter("voo_" + from.id + ".csv"); last = Util.getNanos(); mc.options.hideGui = film != null; } catch (Exception e) { throw new RuntimeException(e); }
             if (f != null) f.controls = in;
             int age = t - at;
             switch (stage) {

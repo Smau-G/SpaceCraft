@@ -11,6 +11,7 @@ public final class SpaceCraft {
     public static final String ID = "spacecraft";
 
     public SpaceCraft(IEventBus bus) {
+        ModSounds.init(bus);
         ModWorld.init(bus);
         ModShips.init(bus);
     }

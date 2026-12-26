@@ -2,6 +2,7 @@ package dev.spacecraft.world;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import dev.spacecraft.ModSounds;
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.core.WorldDef;
 import java.util.LinkedHashMap;
@@ -116,13 +117,13 @@ public final class ModBlocks {
         var p = BlockBehaviour.Properties.of();
         if (light > 0) p.lightLevel(s -> light);
         return switch (kind) {
-            case "falling" -> p.strength(h).sound(SoundType.SAND).instrument(NoteBlockInstrument.SNARE);
-            case "falling_soft" -> p.strength(h).sound(SoundType.POWDER_SNOW).instrument(NoteBlockInstrument.SNARE);
-            case "soft" -> p.strength(h).sound(b.get("id").getAsString().equals("mars_clay") ? SoundType.PACKED_MUD : SoundType.GRAVEL);
+            case "falling" -> p.strength(h).sound(ModSounds.block("mars_sand")).instrument(NoteBlockInstrument.SNARE);
+            case "falling_soft" -> p.strength(h).sound(ModSounds.block("regolith")).instrument(NoteBlockInstrument.SNARE);
+            case "soft" -> p.strength(h).sound(b.get("id").getAsString().equals("mars_clay") ? SoundType.PACKED_MUD : ModSounds.block("regolith"));
             case "glass" -> p.strength(h).sound(SoundType.GLASS).instrument(NoteBlockInstrument.HAT);
-            case "ice" -> p.strength(h).sound(SoundType.GLASS).instrument(NoteBlockInstrument.CHIME);
-            case "metal" -> p.strength(h, 6).sound(SoundType.METAL).requiresCorrectToolForDrops();
-            default -> p.strength(h, 6).sound(b.get("id").getAsString().endsWith("basalt") ? SoundType.BASALT : SoundType.STONE)
+            case "ice" -> p.strength(h).sound(b.get("id").getAsString().equals("mars_dry_ice") ? ModSounds.block("dry_ice") : SoundType.GLASS).instrument(NoteBlockInstrument.CHIME);
+            case "metal" -> p.strength(h, 6).sound(ModSounds.block("hull")).requiresCorrectToolForDrops();
+            default -> p.strength(h, 6).sound(b.get("id").getAsString().endsWith("basalt") ? SoundType.BASALT : ModSounds.block("space_rock"))
                     .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
         };
     }

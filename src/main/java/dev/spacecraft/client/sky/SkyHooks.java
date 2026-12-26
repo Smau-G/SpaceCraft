@@ -60,6 +60,15 @@ public final class SkyHooks {
             SkyRenderer.keepCopy(v);
         }
 
+        /** Pinta os mapas assim que o jogador entra, na ordem em que ele vai ve-los, e nao quando a nave ja esta la. */
+        @SubscribeEvent
+        static void join(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn e) {
+            BodyMaps.sky();
+            var sol = dev.spacecraft.core.Universe.SOL;
+            for (String id : new String[] {"earth", "moon", "mars"}) { BodyMaps.of(sol.body(id)); BodyMaps.clouds(sol.body(id)); }
+            sol.bodies.forEach(b -> { if (b.kind != dev.spacecraft.core.Body.Kind.BELT && b.kind != dev.spacecraft.core.Body.Kind.STAR) { BodyMaps.of(b); BodyMaps.clouds(b); } });
+        }
+
         @SubscribeEvent
         static void chunk(ChunkEvent.Load e) {
             if (e.getLevel() instanceof ClientLevel l) GroundPatch.chunkLoaded(l, e.getChunk().getPos());

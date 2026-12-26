@@ -4,6 +4,7 @@ import dev.spacecraft.core.Universe;
 import dev.spacecraft.world.ModWorld;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -117,18 +118,23 @@ public class ShipEntity extends Entity {
         if (v < 0.25F || level().isOutsideBuildHeight(getBlockY() - 12)) return;
         int gy = level().getHeight(Heightmap.Types.MOTION_BLOCKING, getBlockX(), getBlockZ());
         double agl = getY() - gy;
-        if (agl > 14 || agl < -2) return;
+        if (agl > 18 || agl < -2) return;
         BlockState s = level().getBlockState(new BlockPos(getBlockX(), gy - 1, getBlockZ()));
         if (s.isAir()) return;
         boolean water = !s.getFluidState().isEmpty();
         double force = v * (1 - Math.max(0, agl) / 16);
-        int n = (int) (force * 14);
+        int map = s.getMapColor(level(), new BlockPos(getBlockX(), gy - 1, getBlockZ())).col;
+        // clareia: a poeira no ar pega mais luz que o chao
+        int dust = Mth.color((((map >> 16 & 255) + 190) / 2) / 255F, (((map >> 8 & 255) + 188) / 2) / 255F, (((map & 255) + 184) / 2) / 255F) | 0xFF000000;
+        boolean air = level().dimension() != ModWorld.COSMOS || Universe.surfaceAt(getX(), getZ()) != null && Universe.surfaceAt(getX(), getZ()).pressure() > 0.001;
+        int n = (int) (force * 26);
         for (int i = 0; i < n; i++) {
-            double a = random.nextDouble() * Math.PI * 2, r = 1.2 + random.nextDouble() * 2.2, sp = force * (0.25 + random.nextDouble() * 0.45);
+            double a = random.nextDouble() * Math.PI * 2, r = 1 + random.nextDouble() * 2, sp = force * (0.3 + random.nextDouble() * 0.6);
             double px = getX() + Math.cos(a) * r, pz = getZ() + Math.sin(a) * r, vx = Math.cos(a) * sp, vz = Math.sin(a) * sp;
-            if (water) level().addParticle(ParticleTypes.SPLASH, px, gy + 0.1, pz, vx, 0.2, vz);
-            else if (i % 3 == 0) level().addParticle(new BlockParticleOption(ParticleTypes.DUST_PILLAR, s), px, gy + 0.1, pz, vx * 0.6, 0.02, vz * 0.6);
-            else level().addParticle(i % 3 == 1 ? ParticleTypes.POOF : ParticleTypes.CLOUD, px, gy + 0.15, pz, vx, 0.01 + random.nextDouble() * 0.03, vz);
+            if (water && i % 2 == 0) level().addParticle(ParticleTypes.SPLASH, px, gy + 0.1, pz, vx, 0.2, vz);
+            else if (!water && i % 6 == 0) level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, s), px, gy + 0.1, pz, vx * 2, 0.3 + random.nextDouble() * 0.4, vz * 2);
+            // com ar a nuvem rola e sobe; no vacuo a poeira sai reta e rente ao chao
+            else level().addParticle(ColorParticleOption.create(ModShips.JET_DUST.get(), dust), px, gy + 0.3, pz, vx, air ? 0.03 + random.nextDouble() * 0.09 : random.nextDouble() * 0.02, vz);
         }
     }
 

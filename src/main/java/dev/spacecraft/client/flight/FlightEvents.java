@@ -3,6 +3,7 @@ package dev.spacecraft.client.flight;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.client.ship.ShipDraw;
+import dev.spacecraft.client.dev.Film;
 import dev.spacecraft.net.Net;
 import dev.spacecraft.ship.ModShips;
 import dev.spacecraft.ship.ShipClientHooks;
@@ -40,7 +41,7 @@ final class FlightEvents {
 
     @SubscribeEvent static void frame(RenderFrameEvent.Pre e) {
         long now = Util.getNanos();
-        double dt = (now - last) / 1e9;
+        double dt = Film.on() ? Film.STEP : (now - last) / 1e9;
         last = now;
         Minecraft mc = Minecraft.getInstance();
         FlightClient f = FlightClient.get();
@@ -92,6 +93,7 @@ final class FlightEvents {
             Net.onArm = FlightClient::arm;
             Net.onCorrect = FlightClient::correct;
         }
+        @SubscribeEvent static void particles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent e) { e.registerSpriteSet(ModShips.JET_DUST.get(), dev.spacecraft.client.ship.JetDust.Provider::new); }
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { e.register(Keys.FREE_LOOK); }
         @SubscribeEvent static void layers(RegisterGuiLayersEvent e) { e.registerAboveAll(SpaceCraft.id("flight"), FlightHud::draw); }
     }
