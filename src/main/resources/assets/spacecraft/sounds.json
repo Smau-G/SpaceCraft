@@ -1,0 +1,3 @@
+{ "ship.engine": { "sounds": ["spacecraft:ship/engine"], "subtitle": "spacecraft.subtitle.engine" },
+  "ship.ignition": { "sounds": ["spacecraft:ship/ignition"], "subtitle": "spacecraft.subtitle.ignition" },
+  "ship.land": { "sounds": ["spacecraft:ship/land"], "subtitle": "spacecraft.subtitle.land" } }
