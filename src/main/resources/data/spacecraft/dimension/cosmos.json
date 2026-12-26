@@ -1,2 +1,2 @@
 { "type": "spacecraft:cosmos",
-  "generator": { "type": "spacecraft:cosmos", "biome_source": { "type": "minecraft:fixed", "biome": "spacecraft:space" } } }
+  "generator": { "type": "spacecraft:cosmos", "biome_source": { "type": "spacecraft:cosmos" } } }

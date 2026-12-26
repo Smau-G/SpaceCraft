@@ -1,2 +1,2 @@
 { "required": true, "minVersion": "0.8", "package": "dev.spacecraft.mixin", "compatibilityLevel": "JAVA_21",
-  "mixins": [], "client": [], "injectors": { "defaultRequire": 1 } }
+  "mixins": ["EntityGravityMixin"], "client": [], "injectors": { "defaultRequire": 1 } }
