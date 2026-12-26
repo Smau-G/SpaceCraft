@@ -39,7 +39,7 @@ public final class ShipServer {
         if (s == null || !finite(m.pos()) || !finite(m.vel()) || !m.rot().isFinite()) return;
         Vec3 from = s.position();
         double step = from.distanceTo(m.pos());
-        if (step > MAX_STEP && !(m.jumped() && plausibleJump(s, m.pos()))) {
+        if (step > Math.max(MAX_STEP, s.spec().highSpeed() * 0.15) && !(m.jumped() && plausibleJump(s, m.pos()))) {
             LOG.warn("Movimento de nave recusado para {}: {} blocos num tick", p.getScoreboardName(), (int) step);
             PacketDistributor.sendToPlayer(p, new Net.Correct(from));
             return;
@@ -55,6 +55,14 @@ public final class ShipServer {
         p.fallDistance = 0;
         p.serverLevel().getChunkSource().move(p);
         if (s.tickCount % 10 == 0 || m.jumped()) prepare(s);
+    }
+
+    /** So conta batida que combina com a velocidade que o servidor viu. */
+    public static void impact(Net.Impact m, IPayloadContext c) {
+        ShipEntity s = shipOf((ServerPlayer) c.player(), m.ship());
+        if (s == null || !finite(m.normal()) || !(m.speed() > 0) || s.phase() == ShipEntity.Phase.IGNITION) return;
+        double most = s.spec().highSpeed() * 1.3;
+        ShipHooks.impact.hit(s, Math.min(m.speed(), most), m.normal().normalize());
     }
 
     private static boolean finite(Vec3 v) {
@@ -90,7 +98,7 @@ public final class ShipServer {
                 hold(l.getServer().getLevel(ModWorld.COSMOS), e.x, e.z, 3);
             }
         } else if (s.inSpace()) {
-            Vector3d at = new Vector3d(s.getX(), s.getY() + ShipEntity.PIVOT, s.getZ());
+            Vector3d at = new Vector3d(s.getX(), s.getY() + s.spec().pivot(), s.getZ());
             Body b = Universe.nearest(at);
             if (b == null || !b.landable()) return;
             Vector3d e = Frames.toSurface(b, at, t);
@@ -121,15 +129,15 @@ public final class ShipServer {
             to = from.getServer().getLevel(ModWorld.COSMOS);
             if (to == null || from.dimension() != Level.OVERWORLD || s.getY() < earth.baseY() + Frames.SWAP_ALTITUDE - 200) return;
             anchor = new BlockPos(m.anchorX(), 0, m.anchorZ());
-            Vector3d e = Frames.toSpace(earth, s.getX() - anchor.getX(), s.getY() + ShipEntity.PIVOT, s.getZ() - anchor.getZ(), t).pos();
-            dest = new Vec3(e.x, e.y - ShipEntity.PIVOT, e.z);
+            Vector3d e = Frames.toSpace(earth, s.getX() - anchor.getX(), s.getY() + s.spec().pivot(), s.getZ() - anchor.getZ(), t).pos();
+            dest = new Vec3(e.x, e.y - s.spec().pivot(), e.z);
         } else {
             to = from.getServer().overworld();
             if (!s.inSpace()) return;
             anchor = s.anchor();
-            Vector3d e = Frames.toSurface(earth, new Vector3d(s.getX(), s.getY() + ShipEntity.PIVOT, s.getZ()), t);
+            Vector3d e = Frames.toSurface(earth, new Vector3d(s.getX(), s.getY() + s.spec().pivot(), s.getZ()), t);
             if (e.y > earth.baseY() + Frames.SWAP_ALTITUDE + 200) return;
-            dest = new Vec3(anchor.getX() + e.x, e.y - ShipEntity.PIVOT, anchor.getZ() + e.z);
+            dest = new Vec3(anchor.getX() + e.x, e.y - s.spec().pivot(), anchor.getZ() + e.z);
         }
         // so ter o chunk nao basta: ate ele ticar entidades a nave fica invisivel no nivel novo e o piloto a perde
         if (!to.isPositionEntityTicking(BlockPos.containing(dest))) {

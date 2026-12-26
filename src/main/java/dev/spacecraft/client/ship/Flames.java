@@ -41,6 +41,27 @@ final class Flames {
         }
     }
 
+    /** Bocais da ficha, nos eixos da nave: os principais sopram para tras, os verticais para baixo. */
+    static void nozzles(PoseStack ps, MultiBufferSource buf, dev.spacecraft.ship.ShipSpec spec, ShipPose p) {
+        int frame = (int) (p.seconds * 20), i = 0;
+        VertexConsumer vc = buf.getBuffer(FIRE);
+        if (p.mainThrust > 0.02F) for (var n : spec.main()) {
+            ps.pushPose();
+            ps.translate(n.x(), n.y(), n.z());
+            int r = Math.max(1, Math.round(n.radius() * 16));
+            jet(ps, vc, p.mainThrust, p.air, r, r * 9, frame + 31 * ++i);
+            ps.popPose();
+        }
+        if (p.verticalThrust > 0.04F) for (var n : spec.vertical()) {
+            ps.pushPose();
+            ps.translate(n.x(), n.y(), n.z());
+            ps.mulPose(Axis.XP.rotationDegrees(90));
+            int r = Math.max(1, Math.round(n.radius() * 16));
+            jet(ps, vc, p.verticalThrust, p.air, r, r * 9, frame + 17 * ++i);
+            ps.popPose();
+        }
+    }
+
     /** Jato saindo para +Z; radius e length em pixels. */
     private static void jet(PoseStack ps, VertexConsumer vc, float power, float air, int radius, int length, int frame) {
         float vac = 1 - Math.min(1, air * 1.3F);

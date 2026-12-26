@@ -77,17 +77,17 @@ final class FlightEvents {
         Minecraft mc = Minecraft.getInstance();
         Vec3 cam = e.getCamera().getPosition();
         PoseStack ps = new PoseStack();
-        ps.translate(f.pos.x - cam.x, f.pos.y + ShipEntity.PIVOT - cam.y, f.pos.z - cam.z);
+        ps.translate(f.pos.x - cam.x, f.pos.y + f.spec.pivot() - cam.y, f.pos.z - cam.z);
         int light = LevelRenderer.getLightColor(mc.level, BlockPos.containing(f.pos.x, f.pos.y + 2, f.pos.z));
         var buf = mc.renderBuffers().bufferSource();
-        ShipDraw.draw(ps, buf, f.rot, f.pose(), light, f.cockpit() ? null : mc.player);
+        ShipDraw.draw(f.spec, f.parts, ps, buf, f.rot, f.pose(), light, f.cockpit() ? null : mc.player);
         buf.endBatch();
     }
 
     @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-            e.registerEntityRenderer(ModShips.SPARROW.get(), dev.spacecraft.client.ship.ShipRenderer::new);
+            for (var t : ModShips.TYPES.values()) e.registerEntityRenderer(t.get(), dev.spacecraft.client.ship.ShipRenderer::new);
             ShipClientHooks.soil = dev.spacecraft.client.ship.JetDust::soil;
             ShipClientHooks.local = s -> FlightClient.get() != null && FlightClient.get().isLocal(s);
             Net.onEarth = m -> dev.spacecraft.client.sky.EarthMap.set(m.rgb());

@@ -3,6 +3,9 @@ package dev.spacecraft.ship;
 import dev.spacecraft.core.Universe;
 import dev.spacecraft.world.ModWorld;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,14 +32,10 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /**
- * Nave de nivel 1, a Pardal. Quem pilota manda na fisica (FlightClient); o servidor confere e repassa aos outros.
- * position() e a sola do trem de pouso; o giro acontece em torno de {@link #PIVOT} acima dela.
+ * Uma nave qualquer; o que a distingue esta em {@link ShipSpec}. Quem pilota manda na fisica (FlightClient); o servidor confere e repassa aos outros.
+ * position() e a sola do trem de pouso; o giro acontece em torno de {@link ShipSpec#pivot} acima dela.
  */
 public class ShipEntity extends Entity {
-    public static final double PIVOT = 1.6;
-    /** Olhos do piloto no referencial da nave, a partir do pivo. */
-    public static final float EYE_X = 0, EYE_Y = 1.15F, EYE_Z = -0.56F;
-
     public enum Phase { PARKED, IGNITION, LIFTOFF, FLIGHT }
 
     private static final EntityDataAccessor<Quaternionf> ROT = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.QUATERNION);
@@ -47,12 +46,15 @@ public class ShipEntity extends Entity {
     /** Ponto do Overworld que fica na longitude 0 da Terra vista do espaco: de onde a nave saiu. */
     private static final EntityDataAccessor<BlockPos> ANCHOR = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BLOCK_POS);
 
+    /** Pecas, pintura e avarias; o conteudo e de quem monta as naves. */
+    private static final EntityDataAccessor<CompoundTag> PARTS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<Float> FUEL = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.FLOAT);
+
     public final Quaternionf rotO = new Quaternionf();
     public final Vector3f engineO = new Vector3f(0, 0, 1);
     /** Verdadeiro no meio de uma troca de lado, para liberar o desembarque forcado que o jogo faz. */
     public boolean swapping;
-    /** Quanto a nave afunda quando boia. */
-    public static final double DRAFT = 0.7;
+    private ShipSpec spec;
     private int lerpSteps;
     private double lerpX, lerpY, lerpZ;
 
@@ -68,7 +70,27 @@ public class ShipEntity extends Entity {
         b.define(HEAT, 0F);
         b.define(PHASE, (byte) 0);
         b.define(ANCHOR, BlockPos.ZERO);
+        b.define(PARTS, new CompoundTag());
+        b.define(FUEL, 0F);
     }
+
+    public String shipId() { return BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath(); }
+    /** Ficha ja com o efeito das pecas e das avarias. */
+    public ShipSpec spec() { return spec != null ? spec : (spec = ShipSpec.stats.apply(ShipSpec.of(shipId()), parts())); }
+    /** Nao mexer no que vem daqui: copie, mude e devolva por setParts, senao o cliente nao fica sabendo. */
+    public CompoundTag parts() { return entityData.get(PARTS); }
+    public void setParts(CompoundTag t) { entityData.set(PARTS, t); spec = null; }
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> k) {
+        super.onSyncedDataUpdated(k);
+        if (PARTS.equals(k)) spec = null;
+    }
+    public double fuel() { return level().isClientSide ? entityData.get(FUEL) : fuel; }
+    public void setFuel(double mb) {
+        fuel = Math.clamp(mb, 0, spec().fuel());
+        if (Math.abs(entityData.get(FUEL) - fuel) >= 1 || fuel == 0) entityData.set(FUEL, (float) fuel);
+    }
+    /** O servidor guarda com casas: o gasto de um tick e menor que 1 mB. */
+    private double fuel;
 
     public Quaternionf rot() { return entityData.get(ROT); }
     public void setRot(Quaternionf q) {
@@ -112,7 +134,7 @@ public class ShipEntity extends Entity {
         Vector3f e = engine();
         if (e.x > 0 || e.y > 0 || e.z < 1) setEngine(e.x < 0.02 ? 0 : e.x * 0.8F, e.y < 0.02 ? 0 : e.y * 0.8F, Math.min(1, e.z + 0.05F));
         if (inSpace() || !level().hasChunkAt(blockPosition())) { setDeltaMovement(Vec3.ZERO); return; }
-        if (!level().getFluidState(BlockPos.containing(getX(), getY() + DRAFT - 0.05, getZ())).isEmpty()) { setDeltaMovement(Vec3.ZERO); return; }
+        if (!level().getFluidState(BlockPos.containing(getX(), getY() + spec().draft() - 0.05, getZ())).isEmpty()) { setDeltaMovement(Vec3.ZERO); return; }
         setDeltaMovement(0, Math.max(-0.6, getDeltaMovement().y - 0.03), 0);
         move(MoverType.SELF, getDeltaMovement());
         if (onGround()) setDeltaMovement(Vec3.ZERO);
@@ -135,7 +157,7 @@ public class ShipEntity extends Entity {
         boolean air = level().dimension() != ModWorld.COSMOS || Universe.surfaceAt(getX(), getZ()) != null && Universe.surfaceAt(getX(), getZ()).pressure() > 0.001;
         int n = (int) (force * 26);
         for (int i = 0; i < n; i++) {
-            double a = random.nextDouble() * Math.PI * 2, r = 1 + random.nextDouble() * 2, sp = force * (0.3 + random.nextDouble() * 0.6);
+            double a = random.nextDouble() * Math.PI * 2, r = spec().width() * 0.23 + random.nextDouble() * 2, sp = force * (0.3 + random.nextDouble() * 0.6);
             double px = getX() + Math.cos(a) * r, pz = getZ() + Math.sin(a) * r, vx = Math.cos(a) * sp, vz = Math.sin(a) * sp;
             if (water && i % 2 == 0) level().addParticle(ParticleTypes.SPLASH, px, gy + 0.1, pz, vx, 0.2, vz);
             else if (!water && i % 6 == 0) level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, s), px, gy + 0.1, pz, vx * 2, 0.3 + random.nextDouble() * 0.4, vz * 2);
@@ -153,12 +175,15 @@ public class ShipEntity extends Entity {
 
     @Override protected void positionRider(Entity e, MoveFunction f) {
         if (!hasPassenger(e)) return;
-        Vector3f s = rot().transform(new Vector3f(EYE_X, EYE_Y, EYE_Z));
-        f.accept(e, getX() + s.x, getY() + PIVOT + s.y - e.getEyeHeight(), getZ() + s.z);
+        ShipSpec k = spec();
+        // passageiros atras do piloto, dois por fila
+        int i = getPassengers().indexOf(e), row = (i + 1) / 2;
+        Vector3f s = rot().transform(new Vector3f((float) k.eyeX() + (i == 0 ? 0 : i % 2 == 1 ? -0.5F : 0.5F), (float) k.eyeY(), (float) k.eyeZ() + row * 1.2F));
+        f.accept(e, getX() + s.x, getY() + k.pivot() + s.y - e.getEyeHeight(), getZ() + s.z);
     }
 
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity e) {
-        Vector3f side = rot().transform(new Vector3f(-3.4F, 0, -1));
+        Vector3f side = rot().transform(new Vector3f((float) (-1.2 - spec().width() / 2), 0, -1));
         for (int d = 0; d < 6; d++) {
             float a = d * Mth.PI / 3;
             double x = getX() + side.x * Mth.cos(a) - side.z * Mth.sin(a), z = getZ() + side.x * Mth.sin(a) + side.z * Mth.cos(a);
@@ -172,13 +197,14 @@ public class ShipEntity extends Entity {
     }
 
     @Override public InteractionResult interact(Player p, InteractionHand hand) {
-        if (p.isSecondaryUseActive() || isVehicle()) return InteractionResult.PASS;
+        if (p.isSecondaryUseActive() || getPassengers().size() >= spec().seats()) return InteractionResult.PASS;
         if (level().isClientSide) return InteractionResult.SUCCESS;
         return p.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
     @Override public boolean hurt(DamageSource src, float amount) {
         if (level().isClientSide || isRemoved()) return true;
+        if (ShipHooks.hurt.hurt(this, src, amount)) return true;
         if (src.getEntity() instanceof Player p && !isVehicle()) {
             if (!p.isShiftKeyDown()) {
                 p.displayClientMessage(Component.translatable("spacecraft.ship.pickup_hint"), true);
@@ -191,7 +217,22 @@ public class ShipEntity extends Entity {
         return false;
     }
 
-    @Override public ItemStack getPickResult() { return new ItemStack(ModShips.SPARROW_ITEM.get()); }
+    @Override public ItemStack getPickResult() { 
+        ItemStack i = new ItemStack(ModShips.SHIPS.get(shipId()).get());
+        CompoundTag all = new CompoundTag();
+        all.put(ShipItem.DATA, saveCargo());
+        i.set(DataComponents.CUSTOM_DATA, CustomData.of(all));
+        return i;
+    }
+    @Override protected boolean canAddPassenger(Entity e) { return getPassengers().size() < spec().seats(); }
+
+    CompoundTag saveCargo() {
+        CompoundTag t = new CompoundTag();
+        t.put("Parts", parts().copy());
+        t.putDouble("Fuel", fuel());
+        return t;
+    }
+    void loadCargo(CompoundTag t) { setParts(t.getCompound("Parts").copy()); setFuel(t.getDouble("Fuel")); }
     @Override public boolean isPickable() { return !isRemoved(); }
     @Override public boolean canBeCollidedWith() { return !isVehicle(); }
     @Override public boolean shouldRenderAtSqrDistance(double d) { return d < 512 * 512; }
@@ -205,6 +246,7 @@ public class ShipEntity extends Entity {
             var l = t.getList("Rot", 5);
             setRot(new Quaternionf(l.getFloat(0), l.getFloat(1), l.getFloat(2), l.getFloat(3)));
         }
+        loadCargo(t);
         setEngine(t.getFloat("Main"), t.getFloat("Vertical"), t.contains("Gear") ? t.getFloat("Gear") : 1);
         entityData.set(PHASE, t.getByte("Phase"));
         setAnchor(new BlockPos(t.getInt("AnchorX"), 0, t.getInt("AnchorZ")));
@@ -213,6 +255,7 @@ public class ShipEntity extends Entity {
     @Override protected void addAdditionalSaveData(CompoundTag t) {
         Quaternionf q = rot();
         t.put("Rot", newFloatList(q.x, q.y, q.z, q.w));
+        t.merge(saveCargo());
         t.putFloat("Main", engine().x);
         t.putFloat("Vertical", engine().y);
         t.putFloat("Gear", engine().z);

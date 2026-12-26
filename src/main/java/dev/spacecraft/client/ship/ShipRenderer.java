@@ -14,10 +14,11 @@ import org.joml.Quaternionf;
 
 /** Naves paradas ou pilotadas por outros. A do jogador local sai do FlightEvents. */
 public class ShipRenderer extends EntityRenderer<ShipEntity> {
-    public ShipRenderer(EntityRendererProvider.Context c) { super(c); shadowRadius = 1.8F; }
+    public ShipRenderer(EntityRendererProvider.Context c) { super(c);  }
 
     @Override public void render(ShipEntity s, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
         if (ShipClientHooks.isLocal(s)) return;
+        shadowRadius = (float) (s.spec().width() * 0.41);
         ShipPose p = new ShipPose();
         var e = s.engine();
         p.mainThrust = Mth.lerp(pt, s.engineO.x, e.x);
@@ -29,8 +30,8 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
         p.seconds = (s.tickCount + pt) / 20;
         p.lights = s.phase() != ShipEntity.Phase.PARKED;
         ps.pushPose();
-        ps.translate(0, ShipEntity.PIVOT, 0);
-        ShipDraw.draw(ps, buf, new Quaterniond(new Quaternionf(s.rotO).slerp(s.rot(), pt)), p, light, s.pilot());
+        ps.translate(0, s.spec().pivot(), 0);
+        ShipDraw.draw(s.spec(), s.parts(), ps, buf, new Quaterniond(new Quaternionf(s.rotO).slerp(s.rot(), pt)), p, light, s.pilot());
         ps.popPose();
     }
 

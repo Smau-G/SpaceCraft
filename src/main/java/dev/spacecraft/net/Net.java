@@ -23,6 +23,14 @@ public final class Net {
         @Override public Type<State> type() { return TYPE; }
     }
 
+    /** A nave do piloto bateu em bloco. */
+    public record Impact(int ship, double speed, Vec3 normal) implements CustomPacketPayload {
+        public static final Type<Impact> TYPE = new Type<>(SpaceCraft.id("ship_impact"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Impact> CODEC = StreamCodec.of((b, i) -> { b.writeVarInt(i.ship); b.writeDouble(i.speed); b.writeVec3(i.normal); },
+                b -> new Impact(b.readVarInt(), b.readDouble(), b.readVec3()));
+        @Override public Type<Impact> type() { return TYPE; }
+    }
+
     /** Piloto pede para passar do Overworld ao espaco ou de volta; repetido ate acontecer. */
     public record SwapRequest(int ship, boolean toSpace, int anchorX, int anchorZ) implements CustomPacketPayload {
         public static final Type<SwapRequest> TYPE = new Type<>(SpaceCraft.id("swap_request"));
@@ -78,6 +86,7 @@ public final class Net {
     public static void register(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1");
         r.playToServer(State.TYPE, State.CODEC, ShipServer::state);
+        r.playToServer(Impact.TYPE, Impact.CODEC, ShipServer::impact);
         r.playToServer(SwapRequest.TYPE, SwapRequest.CODEC, ShipServer::swap);
         r.playToClient(Earth.TYPE, Earth.CODEC, (p, c) -> onEarth.accept(p));
         r.playToClient(Arm.TYPE, Arm.CODEC, (p, c) -> onArm.accept(p));

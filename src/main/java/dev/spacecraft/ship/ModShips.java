@@ -4,6 +4,8 @@ import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.net.Net;
 import com.mojang.serialization.MapCodec;
 import dev.spacecraft.world.ModWorld;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -27,10 +29,17 @@ public final class ModShips {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, SpaceCraft.ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpaceCraft.ID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<ShipEntity>> SPARROW = ENTITIES.register("sparrow",
-            () -> EntityType.Builder.<ShipEntity>of(ShipEntity::new, MobCategory.MISC).sized(4.4F, 2.9F).clientTrackingRange(16)
-                    .updateInterval(1).fireImmune().build("sparrow"));
-    public static final DeferredItem<Item> SPARROW_ITEM = ITEMS.register("sparrow", () -> new ShipItem(new Item.Properties().stacksTo(1)));
+    /** Uma entidade e um item por ficha em spacecraft/ships/, com o mesmo id. */
+    public static final Map<String, DeferredHolder<EntityType<?>, EntityType<ShipEntity>>> TYPES = new LinkedHashMap<>();
+    public static final Map<String, DeferredItem<Item>> SHIPS = new LinkedHashMap<>();
+
+    static {
+        for (ShipSpec s : ShipSpec.ALL.values()) {
+            TYPES.put(s.id(), ENTITIES.register(s.id(), () -> EntityType.Builder.<ShipEntity>of(ShipEntity::new, MobCategory.MISC)
+                    .sized((float) s.width(), (float) s.height()).clientTrackingRange(16).updateInterval(1).fireImmune().build(s.id())));
+            SHIPS.put(s.id(), ITEMS.register(s.id(), () -> new ShipItem(s.id(), new Item.Properties().stacksTo(1))));
+        }
+    }
 
     private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, SpaceCraft.ID);
     /** Nuvem grossa levantada pelos motores, na cor do chao. */
@@ -45,7 +54,7 @@ public final class ModShips {
         PARTICLES.register(bus);
         bus.addListener(Net::register);
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(SPARROW_ITEM);
+            if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) SHIPS.values().forEach(e::accept);
         });
         NeoForge.EVENT_BUS.addListener((EntityMountEvent e) -> {
             // agachar em voo nao joga o piloto para fora

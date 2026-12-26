@@ -56,7 +56,7 @@ public final class ModBlocks {
         for (String w : WORLDS) world(WorldDef.get(w).json);
         TABS.register("worlds", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.spacecraft.worlds"))
                 .icon(() -> ALL.get("mars_layered_rock").get().asItem().getDefaultInstance())
-                .displayItems((p, out) -> { out.accept(dev.spacecraft.ship.ModShips.SPARROW_ITEM); dev.spacecraft.music.Music.discs().forEach(d -> out.accept(d.get())); ALL.values().forEach(out::accept); MATERIALS.values().forEach(out::accept); }).build());
+                .displayItems((p, out) -> { dev.spacecraft.ship.ModShips.SHIPS.values().forEach(out::accept); dev.spacecraft.music.Music.discs().forEach(d -> out.accept(d.get())); ALL.values().forEach(out::accept); MATERIALS.values().forEach(out::accept); }).build());
     }
 
     static void init(IEventBus bus) { BLOCKS.register(bus); ITEMS.register(bus); TABS.register(bus); }

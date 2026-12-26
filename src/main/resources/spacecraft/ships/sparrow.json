@@ -1,0 +1,19 @@
+{
+ "kind": "spaceship",
+ "width": 4.4,
+ "height": 2.9,
+ "pivot": 1.6,
+ "eye": [0, 1.15, -0.56],
+ "draft": 0.7,
+ "seats": 1,
+ "cargo": 0,
+ "mass": 1,
+ "thrust": 1,
+ "turn": 1,
+ "cruise": 20,
+ "low_speed": 42,
+ "camera": 11,
+ "ignite": 5,
+ "fuel": 8000,
+ "sound": "ship.sparrow"
+}

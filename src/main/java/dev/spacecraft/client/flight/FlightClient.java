@@ -8,6 +8,7 @@ import dev.spacecraft.core.Frames;
 import dev.spacecraft.core.Universe;
 import dev.spacecraft.net.Net;
 import dev.spacecraft.ship.ShipEntity;
+import dev.spacecraft.ship.ShipSpec;
 import dev.spacecraft.ship.ShipEntity.Phase;
 import dev.spacecraft.world.ModWorld;
 import java.util.List;
@@ -21,6 +22,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -40,10 +42,7 @@ import org.slf4j.Logger;
 public final class FlightClient {
     private static final Logger LOG = LogUtils.getLogger();
     /** Velocidade de cruzeiro no espaco, em u/s, e o equivalente no alto da atmosfera, em blocos/s. */
-    public static final double CRUISE = 20, HIGH_SPEED = CRUISE * Frames.SCALE, LOW_SPEED = 42;
     private static final double CEILING = 345;
-    /** Segundos de partida ate o fogo pegar; casa com o som ship.sparrow.startup. */
-    private static final double IGNITE = 5;
 
     private static FlightClient instance;
     private static Net.Arm arm;
@@ -102,7 +101,13 @@ public final class FlightClient {
     private final Vector3d camPos = new Vector3d(), camOffset = new Vector3d();
     private final FlightSounds sound = new FlightSounds();
 
+    /** Ficha e pecas da ultima vez que a entidade existiu: na travessia ela some por alguns quadros. */
+    ShipSpec spec;
+    CompoundTag parts;
+    double fuel;
+
     private FlightClient(ShipEntity s) {
+        know(s);
         shipId = s.getId();
         pos.set(s.getX(), s.getY(), s.getZ());
         rot.set(s.rot());
@@ -123,6 +128,8 @@ public final class FlightClient {
         if (overworld()) { earthDx = 0; earthDz = 0; }
     }
 
+    private void know(ShipEntity s) { spec = s.spec(); parts = s.parts(); fuel = s.fuel(); }
+
     // ---------------------------------------------------------------- ciclo de vida
 
     static void tick() {
@@ -138,6 +145,7 @@ public final class FlightClient {
         if (ship != null) {
             if (f.lostFor > 0) LOG.debug("nave de volta depois de {} s", f.lostFor);
             f.shipId = ship.getId();
+            f.know(ship);
             f.lostFor = 0;
             if (f.crossed) { arm = null; f.crossed = false; }
         } else {
@@ -204,13 +212,13 @@ public final class FlightClient {
         return b == null ? 0 : Math.min(1, b.pressure()) * Math.exp(-Math.max(0, altitude()) / 420);
     }
     public double clock() { return clock; }
-    private Vector3d pivot() { return new Vector3d(pos.x, pos.y + ShipEntity.PIVOT, pos.z); }
+    private Vector3d pivot() { return new Vector3d(pos.x, pos.y + spec.pivot(), pos.z); }
     private double dx(Body b) { return b.isEarth() ? earthDx * earthFade : pos.x - b.originX(); }
     private double dz(Body b) { return b.isEarth() ? earthDz * earthFade : pos.z - b.originZ(); }
     /** Pivo da nave no espaco, dos dois lados. */
     public Frames.Placed placed() {
         Body b = ground();
-        return b == null ? new Frames.Placed(pivot(), new Quaterniond()) : Frames.toSpace(b, dx(b), pos.y + ShipEntity.PIVOT, dz(b), clock);
+        return b == null ? new Frames.Placed(pivot(), new Quaterniond()) : Frames.toSpace(b, dx(b), pos.y + spec.pivot(), dz(b), clock);
     }
 
     private boolean chunksReady(double x, double z) {
@@ -225,7 +233,7 @@ public final class FlightClient {
         if (!chunksReady(pos.x, pos.z)) return pos.y - CEILING;
         double h = -1000;
         for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++)
-            h = Math.max(h, mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(pos.x + i * 1.5), Mth.floor(pos.z + j * 1.5)));
+            h = Math.max(h, mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(pos.x + i * spec.width() * 0.34), Mth.floor(pos.z + j * spec.width() * 0.34)));
         return pos.y - h;
     }
 
@@ -271,21 +279,21 @@ public final class FlightClient {
                 if (controls.up && upReleased && mc.player.getVehicle() instanceof ShipEntity) {
                     go(Phase.IGNITION);
                     upReleased = false;
-                    sound.play("ship.sparrow.canopy_close", 0.7);
-                    sound.play("ship.sparrow.startup", 0.8);
+                    sound.play(spec.sound() + ".canopy_close", 0.7);
+                    sound.play(spec.sound() + ".startup", 0.8);
                 }
             }
             case IGNITION -> {
                 vel.zero();
-                if (phaseTime >= IGNITE && phaseTime - dt < IGNITE) sound.play("ship.sparrow.ignition", 1);
-                if (phaseTime > IGNITE + 1.6) go(Phase.LIFTOFF);
+                if (phaseTime >= spec.ignite() && phaseTime - dt < spec.ignite()) sound.play(spec.sound() + ".ignition", 1);
+                if (phaseTime > spec.ignite() + 1.6) go(Phase.LIFTOFF);
             }
             case LIFTOFF -> { if (agl > 13 && phaseTime > 1.5) go(Phase.FLIGHT); }
             case FLIGHT -> { }
         }
 
         // ---- subida orbital: segurar o botao de subir
-        boolean climb = phase == Phase.FLIGHT && !space && holdUp > 0.45;
+        boolean climb = phase == Phase.FLIGHT && !space && holdUp > 0.45 && !spec.aircraft();
         boost = approach(boost, climb ? 1 : 0, dt * (climb ? 0.6 : 1.2));
         if (climb) {
             throttle = approach(throttle, 1, dt * 0.8);
@@ -315,14 +323,14 @@ public final class FlightClient {
         if (phase == Phase.FLIGHT || phase == Phase.LIFTOFF && agl > 4) {
             Quaterniond inv = rot.conjugate(new Quaterniond());
             Vector3d local = inv.transform(aim.transform(new Vector3d(0, 0, -1)));
-            double speed = vel.length() / (space ? CRUISE : HIGH_SPEED);
+            double speed = vel.length() / (space ? spec.cruise() : spec.highSpeed());
             double bankTo = Math.clamp(Math.atan2(local.x, -local.z) * 1.5, -1, 1) * (space ? 0.45 : 0.3 + 0.6 * Math.min(1, speed * 3));
             bank += (bankTo - bank) * Math.min(1, dt * 4);
             Vector3d t = toAxis(inv.mul(new Quaterniond(aim).rotateZ(-bank)));
             double authority = phase == Phase.LIFTOFF ? 0.6 : 2.6;
-            t.mul(authority);
-            if (t.length() > 1.9) t.normalize(1.9);
-            spin.lerp(t, Math.min(1, dt * 5));
+            t.mul(authority * spec.turn());
+            if (t.length() > 1.9 * spec.turn()) t.normalize(1.9 * spec.turn());
+            spin.lerp(t, Math.min(1, dt * 5 * spec.turn()));
         } else spin.mul(Math.max(0, 1 - dt * 6));
         double w = spin.length() * dt;
         if (w > 1e-9) rot.rotateAxis(w, new Vector3d(spin).normalize()).normalize();
@@ -332,21 +340,23 @@ public final class FlightClient {
         double rate = 0.9;
         waitingGround = false;
         if (space) {
-            fwd.mul(throttle * CRUISE, target);
+            fwd.mul(throttle * spec.cruise(), target);
             target.add(rot.transform(new Vector3d(0, 1, 0)).mul(5 * ((controls.up ? 1 : 0) - (controls.down ? 1 : 0))));
             rate = 0.8;
         } else if (phase == Phase.LIFTOFF) {
             target.set(0, 1.5 + 8.5 * smooth(0, 1.8, phaseTime), 0);
             rate = 2;
         } else if (phase == Phase.FLIGHT) {
-            double top = LOW_SPEED + (HIGH_SPEED - LOW_SPEED) * Math.max(smooth(200, 1100, alt), boost * 0.22 + boost * 0.78 * smooth(250, 1150, alt));
+            double top = spec.lowSpeed() + (spec.highSpeed() - spec.lowSpeed()) * Math.max(smooth(200, 1100, alt), boost * 0.22 + boost * 0.78 * smooth(250, 1150, alt));
             fwd.mul(throttle * top, target);
             if (controls.up && boost < 0.3) target.y += 12 * (1 - boost / 0.3);
             if (controls.down) target.y -= settle || agl < 70 ? Math.clamp(agl * 0.42, 1.6, 22) : Math.min(70, 22 + (agl - 70) * 0.12);
             if (grip > 0.5 && agl < 1.5 && !controls.down) target.y = Math.max(target.y, 1.5);
         }
         if (phase == Phase.FLIGHT || phase == Phase.LIFTOFF) {
-            vel.lerp(target, 1 - Math.exp(-dt * rate));
+            if (spec.aircraft() && !space) target.y = Math.min(target.y, (spec.ceiling() - alt) * 0.5);
+            // frear nao depende de empuxo: os motores verticais e o ar ajudam
+            vel.lerp(target, 1 - Math.exp(-dt * rate * (target.lengthSquared() > vel.lengthSquared() ? spec.agility() : Math.max(1, spec.agility()))));
             if (space) avoidBodies(dt); else guardGround(dt, agl);
             move(dt);
         }
@@ -359,7 +369,7 @@ public final class FlightClient {
         main += (want - main) * Math.min(1, dt * 2.5);
         want = switch (phase) {
             case PARKED -> 0;
-            case IGNITION -> 0.12 * smooth(2.5, 4.5, phaseTime) + 0.88 * smooth(IGNITE - 0.1, IGNITE + 1, phaseTime);
+            case IGNITION -> 0.12 * smooth(2.5, 4.5, phaseTime) + 0.88 * smooth(spec.ignite() - 0.1, spec.ignite() + 1, phaseTime);
             case LIFTOFF -> 1.1;
             case FLIGHT -> space ? (controls.up ? 0.5 : 0)
                     : Math.clamp((0.35 + 0.35 * body.gravity()) * (1 - speed / 60) + (controls.up ? 0.35 : 0) + (settle ? 0.25 : 0), 0, 1.1) * (1 - boost);
@@ -420,10 +430,10 @@ public final class FlightClient {
     private void cross(Body b, boolean toSpace, double ox, double oz) {
         double ddt = 0.05;
         if (toSpace) {
-            double x = pos.x - ox, z = pos.z - oz, y = pos.y + ShipEntity.PIVOT;
+            double x = pos.x - ox, z = pos.z - oz, y = pos.y + spec.pivot();
             Frames.Placed p = Frames.toSpace(b, x, y, z, clock);
             Vector3d carried = Frames.toSpace(b, x, y, z, clock + ddt * 20).pos().sub(p.pos()).div(ddt);
-            pos.set(p.pos()).sub(0, ShipEntity.PIVOT, 0);
+            pos.set(p.pos()).sub(0, spec.pivot(), 0);
             turn(p.rot(), 1 / Frames.SCALE);
             vel.add(carried);
             slowVel.add(carried);
@@ -434,7 +444,7 @@ public final class FlightClient {
             carried.mul(1 - towed(b));
             vel.sub(carried);
             slowVel.sub(carried);
-            pos.set(ox + s.x, s.y - ShipEntity.PIVOT, oz + s.z);
+            pos.set(ox + s.x, s.y - spec.pivot(), oz + s.z);
             turn(p.rot().conjugate(new Quaterniond()), Frames.SCALE);
             if (b.isEarth()) { earthDx = s.x; earthDz = s.z; earthFade = 1; }
         }
@@ -499,7 +509,7 @@ public final class FlightClient {
 
     private void move(double dt) {
         Vec3 d = new Vec3(vel.x * dt, vel.y * dt, vel.z * dt);
-        double w = 2.2, h = 2.9;
+        double w = spec.width() / 2, h = spec.height();
         AABB box = new AABB(pos.x - w, pos.y, pos.z - w, pos.x + w, pos.y + h, pos.z + w);
         ClientLevel l = mc.level;
         Vec3 r = d;
@@ -514,6 +524,7 @@ public final class FlightClient {
         if (hitX) vel.x *= -0.2;
         if (hitZ) vel.z *= -0.2;
         if (hitY) vel.y *= -0.2;
+        if (impact > 8) PacketDistributor.sendToServer(new Net.Impact(shipId, impact, new Vec3(hitX ? -Math.signum(d.x) : 0, hitY ? -Math.signum(d.y) : 0, hitZ ? -Math.signum(d.z) : 0)));
         if (impact > 8 && !hitY) { shake = Math.min(3, shake + impact * 0.05); sound.play("ship.damage", 0.6); }
     }
 
@@ -522,10 +533,11 @@ public final class FlightClient {
         int x = Mth.floor(pos.x), z = Mth.floor(pos.z);
         if (!l.hasChunk(x >> 4, z >> 4)) return -1e9;
         int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
-        return l.getFluidState(new BlockPos(x, y, z)).isEmpty() ? -1e9 : y + 1 - ShipEntity.DRAFT;
+        return l.getFluidState(new BlockPos(x, y, z)).isEmpty() ? -1e9 : y + 1 - spec.draft();
     }
 
     private void touchDown(double down, double speed) {
+        if (down > 14 || gear < 0.5 && speed > 6) PacketDistributor.sendToServer(new Net.Impact(shipId, Math.max(down, gear < 0.5 ? speed : 0), new Vec3(0, 1, 0)));
         if (gear < 0.5 && speed > 6) {
             // barrigada: quica e perde velocidade em vez de estacionar sem trem
             vel.mul(0.6);
@@ -542,8 +554,8 @@ public final class FlightClient {
         upReleased = !controls.up;
         aim.set(level(rot));
         go(Phase.PARKED);
-        sound.play("ship.sparrow.touchdown", 0.5 + 0.4 * air());
-        sound.play("ship.sparrow.shutdown", 0.7);
+        sound.play(spec.sound() + ".touchdown", 0.5 + 0.4 * air());
+        sound.play(spec.sound() + ".shutdown", 0.7);
     }
 
     private ShipEntity shipEntity() { return mc.level.getEntity(shipId) instanceof ShipEntity s ? s : null; }
@@ -571,7 +583,7 @@ public final class FlightClient {
         boolean space = space();
         double unit = space ? Frames.SCALE : 1;
         slowVel.lerp(vel, 1 - Math.exp(-dt * 1.7));
-        fov += ((vel.length() * unit / HIGH_SPEED) * 11 + boost * 7 - fov) * Math.min(1, dt * 2.5);
+        fov += ((vel.length() * unit / spec.highSpeed()) * 11 + boost * 7 - fov) * Math.min(1, dt * 2.5);
 
         double s = shake * 0.035, t = seconds;
         double sx = (Math.sin(t * 47) + Math.sin(t * 31.7 + 1)) * s, sy = (Math.sin(t * 53 + 2) + Math.sin(t * 28.3)) * s;
@@ -580,19 +592,19 @@ public final class FlightClient {
         if (!cockpit()) panorama(dt);
         cameraRot.rotateY(lookYaw).rotateX(lookPitch);
         if (cockpit()) {
-            rot.transform(new Vector3d(ShipEntity.EYE_X + sx * 0.3, ShipEntity.EYE_Y + sy * 0.3, ShipEntity.EYE_Z), camOffset);
+            rot.transform(new Vector3d(spec.eyeX() + sx * 0.3, spec.eyeY() + sy * 0.3, spec.eyeZ()), camOffset);
         } else {
             // a camera fica para tras quando a nave arranca e passa do ponto quando ela freia
             Vector3d lag = new Vector3d(slowVel).sub(vel).mul(unit * 0.07);
             if (lag.length() > 7) lag.normalize(7);
-            double want = (phase == Phase.PARKED ? 9.5 : 11) + boost * 2.5;
-            cameraRot.transform(new Vector3d(sx, 2.7 + sy, want), camOffset).add(lag);
+            double want = spec.camera() * (phase == Phase.PARKED ? 0.86 : 1) + boost * 2.5;
+            cameraRot.transform(new Vector3d(sx, spec.camera() * 0.245 + sy, want), camOffset).add(lag);
             double len = camOffset.length();
             Vec3 a = new Vec3(pivot.x, pivot.y + 0.6, pivot.z);
             HitResult hit = mc.level.clip(new ClipContext(a, new Vec3(pivot.x + camOffset.x, pivot.y + camOffset.y, pivot.z + camOffset.z),
                     ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, CollisionContext.empty()));
             double free = hit.getType() == HitResult.Type.MISS ? len : Math.max(2.5, hit.getLocation().distanceTo(a) - 0.4);
-            camDist = free < camDist ? free : camDist + (Math.min(free, 40) - camDist) * Math.min(1, dt * 3);
+            camDist = free < camDist ? free : camDist + (Math.min(free, 160) - camDist) * Math.min(1, dt * 3);
             if (camDist < len) camOffset.mul(camDist / len);
         }
         cameraRot.rotateZ(sx * 0.12);
