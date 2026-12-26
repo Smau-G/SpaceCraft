@@ -59,6 +59,7 @@ public final class Scenes {
         if (scene == null) {
             if (mc.screen != null) return;
             scene = ALL.get(NAME).get();
+            mc.options.hideGui = true;
             Scene.command("gamerule doWeatherCycle false");
             Scene.command("weather clear");
         }
