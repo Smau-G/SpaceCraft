@@ -276,5 +276,9 @@
  "subtitles.spacecraft.suit.jet": "Propulsor do traje",
  "subtitles.spacecraft.suit.leak": "Traje vaza",
  "subtitles.spacecraft.suit.radio_click": "Rádio estala",
- "subtitles.spacecraft.suit.refill": "Oxigênio enche"
+ "subtitles.spacecraft.suit.refill": "Oxigênio enche",
+ "item.spacecraft.music_disc_uncharted": "Disco de Música",
+ "item.spacecraft.music_disc_uncharted.from": "SpaceCraft - Sinfonia de %s",
+ "jukebox_song.spacecraft.uncharted": "SpaceCraft - Sinfonia de um mundo sem mapa",
+ "jukebox_song.spacecraft.uncharted.of": "SpaceCraft - Sinfonia de %s"
 }

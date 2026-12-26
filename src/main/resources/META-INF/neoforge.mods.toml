@@ -9,6 +9,8 @@ authors="Uelder"
 description='''Viva no espaço. Decole do chão, atravesse a atmosfera e pouse em outros mundos sem tela de carregamento.'''
 [[mixins]]
 config="spacecraft.mixins.json"
+[[mixins]]
+config="spacecraft.music.mixins.json"
 [[dependencies.spacecraft]]
 modId="neoforge"
 type="required"

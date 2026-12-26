@@ -1169,6 +1169,14 @@
    }
   ]
  },
+ "music_disc.uncharted": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/uncharted",
+    "stream": true
+   }
+  ]
+ },
  "nav.beacon": {
   "sounds": [
    {

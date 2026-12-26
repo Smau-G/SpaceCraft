@@ -276,5 +276,9 @@
  "subtitles.spacecraft.suit.jet": "Suit thruster",
  "subtitles.spacecraft.suit.leak": "Suit leaks",
  "subtitles.spacecraft.suit.radio_click": "Radio clicks",
- "subtitles.spacecraft.suit.refill": "Oxygen refills"
+ "subtitles.spacecraft.suit.refill": "Oxygen refills",
+ "item.spacecraft.music_disc_uncharted": "Music Disc",
+ "item.spacecraft.music_disc_uncharted.from": "SpaceCraft - Symphony of %s",
+ "jukebox_song.spacecraft.uncharted": "SpaceCraft - Symphony of an uncharted world",
+ "jukebox_song.spacecraft.uncharted.of": "SpaceCraft - Symphony of %s"
 }
