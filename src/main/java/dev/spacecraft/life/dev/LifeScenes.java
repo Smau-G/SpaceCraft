@@ -356,7 +356,7 @@ public final class LifeScenes {
 
         /** Abre cada tutorial do Ponder e fotografa pelo caminho. */
         void tutorials() {
-            for (String t : new String[]{"dynamo", "traction_motor", "refinery", "oxygen_distributor", "electrolyzer", "trajectory_table", "vehicle_assembler"}) {
+            for (String t : "novos".equals(System.getProperty("spacecraft.tutoriais", "")) ? new String[]{"barometer", "planetary_analyzer"} : new String[]{"barometer", "planetary_analyzer", "dynamo", "traction_motor", "refinery", "oxygen_distributor", "electrolyzer", "trajectory_table", "vehicle_assembler"}) {
                 then(10, s -> net.createmod.catnip.gui.ScreenOpener.open(net.createmod.ponder.foundation.ui.PonderUI.of(SpaceCraft.id(t))));
                 for (int k = 1; k <= 4; k++) shot(t.equals("oxygen_distributor") ? 115 : 85, "7_" + t + "_" + k);
                 then(5, s -> Minecraft.getInstance().setScreen(null));
