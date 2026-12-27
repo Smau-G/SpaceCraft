@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/tee_thin_ice"
+   },
+   {
+    "model": "spacecraft:block/tee_thin_ice_1"
+   },
+   {
+    "model": "spacecraft:block/tee_thin_ice_2"
+   }
+  ]
+ }
+}

@@ -24,7 +24,12 @@
   "breathable": false,
   "pressure": 3,
   "wind": 1.0,
-  "sound": "Rugido grave que nunca para, assobio nas quinas. Dentro do rio de vento, silêncio total."
+  "sound": "Rugido grave que nunca para, assobio nas quinas. Dentro do rio de vento, silêncio total.",
+  "gases": {
+   "H2": 80,
+   "He": 19,
+   "CH4": 1.5
+  }
  },
  "temperature": {
   "day": -201,
@@ -359,6 +364,194 @@
     }
    ],
    "anim": "Abre uma fresta, olha, fecha."
+  },
+  {
+   "id": "gust_barnacle",
+   "name": "Craca de Rajada",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, faixas; anel de olhos, bolsas de luz.",
+   "size": [
+    1.1,
+    1.1
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Só sai da concha entre duas rajadas.",
+   "spawn": "Ilhas de Vento, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "bands",
+    "behavior": "startle_wave",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "cold_sidler",
+   "name": "Lateral de Diamante Frio",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, rachaduras; focinho macio, fileira de espinhos.",
+   "size": [
+    0.5,
+    0.3
+   ],
+   "hp": 18,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Cata diamante de chuva e enfeita a toca.",
+   "spawn": "Ilhas de Vento, 1 a 4",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "spine_row",
+    "skin": "crystal",
+    "pattern": "cracks",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "sonic_ray",
+   "name": "Raia Supersônica",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, linhas acesas; mandíbula partida, bolsa de filhotes.",
+   "size": [
+    7.4,
+    1.7
+   ],
+   "hp": 40,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Ouve-se depois que ela já passou.",
+   "spawn": "Nuvens Velozes, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "predator",
+    "medium": "air",
+    "head": "split_jaw",
+    "back": "egg_pouch",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "deep_dart",
+   "name": "Dardo do Fundo",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de casca, olhos falsos; coroa de chifres, cristais.",
+   "size": [
+    2.1,
+    1.5
+   ],
+   "hp": 26,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Sobe da parte quente atrás de luz.",
+   "spawn": "Fundo Quente, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "predator",
+    "medium": "water",
+    "head": "horn_crown",
+    "back": "crystal_growth",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -414,5 +607,19 @@
   "item": "music_disc_neptune",
   "structure": "captains_organ",
   "where": "Sobre as teclas do órgão do capitão."
+ },
+ "conditions": {
+  "magnetic_field": 0.6,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "deuterium_ice",
+   "superionic_ice"
+  ],
+  "life": [
+   "thick",
+   "frozen",
+   "windy"
+  ]
  }
 }

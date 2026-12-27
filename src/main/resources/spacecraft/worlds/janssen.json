@@ -23,7 +23,11 @@
   "breathable": false,
   "pressure": 20,
   "wind": 0.5,
-  "sound": "Ronco de fornalha, estalo de vidro, cristais batendo no capacete."
+  "sound": "Ronco de fornalha, estalo de vidro, cristais batendo no capacete.",
+  "gases": {
+   "CO2": 60,
+   "CO": 38
+  }
  },
  "temperature": {
   "day": 1540,
@@ -338,6 +342,210 @@
     }
    ],
    "anim": "Gira para pôr a face lisa no sol."
+  },
+  {
+   "id": "diamond_sidler",
+   "name": "Lateral de Diamante",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, facetas; luz no peito, bolsas de luz.",
+   "size": [
+    2.1,
+    0.9
+   ],
+   "hp": 60,
+   "damage": 9,
+   "temper": "territorial",
+   "behavior": "Senta em cima do veio; cede por outro diamante.",
+   "spawn": "Costa Facetada, 1 a 2",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "light_sacs",
+    "skin": "crystal",
+    "pattern": "facets",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "graphite_plate",
+   "name": "Placa de Grafite",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de pedra, líquen; coroa de chifres, bolsas de luz.",
+   "size": [
+    1.5,
+    0.7
+   ],
+   "hp": 44,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Raspa icebergs e deixa um rastro que escreve.",
+   "spawn": "Icebergs de Grafite, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "light_sacs",
+    "skin": "stone",
+    "pattern": "lichen",
+    "behavior": "carry_seeds",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "deep_lava_worm",
+   "name": "Verme de Lava Densa",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de metal, líquen; isca de luz, chaminés.",
+   "size": [
+    1.3,
+    1.0
+   ],
+   "hp": 88,
+   "damage": 17,
+   "temper": "hostil",
+   "behavior": "Cruza o iceberg por dentro.",
+   "spawn": "Icebergs de Grafite, 1 a 2",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "lure_lamp",
+    "back": "heat_vents",
+    "skin": "metal",
+    "pattern": "lichen",
+    "behavior": "sound_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "caged_spark",
+   "name": "Fagulha Presa",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de metal, borda de placa; sem cabeça.",
+   "size": [
+    0.8,
+    0.8
+   ],
+   "hp": 34,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Mora na sombra; some no calor do dia.",
+   "spawn": "Serra de Sombra, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "swarm",
+    "medium": "hover",
+    "head": "bare",
+    "back": "plain",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "startle_wave",
+    "attack": "shard_shot",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -410,5 +618,26 @@
  "heat_haze": {
   "strength": 1,
   "when": "sempre"
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "ice_spikes",
+   "spires"
+  ],
+  "minerals": [
+   "minecraft:diamond",
+   "pure_graphite",
+   "raw_rhenium"
+  ],
+  "life": [
+   "heavy",
+   "thick",
+   "crushing",
+   "scorched",
+   "swing",
+   "radiation"
+  ]
  }
 }

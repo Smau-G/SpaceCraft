@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k452_olive_turf"
+   },
+   {
+    "model": "spacecraft:block/k452_olive_turf_1"
+   },
+   {
+    "model": "spacecraft:block/k452_olive_turf_2"
+   }
+  ]
+ }
+}

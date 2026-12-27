@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k186_black_log"
+   },
+   {
+    "model": "spacecraft:block/k186_black_log_1"
+   },
+   {
+    "model": "spacecraft:block/k186_black_log_2"
+   }
+  ]
+ }
+}

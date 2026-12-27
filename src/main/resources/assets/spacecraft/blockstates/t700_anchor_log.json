@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/t700_anchor_log"
+   },
+   {
+    "model": "spacecraft:block/t700_anchor_log_1"
+   },
+   {
+    "model": "spacecraft:block/t700_anchor_log_2"
+   }
+  ]
+ }
+}

@@ -22,7 +22,11 @@
   "breathable": true,
   "pressure": 1,
   "wind": 0,
-  "sound": "Páginas, poeira, e bem baixo os sons dos lugares guardados."
+  "sound": "Páginas, poeira, e bem baixo os sons dos lugares guardados.",
+  "gases": {
+   "N2": 78,
+   "O2": 21
+  }
  },
  "temperature": {
   "day": 20,
@@ -323,5 +327,15 @@
   "item": "music_disc_endless_shelf",
   "structure": "unwritten_book",
   "where": "No meio do livro em branco: é a música do primeiro dia, tocada por você."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "light_thread",
+   "minecraft:paper"
+  ],
+  "life": []
  }
 }

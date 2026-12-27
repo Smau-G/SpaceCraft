@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k62_black_sand"
+   },
+   {
+    "model": "spacecraft:block/k62_black_sand_1"
+   },
+   {
+    "model": "spacecraft:block/k62_black_sand_2"
+   }
+  ]
+ }
+}

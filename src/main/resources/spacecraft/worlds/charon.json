@@ -23,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Silêncio de quarto fechado. Um sino baixo, muito longe, quando o barco sai."
+  "sound": "Silêncio de quarto fechado. Um sino baixo, muito longe, quando o barco sai.",
+  "gases": {}
  },
  "temperature": {
   "day": -213,
@@ -338,6 +339,194 @@
     }
    ],
    "anim": "Imóvel 20 s, bicada de 3 ticks."
+  },
+  {
+   "id": "red_shellback",
+   "name": "Casca-Rubra",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, borda de placa; coroa de chifres, anel de pedrinhas.",
+   "size": [
+    3.5,
+    6.0
+   ],
+   "hp": 9,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Raspa a tolina do polo e fica cada vez mais vermelho.",
+   "spawn": "Polo Vermelho, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "pebble_ring",
+    "skin": "shell",
+    "pattern": "plate_edges",
+    "behavior": "startle_wave",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "moat_golem",
+   "name": "Guarda do Fosso",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, rachaduras; testa-escudo, fileira de espinhos.",
+   "size": [
+    3.2,
+    6.2
+   ],
+   "hp": 45,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "Só se mexe quando você dá as costas para o fosso.",
+   "spawn": "Norte Quebrado, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "spine_row",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "hold_ground",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "mourning_line",
+   "name": "Fila de Luto",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, linhas acesas; luz no peito, cristais.",
+   "size": [
+    0.4,
+    0.5
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Andam em fila atrás do último jogador que morreu ali.",
+   "spawn": "Serenidade, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "calm_stalker",
+   "name": "Espreita-Calma",
+   "look": "Corpo chato, seis patas finas dobradas acima do dorso. Pele de gelo, mármore; isca de luz, cristais.",
+   "size": [
+    2.5,
+    2.4
+   ],
+   "hp": 13,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Mora no teto das fendas e desce por um fio.",
+   "spawn": "Norte Quebrado, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Anda no teto em tremor curto e para de repente; antes de cair acende por 15 ticks.",
+   "build": {
+    "body": "stalker",
+    "niche": "ambusher",
+    "medium": "ceiling",
+    "head": "lure_lamp",
+    "back": "crystal_growth",
+    "skin": "ice",
+    "pattern": "marble",
+    "behavior": "wait_still",
+    "attack": "bite",
+    "main_tint": "ground"
+   }
   }
  ],
  "hazards": [
@@ -393,5 +582,22 @@
   "item": "music_disc_charon",
   "structure": "ferryman_dock",
   "where": "Na ponta do píer que termina no nada."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "canyons"
+  ],
+  "minerals": [
+   "minecraft:raw_iron",
+   "red_tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
  }
 }

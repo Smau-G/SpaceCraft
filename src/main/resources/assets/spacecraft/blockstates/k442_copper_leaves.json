@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k442_copper_leaves"
+   },
+   {
+    "model": "spacecraft:block/k442_copper_leaves_1"
+   },
+   {
+    "model": "spacecraft:block/k442_copper_leaves_2"
+   }
+  ]
+ }
+}

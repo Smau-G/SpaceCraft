@@ -24,7 +24,11 @@
   "pressure": 0.55,
   "wind": 0.3,
   "sound": "Vento morno, capim seco, sua própria respiração sem capacete.",
-  "note": "Ar fino: correr mais de 20 s cansa (Lentidão I por 5 s). Passa com 3 dias morando aqui ou com `oxygen_canister`."
+  "note": "Ar fino: correr mais de 20 s cansa (Lentidão I por 5 s). Passa com 3 dias morando aqui ou com `oxygen_canister`.",
+  "gases": {
+   "N2": 64,
+   "O2": 34
+  }
  },
  "temperature": {
   "day": 24,
@@ -357,6 +361,215 @@
     }
    ],
    "anim": "Passo pesado, sacode a poeira do lombo."
+  },
+  {
+   "id": "dust_hare",
+   "name": "Lebre de Poeira",
+   "look": "Corpo em gota, duas pernas de três juntas dobradas para trás, cauda curta de equilíbrio. Pele de pelo, faixas; tromba, jardim nas costas.",
+   "size": [
+    1.7,
+    2.2
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cava uma toca por noite; a toca velha vira sua adega.",
+   "spawn": "Planície do Recomeço, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Encolhe 6 ticks, estica no ar com pernas abertas, pousa e a cauda corrige 4 ticks depois. O tempo no ar segue a gravidade.",
+   "build": {
+    "body": "hopper",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "back_garden",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "carry_seeds",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "bugle_sparrow",
+   "name": "Pardal-Clarim",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, pintas; bico longo.",
+   "size": [
+    0.4,
+    0.4
+   ],
+   "hp": 9,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Canta 10 s antes da parede de pó chegar.",
+   "spawn": "Nascentes Escondidas, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "spots",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "mesa_snail",
+   "name": "Caracol de Mesa",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, pintas; testa-escudo, chaminés.",
+   "size": [
+    0.5,
+    0.6
+   ],
+   "hp": 16,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Deixa trilha úmida em que planta pega.",
+   "spawn": "Mesas Claras, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "heat_vents",
+    "skin": "shell",
+    "pattern": "spots",
+    "behavior": "follow_light",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "spring_catfish",
+   "name": "Bagre de Fonte",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de couro, mármore; pente de filtro, chaminés.",
+   "size": [
+    1.9,
+    1.5
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Peixe manso; dá pesca de verdade.",
+   "spawn": "Nascentes Escondidas, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "grazer",
+    "medium": "water",
+    "head": "filter_comb",
+    "back": "heat_vents",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "herd_graze",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "pale_roller",
+   "name": "Tatu-Bola Claro",
+   "look": "Placas em arco que fecham em bola perfeita; aberto, é um bicho baixo de quatro patas. Pele de casca, líquen; anel de olhos.",
+   "size": [
+    1.0,
+    1.0
+   ],
+   "hp": 30,
+   "damage": 10,
+   "temper": "neutro",
+   "behavior": "Desenterra sementes e às vezes ferro.",
+   "spawn": "Planície do Recomeço, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Fecha em 8 ticks, rola de verdade (giro igual à distância) e abre derrapando.",
+   "build": {
+    "body": "roller",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "lichen",
+    "behavior": "trade_shiny",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -437,5 +650,22 @@
   "item": "music_disc_daybreak",
   "structure": "founder_camp",
   "where": "Debaixo da segunda cama feita."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "mesas",
+   "geodes"
+  ],
+  "minerals": [
+   "minecraft:coal",
+   "minecraft:raw_iron",
+   "raw_scandium"
+  ],
+  "life": [
+   "oxygen_rich",
+   "mild"
+  ]
  }
 }

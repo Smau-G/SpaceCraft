@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k442_limestone"
+   },
+   {
+    "model": "spacecraft:block/k442_limestone_1"
+   },
+   {
+    "model": "spacecraft:block/k442_limestone_2"
+   }
+  ]
+ }
+}

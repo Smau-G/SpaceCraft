@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k442_root_soil"
+   },
+   {
+    "model": "spacecraft:block/k442_root_soil_1"
+   },
+   {
+    "model": "spacecraft:block/k442_root_soil_2"
+   }
+  ]
+ }
+}

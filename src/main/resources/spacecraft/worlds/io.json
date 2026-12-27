@@ -23,7 +23,10 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0.1,
-  "sound": "Tremor constante nas botas; estouros abafados vindos do chão."
+  "sound": "Tremor constante nas botas; estouros abafados vindos do chão.",
+  "gases": {
+   "SO2": 90
+  }
  },
  "temperature": {
   "day": -130,
@@ -400,6 +403,202 @@
     }
    ],
    "anim": "Desliza sem erguer a geada; morde girando."
+  },
+  {
+   "id": "ember_shellback",
+   "name": "Casca-Brasa",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, borda de placa; testa-escudo, bolsas de luz.",
+   "size": [
+    2.3,
+    3.9
+   ],
+   "hp": 7,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Atravessa lava devagar; dá para ir em cima dele.",
+   "spawn": "Caldeira Loki, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "light_sacs",
+    "skin": "stone",
+    "pattern": "plate_edges",
+    "behavior": "carry_seeds",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "sulfur_worm",
+   "name": "Verme do Enxofre",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de pedra, mármore; coroa de chifres, cristais.",
+   "size": [
+    4.3,
+    6.5
+   ],
+   "hp": 29,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "O chão estufa amarelo 2 s antes.",
+   "spawn": "Planície Amarela, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "horn_crown",
+    "back": "crystal_growth",
+    "skin": "stone",
+    "pattern": "marble",
+    "behavior": "circle_hunt",
+    "attack": "burst_up",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "red_pincer",
+   "name": "Pinça Rubra",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de pedra, borda de placa; luz no peito, fileira de espinhos.",
+   "size": [
+    1.4,
+    1.4
+   ],
+   "hp": 10,
+   "damage": 3,
+   "temper": "territorial",
+   "behavior": "Protege os jatos do anel vermelho.",
+   "spawn": "Anel Vermelho, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "spine_row",
+    "skin": "stone",
+    "pattern": "plate_edges",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "ash_mite",
+   "name": "Mosca de Cinza",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de vidro, facetas; sem cabeça, cristais.",
+   "size": [
+    0.4,
+    0.5
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Nuvem de vidro fino depois da erupção.",
+   "spawn": "Anel Vermelho, 6 a 14",
+   "drops": [
+    {
+     "item": "flex_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "crystal_growth",
+    "skin": "glass",
+    "pattern": "facets",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -455,5 +654,25 @@
   "item": "music_disc_io",
   "structure": "forge_island",
   "where": "Na bigorna da ilha-forja, quente demais para pegar sem luva térmica."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "caldera",
+   "shield_volcano",
+   "spires"
+  ],
+  "minerals": [
+   "ionite",
+   "minecraft:raw_gold",
+   "sulfur"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "radiation"
+  ]
  }
 }

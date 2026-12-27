@@ -22,7 +22,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "O rádio perde a Terra aos poucos: voz, chiado, nada. Depois só o seu coração."
+  "sound": "O rádio perde a Terra aos poucos: voz, chiado, nada. Depois só o seu coração.",
+  "gases": {}
  },
  "temperature": {
   "day": -228,
@@ -338,6 +339,186 @@
     }
    ],
    "anim": "Pisca uma vez por minuto."
+  },
+  {
+   "id": "dirty_iceball",
+   "name": "Bola de Gelo Sujo",
+   "look": "Placas em arco que fecham em bola perfeita; aberto, é um bicho baixo de quatro patas. Pele de gelo, facetas; focinho macio.",
+   "size": [
+    1.1,
+    2.1
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Vira cometa pequeno se ganhar velocidade.",
+   "spawn": "Berçário de Cometas, 2 a 6",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Fecha em 8 ticks, rola de verdade (giro igual à distância) e abre derrapando.",
+   "build": {
+    "body": "roller",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "plain",
+    "skin": "ice",
+    "pattern": "facets",
+    "behavior": "carry_seeds",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "cold_house",
+   "name": "Casa Fria",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de gelo, linhas acesas; anel de olhos, antenas.",
+   "size": [
+    3.2,
+    5.7
+   ],
+   "hp": 12,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "A concha é oca e cabe uma pessoa: abrigo natural.",
+   "spawn": "Corpos Vermelhos, 1",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "giant",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "long_antennae",
+    "skin": "ice",
+    "pattern": "glow_lines",
+    "behavior": "carry_seeds",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "old_sliver",
+   "name": "Lasca Antiga",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de cristal, linhas acesas; luz no peito.",
+   "size": [
+    1.5,
+    3.8
+   ],
+   "hp": 14,
+   "damage": 3,
+   "temper": "territorial",
+   "behavior": "Guarda a pedra mais velha do Sistema Solar.",
+   "spawn": "Beirada, 1 a 2",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "guardian",
+    "medium": "hover",
+    "head": "core_light",
+    "back": "plain",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "test_guest",
+    "attack": "shard_shot",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "contact_mite",
+   "name": "Miúdo do Contato",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de cristal, linhas acesas; luz no peito, cristais.",
+   "size": [
+    0.4,
+    0.5
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Faz ponte viva entre dois corpos colados.",
+   "spawn": "Pares de Contato, 6 a 14",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -419,5 +600,21 @@
   "item": "music_disc_kuiper_belt",
   "structure": "last_lighthouse",
   "where": "No último farol, antes de não haver mais nada."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "antimatter_trace",
+   "comet_ice",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "radiation"
+  ]
  }
 }

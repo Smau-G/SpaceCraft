@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/k452_old_granite",
+  "top": "spacecraft:block/k452_old_granite",
+  "side": "spacecraft:block/k452_old_granite"
+ }
+}

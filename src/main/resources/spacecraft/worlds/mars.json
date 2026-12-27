@@ -23,7 +23,12 @@
   "breathable": false,
   "pressure": 0.01,
   "wind": 0.6,
-  "sound": "Vento fino e agudo, passos secos."
+  "sound": "Vento fino e agudo, passos secos.",
+  "gases": {
+   "CO2": 95,
+   "N2": 2.8,
+   "Ar": 2
+  }
  },
  "temperature": {
   "day": 15,
@@ -696,5 +701,31 @@
   "item": "music_disc_mars",
   "structure": "botanist_base",
   "where": "No toca-discos ao lado da horta de batatas, já no fim da faixa."
- }
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "mesas",
+   "canyons",
+   "dune_field",
+   "shield_volcano",
+   "caldera"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:ice",
+   "minecraft:raw_iron",
+   "perchlorate",
+   "raw_cobalt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "windy"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_02"
+ ]
 }

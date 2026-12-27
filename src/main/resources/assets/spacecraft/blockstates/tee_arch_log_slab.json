@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/tee_arch_log_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/tee_arch_log_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/tee_arch_log"
+  }
+ }
+}

@@ -24,7 +24,11 @@
   "breathable": false,
   "pressure": 1,
   "wind": 1.0,
-  "sound": "Nos anéis, tilintar de gelo pelo casco, como taças. Nas nuvens, um assobio grave e macio."
+  "sound": "Nos anéis, tilintar de gelo pelo casco, como taças. Nas nuvens, um assobio grave e macio.",
+  "gases": {
+   "H2": 96,
+   "He": 3
+  }
  },
  "temperature": {
   "day": -139,
@@ -374,6 +378,178 @@
     }
    ],
    "anim": "Batida de 4 s; as pontas das asas tocam a nuvem."
+  },
+  {
+   "id": "ring_sidler",
+   "name": "Lateral de Anel",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, facetas; anel de olhos, fileira de espinhos.",
+   "size": [
+    0.6,
+    0.4
+   ],
+   "hp": 15,
+   "damage": 5,
+   "temper": "neutro",
+   "behavior": "Salta de lasca em lasca, de lado.",
+   "spawn": "Anel Denso, 1 a 4",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "spine_row",
+    "skin": "crystal",
+    "pattern": "facets",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "spinning_shell",
+   "name": "Casa-Gelo Girante",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de gelo, rachaduras; tromba, chaminés.",
+   "size": [
+    1.2,
+    1.2
+   ],
+   "hp": 16,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Gira junto com o anel; boa plataforma.",
+   "spawn": "Anel Denso, 2 a 6",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "heat_vents",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "follow_light",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "caramel_jelly",
+   "name": "Água-Viva Caramelo",
+   "look": "Bolsa de gás com gomos, oito fios pendurados, sem ossos. Pele de pele transparente, linhas acesas; pente de filtro, cristais.",
+   "size": [
+    3.4,
+    4.5
+   ],
+   "hp": 19,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cheira a açúcar; solta lastro quando assusta.",
+   "spawn": "Nuvens Caramelo, 2 a 6",
+   "drops": [
+    {
+     "item": "clear_membrane",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Pulso de 3 s; os fios seguem com atraso em cadeia. Inclina na direção do vento.",
+   "build": {
+    "body": "floater",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "filter_comb",
+    "back": "crystal_growth",
+    "skin": "translucent",
+    "pattern": "glow_lines",
+    "behavior": "herd_graze",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "hexagon_hawk",
+   "name": "Falcão do Hexágono",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, pintas; mandíbula partida, chaminés.",
+   "size": [
+    3.5,
+    0.9
+   ],
+   "hp": 28,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Voa só em linha reta e vira a 60 graus.",
+   "spawn": "Hexágono, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "predator",
+    "medium": "air",
+    "head": "split_jaw",
+    "back": "heat_vents",
+    "skin": "skin",
+    "pattern": "spots",
+    "behavior": "sound_hunt",
+    "attack": "dive",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -440,5 +616,19 @@
   "item": "music_disc_saturn",
   "structure": "ring_hotel",
   "where": "No salão vazio do hotel em roda, tocando para ninguém."
+ },
+ "conditions": {
+  "magnetic_field": 0.7,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "helium3_dust",
+   "minecraft:raw_iron",
+   "ring_ice"
+  ],
+  "life": [
+   "frozen",
+   "windy"
+  ]
  }
 }

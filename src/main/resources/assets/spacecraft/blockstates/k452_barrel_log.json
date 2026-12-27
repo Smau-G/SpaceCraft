@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k452_barrel_log"
+   },
+   {
+    "model": "spacecraft:block/k452_barrel_log_1"
+   },
+   {
+    "model": "spacecraft:block/k452_barrel_log_2"
+   }
+  ]
+ }
+}

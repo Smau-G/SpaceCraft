@@ -23,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "No lado preto, passos surdos; no branco, passos que rangem; na muralha, um eco oco por dentro."
+  "sound": "No lado preto, passos surdos; no branco, passos que rangem; na muralha, um eco oco por dentro.",
+  "gases": {}
  },
  "temperature": {
   "day": -144,
@@ -368,6 +369,194 @@
     }
    ],
    "anim": "Os olhos se movem primeiro; corre sem levantar pó."
+  },
+  {
+   "id": "half_tripod",
+   "name": "Meio a Meio",
+   "look": "Três pernas iguais em volta de um corpo redondo, gira sem ter frente. Pele de pedra, líquen; anel de olhos, bolsas de luz.",
+   "size": [
+    2.9,
+    9.5
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Uma perna branca, duas pretas; pisa só na cor certa.",
+   "spawn": "Retalhos, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Cai para a frente e se apoia na perna seguinte; gira 120 graus a cada passo.",
+   "build": {
+    "body": "tripod",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "light_sacs",
+    "skin": "stone",
+    "pattern": "lichen",
+    "behavior": "herd_graze",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "chalk_roller",
+   "name": "Bola de Giz",
+   "look": "Placas em arco que fecham em bola perfeita; aberto, é um bicho baixo de quatro patas. Pele de pedra, rachaduras; coroa de chifres.",
+   "size": [
+    1.6,
+    2.9
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Risca o chão escuro com linhas compridas.",
+   "spawn": "Lado Branco, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Fecha em 8 ticks, rola de verdade (giro igual à distância) e abre derrapando.",
+   "build": {
+    "body": "roller",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "follow_light",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "wall_stalker",
+   "name": "Fenda da Muralha",
+   "look": "Corpo chato, seis patas finas dobradas acima do dorso. Pele de casca, olhos falsos; anel de olhos, antenas.",
+   "size": [
+    1.9,
+    1.9
+   ],
+   "hp": 10,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Mora na sombra da muralha e persegue por cima.",
+   "spawn": "Muralha, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Anda no teto em tremor curto e para de repente; antes de cair acende por 15 ticks.",
+   "build": {
+    "body": "stalker",
+    "niche": "ambusher",
+    "medium": "ceiling",
+    "head": "eye_ring",
+    "back": "long_antennae",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "wait_still",
+    "attack": "claw",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "soot_mite",
+   "name": "Miúdo de Fuligem",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, borda de placa; luz no peito, cristais.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Cobre qualquer coisa branca que você construir.",
+   "spawn": "Lado Preto, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "shell",
+    "pattern": "plate_edges",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -434,5 +623,26 @@
   "item": "music_disc_iapetus",
   "structure": "summit_camp",
   "where": "No acampamento do alto da Muralha, metade preto, metade branco."
- }
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "boulder_field"
+  ],
+  "minerals": [
+   "dark_dust",
+   "minecraft:packed_ice",
+   "minecraft:quartz"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_06"
+ ]
 }

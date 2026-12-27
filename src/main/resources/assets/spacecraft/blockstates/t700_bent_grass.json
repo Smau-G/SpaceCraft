@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/t700_bent_grass"
+   },
+   {
+    "model": "spacecraft:block/t700_bent_grass_1"
+   },
+   {
+    "model": "spacecraft:block/t700_bent_grass_2"
+   }
+  ]
+ }
+}

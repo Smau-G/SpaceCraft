@@ -1,0 +1,6 @@
+{
+ "parent": "block/wall_inventory",
+ "textures": {
+  "wall": "spacecraft:block/k186_dark_shale"
+ }
+}

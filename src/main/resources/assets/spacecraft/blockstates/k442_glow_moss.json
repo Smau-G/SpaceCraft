@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k442_glow_moss"
+   },
+   {
+    "model": "spacecraft:block/k442_glow_moss_1"
+   },
+   {
+    "model": "spacecraft:block/k442_glow_moss_2"
+   }
+  ]
+ }
+}

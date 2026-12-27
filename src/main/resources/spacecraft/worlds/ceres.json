@@ -23,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Sal rangendo sob a bota; bolhas pesadas subindo pelo chão."
+  "sound": "Sal rangendo sob a bota; bolhas pesadas subindo pelo chão.",
+  "gases": {}
  },
  "temperature": {
   "day": -38,
@@ -377,6 +378,202 @@
     }
    ],
    "anim": "Espinhos andam em onda como pés."
+  },
+  {
+   "id": "clay_plate",
+   "name": "Placudo de Barro",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de casca, olhos falsos; pente de filtro, antenas.",
+   "size": [
+    3.0,
+    3.1
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Lambe sal das encostas e deixa trilha branca.",
+   "spawn": "Barro Negro, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "long_antennae",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "salt_pincer",
+   "name": "Pinça de Sal",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, linhas acesas; luz no peito, cristais.",
+   "size": [
+    2.9,
+    2.9
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Troca um caco de sal por qualquer coisa de metal.",
+   "spawn": "Luzes de Sal, 1 a 4",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "clean_wrecks",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "harbor_wisp",
+   "name": "Lasca Errante",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de pedra, rachaduras; luz no peito.",
+   "size": [
+    1.7,
+    4.4
+   ],
+   "hp": 13,
+   "damage": 2,
+   "temper": "territorial",
+   "behavior": "Ronda o guindaste e apaga lâmpadas esquecidas.",
+   "spawn": "Cais Velho, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "guardian",
+    "medium": "hover",
+    "head": "core_light",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "test_guest",
+    "attack": "shard_shot",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "brine_borer",
+   "name": "Escavado",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, mármore; anel de olhos, anel de pedrinhas.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 3,
+   "damage": 2,
+   "temper": "hostil",
+   "behavior": "Finge ser poça; pula quando alguém pisa na beira.",
+   "spawn": "Luzes de Sal, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "ambusher",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "pebble_ring",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "wait_still",
+    "attack": "claw",
+    "main_tint": "ground"
+   }
   }
  ],
  "hazards": [
@@ -444,5 +641,24 @@
   "item": "music_disc_ceres",
   "structure": "salt_lighthouse",
   "where": "No topo do farol de sal, no lugar da lâmpada queimada."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "cryovolcano",
+   "crater_chain",
+   "salt_polygons"
+  ],
+  "minerals": [
+   "minecraft:clay_ball",
+   "minecraft:ice",
+   "sodium_salt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold"
+  ]
  }
 }

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k186_black_needles"
+   },
+   {
+    "model": "spacecraft:block/k186_black_needles_1"
+   },
+   {
+    "model": "spacecraft:block/k186_black_needles_2"
+   }
+  ]
+ }
+}

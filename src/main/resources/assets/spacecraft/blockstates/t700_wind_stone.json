@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/t700_wind_stone"
+   },
+   {
+    "model": "spacecraft:block/t700_wind_stone_1"
+   },
+   {
+    "model": "spacecraft:block/t700_wind_stone_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k62_sea_moss"
+   },
+   {
+    "model": "spacecraft:block/k62_sea_moss_1"
+   },
+   {
+    "model": "spacecraft:block/k62_sea_moss_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k62_pillow_basalt"
+   },
+   {
+    "model": "spacecraft:block/k62_pillow_basalt_1"
+   },
+   {
+    "model": "spacecraft:block/k62_pillow_basalt_2"
+   }
+  ]
+ }
+}

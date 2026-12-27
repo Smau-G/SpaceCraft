@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k62_berg_ice"
+   },
+   {
+    "model": "spacecraft:block/k62_berg_ice_1"
+   },
+   {
+    "model": "spacecraft:block/k62_berg_ice_2"
+   }
+  ]
+ }
+}

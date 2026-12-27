@@ -23,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Nada no ar; pelo chão, uma batida seca a cada passagem do feixe."
+  "sound": "Nada no ar; pelo chão, uma batida seca a cada passagem do feixe.",
+  "gases": {}
  },
  "temperature": {
   "day": -40,
@@ -320,6 +321,178 @@
     }
    ],
    "anim": "A vela apaga quando ele fareja."
+  },
+  {
+   "id": "grave_borer",
+   "name": "Coveiro",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de pedra, líquen; focinho macio, bolsa de filhotes.",
+   "size": [
+    2.0,
+    2.9
+   ],
+   "hp": 35,
+   "damage": 10,
+   "temper": "neutro",
+   "behavior": "Enterra tudo o que cai no chão, com cuidado.",
+   "spawn": "Montes, 1 a 4",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "scavenger",
+    "medium": "sand",
+    "head": "soft_muzzle",
+    "back": "egg_pouch",
+    "skin": "stone",
+    "pattern": "lichen",
+    "behavior": "trade_shiny",
+    "attack": "burst_up",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "beam_crab",
+   "name": "Casco de Farol",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, borda de placa; fenda sem olhos, fileira de espinhos.",
+   "size": [
+    0.8,
+    0.8
+   ],
+   "hp": 16,
+   "damage": 4,
+   "temper": "territorial",
+   "behavior": "Vira o casco para o pulsar e brilha; só ataca no escuro.",
+   "spawn": "Cicatriz do Feixe, 1 a 2",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "blind_slit",
+    "back": "spine_row",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "test_guest",
+    "attack": "echo_cry",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "walking_ash",
+   "name": "Pó que Anda",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de metal, rachaduras; sem cabeça, fileira de espinhos.",
+   "size": [
+    0.4,
+    0.4
+   ],
+   "hp": 3,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Corre para baixo de você na hora do feixe, pela sombra.",
+   "spawn": "Campo de Menires, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "spine_row",
+    "skin": "metal",
+    "pattern": "cracks",
+    "behavior": "follow_light",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "slate_golem",
+   "name": "Lousa",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de pedra, mármore; testa-escudo, antenas.",
+   "size": [
+    2.4,
+    3.8
+   ],
+   "hp": 65,
+   "damage": 7,
+   "temper": "territorial",
+   "behavior": "Tem nomes riscados; o último é sempre o seu.",
+   "spawn": "Montes, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "long_antennae",
+    "skin": "stone",
+    "pattern": "marble",
+    "behavior": "hold_ground",
+    "attack": "shard_shot",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -387,5 +560,28 @@
   "item": "music_disc_draugr",
   "structure": "timing_station",
   "where": "Na parede dos tracinhos, no compasso do pulsar."
- }
+ },
+ "conditions": {
+  "magnetic_field": 0.5,
+  "sea": false,
+  "formations": [
+   "boulder_field",
+   "spires"
+  ],
+  "minerals": [
+   "minecraft:bone",
+   "raw_osmium"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold",
+   "swing",
+   "radiation",
+   "dim_star"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_13"
+ ]
 }

@@ -24,7 +24,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Nada na queda, só o coração. No chão, estalos fundos pela bota."
+  "sound": "Nada na queda, só o coração. No chão, estalos fundos pela bota.",
+  "gases": {}
  },
  "temperature": {
   "day": -187,
@@ -347,6 +348,186 @@
     }
    ],
    "anim": "As placas se movem um tico fora de tempo."
+  },
+  {
+   "id": "cliff_plug",
+   "name": "Rolha de Penhasco",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de gelo, rachaduras; coroa de chifres.",
+   "size": [
+    2.2,
+    4.0
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Sobe Verona inteira em um mês.",
+   "spawn": "Penhasco Verona, 2 a 6",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "seam_serpent",
+   "name": "Costura Viva",
+   "look": "Corpo chato, seis patas finas dobradas acima do dorso. Pele de gelo, facetas; coroa de chifres, fileira de espinhos.",
+   "size": [
+    2.2,
+    2.2
+   ],
+   "hp": 14,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Passa de um retalho a outro por baixo.",
+   "spawn": "Emendas, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Anda no teto em tremor curto e para de repente; antes de cair acende por 15 ticks.",
+   "build": {
+    "body": "stalker",
+    "niche": "predator",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "spine_row",
+    "skin": "ice",
+    "pattern": "facets",
+    "behavior": "circle_hunt",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "corona_mite",
+   "name": "Miúdo de Coroa",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de cristal, facetas; sem cabeça, bolsa de filhotes.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Desenham as linhas da coroa; mude uma e eles consertam.",
+   "spawn": "Coroa, 6 a 14",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "egg_pouch",
+    "skin": "crystal",
+    "pattern": "facets",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tumble_golem",
+   "name": "Tombo",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, rachaduras; testa-escudo, cristais.",
+   "size": [
+    3.5,
+    6.8
+   ],
+   "hp": 35,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Cai do penhasco, se junta, sobe de novo.",
+   "spawn": "Penhasco Verona, 1 a 4",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "crystal_growth",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "trade_shiny",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -402,5 +583,23 @@
   "item": "music_disc_miranda",
   "structure": "verona_balcony",
   "where": "Entre as duas cadeiras da sacada."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "fold_ridges",
+   "canyons"
+  ],
+  "minerals": [
+   "fractured_quartz",
+   "minecraft:packed_ice"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
  }
 }

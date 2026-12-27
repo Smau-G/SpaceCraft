@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/tee_arch_log"
+   },
+   {
+    "model": "spacecraft:block/tee_arch_log_1"
+   },
+   {
+    "model": "spacecraft:block/tee_arch_log_2"
+   }
+  ]
+ }
+}

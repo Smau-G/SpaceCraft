@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k442_marsh_mud"
+   },
+   {
+    "model": "spacecraft:block/k442_marsh_mud_1"
+   },
+   {
+    "model": "spacecraft:block/k442_marsh_mud_2"
+   }
+  ]
+ }
+}

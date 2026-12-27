@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k442_copper_log"
+   },
+   {
+    "model": "spacecraft:block/k442_copper_log_1"
+   },
+   {
+    "model": "spacecraft:block/k442_copper_log_2"
+   }
+  ]
+ }
+}

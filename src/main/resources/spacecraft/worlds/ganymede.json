@@ -23,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Zumbido elétrico que muda de tom conforme você vira o corpo."
+  "sound": "Zumbido elétrico que muda de tom conforme você vira o corpo.",
+  "gases": {}
  },
  "temperature": {
   "day": -120,
@@ -388,6 +389,194 @@
     }
    ],
    "anim": "Dois passos, um salto lento, asas em leque com atraso de cor."
+  },
+  {
+   "id": "iron_ox",
+   "name": "Boi de Ferro",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de metal, linhas acesas; testa-escudo, bolsa de filhotes.",
+   "size": [
+    3.1,
+    3.2
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pasta limalha; o rebanho sempre aponta para o norte.",
+   "spawn": "Sulcos, 2 a 6",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "egg_pouch",
+    "skin": "metal",
+    "pattern": "glow_lines",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "burr_wisp",
+   "name": "Carrapicho Magnético",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de metal, borda de placa; sem cabeça.",
+   "size": [
+    1.5,
+    3.8
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Gruda em quem usa armadura de ferro.",
+   "spawn": "Planalto Escuro, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "swarm",
+    "medium": "hover",
+    "head": "bare",
+    "back": "plain",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "follow_light",
+    "attack": "shard_shot",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "rift_eel",
+   "name": "Enguia de Fenda",
+   "look": "Dez a catorze segmentos que diminuem, sem pernas, barriga lisa. Pele de casca, faixas; mandíbula partida, bolsa de filhotes.",
+   "size": [
+    3.2,
+    4.0
+   ],
+   "hp": 18,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Só ataca quando a aurora apaga.",
+   "spawn": "Sulcos, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Cada segmento repete o anterior com 2 ticks de atraso; bote em S de 8 ticks.",
+   "build": {
+    "body": "serpent",
+    "niche": "predator",
+    "medium": "ground",
+    "head": "split_jaw",
+    "back": "egg_pouch",
+    "skin": "shell",
+    "pattern": "bands",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "compass_snail",
+   "name": "Tartaruga-Bússola",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, rachaduras; pente de filtro, cristais.",
+   "size": [
+    2.5,
+    4.6
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "A concha gira devagar; a ponta mostra a base mais perto.",
+   "spawn": "Planalto Escuro, 1",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "giant",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "crystal_growth",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "carry_seeds",
+    "attack": null,
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -443,5 +632,26 @@
   "item": "music_disc_ganymede",
   "structure": "sling_station",
   "where": "No centro do anel magnético, flutuando."
- }
+ },
+ "conditions": {
+  "magnetic_field": 0.3,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "crater_chain"
+  ],
+  "minerals": [
+   "deuterium_ice",
+   "minecraft:raw_iron",
+   "natural_magnet"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_05"
+ ]
 }

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k186_mineral_crust"
+   },
+   {
+    "model": "spacecraft:block/k186_mineral_crust_1"
+   },
+   {
+    "model": "spacecraft:block/k186_mineral_crust_2"
+   }
+  ]
+ }
+}

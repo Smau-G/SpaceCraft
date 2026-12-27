@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/k452_old_granite"
+   },
+   {
+    "model": "spacecraft:block/k452_old_granite_1"
+   },
+   {
+    "model": "spacecraft:block/k452_old_granite_2"
+   }
+  ]
+ }
+}
