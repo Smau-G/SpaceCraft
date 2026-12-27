@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "spacecraft:block/radiometer",
+   "y": 0
+  },
+  "facing=south": {
+   "model": "spacecraft:block/radiometer",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "spacecraft:block/radiometer",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "spacecraft:block/radiometer",
+   "y": 270
+  }
+ }
+}

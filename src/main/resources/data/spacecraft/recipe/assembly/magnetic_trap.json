@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:advanced_circuit",
      "count": 1
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
     }
    ]
   }

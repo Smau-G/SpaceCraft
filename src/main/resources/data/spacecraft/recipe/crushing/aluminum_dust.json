@@ -1,0 +1,23 @@
+{
+ "type": "create:crushing",
+ "ingredients": [
+  {
+   "item": "spacecraft:raw_bauxite"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:aluminum_dust",
+   "count": 1
+  },
+  {
+   "id": "spacecraft:aluminum_dust",
+   "chance": 0.75
+  },
+  {
+   "id": "create:experience_nugget",
+   "chance": 0.75
+  }
+ ],
+ "processing_time": 400
+}

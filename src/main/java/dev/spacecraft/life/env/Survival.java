@@ -136,7 +136,10 @@ public final class Survival {
         Climate c = Climate.at(level, at);
         AirZone zone = Air.zoneAt(level, at);
         boolean room = zone != null && zone.pressure >= AirZone.BREATHABLE, ship = Air.sheltered(p);
-        v.outside = wild ? (float) c.temperature() : 21;
+        if (!wild || Double.isNaN(v.around) || v.world != c.body()) v.around = wild ? c.temperature() : 21;
+        else v.around += (c.temperature() - v.around) * (1 - Math.pow(0.5, 0.5 / Climate.halfLife(c.body())));
+        v.world = c.body();
+        v.outside = (float) v.around;
         v.pressure = ship ? 1 : zone != null ? (float) Math.max(zone.pressure, Math.min(1, c.pressure())) : wild ? (float) c.pressure() : 1;
         v.air = !wild || ship || room || c.breathable();
         v.felt = ship ? 21 : room && !Double.isNaN(zone.temperature) ? (float) zone.temperature : v.outside;

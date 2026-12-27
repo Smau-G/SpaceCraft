@@ -1,0 +1,28 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "item": "spacecraft:algae"
+  },
+  {
+   "item": "spacecraft:algae"
+  },
+  {
+   "tag": "spacecraft:medicine_salt"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "type": "neoforge:single",
+   "fluid": "minecraft:water",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:anti_radiation_pills",
+   "count": 2
+  }
+ ]
+}

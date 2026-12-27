@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:polymer",
      "count": 2
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
     }
    ]
   }

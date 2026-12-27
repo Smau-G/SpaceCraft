@@ -1,0 +1,31 @@
+{
+ "id": "sun",
+ "name": {
+  "pt": "Sol",
+  "en": "Sun"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0.8,
+  "sound": "O casco canta: um zumbido grave de verdade, convertido das ondas do Sol pelo rádio. O vento é solar e empurra velas, não o traje.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": 900,
+  "night": -120,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "corona_thread",
+   "solar_plasma"
+  ],
+  "life": []
+ }
+}

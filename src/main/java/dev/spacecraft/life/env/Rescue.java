@@ -127,7 +127,7 @@ public final class Rescue {
         return at;
     }
 
-    /** O pedaco de chao mais plano entre alguns gerados, longe do perigo que matou e perto o bastante para voltar a pe. */
+    /** O pedaco de chao mais plano entre alguns sorteados, longe do perigo que matou e perto o bastante para voltar a pe. */
     private static BlockPos site(ServerLevel l, BlockPos died) {
         BlockPos best = null;
         int score = Integer.MAX_VALUE;

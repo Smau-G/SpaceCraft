@@ -1,0 +1,43 @@
+{
+ "id": "poltergeist",
+ "name": {
+  "pt": "Poltergeist",
+  "en": "Poltergeist"
+ },
+ "gravity": 1.4,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.3,
+  "wind": 0.2,
+  "sound": "Batidas dentro das paredes, porta rangendo onde não há porta, zumbido de transformador.",
+  "gases": {
+   "Ar": 80,
+   "N2": 19
+  }
+ },
+ "temperature": {
+  "day": -15,
+  "night": -110,
+  "swing_s": 90
+ },
+ "radiation": 3,
+ "conditions": {
+  "magnetic_field": 40,
+  "sea": false,
+  "formations": [
+   "floating_rocks",
+   "spires"
+  ],
+  "minerals": [
+   "raw_gadolinium",
+   "static_dust"
+  ],
+  "life": [
+   "heavy",
+   "thin",
+   "cold",
+   "radiation",
+   "dim_star"
+  ]
+ }
+}

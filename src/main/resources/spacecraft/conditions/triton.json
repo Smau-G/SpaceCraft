@@ -1,0 +1,40 @@
+{
+ "id": "triton",
+ "name": {
+  "pt": "Tritão",
+  "en": "Triton"
+ },
+ "gravity": 0.08,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1e-05,
+  "wind": 0.15,
+  "sound": "Chiado de gás passando pelo chão; o jato se ouve pela sola da bota.",
+  "gases": {
+   "N2": 99.9
+  }
+ },
+ "temperature": {
+  "day": -235,
+  "night": -237,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "sinkholes",
+   "cryovolcano"
+  ],
+  "minerals": [
+   "nitrogen_ice",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

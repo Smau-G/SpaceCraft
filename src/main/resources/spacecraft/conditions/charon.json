@@ -1,0 +1,38 @@
+{
+ "id": "charon",
+ "name": {
+  "pt": "Caronte",
+  "en": "Charon"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Silêncio de quarto fechado. Um sino baixo, muito longe, quando o barco sai.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -213,
+  "night": -258,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "canyons"
+  ],
+  "minerals": [
+   "minecraft:raw_iron",
+   "red_tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

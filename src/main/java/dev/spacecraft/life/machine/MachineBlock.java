@@ -15,7 +15,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlock;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
@@ -34,7 +39,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
-public class MachineBlock extends BaseEntityBlock {
+public class MachineBlock extends KineticBlock implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     /** Nivel mostrado na frente da bateria, 0 a 4. */
@@ -48,18 +53,36 @@ public class MachineBlock extends BaseEntityBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false).setValue(CHARGE, 0));
     }
 
-    @Override protected MapCodec<? extends BaseEntityBlock> codec() { return simpleCodec(p -> new MachineBlock(kind, p)); }
+    @Override protected MapCodec<? extends Block> codec() { return simpleCodec(p -> new MachineBlock(kind, p)); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, LIT, CHARGE); }
-    @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }
+    @Override public BlockState getStateForPlacement(BlockPlaceContext c) { 
+        Direction front = c.getHorizontalDirection().getOpposite();
+        // Como no Create: se ha um eixo vizinho, a maquina ja nasce encaixada nele; agachado, vale para onde se olha.
+        if (kind.shaft && (c.getPlayer() == null || !c.getPlayer().isShiftKeyDown())) {
+            Direction found = null;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                BlockPos q = c.getClickedPos().relative(d);
+                BlockState s = c.getLevel().getBlockState(q);
+                if (!(s.getBlock() instanceof IRotate r) || !r.hasShaftTowards(c.getLevel(), q, s, d.getOpposite())) continue;
+                if (found != null && found.getAxis() != d.getAxis()) { found = null; break; }
+                if (found == null || d == front.getOpposite()) found = d;
+            }
+            if (found != null) front = found.getOpposite();
+        }
+        return defaultBlockState().setValue(FACING, front);
+    }
     @Override protected BlockState rotate(BlockState s, Rotation r) { return s.setValue(FACING, r.rotate(s.getValue(FACING))); }
     @Override protected BlockState mirror(BlockState s, Mirror m) { return s.rotate(m.getRotation(s.getValue(FACING))); }
-    @Override protected RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
+    @Override public boolean hasShaftTowards(LevelReader l, BlockPos p, BlockState s, Direction face) { return kind.shaft && face == s.getValue(FACING).getOpposite(); }
+    @Override public Axis getRotationAxis(BlockState s) { return s.getValue(FACING).getAxis(); }
+    @Override public boolean hideStressImpact() { return !kind.shaft; }
+    @Override public net.minecraft.world.MenuProvider getMenuProvider(BlockState s, Level l, BlockPos p) { return l.getBlockEntity(p) instanceof MachineEntity m ? m : null; }
     @Override protected VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) { return kind == MachineKind.SOLAR ? PANEL : super.getShape(s, g, p, c); }
 
     @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return LifeContent.create(kind, p, s); }
 
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
-        return l.isClientSide ? null : (lv, p, st, be) -> ((MachineEntity) be).serverTick();
+        return l.isClientSide && !kind.shaft ? null : (lv, p, st, be) -> ((MachineEntity) be).tick();
     }
 
     @Override public void animateTick(BlockState s, Level l, BlockPos p, RandomSource r) {
@@ -72,6 +95,8 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     @Override protected ItemInteractionResult useItemOn(ItemStack st, BlockState s, Level l, BlockPos p, Player who, InteractionHand h, BlockHitResult hit) {
+        // A chave inglesa gira ou recolhe a maquina em vez de abrir a tela.
+        if (AllItems.WRENCH.isIn(st)) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (kind.tanks() > 0 && FluidUtil.getFluidHandler(st).isPresent()) {
             if (l.isClientSide) return ItemInteractionResult.SUCCESS;
             if (FluidUtil.interactWithFluidHandler(who, h, l, p, null)) return ItemInteractionResult.CONSUME;
@@ -84,9 +109,9 @@ public class MachineBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
 
-    @Override protected void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) { if (!old.is(this)) Links.bump(l); }
+    @Override public void onPlace(BlockState s, Level l, BlockPos p, BlockState old, boolean moved) { super.onPlace(s, l, p, old, moved); if (!old.is(this)) Links.bump(l); }
 
-    @Override protected void onRemove(BlockState s, Level l, BlockPos p, BlockState now, boolean moved) {
+    @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState now, boolean moved) {
         if (!now.is(this)) {
             Links.bump(l);
             if (l.getBlockEntity(p) instanceof MachineEntity m) {

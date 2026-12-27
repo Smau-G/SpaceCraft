@@ -1,0 +1,21 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "tag": "minecraft:iron_for_steel"
+  },
+  {
+   "tag": "minecraft:iron_for_steel"
+  },
+  {
+   "tag": "spacecraft:carbon"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:steel_ingot",
+   "count": 2
+  }
+ ],
+ "heat_requirement": "heated"
+}

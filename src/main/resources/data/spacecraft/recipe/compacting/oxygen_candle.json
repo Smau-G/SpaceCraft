@@ -1,0 +1,17 @@
+{
+ "type": "create:compacting",
+ "ingredients": [
+  {
+   "item": "spacecraft:iron_dust"
+  },
+  {
+   "tag": "spacecraft:oxidizers"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:oxygen_candle",
+   "count": 2
+  }
+ ]
+}

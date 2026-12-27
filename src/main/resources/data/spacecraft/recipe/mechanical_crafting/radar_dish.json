@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "T   T",
+  "TTWTT",
+  " TWT ",
+  "  C  ",
+  "  M  "
+ ],
+ "key": {
+  "T": {
+   "item": "spacecraft:titanium_plate"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "C": {
+   "item": "spacecraft:advanced_circuit"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  }
+ },
+ "result": {
+  "id": "spacecraft:radar_dish",
+  "count": 1
+ }
+}

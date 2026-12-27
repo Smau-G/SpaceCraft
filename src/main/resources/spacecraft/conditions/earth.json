@@ -1,0 +1,36 @@
+{
+ "id": "earth",
+ "name": {
+  "pt": "Terra",
+  "en": "Earth"
+ },
+ "gravity": 1.0,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1,
+  "wind": 0.3,
+  "sound": "O do jogo.",
+  "gases": {
+   "N2": 78,
+   "O2": 21,
+   "Ar": 0.9
+  }
+ },
+ "temperature": {
+  "day": 25,
+  "night": 10,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 1,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "raw_bauxite"
+  ],
+  "life": [
+   "mild"
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "create:compacting",
+ "ingredients": [
+  {
+   "item": "spacecraft:carbon_dust"
+  },
+  {
+   "item": "spacecraft:carbon_dust"
+  },
+  {
+   "item": "spacecraft:carbon_dust"
+  },
+  {
+   "item": "spacecraft:carbon_dust"
+  },
+  {
+   "item": "spacecraft:polymer"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:carbon_fiber",
+   "count": 2
+  }
+ ],
+ "heat_requirement": "heated"
+}

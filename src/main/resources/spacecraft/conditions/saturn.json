@@ -1,0 +1,38 @@
+{
+ "id": "saturn",
+ "name": {
+  "pt": "Saturno",
+  "en": "Saturn"
+ },
+ "gravity": 1.06,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1,
+  "wind": 1.0,
+  "sound": "Nos anéis, tilintar de gelo pelo casco, como taças. Nas nuvens, um assobio grave e macio.",
+  "gases": {
+   "H2": 96,
+   "He": 3
+  }
+ },
+ "temperature": {
+  "day": -139,
+  "night": -190,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0.7,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "helium3_dust",
+   "minecraft:raw_iron",
+   "ring_ice"
+  ],
+  "life": [
+   "frozen",
+   "windy"
+  ]
+ }
+}

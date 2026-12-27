@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:steel_plate",
      "count": 4
+    },
+    {
+     "item": "create:brass_sheet",
+     "count": 2
     }
    ]
   }

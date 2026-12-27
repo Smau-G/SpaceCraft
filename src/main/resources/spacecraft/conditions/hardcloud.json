@@ -1,0 +1,41 @@
+{
+ "id": "hardcloud",
+ "name": {
+  "pt": "Nuvem Dura",
+  "en": "Hardcloud"
+ },
+ "gravity": 0.8,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.5,
+  "wind": 0.45,
+  "sound": "Gelo oco sob os pés, neve seca, estalo longo que corre pela nuvem.",
+  "gases": {
+   "N2": 70,
+   "NH3": 22,
+   "CH4": 7
+  }
+ },
+ "temperature": {
+  "day": -35,
+  "night": -115,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "glacier_tongues",
+   "natural_bridge"
+  ],
+  "minerals": [
+   "ammonia_ice",
+   "minecraft:quartz"
+  ],
+  "life": [
+   "thin",
+   "cold"
+  ]
+ }
+}

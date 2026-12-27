@@ -1,0 +1,63 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "tag": "c:plates/iron"
+ },
+ "loops": 3,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_electric_motor"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_electric_motor"
+    },
+    {
+     "item": "spacecraft:copper_wire"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_electric_motor"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_electric_motor"
+    },
+    {
+     "item": "create:shaft"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_electric_motor"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_electric_motor"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_electric_motor"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:electric_motor",
+   "count": 1
+  }
+ ]
+}

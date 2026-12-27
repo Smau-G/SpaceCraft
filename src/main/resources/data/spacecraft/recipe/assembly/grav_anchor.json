@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:quantum_circuit",
      "count": 2
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 2
     }
    ]
   }

@@ -138,6 +138,6 @@ public class PowerEntity extends MachineEntity {
         return t;
     }
 
-    @Override protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) { super.saveAdditional(t, r); t.putInt("max", progressMax); }
-    @Override protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) { super.loadAdditional(t, r); if (kind != MachineKind.SOLAR) progressMax = t.getInt("max"); }
+    @Override protected void write(CompoundTag t, HolderLookup.Provider r, boolean client) { super.write(t, r, client); if (client) return; t.putInt("max", progressMax); }
+    @Override protected void read(CompoundTag t, HolderLookup.Provider r, boolean client) { super.read(t, r, client); if (client) return; if (kind != MachineKind.SOLAR) progressMax = t.getInt("max"); }
 }

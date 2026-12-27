@@ -1,0 +1,38 @@
+{
+ "id": "gargantua_hole",
+ "name": {
+  "pt": "Gargântua",
+  "en": "Gargantua"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Casco gemendo em notas graves; perto da borda, só o coração do jogador.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": 120,
+  "night": -200,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "event_dust",
+   "raw_iridium"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "scorched",
+   "swing",
+   "radiation",
+   "dim_star"
+  ]
+ }
+}

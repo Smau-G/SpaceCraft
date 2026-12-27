@@ -1,0 +1,79 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:flight_computer"
+ },
+ "loops": 3,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_navigation_core"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_navigation_core"
+    },
+    {
+     "item": "spacecraft:advanced_circuit"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_navigation_core"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_navigation_core"
+    },
+    {
+     "item": "spacecraft:cobalt_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_navigation_core"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_navigation_core"
+    },
+    {
+     "item": "spacecraft:chromium_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_navigation_core"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_navigation_core"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_navigation_core"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:navigation_core",
+   "count": 1
+  }
+ ]
+}

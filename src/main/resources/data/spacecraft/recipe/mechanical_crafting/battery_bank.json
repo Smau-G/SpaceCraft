@@ -1,0 +1,33 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "SCCCS",
+  "CWBWC",
+  "CWRWC",
+  "SCCCS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "C": {
+   "item": "spacecraft:battery_cell"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "R": {
+   "item": "create:brass_casing"
+  }
+ },
+ "result": {
+  "id": "spacecraft:battery_bank",
+  "count": 1
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "GGGGG",
+  "WCYCW",
+  "RPBPR",
+  "S   S"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "C": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "Y": {
+   "item": "spacecraft:gyroscope"
+  },
+  "R": {
+   "item": "create:brass_casing"
+  },
+  "P": {
+   "item": "create:precision_mechanism"
+  },
+  "B": {
+   "item": "spacecraft:battery_cell"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  }
+ },
+ "result": {
+  "id": "spacecraft:trajectory_table",
+  "count": 1
+ }
+}

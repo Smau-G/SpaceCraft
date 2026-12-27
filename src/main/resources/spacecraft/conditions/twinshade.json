@@ -1,0 +1,40 @@
+{
+ "id": "twinshade",
+ "name": {
+  "pt": "Duas-Sombras",
+  "en": "Twinshade"
+ },
+ "gravity": 0.55,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.45,
+  "wind": 0.3,
+  "sound": "Sal estalando sob a bota, sinos de vento longe.",
+  "gases": {
+   "N2": 88,
+   "CO2": 10
+  }
+ },
+ "temperature": {
+  "day": 44,
+  "night": -55,
+  "swing_s": 90
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "salt_polygons",
+   "dune_field",
+   "spires"
+  ],
+  "minerals": [
+   "raw_thorium",
+   "twin_salt"
+  ],
+  "life": [
+   "thin"
+  ]
+ }
+}

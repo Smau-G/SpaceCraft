@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "spacecraft:block/thermometer",
+   "y": 0
+  },
+  "facing=south": {
+   "model": "spacecraft:block/thermometer",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "spacecraft:block/thermometer",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "spacecraft:block/thermometer",
+   "y": 270
+  }
+ }
+}

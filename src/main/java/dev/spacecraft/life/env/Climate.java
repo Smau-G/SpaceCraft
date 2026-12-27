@@ -66,6 +66,8 @@ public record Climate(double pressure, double temperature, double radiation, boo
             day = WorldDef.num(t, "day", day);
             night = WorldDef.num(t, "night", night);
         }
+        double[] own = region(level, pos, def);
+        if (own != null) { day = own[0]; night = own[1]; }
         double up = sunHeight(level, pos, b, 0);
         // Com ar, o calor do meio-dia so chega no comeco da tarde, e a noite esfria devagar.
         double felt = pressure > 0.004 ? sunHeight(level, pos, b, -b.dayTicks() / 24) : up;
@@ -83,6 +85,23 @@ public record Climate(double pressure, double temperature, double radiation, boo
         return new Climate(pressure, t, rad, def.breathable && pressure > 0.45, def.gravity, sun, b);
     }
 
+    private static final java.util.Map<JsonObject, java.util.Map<String, double[]>> REGIONS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Dia e noite da regiao, quando ela tem a sua propria temperatura: a cratera de sombra da Lua nunca esquenta. */
+    private static double[] region(Level level, BlockPos pos, WorldDef def) {
+        var all = REGIONS.computeIfAbsent(def.json, j -> {
+            java.util.Map<String, double[]> m = new java.util.HashMap<>();
+            if (j.has("biomes") && j.get("biomes").isJsonArray()) for (var e : j.getAsJsonArray("biomes")) {
+                if (!e.isJsonObject() || !e.getAsJsonObject().has("id") || !e.getAsJsonObject().has("temperature") || !e.getAsJsonObject().get("temperature").isJsonObject()) continue;
+                JsonObject t = e.getAsJsonObject().getAsJsonObject("temperature");
+                String id = e.getAsJsonObject().get("id").getAsString();
+                m.put(id.substring(id.indexOf(':') + 1), new double[]{WorldDef.num(t, "day", 0), WorldDef.num(t, "night", 0)});
+            }
+            return m;
+        });
+        return all.isEmpty() ? null : level.getBiome(pos).unwrapKey().map(k -> all.get(k.location().getPath())).orElse(null);
+    }
+
     private static double sunAt(Vector3d p, Body star) {
         double d = Math.max(star.radius, p.distance(star.pos));
         return Math.clamp(AU * AU / (d * d), 0.0005, 6);
@@ -96,6 +115,12 @@ public record Climate(double pressure, double temperature, double radiation, boo
         if (b == null || b.def == null || b.dayTicks() <= 0 || !b.def.json.has("temperature")) return 0;
         JsonObject t = b.def.json.getAsJsonObject("temperature");
         return WorldDef.num(t, "day", 0) - WorldDef.num(t, "night", 0);
+    }
+
+    /** Segundos para andar metade do caminho ate a temperatura nova: rapido sem ar, devagar com ar pesado. */
+    public static double halfLife(Body b) {
+        if (b == null || b.def == null || !b.def.json.has("temperature") || !b.def.json.get("temperature").isJsonObject()) return 20;
+        return Math.max(1, WorldDef.num(b.def.json.getAsJsonObject("temperature"), "swing_s", 60));
     }
 
     /** O mesmo, daqui a ahead ticks. */

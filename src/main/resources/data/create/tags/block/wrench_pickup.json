@@ -1,0 +1,9 @@
+{
+ "values": [
+  "spacecraft:power_cable",
+  "spacecraft:gas_pipe",
+  "spacecraft:led_lamp",
+  "spacecraft:hull_plating",
+  "spacecraft:hull_window"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  " LLL ",
+  "LTMTL",
+  "LMIML",
+  "LTMTL",
+  " LLL "
+ ],
+ "key": {
+  "L": {
+   "item": "spacecraft:iridium_alloy_plate"
+  },
+  "T": {
+   "item": "spacecraft:antimatter_trace"
+  },
+  "M": {
+   "item": "spacecraft:natural_magnet"
+  },
+  "I": {
+   "item": "spacecraft:superionic_ice"
+  }
+ },
+ "result": {
+  "id": "spacecraft:antimatter_cell",
+  "count": 1
+ }
+}

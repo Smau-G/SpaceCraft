@@ -1,0 +1,42 @@
+{
+ "id": "hd_189733_b",
+ "name": {
+  "pt": "Vendaval de Vidro (HD 189733 b)",
+  "en": "Glassgale (HD 189733 b)"
+ },
+ "gravity": 2.0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 8,
+  "wind": 1.0,
+  "sound": "Uivo contínuo com camada de vidro tilintando; atrás de abrigo, silêncio repentino.",
+  "gases": {
+   "H2": 84,
+   "He": 14,
+   "H2O": 1
+  }
+ },
+ "temperature": {
+  "day": 930,
+  "night": 700,
+  "swing_s": 600
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "rain_glass",
+   "raw_beryllium"
+  ],
+  "life": [
+   "heavy",
+   "thick",
+   "scorched",
+   "swing",
+   "radiation",
+   "windy"
+  ]
+ }
+}

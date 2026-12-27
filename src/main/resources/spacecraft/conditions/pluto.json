@@ -1,0 +1,42 @@
+{
+ "id": "pluto",
+ "name": {
+  "pt": "Plutão",
+  "en": "Pluto"
+ },
+ "gravity": 0.063,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1e-05,
+  "wind": 0.1,
+  "sound": "Quase nada. A cada 40 s, no coração, uma batida grave pelo chão.",
+  "gases": {
+   "N2": 99,
+   "CH4": 0.5
+  }
+ },
+ "temperature": {
+  "day": -223,
+  "night": -238,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "salt_polygons",
+   "ice_spikes",
+   "glacier_tongues"
+  ],
+  "minerals": [
+   "nitrogen_ice",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

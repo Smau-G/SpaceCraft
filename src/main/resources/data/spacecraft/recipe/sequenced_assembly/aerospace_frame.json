@@ -1,0 +1,63 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:aerospace_alloy_plate"
+ },
+ "loops": 3,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_aerospace_frame"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_aerospace_frame"
+    },
+    {
+     "item": "spacecraft:steel_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_aerospace_frame"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_aerospace_frame"
+    },
+    {
+     "item": "spacecraft:aerospace_alloy_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_aerospace_frame"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_aerospace_frame"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_aerospace_frame"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:aerospace_frame",
+   "count": 1
+  }
+ ]
+}

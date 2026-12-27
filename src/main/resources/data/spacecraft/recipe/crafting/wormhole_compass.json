@@ -10,6 +10,9 @@
   },
   {
    "item": "spacecraft:quantum_circuit"
+  },
+  {
+   "item": "create:precision_mechanism"
   }
  ],
  "result": {

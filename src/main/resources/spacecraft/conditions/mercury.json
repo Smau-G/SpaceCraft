@@ -1,0 +1,48 @@
+{
+ "id": "mercury",
+ "name": {
+  "pt": "Mercúrio",
+  "en": "Mercury"
+ },
+ "gravity": 0.38,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Silêncio e, pelas botas, a rocha estalando quando esquenta ou esfria.",
+  "gases": {
+   "O": 42,
+   "Na": 29,
+   "H2": 22,
+   "He": 6
+  }
+ },
+ "temperature": {
+  "day": 430,
+  "night": -180,
+  "swing_s": 20
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 0.1,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "crater_chain",
+   "boulder_field"
+  ],
+  "minerals": [
+   "carbon_dust",
+   "minecraft:raw_iron",
+   "raw_chromium",
+   "sulfur"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "scorched",
+   "swing",
+   "radiation"
+  ]
+ }
+}

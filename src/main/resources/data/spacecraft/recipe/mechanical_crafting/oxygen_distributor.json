@@ -1,0 +1,46 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  " AAA ",
+  "AFNFA",
+  "PVBVP",
+  "ASCSA",
+  "  X  "
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "F": {
+   "item": "spacecraft:oxygen_filter"
+  },
+  "N": {
+   "item": "create:encased_fan"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "X": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "id": "spacecraft:oxygen_distributor",
+  "count": 1
+ }
+}

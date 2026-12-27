@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 1
+  },
+  {
+   "item": "create:zinc_ingot",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "create:brass_ingot",
+   "count": 2
+  }
+ ],
+ "ticks": 400,
+ "energy": 60
+}

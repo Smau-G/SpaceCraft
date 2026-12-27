@@ -1,0 +1,27 @@
+{
+ "type": "create:crushing",
+ "ingredients": [
+  {
+   "item": "spacecraft:ilmenite"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:titanium_dust",
+   "count": 1
+  },
+  {
+   "id": "spacecraft:titanium_dust",
+   "chance": 0.75
+  },
+  {
+   "id": "spacecraft:iron_dust",
+   "chance": 0.5
+  },
+  {
+   "id": "create:experience_nugget",
+   "chance": 0.75
+  }
+ ],
+ "processing_time": 400
+}

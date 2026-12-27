@@ -1,0 +1,42 @@
+{
+ "id": "daybreak",
+ "name": {
+  "pt": "Alvorada",
+  "en": "Daybreak"
+ },
+ "gravity": 0.9,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 0.55,
+  "wind": 0.3,
+  "sound": "Vento morno, capim seco, sua própria respiração sem capacete.",
+  "note": "Ar fino: correr mais de 20 s cansa (Lentidão I por 5 s). Passa com 3 dias morando aqui ou com `oxygen_canister`.",
+  "gases": {
+   "N2": 64,
+   "O2": 34
+  }
+ },
+ "temperature": {
+  "day": 24,
+  "night": -12,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "mesas",
+   "geodes"
+  ],
+  "minerals": [
+   "minecraft:coal",
+   "minecraft:raw_iron",
+   "raw_scandium"
+  ],
+  "life": [
+   "oxygen_rich",
+   "mild"
+  ]
+ }
+}

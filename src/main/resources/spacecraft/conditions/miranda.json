@@ -1,0 +1,39 @@
+{
+ "id": "miranda",
+ "name": {
+  "pt": "Miranda",
+  "en": "Miranda"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Nada na queda, só o coração. No chão, estalos fundos pela bota.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -187,
+  "night": -215,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "fold_ridges",
+   "canyons"
+  ],
+  "minerals": [
+   "fractured_quartz",
+   "minecraft:packed_ice"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

@@ -19,6 +19,9 @@
   },
   {
    "item": "spacecraft:electric_motor"
+  },
+  {
+   "item": "create:brass_casing"
   }
  ],
  "result": {
