@@ -1457,8 +1457,8 @@
  "spacecraft.ponder.habitat_systems.text_1": "Create Fluid Tanks aboard store the fuel and the oxygen",
  "spacecraft.ponder.habitat_systems.text_2": "Life Support fills the ship with air and stores its power",
  "spacecraft.ponder.habitat_systems.text_3": "Solar Wings unfold by themselves in space and charge the battery",
- "spacecraft.ponder.habitat_systems.text_4": "Plants give air back: 20 of them keep one person breathing",
- "spacecraft.ponder.habitat_systems.text_5": "Cables attached to Life Support share the same battery",
+ "spacecraft.ponder.habitat_systems.text_4": "The Sun-Tracking Wing turns to face the sun and makes much more",
+ "spacecraft.ponder.habitat_systems.text_5": "Plants give air back: 20 of them keep one person breathing",
  "spacecraft.ponder.habitat_flight.header": "Taking Off",
  "spacecraft.ponder.habitat_flight.text_1": "Engines facing down lift the ship off the ground",
  "spacecraft.ponder.habitat_flight.text_2": "Each one lifts 200 tonnes on Earth. Everything aboard has weight",
@@ -1506,5 +1506,6 @@
  "spacecraft.dock.ask": "There is a ship in this orbit. Sneak and use to dock",
  "spacecraft.dock.coming": "Closing in to dock",
  "spacecraft.dock.leaving": "Undocking",
- "spacecraft.dock.done": "Docked. Use the hatch to cross over"
+ "spacecraft.dock.done": "Docked. Use the hatch to cross over",
+ "spacecraft.ponder.habitat_systems.text_6": "Cables attached to Life Support share the same battery"
 }

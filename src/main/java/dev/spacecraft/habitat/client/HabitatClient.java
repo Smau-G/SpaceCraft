@@ -161,7 +161,7 @@ public final class HabitatClient {
         HabitatMesh mesh = new HabitatMesh(mc.level, h), old = MESHES.put(h.id, mesh);
         if (old != null) old.close();
         ShipSmoke.remember(mc.level, h);
-        if (h.near(mc.player.position(), 1)) { filled = h; filledSince = Util.getMillis(); }
+        if (h.near(mc.player.position(), 1)) { stand = mc.player.position().subtract(Vec3.atLowerCornerOf(h.min)); filled = h; filledSince = Util.getMillis(); }
         h.min = s.to();
         LOG.info("nave guardada: {} blocos em {} ms", mesh.blocks, (Util.getNanos() - t) / 1_000_000);
     }
@@ -213,7 +213,7 @@ public final class HabitatClient {
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS) {
             if (filled != null) {
                 HabitatMesh mesh = MESHES.get(filled.id);
-                if (mesh == null || ready(mc, filled) || Util.getMillis() - filledSince > 15_000) {
+                if (mesh == null || ready(mc, filled) || Util.getMillis() - filledSince > 40_000) {
                     LOG.info("chunks do lugar novo prontos em {} ms", Util.getMillis() - filledSince);
                     filled = null;
                 } else if (filled.near(cam, 200)) {
@@ -246,6 +246,8 @@ public final class HabitatClient {
         return cam.add(c.x, c.y, c.z);
     }
 
+    /** Onde a pessoa estava na nave quando os blocos mudaram de lugar. */
+    private static Vec3 stand;
     static double frameTicks;
 
     static boolean settled() { return filled == null; }
@@ -288,6 +290,11 @@ public final class HabitatClient {
     @SubscribeEvent static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused() || Double.isNaN(gameTime)) return;
+        // enquanto o piso nao chega do servidor, ninguem cai
+        if (filled != null && stand != null && mc.player != null && !mc.player.isSpectator()) {
+            if (!filled.dim.equals(mc.level.dimension()) || mc.level.getBlockState(filled.min.offset(filled.helm)).is(dev.spacecraft.habitat.HabitatContent.HELM.get())) stand = null;
+            else { mc.player.setPos(Vec3.atLowerCornerOf(filled.min).add(stand)); mc.player.setDeltaMovement(Vec3.ZERO); mc.player.fallDistance = 0; }
+        }
         if (mc.level.getGameTime() % 10 == 0) for (Habitat h : SHIPS.values()) ask(h, mc.gameRenderer.getMainCamera().getPosition());
         for (Habitat h : SHIPS.values()) ShipSmoke.tick(mc.level, h, fix(h));
     }

@@ -1457,8 +1457,8 @@
  "spacecraft.ponder.habitat_systems.text_1": "Tanques do Create a bordo guardam o combustível e o oxigênio",
  "spacecraft.ponder.habitat_systems.text_2": "O Suporte de Vida enche a nave de ar e guarda a energia",
  "spacecraft.ponder.habitat_systems.text_3": "As Asas Solares se abrem sozinhas no espaço e carregam a bateria",
- "spacecraft.ponder.habitat_systems.text_4": "Plantas devolvem ar: 20 delas sustentam uma pessoa",
- "spacecraft.ponder.habitat_systems.text_5": "Cabos ligados ao Suporte de Vida usam a mesma bateria",
+ "spacecraft.ponder.habitat_systems.text_4": "A Asa Giratória acompanha o sol e rende bem mais",
+ "spacecraft.ponder.habitat_systems.text_5": "Plantas devolvem ar: 20 delas sustentam uma pessoa",
  "spacecraft.ponder.habitat_flight.header": "Decolar e viajar",
  "spacecraft.ponder.habitat_flight.text_1": "Motores virados para baixo tiram a nave do chão",
  "spacecraft.ponder.habitat_flight.text_2": "Cada um levanta 200 toneladas na Terra. Tudo a bordo pesa",
@@ -1506,5 +1506,6 @@
  "spacecraft.dock.ask": "Há uma nave nesta órbita. Agache e use para acoplar",
  "spacecraft.dock.coming": "Aproximando para acoplar",
  "spacecraft.dock.leaving": "Soltando",
- "spacecraft.dock.done": "Acoplada. Use a escotilha para atravessar"
+ "spacecraft.dock.done": "Acoplada. Use a escotilha para atravessar",
+ "spacecraft.ponder.habitat_systems.text_6": "Cabos ligados ao Suporte de Vida usam a mesma bateria"
 }
