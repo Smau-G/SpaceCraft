@@ -34,6 +34,8 @@ public final class FlightScenes {
             Scenes.ALL.put("nave", Parked::new);
             Scenes.ALL.put("rapido", Fast::new);
             Scenes.ALL.put("dobra", Jump::new);
+            Scenes.ALL.put("firme:chao", () -> new Steady(false));
+            Scenes.ALL.put("firme:espaco", () -> new Steady(true));
             Scenes.ALL.put("seco:ar", () -> new Dry(false));
             Scenes.ALL.put("seco:espaco", () -> new Dry(true));
             Scenes.ALL.put("filme:decolagem", () -> new Trip("earth", "moon").film("decolagem"));
@@ -124,6 +126,58 @@ public final class FlightScenes {
                         ship == null ? null : ship.blockPosition().toShortString(), ship instanceof ShipEntity s && s.cruising());
             }
             return t > 5000;
+        }
+    }
+
+    /** Reta, curvas secas de mouse e reta de novo: filma e mede se a nave balanca ou passa do ponto. */
+    static final class Steady implements Scene {
+        final boolean space;
+        final Script in = new Script();
+        double from = -1, before, over;
+        PrintWriter csv;
+
+        Steady(boolean space) { this.space = space; }
+
+        /** Giro do mouse em pixels por segundo no instante s: direita, parado, esquerda, sobe, desce, parado. */
+        private static double[] hand(double s) {
+            if (s > 4 && s < 5.2) return new double[] { 700, 0 };
+            if (s > 8 && s < 10) return new double[] { -800, 0 };
+            if (s > 13 && s < 13.8) return new double[] { 0, -350 };
+            if (s > 16 && s < 16.8) return new double[] { 0, 350 };
+            return new double[2];
+        }
+
+        @Override public boolean tick(int t, Minecraft mc) {
+            Body moon = Universe.SOL.body("moon");
+            Vector3d p = space ? new Vector3d(moon.pos).add(-moon.radius * 1.2, 40, moon.radius + 500) : new Vector3d(moon.originX(), 210, moon.originZ());
+            String at = String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", p.x, p.y, p.z);
+            if (t == 3) { Scene.command("gamemode creative"); Scene.command("execute in spacecraft:cosmos run tp @s " + at); }
+            if (t == 4) mc.player.getAbilities().flying = true;
+            if (t == 100) Scene.command("execute in spacecraft:cosmos run summon spacecraft:sparrow " + at + " {Phase:3b,Main:1f}");
+            if (t == 120) mount();
+            FlightClient f = FlightClient.get();
+            if (t < 140) return false;
+            if (f == null) { System.out.println("CENA: sem controle em t=" + t); return true; }
+            f.controls = in;
+            if (t == 140) { f.phase = ShipEntity.Phase.FLIGHT; f.aim.set(new Quaterniond()); f.throttle = space ? 0.8 : 0.35; }
+            if (t < 200) return false;
+            if (from < 0) {
+                try { csv = new PrintWriter("firme.csv"); } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+                mc.options.hideGui = true;
+                Scene.command("tick rate 10");
+                Film.start(space ? "firme_espaco" : "firme_chao");
+                from = before = f.seconds;
+            }
+            double s = f.seconds - from;
+            double[] h = hand(s);
+            f.mouse(h[0] * (f.seconds - before), h[1] * (f.seconds - before));
+            before = f.seconds;
+            Quaterniond off = f.aim.conjugate(new Quaterniond()).mul(f.rot);
+            Vector3d nose = off.transform(new Vector3d(0, 0, -1)), side = off.transform(new Vector3d(1, 0, 0));
+            csv.printf(java.util.Locale.ROOT, "%.3f,%.3f,%.3f,%.3f,%.4f,%.3f,%.2f%n", s, Math.toDegrees(Math.atan2(nose.x, -nose.z)), Math.toDegrees(Math.asin(Math.clamp(nose.y, -1, 1))),
+                    Math.toDegrees(Math.atan2(side.y, side.x)), f.shake, f.pos.y, f.vel.length());
+            if (s > 20) { csv.close(); Film.stop(); return true; }
+            return false;
         }
     }
 
