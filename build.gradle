@@ -37,8 +37,7 @@ dependencies {
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
     // JEI 19.76.1.484 (o codigo do Modrinth separa NeoForge de Forge); o jogador escolhe se usa
     compileOnly("maven.modrinth:jei:${jei_version}")
-    // JEI em execucao pede o mod mezz_config, que nao vem junto
-    // localRuntime("maven.modrinth:jei:${jei_version}")
+    localRuntime("maven.modrinth:jei:${jei_version}")
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
