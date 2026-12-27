@@ -92,6 +92,14 @@ public final class LifeClient {
     static final class Game {
         private static HumanoidModel<LocalPlayer> sleeve;
 
+        /** Com Shift, os blocos de casco dizem quanto valem como parede de nave. */
+        @SubscribeEvent static void wall(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) {
+            if (!net.minecraft.client.gui.screens.Screen.hasShiftDown() || !(e.getItemStack().getItem() instanceof net.minecraft.world.item.BlockItem b)) return;
+            var w = dev.spacecraft.life.ship.Walls.listed(b.getBlock().defaultBlockState());
+            if (w != null) e.getToolTip().add(net.minecraft.network.chat.Component.translatable("spacecraft.tooltip.wall", number(w.insulation()), number(w.strength())).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+        private static String number(float f) { return java.text.NumberFormat.getInstance(java.util.Locale.forLanguageTag(Minecraft.getInstance().getLanguageManager().getSelected().replace('_', '-'))).format(f); }
+
         /** Em primeira pessoa a mao aparece com a manga e a luva do traje. */
         @SubscribeEvent static void arm(RenderArmEvent e) {
             ItemStack chest = e.getPlayer().getItemBySlot(EquipmentSlot.CHEST);

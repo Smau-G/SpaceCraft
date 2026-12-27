@@ -23,7 +23,7 @@ tip('fluid_tank', 'Guarda _um líquido ou gás_ e distribui pelos canos.', 'Stor
     ('Quando há uma nave por perto', 'When a Ship is Nearby', '_Abastece_ a nave pousada com o combustível que ela aceita.', '_Refuels_ the landed ship with any fuel it accepts.'))
 tip('arc_furnace', 'Funde _ligas_ e metais que nenhum fogo comum derrete. Só funciona com _energia_.', 'Smelts _alloys_ and metals no common fire can melt. Runs on _power_ only.')
 tip('circuit_fabricator', 'Monta _circuitos_ e peças pequenas demais para as mãos.', 'Assembles _circuits_ and parts too small for hands.', SPIN, CABLE)
-tip('refinery', 'Transforma líquidos em _combustíveis_ e _polímero_.', 'Turns fluids into _fuels_ and _polymer_.', SPIN, CABLE)
+tip('refinery', 'Transforma líquidos em _polímero_ e _pasta nutritiva_.', 'Turns fluids into _polymer_ and _nutrient paste_.', SPIN, CABLE)
 tip('ice_melter', 'Derrete _gelo_ de qualquer mundo em _água_.', 'Melts _ice_ from any world into _water_.', SPIN, CABLE)
 tip('electrolyzer', 'Separa a _água_ em _oxigênio_ e _hidrogênio_. Só funciona com _energia_.', 'Splits _water_ into _oxygen_ and _hydrogen_. Runs on _power_ only.')
 tip('atmosphere_collector', 'Puxa os _gases do planeta_ onde está. Cada mundo dá um gás diferente.', 'Draws in the _gases of the planet_ it stands on. Every world gives something different.', SPIN,
@@ -60,3 +60,12 @@ for i, p, e, bp, be in (
     ('magnetic_module', 'Botas que grudam no chão.', 'Boots that cling to the floor.', 'Segura você no _chão_ onde a gravidade é fraca.', 'Keeps you on the _floor_ where gravity is weak.')): tip(i, p, e, (*MOD_, bp, be))
 for k, p, e in (('machine', 'Estatísticas da máquina:', 'Machine Stats:'), ('generator', 'Estatísticas do dínamo:', 'Dynamo Stats:'), ('motor', 'Estatísticas do motor:', 'Motor Stats:'), ('energy', 'Energia guardada:', 'Stored Power:'),
     ('fe', ' FE', 'fe'), ('fet', ' FE/t', 'fe/t'), ('producing', 'Produção:', 'Generating:'), ('using', 'Consumo:', 'Using:'), ('now', 'agora', 'right now'), ('at_speed', 'na velocidade atual', 'at current speed')): name('spacecraft.gui.goggles.' + k, p, e if e not in ('fe', 'fe/t') else ' ' + e.upper().replace('/T', '/t'))
+
+# O que cada bloco vale como parede de nave (Walls.java). Bloco fora daqui ganha valor pelo material.
+name('spacecraft.tooltip.wall', 'Parede de nave: isolamento %s, resistência %s', 'Ship wall: insulation %s, strength %s')
+w(f'{RES}/data/spacecraft/data_maps/block/hull.json', {'values': {k: {'insulation': a, 'strength': b} if ':ship_' not in k else {'neoforge:conditions': [{'type': 'neoforge:item_exists', 'item': k}], 'value': {'insulation': a, 'strength': b}} for k, (a, b) in {
+    'spacecraft:hull_plating': (1.2, 3), 'spacecraft:hull_window': (0.6, 1.5), 'spacecraft:airlock_door': (0.8, 2),
+    'spacecraft:ship_armor': (0.8, 4), 'spacecraft:ship_armor_white': (0.8, 4), 'spacecraft:ship_armor_slab': (0.6, 2.5), 'spacecraft:ship_armor_white_slab': (0.6, 2.5),
+    'spacecraft:ship_armor_slope': (0.7, 3), 'spacecraft:ship_armor_white_slope': (0.7, 3), 'spacecraft:ship_hazard': (0.8, 4), 'spacecraft:ship_ribs': (0.6, 5),
+    'spacecraft:ship_panel': (3, 1), 'spacecraft:ship_floor': (2, 1.5), 'spacecraft:ship_ramp': (0.8, 3), 'create:andesite_casing': (1, 1.5), 'create:brass_casing': (0.8, 2),
+    'create:copper_casing': (0.6, 1.5), 'create:railway_casing': (1, 3), 'create:industrial_iron_block': (0.2, 3)}.items()}})

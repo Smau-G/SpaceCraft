@@ -388,6 +388,7 @@ public final class LifeScenes {
                 check("mostradores leem a Lua", Math.abs(g - 0.17) < 0.02 && a == 0 && Math.abs(t) > 1, "g " + g + ", ar " + a + ", temperatura " + t);
             });
             srv(2, () -> tp(3, 0.2, -2.8, 0, 25)); shot(20, "81_analisador");
+            srv(2, () -> tp(4, 0.6, -1.3, 0, 35)); shot(20, "85_analisador_perto");
             srv(2, () -> tp(2.5, 0.2, -1.8, 0, 40)); shot(150, "82_analisador_oculos");
             srv(2, () -> {
                 var e = (dev.spacecraft.life.probe.ScannerEntity) be(2, 0, 0);

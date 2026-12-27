@@ -87,9 +87,27 @@ def disc_at(x, t): return {'from': [x, 1, -.05], 'to': [x + 6, 7, -.05], 'faces'
 box_ = {'from': [2, 2, 9], 'to': [14, 14, 15.05], 'faces': {'south': gf(0, 10, 6, 16), 'north': gf(9, 10, 16, 16), 'up': gf(9, 10, 16, 13), 'down': gf(9, 10, 16, 13), 'east': gf(9, 10, 12, 16), 'west': gf(9, 10, 12, 16)}}
 AT = {'particle': 'create:block/brass_casing', 'brass': 'create:block/brass_casing', 'block': 'create:block/brass_block', 'copper': NS + 'block/coil_end', 'coil': NS + 'block/coil_winding_top', 'iron': 'create:block/industrial_iron_block', 'g': 'create:block/gauge', 'axis': 'create:block/axis', 'axis_top': 'create:block/axis_top',
     'd1': NS + 'block/dial_barometer', 'd2': NS + 'block/dial_thermometer'}
-desk = [half(0, 4, 12), half(4, 8, 0), box_, cubo((3, 8, 1), (13, 9, 6), '#iron', ('down',)), disc_at(1.5, '#d1'), disc_at(8.5, '#d2'), cubo((5, 14, 5), (11, 16, 11), '#block', ('down',)), cubo((5, 8, 6), (11, 14, 9), '#copper', ('up', 'down', 'south'))]
+KN = {'uv': [0, 9.5, .5, 10], 'texture': '#g'}
+def knob(x, y, z0, z1, r=1): return {'from': [x, y, z0], 'to': [x + r, y + r, z1], 'faces': {d: KN for d in ('north', 'east', 'west', 'up', 'down')}}
+# um mostrador so, no meio de uma placa escura afundada, com ponteiro e dois botoes, como o velocimetro do Create
+face = [{'from': [2, 1, -.04], 'to': [14, 7, -.04], 'faces': {'north': {'uv': [9.5, 10.5, 15.5, 13.5], 'texture': '#g'}}},
+    {'from': [4.75, .75, -.5], 'to': [11.25, 7.25, 0], 'faces': {d: gf(9, 5, 14, 10) if d == 'north' else gf(9, 5, 14, 5.5) for d in ('north', 'east', 'west', 'up', 'down')}},
+    {'from': [5, 1, -.55], 'to': [11, 7, -.55], 'faces': {'north': {'uv': [0, 0, 8, 8], 'texture': '#d1'}}}, knob(9.2, 1.8, -.9, -.5),
+    {'from': [9.4, 2.2, -.8], 'to': [10, 5.6, -.6], 'rotation': {'origin': [9.7, 2.3, -.7], 'axis': 'z', 'angle': 22.5}, 'faces': {d: gf(13.5, 4, 16, 4.5) for d in ('north', 'east', 'west', 'up')}},
+    knob(2.6, 2, -.7, 0, 1.4), knob(2.6, 4.6, -.7, 0, 1.4), knob(12, 2, -.7, 0, 1.4), knob(12, 4.6, -.7, 0, 1.4)]
+desk = [half(0, 4, 12), half(4, 8, 0), box_, cubo((3, 8, 1), (13, 9, 6), '#iron', ('down',)), cubo((5, 14, 5), (11, 16, 11), '#block', ('down',)), cubo((5, 8, 6), (11, 14, 9), '#copper', ('up', 'down', 'south'))] + face
 def rodx(x0, x1, y, z): return {'from': [x0, y, z], 'to': [x1, y + 1, z + 1], 'faces': {d: {'uv': [7, 0, 8, x1 - x0], 'rotation': 90, 'texture': '#axis'} for d in ('north', 'south', 'up', 'down')} | {d: {'uv': [7, 7, 8, 8], 'texture': '#axis_top'} for d in ('east', 'west')}}
-antenna = [cubo((7, 16, 7), (9, 21, 9), '#coil', ('down',)), rodx(2, 14, 18.5, 7.5), cubo((0, 17, 6), (3, 21, 10), '#copper'), cubo((-.5, 18, 7), (0, 20, 9), '#block'), cubo((13, 18, 7), (15, 20, 9), '#block'), cubo((7.5, 21, 7.5), (8.5, 24, 8.5), '#iron', ('down',))]
+def low(e):
+    """Pecas acima de y 16: a imagem se repete em vez de pegar a do vizinho no atlas."""
+    (x0, y0, z0), (x1, y1, z1) = e['from'], e['to']
+    for d, f in e['faces'].items():
+        wd, ht = (x1 - x0 if d in ('north', 'south') else z1 - z0, y1 - y0) if d not in ('up', 'down') else (x1 - x0, z1 - z0)
+        f['uv'] = [8 - wd / 2, 8 - ht / 2, 8 + wd / 2, 8 + ht / 2]
+    return e
+# prato de radar: fundo, quatro abas e a ponta que recebe o sinal; do outro lado, o contrapeso
+antenna = [low(cubo((7, 16, 7), (9, 21, 9), '#coil', ('down',))), rodx(3, 14, 18.5, 7.5), low(cubo((2, 16, 5), (3, 22, 11), '#copper')),
+    low(cubo((0.5, 22, 5), (2.5, 23, 11), '#block')), low(cubo((0.5, 15, 5), (2.5, 16, 11), '#block')), low(cubo((0.5, 16, 4), (2.5, 22, 5), '#block')), low(cubo((0.5, 16, 11), (2.5, 22, 12), '#block')),
+    rodx(-1, 2, 18.5, 7.5), low(cubo((-2, 18, 7), (-1, 20, 9), '#iron')), low(cubo((13, 17.5, 6.5), (15, 20.5, 9.5), '#block')), low(cubo((7.5, 21, 7.5), (8.5, 22, 8.5), '#block', ('down',)))]
 w(f'{A}/models/block/planetary_analyzer.json', {'parent': BLK, 'textures': AT, 'elements': desk})
 w(f'{A}/models/block/planetary_analyzer_spin.json', {'parent': BLK, 'textures': AT, 'elements': antenna})
 item_with('planetary_analyzer', {'parent': BLK, 'textures': AT, 'elements': desk}, antenna + [shaft_part(15, 16)])

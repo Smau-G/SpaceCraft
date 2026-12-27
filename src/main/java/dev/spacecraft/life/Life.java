@@ -18,6 +18,7 @@ public final class Life {
         LifeContent.register(bus);
         bus.addListener(Life::capabilities);
         bus.addListener(Life::network);
+        bus.addListener(dev.spacecraft.life.ship.Walls::register);
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             com.simibubi.create.api.stress.BlockStressValues.IMPACTS.register(LifeContent.DYNAMO.get(), () -> dev.spacecraft.life.kinetic.DynamoEntity.STRESS);
             com.simibubi.create.api.stress.BlockStressValues.CAPACITIES.register(LifeContent.MOTOR.get(), () -> dev.spacecraft.life.kinetic.MotorEntity.CAPACITY);
