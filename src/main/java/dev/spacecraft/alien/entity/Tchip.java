@@ -74,7 +74,8 @@ public class Tchip extends Folk {
         if (state() == ALERT) setState(IDLE);
         if (distanceTo(p) < 1.7) { getNavigation().stop(); face(p.getX(), p.getZ(), 40); setState(HURL); return true; }
         Vec3 back = p.position().subtract(p.getViewVector(1).multiply(1, 0, 1).normalize().scale(1.3));
-        if (tickCount % 5 == 0) walkTo(back, distanceTo(p) > 7 ? 1.2 : 0.75);
+        if (distanceTo(p) < 4.5) { getNavigation().stop(); getMoveControl().setWantedPosition(back.x, back.y, back.z, 0.75); }   // o caminho por blocos para cedo demais: o fim e em linha reta
+        else if (tickCount % 5 == 0) walkTo(back, distanceTo(p) > 7 ? 1.2 : 0.75);
         return true;
     }
 

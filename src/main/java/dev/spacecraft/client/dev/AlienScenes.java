@@ -171,17 +171,14 @@ public final class AlienScenes implements Scene {
                 floor("spacecraft:mars_sand", 24);
                 player(0, 0, -90, "survival");
                 c("item replace entity @s inventory.5 with diamond 12");
-                mob("tchip_thief", -7, 1, -90, ",Cool:0");
                 camera(-3, 1.8, 6, -3, 0.8, 0);
                 follow = "tchip_thief"; far = 1.1;
-            }, i -> {});
+            }, i -> { if (i == 2) mob("tchip_thief", -8, 1, -90, ",Cool:0"); });
             case "curar" -> new Take(n, "mars", 0.25, 20, 160, () -> {
                 floor("spacecraft:mars_sand", 24);
                 player(2, 0, 90, "survival");
-                c("effect clear @s"); c("damage @s 9");
-                mob("pauru_healer", -2, 0, -90); mob("pauru_sprout", -3, -2, -90); mob("pauru_sprout", 0, -2.5, 0);
                 camera(0, 1.8, 6, 0, 1.2, 0);
-            }, i -> { if (i == 10) { c("effect clear @s"); c("damage @s 9"); } });
+            }, i -> { if (i == 1) { c("effect clear @s"); c("damage @s 11"); } if (i == 3) { mob("pauru_healer", -2, 0, -90); mob("pauru_sprout", -3, -2, -90); mob("pauru_sprout", 0, -2.5, 0); } });
             case "raiz" -> new Take(n, "mars", 0.25, 20, 200, () -> {
                 floor("spacecraft:mars_sand", 24);
                 player(6, 0, 90, "survival");

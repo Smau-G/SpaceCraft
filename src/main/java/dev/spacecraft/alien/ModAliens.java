@@ -2,6 +2,11 @@ package dev.spacecraft.alien;
 
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.alien.entity.Alien;
+import dev.spacecraft.alien.entity.Sarn;
+import dev.spacecraft.alien.entity.Ixel;
+import dev.spacecraft.alien.entity.Hurr;
+import dev.spacecraft.alien.entity.Drenn;
+import dev.spacecraft.alien.entity.Bolm;
 import dev.spacecraft.alien.entity.Mothership;
 import dev.spacecraft.alien.entity.Numi;
 import dev.spacecraft.alien.entity.Okrun;
@@ -71,6 +76,22 @@ public final class ModAliens {
         okrun(new Kind("okrun_smith", "okrun", 1.1F, 2.2F, 80, 11, 12, 0.19, 0.8), 0x504C58, 0xE8641A);
         okrun(new Kind("okrun_guardian", "okrun", 1.3F, 2.7F, 110, 12, 14, 0.19, 1), 0x26232C, 0xC8A478);
         okrun(new Kind("okrun_colossus", "okrun", 2.8F, 5.2F, 420, 22, 16, 0.17, 1), 0x17151B, 0xFFE89A);
+        foe(new Kind("drenn_rider", "drenn", 0.8F, 1.75F, 32, 7, 4, 0.27, 0.2), 0x5A6E86, 0xC8553A, Drenn::new);
+        foe(new Kind("drenn_harpooner", "drenn", 0.8F, 1.75F, 34, 6, 5, 0.24, 0.3), 0x44546A, 0xD8C49A, Drenn::new);
+        foe(new Kind("drenn_tamer", "drenn", 0.8F, 1.75F, 46, 5, 5, 0.23, 0.3), 0x7A3E30, 0xE4C064, Drenn::new);
+        folk(new Kind("drenn_hurr", "drenn", 1.5F, 1.8F, 80, 9, 4, 0.24, 0.8), 0xB8A888, 0x5A4634, Hurr::new);
+        foe(new Kind("ixel_swarm", "ixel", 0.8F, 0.45F, 6, 2, 0, 0.30, 0), 0x3A2C4E, 0xB8F05A, Ixel::new);
+        foe(new Kind("ixel_walker", "ixel", 0.8F, 1.9F, 34, 6, 2, 0.24, 0.3), 0x2E2440, 0xB8F05A, Ixel::new);
+        foe(new Kind("ixel_claw", "ixel", 1.5F, 1.5F, 80, 11, 6, 0.22, 0.8), 0x4A3560, 0xE8FF90, Ixel::new);
+        foe(new Kind("ixel_tower", "ixel", 1.5F, 3.9F, 160, 12, 6, 0.10, 1), 0x241C34, 0xE8FF90, Ixel::new);
+        folk(new Kind("bolm_diver", "bolm", 0.8F, 1.35F, 34, 4, 4, 0.19, 0.4), 0x9A6E3C, 0x7CE0D8, Bolm::new);
+        folk(new Kind("bolm_glassmaker", "bolm", 0.8F, 1.35F, 30, 3, 2, 0.18, 0.4), 0xE8A0A8, 0xBDF4EC, Bolm::new);
+        folk(new Kind("bolm_engineer", "bolm", 1.3F, 1.9F, 90, 10, 10, 0.17, 0.9), 0x7C5428, 0x4CB8B0, Bolm::new);
+        folk(new Kind("bolm_fry", "bolm", 0.65F, 0.7F, 10, 1, 0, 0.24, 0), 0xBDF4EC, 0xF0A0B0, Bolm::new);
+        folk(new Kind("sarn_apprentice", "sarn", 0.7F, 1.95F, 60, 6, 6, 0.33, 0.3), 0x5C6A78, 0xD0E4EC, Sarn::new);
+        folk(new Kind("sarn_hunter", "sarn", 0.8F, 2.35F, 110, 10, 10, 0.32, 0.6), 0x2C3440, 0xD0E4EC, Sarn::new);
+        folk(new Kind("sarn_tracker", "sarn", 0.8F, 2.0F, 80, 8, 6, 0.34, 0.3), 0x3E4A44, 0xE0B870, Sarn::new);
+        folk(new Kind("sarn_elder", "sarn", 0.9F, 2.7F, 220, 14, 14, 0.30, 0.9), 0xE4E8EA, 0xB08A48, Sarn::new);
     }
 
     public static final DeferredHolder<EntityType<?>, EntityType<ToneBolt>> TONE_BOLT = TYPES.register("tone_bolt", () ->
@@ -98,6 +119,7 @@ public final class ModAliens {
 
     private static void tarv(Kind k, int back, int spots) { add(k, Tarv::new, MobCategory.MONSTER, back, spots); }
     private static void folk(Kind k, int back, int spots, EntityType.EntityFactory<? extends Alien> f) { add(k, f, MobCategory.CREATURE, back, spots); }
+    private static void foe(Kind k, int back, int spots, EntityType.EntityFactory<? extends Alien> f) { add(k, f, MobCategory.MONSTER, back, spots); }
     private static void okrun(Kind k, int back, int spots) { add(k, Okrun::new, MobCategory.MONSTER, back, spots); }
     private static void numi(Kind k, int back, int spots) { add(k, Numi::new, MobCategory.CREATURE, back, spots); }
 

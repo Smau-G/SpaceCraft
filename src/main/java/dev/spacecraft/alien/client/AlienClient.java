@@ -21,7 +21,7 @@ public final class AlienClient {
     @SubscribeEvent
     static void layers(EntityRenderersEvent.RegisterLayerDefinitions e) {
         for (String id : ModAliens.KINDS.keySet()) e.registerLayerDefinition(layer(id), () -> Shapes.load(id));
-        e.registerLayerDefinition(layer("tarv_pod"), () -> Shapes.load("tarv_pod"));
+        for (String id : new String[] {"tarv_pod", "drenn_harpoon", "sarn_arrow"}) e.registerLayerDefinition(layer(id), () -> Shapes.load(id));
     }
 
     @SubscribeEvent
@@ -39,6 +39,10 @@ public final class AlienClient {
             case "tchip" -> new TchipModel(root);
             case "pauru" -> new PauruModel(root);
             case "okrun" -> new OkrunModel(root, k.id());
+            case "drenn" -> k.id().equals("drenn_hurr") ? new HurrModel(root) : new DrennModel(root);
+            case "ixel" -> new IxelModel(root);
+            case "bolm" -> new BolmModel(root);
+            case "sarn" -> new SarnModel(root, k.id());
             default -> throw new IllegalArgumentException(k.id());
         };
     }
