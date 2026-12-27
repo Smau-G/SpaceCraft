@@ -233,7 +233,7 @@ public final class HabitatClient {
                 if (at == null && h.dim == mc.level.dimension() && h.near(cam, 256))
                     at = new Matrix4f().translation((float) (h.min.getX() - cam.x), (float) (h.min.getY() - cam.y), (float) (h.min.getZ() - cam.z));
                 if (at != null) ShipSmoke.fire(h, fix(h), new Matrix4f(e.getModelViewMatrix()).mul(at));
-                if (h.dim == mc.level.dimension() && h.near(cam, -0.2)) ShipSmoke.curtain(h, fix(h), e, cam);
+                if (h.dim == mc.level.dimension() && h.near(cam, -0.2)) { ShipSmoke.plasma(h, fix(h), e, cam); ShipSmoke.curtain(h, fix(h), e, cam); }
             }
         }
     }
@@ -299,18 +299,14 @@ public final class HabitatClient {
         for (Habitat h : SHIPS.values()) ShipSmoke.tick(mc.level, h, fix(h));
     }
 
-    /** Todas as secoes com blocos da nave ja foram montadas? */
+    /** Tudo o que da para ver da nave ja foi montado? Partes tapadas pelo casco o jogo nunca monta, entao nao se espera por elas. */
     private static boolean ready(Minecraft mc, Habitat h) {
+        if (Util.getMillis() - filledSince < 1500 || !h.dim.equals(mc.level.dimension())) return false;
         BlockPos a = h.min, b = h.min.offset(h.size).offset(-1, -1, -1);
         int far = mc.options.getEffectiveRenderDistance() - 1, cx = mc.player.chunkPosition().x, cz = mc.player.chunkPosition().z;
-        for (int x = a.getX() >> 4; x <= b.getX() >> 4; x++) for (int z = a.getZ() >> 4; z <= b.getZ() >> 4; z++) {
-            if (Math.max(Math.abs(x - cx), Math.abs(z - cz)) > far) continue;
-            for (int y = a.getY() >> 4; y <= b.getY() >> 4; y++) {
-                BlockPos p = new BlockPos(x << 4 | 8, y << 4 | 8, z << 4 | 8);
-                if (!mc.level.getChunkSource().hasChunk(x, z) || !mc.levelRenderer.isSectionCompiled(p)) return false;
-            }
-        }
-        return true;
+        for (int x = a.getX() >> 4; x <= b.getX() >> 4; x++) for (int z = a.getZ() >> 4; z <= b.getZ() >> 4; z++)
+            if (Math.max(Math.abs(x - cx), Math.abs(z - cz)) <= far && !mc.level.getChunkSource().hasChunk(x, z)) return false;
+        return mc.levelRenderer.hasRenderedAllSections() && mc.levelRenderer.isSectionCompiled(mc.player.blockPosition());
     }
 
     /** O casco treme com os motores. */

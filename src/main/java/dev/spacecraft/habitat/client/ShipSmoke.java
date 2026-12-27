@@ -131,6 +131,32 @@ final class ShipSmoke {
 
     private static float veil;
 
+    private static final net.minecraft.resources.ResourceLocation FIRE = dev.spacecraft.SpaceCraft.id("textures/environment/ship_fire.png");
+
+    /** O ar em chamas em volta do casco durante a descida, visto pelas janelas; sobe rapido e e mais forte embaixo e na frente. */
+    static void plasma(Habitat h, Course.Fix f, RenderLevelStageEvent e, Vec3 cam) {
+        float k = (float) f.heat();
+        if (k < 0.02F) return;
+        double t = Util.getMillis() / 1000.0;
+        k *= 0.88F + 0.12F * (float) Math.sin(t * 23) * (float) Math.sin(t * 13.7);
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
+        RenderSystem.disableCull();
+        RenderSystem.depthMask(false);
+        RenderSystem.enableDepthTest();
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        RenderSystem.setShaderTexture(0, FIRE);
+        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        float x = (float) (h.min.getX() - cam.x), y = (float) (h.min.getY() - cam.y), z = (float) (h.min.getZ() - cam.z);
+        for (int i = 0; i < 3; i++) {
+            float o = 0.6F + i * 1.3F, a = k * (0.75F - 0.18F * i);
+            shell(b, x - o, y - o, z - o, x + h.size.getX() + o, y + h.size.getY() + o, z + h.size.getZ() + o, (float) (t * (i - 1) * 0.6 % 4), (float) (t * (9 + 5 * i) % 4), 1, 0.95F - 0.12F * i, 0.9F - 0.2F * i, a, false);
+        }
+        with(e.getModelViewMatrix(), () -> BufferUploader.drawWithShader(b.buildOrThrow()));
+        RenderSystem.defaultBlendFunc();
+        end();
+    }
+
     /** Camadas de poeira em volta do casco, vistas so de dentro: escondem o instante em que o chao troca. */
     static void curtain(Habitat h, Course.Fix f, RenderLevelStageEvent e, Vec3 cam) {
         // enquanto os chunks de fora nao chegam, a poeira nao abre

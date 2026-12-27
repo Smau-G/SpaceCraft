@@ -20,6 +20,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 public final class HabitatScenes {
     @SubscribeEvent static void setup(FMLClientSetupEvent e) {
         Scenes.ALL.put("hab:prova", () -> new Proof("moon", "mars"));
+        Scenes.ALL.put("hab:gigante", GiantTest::new);
         Scenes.ALL.put("hab:terra", EarthTest::new);
         Scenes.ALL.put("hab:tutoriais", Tutorials::new);
         Scenes.ALL.put("hab:acoplar", DockTest::new);

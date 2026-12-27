@@ -241,21 +241,20 @@ public final class Works {
     /** O fogo da descida come, por baixo, o que nao aguenta. */
     static void scorch(ServerLevel l, Habitat h, double heat) {
         if (heat < 0.3 || h.weak == 0) return;
-        var r = l.random;
-        for (int k = 0; k < 40; k++) {
-            int x = r.nextInt(h.size.getX()), z = r.nextInt(h.size.getZ());
-            for (int y = 0; y < h.size.getY(); y++) {
-                if (!h.cells.get(HullScan.index(h.size, x, y, z))) continue;
-                BlockPos p = h.min.offset(x, y, z);
-                if (l.getBlockState(p).getBlock().getExplosionResistance() < FIREPROOF && !l.getBlockState(p).isAir()) {
-                    l.levelEvent(2001, p, Block.getId(l.getBlockState(p)));
-                    l.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-                    h.checkAt = Math.min(h.checkAt, l.getGameTime() + 10);
-                    return;
-                }
-                break;
-            }
+        BlockPos burn = null;
+        int seen = 0;
+        for (int x = 0; x < h.size.getX(); x++) for (int z = 0; z < h.size.getZ(); z++) for (int y = 0; y < h.size.getY(); y++) {
+            if (!h.cells.get(HullScan.index(h.size, x, y, z))) continue;
+            BlockPos p = h.min.offset(x, y, z);
+            BlockState s = l.getBlockState(p);
+            // um por vez, sorteado entre todos os que estao na frente do fogo
+            if (!s.isAir() && s.getBlock().getExplosionResistance() < FIREPROOF && l.random.nextInt(++seen) == 0) burn = p;
+            break;
         }
+        if (burn == null) return;
+        l.levelEvent(2001, burn, Block.getId(l.getBlockState(burn)));
+        l.setBlockAndUpdate(burn, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        h.checkAt = Math.min(h.checkAt, l.getGameTime() + 10);
     }
 
     private static double outside(ServerLevel l, Habitat h, Climate ground) {

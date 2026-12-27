@@ -89,7 +89,7 @@ final class EarthTest implements Scene {
             case 3 -> {
                 double[] at = {0.45, 0.52, 0.58, 0.64, 0.7, 0.76, 0.82};
                 int i = age / 60;
-                if (age % 60 == 1 && i < at.length) ship((l, h) -> { Habitats.of(server()).skip(server(), h, at[i]); System.out.printf("CENA: descida %.2f fogo=%.2f%n", at[i], h.fix(l.getGameTime(), l.getDayTime()).heat()); });
+                if (age % 60 == 1 && i < at.length) ship((l, h) -> { Habitats.of(server()).skip(server(), h, at[i]); System.out.printf("CENA: descida %.2f fogo=%.2f furo=%s ar=%.2f%n", at[i], h.fix(l.getGameTime(), l.getDayTime()).heat(), h.leak, h.pressure); });
                 if (age % 60 == 40 && i < at.length) Scene.shot("terra_4_descida_" + (int) (at[i] * 100));
                 if (age == 425) { tell("depois do fogo"); ship((l, h) -> Habitats.of(server()).skip(server(), h, 0.93)); }
                 if (k == Leg.Kind.LANDED) next(t);

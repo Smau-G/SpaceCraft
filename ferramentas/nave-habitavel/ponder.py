@@ -59,6 +59,7 @@ T={
  ('Tanques do Create a bordo guardam o combustível e o oxigênio','Create Fluid Tanks aboard store the fuel and the oxygen'),
  ('O Suporte de Vida enche a nave de ar e guarda a energia','Life Support fills the ship with air and stores its power'),
  ('As Asas Solares se abrem sozinhas no espaço e carregam a bateria','Solar Wings unfold by themselves in space and charge the battery'),
+ ('A Asa Giratória acompanha o sol e rende bem mais','The Sun-Tracking Wing turns to face the sun and makes much more'),
  ('Plantas devolvem ar: 20 delas sustentam uma pessoa','Plants give air back: 20 of them keep one person breathing'),
  ('Cabos ligados ao Suporte de Vida usam a mesma bateria','Cables attached to Life Support share the same battery')]),
 'habitat_flight':('Decolar e viajar','Taking Off',[
