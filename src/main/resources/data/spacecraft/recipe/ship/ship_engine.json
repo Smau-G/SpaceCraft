@@ -1,0 +1,37 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "pattern": [
+  " SSS ",
+  "SVCVS",
+  "SPBPS",
+  "SVCVS",
+  " NNN "
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "C": {
+   "item": "spacecraft:combustion_chamber"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "N": {
+   "item": "spacecraft:rocket_nozzle"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_engine",
+  "count": 2
+ },
+ "accept_mirrored": true,
+ "show_notification": true
+}

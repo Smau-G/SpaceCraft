@@ -129,9 +129,13 @@ final class ShipSmoke {
         return new Vector3d(b.system.star().pos).sub(b.pos).normalize();
     }
 
+    private static float veil;
+
     /** Camadas de poeira em volta do casco, vistas so de dentro: escondem o instante em que o chao troca. */
     static void curtain(Habitat h, Course.Fix f, RenderLevelStageEvent e, Vec3 cam) {
-        float k = (float) f.dust();
+        // enquanto os chunks de fora nao chegam, a poeira nao abre
+        veil = HabitatClient.waiting(h) ? 1 : Math.max(0, veil - 0.012F);
+        float k = Math.max((float) f.dust(), veil * veil * (3 - 2 * veil));
         if (k <= 0.004F) return;
         int c = soil(h);
         float light = 0.55F + 0.45F * (float) (f.body() == null ? 1 : Math.clamp(sunFrom(f.body()).dot(new Vector3d(f.pos()).sub(f.body().pos).normalize()) * 3 + 0.2, 0.1, 1));
@@ -189,7 +193,7 @@ final class ShipSmoke {
         for (int i = 0; i < n; i++) {
             // sai da borda da nave para fora
             double a = r.nextDouble() * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), hx = h.size.getX() / 2.0, hz = h.size.getZ() / 2.0, e = Math.min(hx / Math.max(1e-3, Math.abs(ca)), hz / Math.max(1e-3, Math.abs(sa)));
-            double px = u.x + ca * e * (0.7 + 0.4 * r.nextDouble()), pz = u.z + sa * e * (0.7 + 0.4 * r.nextDouble()), sp = force * (0.5 + r.nextDouble() * 0.9);
+            double near = k == Leg.Kind.IGNITION ? 1.02 : 0.7, px = u.x + ca * e * (near + 0.4 * r.nextDouble()), pz = u.z + sa * e * (near + 0.4 * r.nextDouble()), sp = force * (0.5 + r.nextDouble() * 0.9);
             int gy = l.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(px), (int) Math.floor(pz));
             if (gy > h.min.getY() + 3 && k == Leg.Kind.IGNITION) gy = h.min.getY();
             l.addParticle(ColorParticleOption.create(ModShips.JET_DUST.get(), dust), px, gy + 0.3 + r.nextDouble(), pz, ca * sp, here.pressure() > 0.001 ? 0.05 + r.nextDouble() * 0.14 : r.nextDouble() * 0.04, sa * sp);

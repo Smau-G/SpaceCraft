@@ -1,0 +1,40 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "pattern": [
+  "GGGGG",
+  "NMFMN",
+  "ABRBA",
+  " ABA ",
+  " AAA "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "N": {
+   "item": "create:nixie_tube"
+  },
+  "M": {
+   "item": "create:precision_mechanism"
+  },
+  "F": {
+   "item": "spacecraft:flight_computer"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "R": {
+   "item": "spacecraft:gyroscope"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_helm",
+  "count": 1
+ },
+ "accept_mirrored": true,
+ "show_notification": true
+}

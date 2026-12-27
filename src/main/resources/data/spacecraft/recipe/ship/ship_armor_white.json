@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "spacecraft:ship_armor"
+  },
+  {
+   "item": "minecraft:white_dye"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:ship_armor_white",
+  "count": 8
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "WAW",
+  "APA",
+  "WAW"
+ ],
+ "key": {
+  "W": {
+   "tag": "minecraft:wool"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "P": {
+   "item": "spacecraft:polymer"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_panel",
+  "count": 8
+ }
+}

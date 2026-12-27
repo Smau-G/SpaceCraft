@@ -51,7 +51,7 @@ public final class SkyHooks {
             if (v == null) return;
             if (!sky) {
                 // dentro da nave habitavel os blocos sao a propria nave: nada se desfaz no globo
-                if (dev.spacecraft.habitat.client.HabitatClient.aloft(e.getCamera().getPosition()) != null) return;
+                if (dev.spacecraft.habitat.client.HabitatClient.inside(e.getCamera().getPosition())) return;
                 SkyRenderer.dissolve(v, e.getModelViewMatrix(), e.getProjectionMatrix(), e.getCamera(), mc.options.getEffectiveRenderDistance() * 16);
                 return;
             }

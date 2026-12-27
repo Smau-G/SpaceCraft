@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "SAS",
+  "A A",
+  "SAS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_floor",
+  "count": 8
+ }
+}

@@ -20,6 +20,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 public final class HabitatScenes {
     @SubscribeEvent static void setup(FMLClientSetupEvent e) {
         Scenes.ALL.put("hab:prova", () -> new Proof("moon", "mars"));
+        Scenes.ALL.put("hab:filme", Voyage::new);
         Scenes.ALL.put("hab:marte-lua", () -> new Proof("mars", "moon"));
     }
 
@@ -72,17 +73,19 @@ public final class HabitatScenes {
                     if (t == 262) cmd("tp @s %d %d %d 180 0", x + 11, y + 1, z + 6);
                     if (t == 280) mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
                             new net.minecraft.world.phys.BlockHitResult(new Vec3(x + 11.5, y + 2, z + 4.9), net.minecraft.core.Direction.SOUTH, new net.minecraft.core.BlockPos(x + 11, y + 1, z + 4), false));
-                    if (t == 289 && h == null) { throw new IllegalStateException("casco recusado"); }
-                    if (t == 286) Scene.shot("hab_1_tela");
-                    if (t == 287 && mc.screen instanceof HelmScreen hs) hs.choose("mars");
-                    if (t == 288) Scene.shot("hab_1_tela_marte");
-                    if (t == 289) mc.setScreen(null);
-                    if (t == 290) { look(9.5, 1, 40, -160, 6); }
-                    if (t == 305) Scene.shot("hab_1_dentro");
-                    if (t == 306) look(11.5, 1, 40, 0, 8);
-                    if (t == 330) Scene.shot("hab_1_tanques");
-                    if (t == 331) report(mc);
-                    if (t == 340) { cmd("habitat launch"); next(t + 1); }
+                    if (t == 310 && h == null) { throw new IllegalStateException("casco recusado"); }
+                    if (t == 300) Scene.shot("hab_1_tela");
+                    if (t == 301 && mc.screen instanceof HelmScreen hs) hs.choose("mars");
+                    if (t == 312) Scene.shot("hab_1_tela_marte");
+                    if (t == 313) mc.setScreen(null);
+                    if (t == 305) { var o = new net.minecraft.core.BlockPos(x, y, z); onServer(l -> { var b = dev.spacecraft.habitat.part.SupportBlock.battery(l, o.offset(11, 1, 46)); b.receiveEnergy(10_000_000, false); }); }
+                    if (t == 340) { var o = new net.minecraft.core.BlockPos(x, y, z); onServer(l -> DemoShip.cow(l, o)); }
+                    if (t == 314) { look(9.5, 1, 40, -160, 6); }
+                    if (t == 335) Scene.shot("hab_1_dentro");
+                    if (t == 336) look(11.5, 1, 40, 0, 8);
+                    if (t == 360) Scene.shot("hab_1_tanques");
+                    if (t == 361) report(mc);
+                    if (t == 370) { cmd("habitat launch"); next(t + 1); }
                 }
                 case 1 -> {
                     if (age == 150) Scene.shot("hab_2_ignicao");

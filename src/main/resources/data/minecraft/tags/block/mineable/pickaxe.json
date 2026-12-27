@@ -515,6 +515,8 @@
   "spacecraft:ship_engine",
   "spacecraft:ship_solar_wing",
   "spacecraft:ship_ramp",
-  "spacecraft:ship_life_support"
+  "spacecraft:ship_life_support",
+  "spacecraft:ship_panel",
+  "spacecraft:ship_floor"
  ]
 }

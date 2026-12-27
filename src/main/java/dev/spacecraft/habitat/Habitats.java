@@ -397,12 +397,17 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
                 .then(Commands.literal("land").executes(c -> run(c, h -> of(c.getSource().getServer()).land(c.getSource().getServer(), h))))
                 // pula para uma fracao do trecho atual
                 .then(Commands.literal("skip").then(Commands.argument("to", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 1)).executes(c -> run(c, h -> {
-                    Leg l = h.leg;
-                    long now = c.getSource().getLevel().getGameTime(), start = now - (long) (l.length() * com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "to"));
-                    h.leg = new Leg(l.kind(), start, l.length(), l.from(), l.to(), l.planeA(), l.phaseA() + (l.kind() == Leg.Kind.ORBIT ? 0 : (start - l.start()) * Course.RATE), l.planeB(), l.phaseB(), l.altA(), l.altB(), l.sweep());
-                    of(c.getSource().getServer()).changed(c.getSource().getServer(), h);
+                    of(c.getSource().getServer()).skip(c.getSource().getServer(), h, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "to"));
                     return null;
                 })))));
+    }
+
+    /** So para testes: pula para uma fracao do trecho atual. */
+    public void skip(MinecraftServer s, Habitat h, double to) {
+        Leg l = h.leg;
+        long start = s.overworld().getGameTime() - (long) (l.length() * to);
+        h.leg = new Leg(l.kind(), start, l.length(), l.from(), l.to(), l.planeA(), l.phaseA() + (l.kind() == Leg.Kind.ORBIT ? 0 : (start - l.start()) * Course.RATE), l.planeB(), l.phaseB(), l.altA(), l.altB(), l.sweep());
+        changed(s, h);
     }
 
     private static int run(CommandContext<CommandSourceStack> c, java.util.function.Function<Habitat, String> f) {

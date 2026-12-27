@@ -53,6 +53,17 @@ public final class HabitatClient {
     /** Ha uma passagem entre niveis em curso: sem tela e sem cortar o som. */
     public static boolean armed() { return Util.getMillis() < armedUntil; }
 
+    /** Pousou, mas o lado de fora ainda nao foi montado. */
+    static boolean waiting(Habitat h) { return filled == h && !h.leg.kind().aloft(); }
+
+    /** A camera esta numa nave: os blocos em volta sao a propria nave, nada se desfaz no globo pintado. */
+    public static boolean inside(Vec3 cam) {
+        if (aloft(cam) != null) return true;
+        ClientLevel l = Minecraft.getInstance().level;
+        for (Habitat h : SHIPS.values()) if (l != null && h.dim == l.dimension() && h.near(cam, 1)) return true;
+        return false;
+    }
+
     public static double now() { return gameTime; }
 
     /** Nave em voo cujos blocos estao na celula deste ponto. */
@@ -78,7 +89,7 @@ public final class HabitatClient {
     @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
         @SubscribeEvent static void setup(FMLClientSetupEvent e) {
-            HabitatNet.onSheet = h -> SHIPS.put(h.id, h);
+            HabitatNet.onSheet = h -> { SHIPS.put(h.id, h); if (filled != null && filled.id.equals(h.id)) filled = h; };
             HabitatNet.onGauges = g -> {
                 Habitat h = SHIPS.get(g.ship());
                 if (h == null) return;
@@ -88,6 +99,7 @@ public final class HabitatClient {
             HabitatNet.onGone = SHIPS::remove;
             HabitatNet.onShift = HabitatClient::shifted;
             ShipFx.init();
+            net.createmod.ponder.foundation.PonderIndex.addPlugin(new ShipPonder());
         }
 
         @SubscribeEvent static void renderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
@@ -124,7 +136,7 @@ public final class HabitatClient {
         last = t;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused()) return;
-        double tick = dt * mc.level.tickRateManager().tickrate(), g = mc.level.getGameTime(), d = mc.level.getDayTime();
+        double tick = dt * (Film.on() ? 20 : mc.level.tickRateManager().tickrate()), g = mc.level.getGameTime(), d = mc.level.getDayTime();
         if (Double.isNaN(gameTime) || Math.abs(g - gameTime) > 60) { gameTime = g; dayTime = d; return; }
         gameTime += tick;
         gameTime += (g - gameTime) * Math.min(1, dt * 0.5);
@@ -166,6 +178,16 @@ public final class HabitatClient {
             }
         }
     }
+
+    /** Centro da nave como se ve daqui de fora: nos blocos dela, ou voando no ceu. */
+    static Vec3 seen(Habitat h, Vec3 cam) {
+        Matrix4f m = outside(h, cam);
+        if (m == null) return Vec3.atLowerCornerOf(h.min).add(h.size.getX() / 2.0, h.size.getY() / 2.0, h.size.getZ() / 2.0);
+        Vector3f c = m.transformPosition(new Vector3f(h.size.getX() / 2F, h.size.getY() / 2F, h.size.getZ() / 2F));
+        return cam.add(c.x, c.y, c.z);
+    }
+
+    static boolean settled() { return filled == null; }
 
     /** Leva os blocos da nave (a partir do canto minimo) para onde ela esta voando, em relacao a camera; null se daqui nao se ve. */
     private static Matrix4f outside(Habitat h, Vec3 cam) {

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "LWL",
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:ship_armor"
+  },
+  "L": {
+   "item": "spacecraft:led_lamp"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_lights",
+  "count": 6
+ }
+}

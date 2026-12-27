@@ -18,9 +18,12 @@ public final class Film {
     private static OutputStream out;
     private static ExecutorService writer;
 
-    public static boolean on() { return out != null; }
+    /** Pausa entre tomadas: nada e gravado e o tempo volta a correr normal. */
+    public static boolean paused;
 
-    static void start(String name) {
+    public static boolean on() { return out != null && !paused; }
+
+    public static void start(String name) {
         var w = Minecraft.getInstance().getMainRenderTarget();
         try {
             new File("filmes").mkdirs();
@@ -33,7 +36,7 @@ public final class Film {
     }
 
     static void frame() {
-        if (out == null) return;
+        if (!on()) return;
         OutputStream o = out;
         NativeImage im = Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget());
         byte[] b = new byte[im.getWidth() * im.getHeight() * 4];
@@ -51,7 +54,7 @@ public final class Film {
         } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
     }
 
-    static void stop() {
+    public static void stop() {
         if (out == null) return;
         OutputStream o = out;
         out = null;

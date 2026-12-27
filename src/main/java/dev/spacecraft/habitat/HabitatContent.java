@@ -40,7 +40,7 @@ public final class HabitatContent {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpaceCraft.ID);
 
     public static final DeferredBlock<Helm> HELM = BLOCKS.registerBlock("ship_helm", Helm::new,
-            BlockBehaviour.Properties.of().strength(4, 8).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).lightLevel(s -> 5));
+            BlockBehaviour.Properties.of().strength(4, 8).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(s -> 5));
 
     private static BlockBehaviour.Properties metal() { return BlockBehaviour.Properties.of().strength(5, 14).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).mapColor(net.minecraft.world.level.material.MapColor.COLOR_BLACK); }
 
@@ -52,6 +52,8 @@ public final class HabitatContent {
     public static final DeferredBlock<SlabBlock> SLAB_WHITE = BLOCKS.registerBlock("ship_armor_white_slab", SlabBlock::new, metal());
     public static final DeferredBlock<Block> HAZARD = BLOCKS.registerBlock("ship_hazard", Block::new, metal());
     public static final DeferredBlock<Block> RIBS = BLOCKS.registerBlock("ship_ribs", Block::new, metal());
+    public static final DeferredBlock<ArmorBlock> PANEL = BLOCKS.registerBlock("ship_panel", ArmorBlock::new, metal());
+    public static final DeferredBlock<Block> FLOOR = BLOCKS.registerBlock("ship_floor", Block::new, metal());
     public static final DeferredBlock<Block> LIGHTS = BLOCKS.registerBlock("ship_lights", Block::new, metal().lightLevel(s -> 9));
     public static final DeferredBlock<EngineBlock> ENGINE = BLOCKS.registerBlock("ship_engine", EngineBlock::new, metal().lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 15 : 0));
     public static final DeferredBlock<SolarWingBlock> SOLAR_WING = BLOCKS.registerBlock("ship_solar_wing", SolarWingBlock::new, metal());
@@ -63,8 +65,15 @@ public final class HabitatContent {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarWingBlock.Entity>> SOLAR_WING_ENTITY = ENTITIES.register("ship_solar_wing", () -> BlockEntityType.Builder.of(SolarWingBlock.Entity::new, SOLAR_WING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RampBlock.Entity>> RAMP_ENTITY = ENTITIES.register("ship_ramp", () -> BlockEntityType.Builder.of(RampBlock.Entity::new, RAMP.get()).build(null));
 
+    /** Chapa no meio da linha de montagem. */
+    private static final net.neoforged.neoforge.registries.DeferredItem<?> INCOMPLETE = ITEMS.registerSimpleItem("incomplete_ship_armor", new net.minecraft.world.item.Item.Properties());
+    private static final DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SpaceCraft.ID);
+
     static void register(IEventBus bus) {
-        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, SUPPORT, RAMP)) ITEMS.registerSimpleBlockItem(b);
+        TABS.register("habitat", () -> net.minecraft.world.item.CreativeModeTab.builder().title(net.minecraft.network.chat.Component.translatable("itemGroup.spacecraft.habitat"))
+                .icon(() -> new net.minecraft.world.item.ItemStack(HELM.get())).displayItems((x, out) -> { for (var i : ITEMS.getEntries()) if (i != INCOMPLETE) out.accept(i.get()); }).build());
+        TABS.register(bus);
+        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, SUPPORT, RAMP, PANEL, FLOOR)) ITEMS.registerSimpleBlockItem(b);
         ENTITIES.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
                 e.registerBlock(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, (l, p, s, be, side) -> l instanceof ServerLevel sl ? SupportBlock.battery(sl, p) : null, SUPPORT.get()));

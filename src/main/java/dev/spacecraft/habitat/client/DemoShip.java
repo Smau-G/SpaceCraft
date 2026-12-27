@@ -56,6 +56,21 @@ final class DemoShip {
             BlockPos p = o.offset(x + MID, y, z);
             l.setBlock(p, shell(x, y, z) ? skin(p, x, y, z) : Blocks.AIR.defaultBlockState(), 2 | 16);
         }
+        // forro: parede clara, piso de chapa; so onde o casco de tras e chapa cega
+        for (int z = 1; z < L - 1; z++) for (int y = 0; y < H; y++) for (int x = -MID; x <= MID; x++) {
+            if (!in(x, y, z) || !shell(x, y, z)) continue;
+            BlockPos p = o.offset(x + MID, y, z);
+            var s = l.getBlockState(p).getBlock();
+            if (y == 0 && Math.abs(x) <= half(0, z) - 1 && s == HabitatContent.ARMOR.get()) { if (z > 2 && z < 43) l.setBlock(p, HabitatContent.FLOOR.get().defaultBlockState(), 2 | 16); continue; }
+        }
+        for (int z = 5; z < L - 2; z++) for (int y = 1; y <= 5; y++) for (int s = -1; s <= 1; s += 2) {
+            int x = half(y, z) - 1;
+            while (x > 0 && shell(x, y, z)) x--;
+            Block back = l.getBlockState(o.offset(s * (x + 1) + MID, y, z)).getBlock();
+            if (z >= 22 && z <= 26 && s < 0 || back == LifeContent.WINDOW.get() || back == HabitatContent.RAMP.get()) continue;
+            BlockPos p = o.offset(s * x + MID, y, z);
+            l.setBlock(p, HabitatContent.PANEL.get().at(p), 2 | 16);
+        }
         inside(l, o);
     }
 
@@ -98,10 +113,10 @@ final class DemoShip {
 
     private static void inside(ServerLevel l, BlockPos o) {
         BlockState lamp = l.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BLOCK).get(dev.spacecraft.SpaceCraft.id("led_lamp")).defaultBlockState();
-        for (int z = 6; z <= 46; z += 5) for (int x : new int[] {-3, 3}) {
+        for (int z = 3; z <= 46; z += z < 9 ? 3 : 4) for (int x : z < 5 ? new int[] {-1, 1} : new int[] {-3, 0, 3}) {
             int y = 6;
             while (y > 1 && shell(x, y, z)) y--;
-            put(l, o, x, y, z, lamp);
+            if (y > 3) put(l, o, x, y, z, lamp);
         }
         put(l, o, 0, 1, 4, HabitatContent.HELM.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         // horta
@@ -127,13 +142,17 @@ final class DemoShip {
         for (int y = 1; y <= 4; y++) for (int z = 0; z < 3; z++) for (int x = 0; x < 3; x++) { put(l, o, 2 + x, y, 43 + z, tank); if (x < 2 && z < 2) put(l, o, -4 + x, y, 43 + z, tank); }
         put(l, o, 0, 1, 46, HabitatContent.SUPPORT.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         // asas solares
-        for (int z : new int[] {18, 31}) for (int s = -1; s <= 1; s += 2)
+        for (int z : new int[] {15, 19, 31, 39}) for (int s = -1; s <= 1; s += 2)
             put(l, o, s * (half(5, z) + 1), 5, z, HabitatContent.SOLAR_WING.get().defaultBlockState().setValue(SolarWingBlock.FACING, s > 0 ? Direction.EAST : Direction.WEST));
         if (l.getBlockEntity(o.offset(MID - 6, 1, 29)) instanceof net.minecraft.world.Container c) c.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 7));
         if (l.getBlockEntity(o.offset(MID - 6, 1, 32)) instanceof net.minecraft.world.Container c) {
             c.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BEEF, 32));
             c.setItem(1, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 16));
         }
+    }
+
+    /** Bateria cheia e um bicho a bordo; so depois de a nave existir. */
+    static void cow(ServerLevel l, BlockPos o) {
         var cow = net.minecraft.world.entity.EntityType.COW.create(l);
         cow.moveTo(o.getX() + MID + 0.5, o.getY() + 1, o.getZ() + 40.5, 90, 0);
         l.addFreshEntity(cow);

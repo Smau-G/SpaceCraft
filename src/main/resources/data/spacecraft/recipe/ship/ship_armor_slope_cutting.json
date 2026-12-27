@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "spacecraft:ship_armor"
+ },
+ "result": {
+  "id": "spacecraft:ship_armor_slope",
+  "count": 1
+ }
+}
