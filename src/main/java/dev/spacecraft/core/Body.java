@@ -28,6 +28,8 @@ public final class Body {
     public final double ringIn, ringOut;
     /** Nome proprio de quem nao tem ficha; null usa o texto do idioma. */
     public String name;
+    /** Tudo que o gerador disse deste corpo; null nos escritos a mao. */
+    public dev.spacecraft.universe.Model.Planet planet;
 
     Body(String id, Kind kind, StarSystem system, Body parent, Vector3d pos, double radius, WorldDef def, int cell, long seed,
          int[] palette, double ringIn, double ringOut) {

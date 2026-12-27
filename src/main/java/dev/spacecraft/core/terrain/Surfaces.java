@@ -15,6 +15,7 @@ public final class Surfaces {
 
     private static Surface make(Body b) {
         if (!b.landable() || b.isEarth()) return new GlobePaint(b);
+        if (b.def.json.has("theme_id")) return new GenTerrain(b);
         return switch (b.id) {
             case "moon" -> new MoonTerrain(b);
             case "mars" -> new MarsTerrain(b);

@@ -2,11 +2,14 @@ package dev.spacecraft.world;
 
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.core.Body;
+import dev.spacecraft.core.StarSystem;
 import dev.spacecraft.core.Surface;
 import dev.spacecraft.core.Universe;
 import dev.spacecraft.net.Net;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -40,6 +43,8 @@ public final class Home extends SavedData {
     private String home = "earth";
     private final Set<String> destroyed = new HashSet<>();
     private final Map<String, Vector3d> shifts = new HashMap<>();
+    /** Sistemas sorteados onde alguem ja foi, na ordem: a posicao na lista e o lugar deles no cosmos e nunca muda. */
+    private final List<String> visited = new ArrayList<>();
 
     private static Home of(MinecraftServer s) { return s.overworld().getDataStorage().computeIfAbsent(FACTORY, "spacecraft_universe"); }
 
@@ -64,11 +69,26 @@ public final class Home extends SavedData {
         send(s);
     }
 
-    private static Net.Cosmos packet(MinecraftServer s) { return new Net.Cosmos(Map.copyOf(of(s).shifts), Set.copyOf(of(s).destroyed)); }
+    /** Da um lugar no cosmos a um sistema sorteado (ou devolve o que ja tem) e conta para todos. */
+    public static StarSystem open(MinecraftServer s, String id) {
+        StarSystem known = Universe.system(id);
+        if (known != null) return known;
+        of(s).visited.add(id);
+        of(s).setDirty();
+        Universe.generate(s.overworld().getSeed(), of(s).visited);
+        Universe.arrange(of(s).shifts);
+        send(s);
+        return Universe.system(id);
+    }
+
+    private static Net.Cosmos packet(MinecraftServer s) { return new Net.Cosmos(Map.copyOf(of(s).shifts), Set.copyOf(of(s).destroyed), s.overworld().getSeed(), List.copyOf(of(s).visited)); }
     private static void send(MinecraftServer s) { PacketDistributor.sendToAllPlayers(packet(s)); }
 
     /** O universo e estatico e sobrevive a troca de mundo salvo: cada mundo comeca do seu proprio estado. */
-    @SubscribeEvent static void started(ServerStartedEvent e) { Universe.arrange(of(e.getServer()).shifts); }
+    @SubscribeEvent static void started(ServerStartedEvent e) {
+        Universe.generate(e.getServer().overworld().getSeed(), of(e.getServer()).visited);
+        Universe.arrange(of(e.getServer()).shifts);
+    }
 
     @SubscribeEvent static void joined(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -107,6 +127,7 @@ public final class Home extends SavedData {
         Home h = new Home();
         if (t.contains("Home")) h.home = t.getString("Home");
         for (Tag d : t.getList("Destroyed", Tag.TAG_STRING)) h.destroyed.add(d.getAsString());
+        for (Tag d : t.getList("Visited", Tag.TAG_STRING)) h.visited.add(d.getAsString());
         CompoundTag m = t.getCompound("Shifts");
         for (String id : m.getAllKeys()) { CompoundTag v = m.getCompound(id); h.shifts.put(id, new Vector3d(v.getDouble("x"), v.getDouble("y"), v.getDouble("z"))); }
         return h;
@@ -117,6 +138,9 @@ public final class Home extends SavedData {
         ListTag d = new ListTag();
         destroyed.forEach(id -> d.add(StringTag.valueOf(id)));
         t.put("Destroyed", d);
+        ListTag w = new ListTag();
+        visited.forEach(id -> w.add(StringTag.valueOf(id)));
+        t.put("Visited", w);
         CompoundTag m = new CompoundTag();
         shifts.forEach((id, v) -> { CompoundTag c = new CompoundTag(); c.putDouble("x", v.x); c.putDouble("y", v.y); c.putDouble("z", v.z); m.put(id, c); });
         t.put("Shifts", m);

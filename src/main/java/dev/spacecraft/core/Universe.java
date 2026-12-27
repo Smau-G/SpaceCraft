@@ -25,7 +25,11 @@ public final class Universe {
     private static final int[][] SCENERY = {{0x2A2220, 0x5A4238, 0x8E6A54}, {0x5A2A1E, 0x9A4C34, 0xD08A62}, {0x7A6A50, 0xC0AC84, 0xF0E4C8}, {0x8AA8BC, 0xC8DCE8, 0xF6FAFC}, {0x6E8496, 0xB4C8D4, 0xEAF2F6}};
     private static final int[][] GAS = {{0x8A6A44, 0xD0B080, 0xF2E2C0}, {0x6A4A34, 0xA87C58, 0xDCC0A0}, {0x4E5660, 0x8C96A0, 0xC8D0D6}};
 
+    /** Lugares a partir daqui sao dos sistemas sorteados, na ordem em que cada um foi visitado; os de antes sao dos escritos a mao. */
+    public static final int FIRST_GENERATED = 256;
+
     private static final java.util.List<StarSystem> SYSTEMS = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static volatile java.util.List<StarSystem> visited = java.util.List.of();
     public static final StarSystem SOL = sol();
 
     private Universe() {}
@@ -48,13 +52,36 @@ public final class Universe {
         return s != null && i < s.bodies.size() && s.bodies.get(i).landable() && !s.bodies.get(i).isEarth() ? s.bodies.get(i) : null;
     }
 
-    public static StarSystem system(int index) { return index >= 0 && index < SYSTEMS.size() ? SYSTEMS.get(index) : null; }
-    public static StarSystem system(String id) { for (StarSystem s : SYSTEMS) if (s.id.equals(id)) return s; return null; }
-    public static java.util.List<StarSystem> systems() { return java.util.Collections.unmodifiableList(SYSTEMS); }
+    public static StarSystem system(int index) {
+        if (index >= FIRST_GENERATED) { var v = visited; return index - FIRST_GENERATED < v.size() ? v.get(index - FIRST_GENERATED) : null; }
+        return index >= 0 && index < SYSTEMS.size() ? SYSTEMS.get(index) : null;
+    }
+    public static StarSystem system(String id) { for (StarSystem s : systems()) if (s.id.equals(id)) return s; return null; }
+    /** Os escritos a mao e depois os sorteados ja visitados neste mundo salvo. */
+    public static java.util.List<StarSystem> systems() {
+        var v = visited;
+        if (v.isEmpty()) return java.util.Collections.unmodifiableList(SYSTEMS);
+        var all = new java.util.ArrayList<>(SYSTEMS);
+        all.addAll(v);
+        return all;
+    }
+
+    /** Monta os sistemas sorteados deste mundo salvo. Os que ja estavam montados com a mesma semente continuam os mesmos objetos. */
+    public static synchronized void generate(long seed, java.util.List<String> ids) {
+        if (seed != generatedSeed) { visited = java.util.List.of(); Generated.seed(seed); generatedSeed = seed; }
+        var old = visited;
+        if (old.size() == ids.size()) return;
+        var out = new java.util.ArrayList<StarSystem>();
+        for (int i = 0; i < ids.size(); i++) out.add(i < old.size() && old.get(i).id.equals(ids.get(i)) ? old.get(i) : Generated.build(ids.get(i), FIRST_GENERATED + i, center(FIRST_GENERATED + i)));
+        visited = java.util.List.copyOf(out);
+    }
+    private static long generatedSeed;
+
+    static int cell(int system, int body) { return system * BODIES_PER_SYSTEM + body; }
 
     /** Corpo pelo id em qualquer sistema conhecido. */
     public static Body body(String id) {
-        for (StarSystem s : SYSTEMS) { Body b = s.body(id); if (b != null) return b; }
+        for (StarSystem s : systems()) { Body b = s.body(id); if (b != null) return b; }
         return null;
     }
 
@@ -147,7 +174,7 @@ public final class Universe {
     /** Angulo dourado: corpos seguidos nunca ficam alinhados. */
     private static double angle(StarSystem s) { return (s.bodies.size() * 137.508 + s.index * 53) % 360; }
 
-    private static int shade(int c, double k) {
+    static int shade(int c, double k) {
         int r = (int) Math.min(255, (c >> 16 & 255) * k), g = (int) Math.min(255, (c >> 8 & 255) * k), b = (int) Math.min(255, (c & 255) * k);
         return r << 16 | g << 8 | b;
     }

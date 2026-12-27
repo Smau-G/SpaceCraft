@@ -60,6 +60,7 @@ public final class CosmosGenerator extends ChunkGenerator {
                         (int) WorldDef.num(o, "vein", 6), (int) WorldDef.num(o, "per_chunk", 4),
                         o.has("only_biome") ? t.biomes.indexOf(o.get("only_biome").getAsString()) : -1));
             }
+            // nos sorteados o minerio pode nascer em qualquer rocha do mundo
             return new Palette(s, ores.toArray(Ore[]::new));
         }
         static BlockState parse(String s) {
@@ -104,6 +105,15 @@ public final class CosmosGenerator extends ChunkGenerator {
         }
         for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) ores(g, cols, p, x0 >> 4, z0 >> 4, i, j, t.body.seed);
 
+        if (t.seaBlock() != Terrain.AIR) {
+            BlockState w = p.states[t.seaBlock()];
+            for (int i = 0; i < 256; i++) for (int y = cols[i].top + 1; y <= t.sea(); y++) g[(y - MIN) << 8 | i] = w;
+            max = Math.max(max, t.sea() - MIN);
+        }
+        Grid sink = new Grid(dx0, dz0, g, p.states);
+        t.features(sink);
+        max = Math.max(max, sink.max);
+
         List<Terrain.Boulder> rocks = new ArrayList<>();
         t.boulders(dx0 - 5, dz0 - 5, dx0 + 20, dz0 + 20, rocks);
         for (var b : rocks) max = Math.max(max, boulder(g, b, dx0, dz0, p.states[b.block()]));
@@ -130,6 +140,24 @@ public final class CosmosGenerator extends ChunkGenerator {
             a.update(i & 15, y + MIN, i >> 4, g[y << 8 | i]);
             b.update(i & 15, y + MIN, i >> 4, g[y << 8 | i]);
         }
+    }
+
+    private static final class Grid implements dev.spacecraft.core.terrain.Sink {
+        private final int x0, z0;
+        private final BlockState[] g, states;
+        int max;
+        Grid(int x0, int z0, BlockState[] g, BlockState[] states) { this.x0 = x0; this.z0 = z0; this.g = g; this.states = states; }
+        @Override public int x0() { return x0; }
+        @Override public int z0() { return z0; }
+        @Override public int size() { return 16; }
+        private int at(int x, int y, int z) { return x < x0 || z < z0 || x > x0 + 15 || z > z0 + 15 || y <= MIN || y >= MIN + H ? -1 : (y - MIN) << 8 | (z - z0) << 4 | x - x0; }
+        @Override public void set(int x, int y, int z, int b) {
+            int i = at(x, y, z);
+            if (i < 0) return;
+            g[i] = b == Terrain.AIR ? null : states[b];
+            if (b != Terrain.AIR) max = Math.max(max, y - MIN);
+        }
+        @Override public boolean empty(int x, int y, int z) { int i = at(x, y, z); return i >= 0 && g[i] == null; }
     }
 
     /** Veios que nascem no chunk vizinho (i, j) e alcancam este; cada chunk sorteia sempre os mesmos. */

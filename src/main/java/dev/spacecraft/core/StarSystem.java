@@ -9,6 +9,10 @@ public final class StarSystem {
     public final String id;
     public final Vector3d center;
     public final List<Body> bodies = new ArrayList<>();
+    /** So nos sorteados: nome proprio, lugar na galaxia e tudo que o gerador disse. Nos outros o nome vem do idioma. */
+    public String name;
+    public double[] positionLy = {0, 0, 0};
+    public dev.spacecraft.universe.Model.StarSystem model;
 
     StarSystem(int index, String id, Vector3d center) {
         this.index = index; this.id = id; this.center = center;

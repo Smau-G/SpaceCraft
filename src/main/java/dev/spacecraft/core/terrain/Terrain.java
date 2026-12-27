@@ -20,14 +20,14 @@ public abstract class Terrain implements Surface {
         public double x, z, h, slope;
         public int top, biome;
         /** Vaos de caverna, pares (primeiro ar, ultimo ar). */
-        public final int[] lo = new int[3], hi = new int[3];
+        public final int[] lo = new int[5], hi = new int[5];
         public int spans;
         double sa, sb, sc, sd, se;
         int ka, kb;
 
         void clear(double x, double z) { this.x = x; this.z = z; h = slope = sa = sb = sc = sd = se = 0; top = biome = spans = ka = kb = 0; }
         void span(double a, double b) {
-            if (spans < 3 && b >= a) { lo[spans] = (int) Math.ceil(a); hi[spans++] = (int) Math.floor(b); }
+            if (spans < 5 && b >= a) { lo[spans] = (int) Math.ceil(a); hi[spans++] = (int) Math.floor(b); }
         }
         public boolean open(int y) {
             for (int i = 0; i < spans; i++) if (y >= lo[i] && y <= hi[i]) return true;
@@ -47,6 +47,11 @@ public abstract class Terrain implements Surface {
     public final List<String> biomes = new ArrayList<>();
     private final Map<String, Integer> jsonColors = new HashMap<>();
     protected double lightStep = 2;
+    /** Altura do mar (ultimo bloco cheio) e o bloco dele; seaBlock AIR quer dizer mundo sem mar. */
+    protected int sea = MIN_Y, seaBlock = AIR;
+
+    public final int sea() { return sea; }
+    public final int seaBlock() { return seaBlock; }
 
     protected Terrain(Body b) {
         body = b; circ = b.circumference(); halfZ = circ / 4; seed = b.seed;
@@ -82,6 +87,9 @@ public abstract class Terrain implements Surface {
     /** Pedras soltas com centro nesta area. */
     public void boulders(int x0, int z0, int x1, int z1, List<Boulder> out) {}
 
+    /** Pecas grandes e plantas por cima do relevo. Tem que dar o mesmo resultado para vizinhos: sorteie por celula de grade. */
+    public void features(Sink out) {}
+
     /** Blocos unicos (o tesouro raro) do mundo dentro da area: {x, y, z, bloco}. */
     public void singles(int x0, int z0, int x1, int z1, List<int[]> out) {}
 
@@ -98,10 +106,15 @@ public abstract class Terrain implements Surface {
         c.top = Math.max(MIN_Y + 5, Math.min(MAX_Y - 2, Noise.floor(c.h)));
     }
 
-    @Override public final int height(double dx, double dz) {
+    @Override public final int height(double dx, double dz) { return seaBlock == AIR ? floor(dx, dz) : Math.max(sea, floor(dx, dz)); }
+
+    /** Y do chao, mesmo debaixo do mar. */
+    public final int floor(double dx, double dz) { return column(dx, dz).top; }
+
+    protected final Column column(double dx, double dz) {
         Column c = new Column();
         at(dx, dz, c);
-        return c.top;
+        return c;
     }
 
     public final int biome(double dx, double dz) {
@@ -132,6 +145,7 @@ public abstract class Terrain implements Surface {
     @Override public final int color(double dx, double dz) {
         Column c = new Column(), e = new Column();
         at(dx, dz, c);
+        if (seaBlock != AIR && c.top < sea) return scale(colors[seaBlock], 1 - 0.35 * Math.min(1, (sea - c.top) / 30.0));
         at(dx + lightStep, dz, e);
         double gx = (e.h - c.h) / lightStep;
         at(dx, dz + lightStep, e);
