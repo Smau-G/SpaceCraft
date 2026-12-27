@@ -14,10 +14,9 @@ Branch `arte-e-texturas`. Atualizado em 2026-12-27.
 - Blocos dos 26 mundos do Sistema Solar, vistos em jogo.
 - Blocos e 20 plantas das 6 primas da Terra, vistos em jogo.
 - 67 texturas dos planetas gerados e os líquidos `liquid_methane` e `ceres_brine`, vistos só em prancha.
-- Blocos dos 16 mundos dos sistemas famosos (`mundo4.py`), desenhados e ainda sem conferir.
+- Blocos dos 16 mundos dos sistemas famosos (`mundo4.py`), vistos em jogo (foto 44).
 
 ## Falta, em ordem
-1. Ver em jogo e corrigir os 16 mundos famosos (`mundo4.py`).
 2. Ícones dos 106 materiais que os bichos soltam (`entregas/bichos/icones-que-faltam.json`). Primeiro os 13 que saem em todo planeta: woven_fur, elastic_hide, chitin_plate, living_gravel, bio_metal_scale, hard_wax, hum_crystal, never_ice_chip, flex_glass, clear_membrane, alien_meat, gland_glow, core_mote.
 3. Uma tela de máquina completa no estilo "Latão e ponteiros" (`tela.py`, funções `b_`), depois todas: 17 máquinas, traje, estação do traje, hangar, mesa de trajetória, voo.
 4. `textures/mob_effect/fogged_visor` 18x18.

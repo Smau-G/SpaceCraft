@@ -133,13 +133,15 @@ def mars():
     o['mars_zinc_ore']=[ore(o['mars_rock'][2],37,NUG[1:]+FLK[1:3],'#3E241C','#7EA890','#B0D8BC','#E8FFF0',6)]
     o['mars_opal_ore']=[put(ore(o['mars_basalt'][0],39,NUG[:3],'#1C0C12','#C8B8CC','#ECE4F0','#FFFFFF',4),41,['x','y','z'],{'x':'#58D8D0','y':'#F088C0','z':'#F8D060'},7)]
     o['perchlorate_crust']=[plates(101+i,9,ramp('#D8B49C','#ECD6C4','#FFF8F0',n=5),['#B05A34','#C87048'],1.2,-15,.7,.6) for i in range(3)]
-    ic=[facet(110,8,ramp('#A88C94','#CCBCC8','#F2ECF4'),1.8)]; o['mars_buried_ice_top']=[o['mars_sand'][0]]; a=o['mars_rock'][3].copy(); n=N(5,4,4)
-    for x in range(16):
-        c=8+(n(x,3)-.5)*5; h=3+(n(x+5,9))*2.4
-        for y in range(16):
-            if abs(y-c)<h: a.putpixel((x,y),ic[0].getpixel((x,y)))
-            elif abs(y-c)<h+1: a.putpixel((x,y),rgb('#4A2018' if y>c else '#D09070'))
-    o['mars_buried_ice_side']=[a]
+    o['mars_buried_ice_top']=[o['mars_sand'][0]]; o['mars_buried_ice_side']=[]
+    for i in V4:
+        ic=facet(110+i,8,ramp('#A88C94','#CCBCC8','#F2ECF4'),1.8); a=o['mars_rock'][(3+i)%4].copy(); n=N(5+i*3,4,4); w=N(40+i,3,3)
+        for x in range(16):   # lens edges meet at the same height on both sides, so the vein runs on whatever variant follows
+            k=min(1,min(x,15-x)/4); c=8+(n(x,3)-.5)*8*k; h=3.4+((n(x+5,9)-.5)*4.6)*k
+            for y in range(16):
+                if abs(y-c)<h: a.putpixel((x,y),ic.getpixel((x,y)))
+                elif abs(y-c)<h+1: a.putpixel((x,y),rgb('#4A2018' if y>c else '#D09070'))
+        o['mars_buried_ice_side'].append(a)
     r2=ramp('#642818','#94482F','#C67A54',n=7); b2=ramp('#1E0E12','#3C2024','#64403E',n=7); s2=ramp('#A85230','#CC7848','#EEA878',n=7)
     o['mars_rock_bricks']=[bricks(r2,9,4,4,8,'#4C1C12')]; o['mars_basalt_bricks']=[bricks(b2,10,2,8,8,'#180A0D')]; o['polished_mars_rock']=[slab_big(r2,11,2)]; o['polished_mars_basalt']=[slab_big(b2,12,3)]
     o['mars_sandstone_side']=[lay(120,s2,(3,4,5),.9,.5)]; o['mars_sandstone_top']=[slab_big(s2,13,0)]; o['mars_sandstone_bottom']=[rock(14,20,1.3,10,[s2],.3,1.1,.6)]; o['cut_mars_sandstone']=[bricks(s2,15,2,0,16,'#9A4828',.7)]
@@ -152,7 +154,8 @@ def mars():
 def venus():
     R=ramp('#3A2016','#6E4022','#A66C34'); R2=ramp('#33201C','#5E3A28','#90603A'); o={}
     o['venus_rock']=[rock(200+i,15,3.4,4,[R,R2],.42,1.9,.7,(3,1)) for i in V4]
-    dk=[ramp('#1C1110','#33201A','#523426')]; o['venus_cracked_rock']=[cracks(rock(210,9,1.3,20,dk,.3,1.3,.6),7,['#FFD070','#F08A28','#C84A14'],4,(7,12),lit='#5E2412')]
+    dk=[ramp('#1C1110','#33201A','#523426')]; o['venus_cracked_rock']=[cracks(rock(210+i,9,1.3,(20,-35,70,-5)[i],dk,.3,1.3,.6),(7,31,52,88)[i],['#FFD070','#F08A28','#C84A14'],(4,3,5,3)[i],((7,12),(9,14),(4,8),(8,13))[i],v=i in(1,3),lit='#5E2412') for i in V4]
+    o['polished_venus_rock']=[slab_big(ramp('#4A2A18','#84522A','#BC8246',n=7),16,2)]; o['polished_venus_tessera_rock']=[slab_big(ramp('#5C361E','#945E30','#CC9654',n=7),17,3)]
     o['venus_tessera_rock']=[new(lambda x,y,n=N(220+i,8,8),t=random.Random(220+i):pk(ramp('#54301A','#88542A','#C08A48'),2.5+(n(x,y)-.5)*3+(-2 if (x+y)%8==0 or (x-y)%8==0 else 1.2 if (x+y)%8==1 or (x-y)%8==1 else 0)+(((x+y)//8+(x-y)//8)%2)*.8)) for i in V4]
     o['galena_frost']=[put(rock(230+i,26,1.1,0,[ramp('#7C8290','#A6ACB8','#D4D8E0')],.35,1.2,.8),i+2,CUB[1:3],{'d':'#FFFFFF','c':'#E0E6F0','b':'#A8B0C0','a':'#868EA0','0':'#6A7082'},4) for i in V4]
     o['venus_tungsten_ore']=[ore(o['venus_rock'][1],62,['dc\ncb\ncb\nba\na0','d\nc\nb\n0','cd.\nbcd\nabc\nabb\n.0a','c\nb\na'],'#1C100C','#5C6470','#949CA6','#D8DEE2',6)]
@@ -252,6 +255,9 @@ def out(w):
         for a in n: J('models/block/'+a,{'parent':'minecraft:block/cube_all','textures':{'all':'spacecraft:block/'+a}})
         turn=k.endswith(('regolith','_sand','_dust')) and 'layered' not in k
         J('blockstates/'+k,{'variants':{'':[{'model':'spacecraft:block/'+a} for a in n]}} if k!='mars_layered_rock' else json.load(open(ROOT+'blockstates/mars_layered_rock.json'))); J('models/item/'+k,{'parent':'spacecraft:block/'+k})
+    if w=='mars':
+        for i in V4: J('models/block/mars_buried_ice'+('' if i==0 else f'_{i}'),{'parent':'minecraft:block/cube_column','textures':{'end':'spacecraft:block/mars_buried_ice_top','side':'spacecraft:block/mars_buried_ice_side'+('' if i==0 else f'_{i}')}})
+        J('blockstates/mars_buried_ice',{'variants':{'':[{'model':'spacecraft:block/mars_buried_ice'+('' if i==0 else f'_{i}')} for i in V4]}})
     S=Image.new('RGBA',(9*50,50*((len(T)+8)//9)),(40,40,46,255))
     for i,(k,v) in enumerate(T.items()):
         t=Image.new('RGBA',(48,48)); r=random.Random(i)

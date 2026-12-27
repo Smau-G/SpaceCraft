@@ -1542,6 +1542,452 @@
    "type": "cross",
    "light": 3,
    "render": "cutout"
+  },
+  {
+   "id": "dusk_gravel",
+   "type": "block"
+  },
+  {
+   "id": "lilac_turf",
+   "type": "block"
+  },
+  {
+   "id": "dusk_stone",
+   "type": "block"
+  },
+  {
+   "id": "singing_stone",
+   "type": "block"
+  },
+  {
+   "id": "dusk_neodymium_ore",
+   "type": "block"
+  },
+  {
+   "id": "dusk_gold_ore",
+   "type": "block"
+  },
+  {
+   "id": "lean_log",
+   "type": "pillar"
+  },
+  {
+   "id": "lean_leaves",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "tide_silt",
+   "type": "block"
+  },
+  {
+   "id": "mat_moss",
+   "type": "block"
+  },
+  {
+   "id": "mat_root",
+   "type": "pillar"
+  },
+  {
+   "id": "tide_stone",
+   "type": "block"
+  },
+  {
+   "id": "trunk_wood",
+   "type": "pillar"
+  },
+  {
+   "id": "tide_lithium_ore",
+   "type": "block"
+  },
+  {
+   "id": "tide_zinc_ore",
+   "type": "block"
+  },
+  {
+   "id": "proxima_soil",
+   "type": "block"
+  },
+  {
+   "id": "proxima_velvet_turf",
+   "type": "block"
+  },
+  {
+   "id": "proxima_red_stone",
+   "type": "block"
+  },
+  {
+   "id": "fan_wood",
+   "type": "pillar"
+  },
+  {
+   "id": "fan_leaf",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "fan_leaf_folded",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "proxima_niobium_ore",
+   "type": "block"
+  },
+  {
+   "id": "resin_clot",
+   "type": "block"
+  },
+  {
+   "id": "proxima_copper_ore",
+   "type": "block"
+  },
+  {
+   "id": "packed_cloud",
+   "type": "block"
+  },
+  {
+   "id": "cloud_ice",
+   "type": "block"
+  },
+  {
+   "id": "thin_cloud",
+   "type": "block"
+  },
+  {
+   "id": "ammonia_frost",
+   "type": "block"
+  },
+  {
+   "id": "ammonia_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "cloud_quartz_ore",
+   "type": "block"
+  },
+  {
+   "id": "glass_pumice",
+   "type": "block"
+  },
+  {
+   "id": "vitral_glass",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "cobalt_haze_block",
+   "type": "block"
+  },
+  {
+   "id": "pumice_beryllium_ore",
+   "type": "block"
+  },
+  {
+   "id": "rain_glass_drift",
+   "type": "block"
+  },
+  {
+   "id": "graphite_rock",
+   "type": "block"
+  },
+  {
+   "id": "facet_slag",
+   "type": "block"
+  },
+  {
+   "id": "cinder_glass",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "diamond_lattice",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "janssen_rhenium_ore",
+   "type": "block"
+  },
+  {
+   "id": "janssen_graphite_vein",
+   "type": "block"
+  },
+  {
+   "id": "janssen_diamond_ore",
+   "type": "block"
+  },
+  {
+   "id": "hex_salt",
+   "type": "block"
+  },
+  {
+   "id": "salt_rock",
+   "type": "block"
+  },
+  {
+   "id": "ivory_sand",
+   "type": "block"
+  },
+  {
+   "id": "ivory_sandstone",
+   "type": "block"
+  },
+  {
+   "id": "fin_rock",
+   "type": "block"
+  },
+  {
+   "id": "fin_thorium_ore",
+   "type": "block"
+  },
+  {
+   "id": "twin_salt_ore",
+   "type": "block"
+  },
+  {
+   "id": "grave_dust",
+   "type": "block"
+  },
+  {
+   "id": "revenant_rock",
+   "type": "block"
+  },
+  {
+   "id": "pale_ash_turf",
+   "type": "block"
+  },
+  {
+   "id": "fused_bone_glass",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "draugr_osmium_ore",
+   "type": "block"
+  },
+  {
+   "id": "draugr_bone_ore",
+   "type": "block"
+  },
+  {
+   "id": "lodestone_slate",
+   "type": "block"
+  },
+  {
+   "id": "haunt_moss",
+   "type": "block"
+  },
+  {
+   "id": "iron_filing_sand",
+   "type": "block"
+  },
+  {
+   "id": "hovering_brick",
+   "type": "block"
+  },
+  {
+   "id": "polter_gadolinium_ore",
+   "type": "block"
+  },
+  {
+   "id": "polter_static_ore",
+   "type": "block"
+  },
+  {
+   "id": "hope_dust",
+   "type": "block"
+  },
+  {
+   "id": "living_soil",
+   "type": "block"
+  },
+  {
+   "id": "living_soil_early_1",
+   "type": "block"
+  },
+  {
+   "id": "living_soil_early_2",
+   "type": "block"
+  },
+  {
+   "id": "daybreak_stone",
+   "type": "block"
+  },
+  {
+   "id": "daybreak_scandium_ore",
+   "type": "block"
+  },
+  {
+   "id": "daybreak_iron_ore",
+   "type": "block"
+  },
+  {
+   "id": "daybreak_coal_ore",
+   "type": "block"
+  },
+  {
+   "id": "farewell_clay",
+   "type": "block"
+  },
+  {
+   "id": "leaf_litter_turf",
+   "type": "block"
+  },
+  {
+   "id": "amber_silt",
+   "type": "block"
+  },
+  {
+   "id": "avenue_tile",
+   "type": "block"
+  },
+  {
+   "id": "farewell_technetium_ore",
+   "type": "block"
+  },
+  {
+   "id": "farewell_redstone_ore",
+   "type": "block"
+  },
+  {
+   "id": "pulse_maple_log",
+   "type": "pillar"
+  },
+  {
+   "id": "pulse_maple_leaves",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "ripple_sand",
+   "type": "block"
+  },
+  {
+   "id": "wave_stone",
+   "type": "block"
+  },
+  {
+   "id": "foam_crust",
+   "type": "block"
+  },
+  {
+   "id": "wave_hafnium_ore",
+   "type": "block"
+  },
+  {
+   "id": "wave_prismarine_ore",
+   "type": "block"
+  },
+  {
+   "id": "light_beam_block",
+   "type": "block"
+  },
+  {
+   "id": "memory_glass",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "blank_page_block",
+   "type": "block"
+  },
+  {
+   "id": "loose_thread_knot",
+   "type": "block"
+  },
+  {
+   "id": "faded_page_stack",
+   "type": "block"
+  },
+  {
+   "id": "disk_slag",
+   "type": "block"
+  },
+  {
+   "id": "stretched_glass",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "horizon_stone",
+   "type": "block"
+  },
+  {
+   "id": "horizon_stone_edge",
+   "type": "block"
+  },
+  {
+   "id": "disk_event_ore",
+   "type": "block"
+  },
+  {
+   "id": "disk_iridium_ore",
+   "type": "block"
+  },
+  {
+   "id": "mirror_metal",
+   "type": "block"
+  },
+  {
+   "id": "brushed_alloy",
+   "type": "block"
+  },
+  {
+   "id": "core_alloy",
+   "type": "block"
+  },
+  {
+   "id": "blue_oxide",
+   "type": "block"
+  },
+  {
+   "id": "mirror_rhodium_ore",
+   "type": "block"
+  },
+  {
+   "id": "mirror_lapis_ore",
+   "type": "block"
+  },
+  {
+   "id": "tarval_plum_soil",
+   "type": "block"
+  },
+  {
+   "id": "tarval_shell_stone",
+   "type": "block"
+  },
+  {
+   "id": "tarval_verdigris_grass",
+   "type": "block"
+  },
+  {
+   "id": "tarval_felt_moss",
+   "type": "block"
+  },
+  {
+   "id": "tarval_listening_copper",
+   "type": "block"
+  },
+  {
+   "id": "tarval_copper_ore",
+   "type": "block"
+  },
+  {
+   "id": "tarval_silver_ore",
+   "type": "block"
+  },
+  {
+   "id": "polished_venus_rock",
+   "type": "block"
+  },
+  {
+   "id": "polished_venus_tessera_rock",
+   "type": "block"
   }
  ],
  "items": [

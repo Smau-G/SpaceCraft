@@ -149,7 +149,7 @@ def daybreak():
     o={}; o['hope_dust']=[rock(4900+i,28,1.4,-15,[ramp('#B88A5A','#D8AC78','#F2D4A8'),ramp('#C4925E','#E2B884','#FBE2BC')],.3,1.35,.8,(3,1)) for i in V4]
     so=[rock(4905+i,24,1.3,10,[ramp('#46301F','#684A38','#8A6850')],.35,1.4,.7) for i in V4]
     def st(i,n): return put(put(so[i%4],i+7,['.d\ncd\nc.','d.d\n.c.\n.c.','d\nc'],{'c':'#5C9048','d':'#A0D084'},n),i+40,['d'],{'d':'#C8EC9C'},n//3+1)
-    gr(o,'living_soil',[blades(4910+i,ramp('#4E7A3C','#76A85C','#A4CC80','#D0EEA8',n=7),44,.8,-1,(3,4),base=so[i],flop=.8) for i in V4],so,4915,'living_soil_bottom',2,4)
+    gr(o,'living_soil',[blades(4910+i,ramp('#4E7A3C','#76A85C','#A4CC80','#C4E49C',n=7),64,.8,-1,(3,4),base=so[i],flop=.8) for i in V4],so,4915,'living_soil_bottom',2,4)
     for k,n in((1,5),(2,10)): o[f'living_soil_early_{k}']=[st(i+k*4,n) for i in range(3)]
     ds=[lay(4920+i,ramp('#98683E','#C48E60','#E8BC8C',n=7),(2,3,4),1.0,2.0) for i in V4]; o['daybreak_stone']=ds
     o['daybreak_scandium_ore']=[put(ds[0],391,['.cde\nbcd.\nab..','..e\n.dc\ncb0','cde\nab.'],{'0':'#6E4A2C','a':'#8C8C94','b':'#B0B4BC','c':'#D4D8DC','d':'#F4F6F8','e':'#FFE068'},6)]
@@ -206,7 +206,7 @@ def endless_shelf():
     o['loose_thread_knot']=[ore(bp[0],421,['.cdc..\nc...bd\nb.cdc.\n.bb.b.\nc..ba.','cd.\nb.c\n.ba','.dc\nc.b'],'#A08454','#B87C20','#E8B040','#FFE8A0',4)]; o['faded_page_stack']=[put(bp[1],422,['ccccc\nb.b.b\nccccc\nbb.b.','cccc\nb.bb\ncccc','ccc\n.bb'],{'b':'#5C74A4','c':'#A8C0E4'},5)]; return o
 @world
 def gargantua_hole():
-    o={}; ds=[band(5300+i,ramp('#2E100A','#5E2412','#8E4220','#D8782A','#FFC874',n=9),1,4,[-1,.2,-1.6,3.6,.4,-.8,-2,.6,-.4,-1.8,4.4,1,-1,-1.6,.3,-.6],2.6,1.1,.35,(2,2)) for i in V4]; o['disk_slag']=ds
+    o={}; ds=[band(5300+i,ramp('#2E100A','#5E2412','#8E4220','#D8782A','#FFC874',n=9),0,1,[-1,.2,-1.6,3.6,.4,-.8,-2,.6,-.4,-1.8,4.2,1,-1,-1.6,.3,-.6],1.6,1.0,.45,(2,3)) for i in V4]; o['disk_slag']=ds
     def drops(sd):
         im=Image.new('RGBA',(16,16)); r=random.Random(sd); base=new(lambda x,y:pk(ramp('#B8702C','#E8A050','#FFD08A','#FFF4D8',n=8),2.4+(N(sd,8,3)(x,y)-.5)*3))
         S_={'0':'#8C4C18','a':'#C47830','b':'#EEAC5C','c':'#FFDC9C','d':'#FFFFF0'}; return al(put(base,sd,['.dcccbb..\ndccccbbbaa\n.bbbbaa0..','.dccbb.\ndccbbaa\n.baa0..','dccba\n.ba0.'],S_,4),lambda x,y,p:215)
