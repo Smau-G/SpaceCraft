@@ -33,9 +33,9 @@ public class MachineMenu extends AbstractContainerMenu {
                 @Override public boolean mayPlace(ItemStack st) { return !out && super.mayPlace(st); }
             });
         }
-        int y = k.playerY();
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, 9 + r * 9 + c, 8 + c * 18, y + r * 18));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, y + 58));
+        int x = k.playerX(), y = k.playerY();
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, 9 + r * 9 + c, x + c * 18, y + r * 18));
+        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, x + c * 18, y + 58));
     }
 
     @Override public void broadcastChanges() {

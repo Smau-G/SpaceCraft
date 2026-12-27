@@ -1,3 +1,23 @@
+# PARADO em 27/12/2026, 18h15 UTC, a pedido de Uelder. Só retomar quando Uelder pedir.
+
+## Onde parou (vale mais que o resto deste arquivo)
+- Pronto: ícones dos 106 materiais dos bichos (estudio/art/tools/icones.py, foto 45). Vistos só em prancha, falta ver no inventário.
+- Pronto e aberto em jogo: as 19 telas de máquina em latão e ponteiros. Fundos em src/main/resources/assets/spacecraft/textures/gui/maquina (gerados por estudio/art/tools/telas.py); código em MachineScreen, MachineKind, MachineMenu e RouteMap, neste ramo. Cena de conferência: `tools/bancada/cena.sh <pasta> telas` (ScreenScenes.java). Precisa de run/options.txt com onboardAccessibility:false. Foto 46.
+- Só 4 das 19 telas foram olhadas (eletrolisador, hangar, mesa de trajetória, distribuidor). Falta olhar as outras 15, o hangar com um projeto de verdade e as telas em português.
+- Ajustes vistos: na mesa, "4200 of 8000" corre por não caber; a rota Terra-Marte de ida e volta fica curta demais no mapa.
+
+## Próximos passos, em ordem
+1. Refazer iapetus_eye_tile (nota 6: variantes de olho fechado ou olhando para outro lado, ou ladrilho liso no meio).
+2. Chão misto de Marte: aproximar o tom da poeira clara e o da rocha escura. Ver antes se a mistura vem do terreno; se vier, avisar a construção.
+3. ganymede_lodestone (8): quebrar o anel que se repete na parede.
+4. Painel do traje e painel da nave em latão e ponteiros (amostras b_suit e b_ship em tela.py).
+5. Tela da oficina de naves (WorkshopScreen) no mesmo estilo.
+6. 175 arquivos ainda sem desenho, lista em entregas/sobrevivencia/ferramentas/pendencias.json da pasta do projeto: ligas e placas, trajes explorer e deep, 40 mission_log, metais raw_, sondas, satélites, relíquias.
+7. Plantas: glow_kelp, vent_tube, tar_reed, cryo_orchid_plant, kite_seed, coral_shelf, anchor_vine, wine_lily, dust_wheat, dawn_reed, goodbye_bell. Ícone mob_effect/fogged_visor 18x18.
+8. Ver em jogo: 67 texturas dos mundos gerados, líquidos, topo da porta da eclusa.
+9. Troncos dos mundos primos: o jogo avisa "Unknown blockstate property: axis" (k186_black_log, k442_copper_log, k452_barrel_log): o bloco precisa ser registrado como pilar pela construção.
+
+---
 # Arte e texturas: o que falta
 
 Branch `arte-e-texturas`. Atualizado em 2026-12-27.
