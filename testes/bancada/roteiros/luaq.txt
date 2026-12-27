@@ -1,0 +1,50 @@
+mundo normal luaq
+hud nao
+espera 40
+cmd execute in spacecraft:cosmos run tp @s -29417472 110 24576 0 20
+espera 150
+cmd gamemode spectator
+cmd execute in spacecraft:cosmos run summon spacecraft:sparrow -29417462 150 24592
+cmd execute in spacecraft:cosmos run summon minecraft:cow -29417472 100 24586
+espera 10
+cmd execute as @e[type=minecraft:cow,limit=1,sort=nearest] run data get entity @s Motion
+espera 150
+cmd execute as @e[type=spacecraft:sparrow,limit=1] run data get entity @s Pos
+cmd execute as @e[type=spacecraft:sparrow,limit=1] at @s run execute positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["chao"]}
+espera 3
+cmd data get entity @e[tag=chao,limit=1] Pos
+foto lua_nave
+# espaco: soltar item, sair da nave, morrer
+cmd execute in spacecraft:cosmos run tp @s -29417472 200 24576
+cmd gamemode survival
+cmd effect give @s minecraft:resistance 1 0
+espera 5
+estado queda1
+espera 20
+estado queda2
+espera 100
+estado chao
+foto lua_chao
+tecla key.jump 1
+espera 4
+tecla key.jump 0
+espera 8
+estado salto_topo
+espera 60
+estado salto_fim
+cmd gamemode creative
+cmd execute in spacecraft:cosmos run tp @s 0 200 -392000 0 0
+espera 60
+cmd give @s minecraft:diamond 5
+cmd execute at @s run summon minecraft:item ~ ~ ~2 {Item:{id:"minecraft:diamond",count:3}}
+espera 5
+cmd gamemode survival
+espera 60
+estado espaco_solto
+cmd execute as @e[type=minecraft:item,limit=1] run data get entity @s Pos
+foto espaco_solto
+cmd kill @s
+espera 40
+foto morte
+cmd execute in spacecraft:cosmos positioned 0 200 -392000 if entity @e[type=minecraft:item,distance=..60]
+fim

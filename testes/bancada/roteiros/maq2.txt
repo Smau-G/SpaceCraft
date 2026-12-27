@@ -1,0 +1,74 @@
+mundo flat maq
+hud nao
+espera 60
+cmd gamemode spectator
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd time set 5000
+cmd weather clear
+cmd fill -4 -61 -6 80 -61 8 stone_bricks
+fov 40
+cmd setblock 0 -60 0 spacecraft:arc_furnace[facing=south]
+cmd setblock 2 -60 0 create:andesite_casing
+cmd setblock 4 -60 0 spacecraft:atmosphere_collector[facing=south]
+cmd setblock 6 -60 0 create:mechanical_press
+cmd setblock 8 -60 0 spacecraft:battery_bank[facing=south]
+cmd setblock 10 -60 0 create:brass_casing
+cmd setblock 12 -60 0 spacecraft:circuit_fabricator[facing=south]
+cmd setblock 14 -60 0 create:fluid_tank
+cmd setblock 16 -60 0 spacecraft:combustion_generator[facing=south]
+cmd setblock 18 -60 0 create:mechanical_mixer
+cmd setblock 20 -60 0 spacecraft:electrolyzer[facing=south]
+cmd setblock 22 -60 0 create:spout
+cmd setblock 24 -60 0 spacecraft:fluid_tank[facing=south]
+cmd setblock 26 -60 0 create:item_drain
+cmd setblock 28 -60 0 spacecraft:fusion_generator[facing=south]
+cmd setblock 30 -60 0 create:deployer
+cmd setblock 32 -60 0 spacecraft:hydroponic_bay[facing=south]
+cmd setblock 34 -60 0 create:steam_engine
+cmd setblock 36 -60 0 spacecraft:ice_melter[facing=south]
+cmd setblock 38 -60 0 create:basin
+cmd setblock 40 -60 0 spacecraft:oxygen_distributor[facing=south]
+cmd setblock 42 -60 0 create:blaze_burner
+cmd setblock 44 -60 0 spacecraft:refinery[facing=south]
+cmd setblock 46 -60 0 create:encased_fan
+cmd setblock 48 -60 0 spacecraft:solar_panel[facing=south]
+cmd setblock 50 -60 0 create:copper_casing
+cmd setblock 52 -60 0 spacecraft:suit_station[facing=south]
+cmd setblock 54 -60 0 create:millstone
+cmd setblock 56 -60 0 spacecraft:thermal_regulator[facing=south]
+cmd setblock 58 -60 0 create:gearbox
+cmd setblock 60 -60 0 spacecraft:trajectory_table[facing=south]
+cmd setblock 62 -60 0 create:mechanical_saw
+cmd setblock 64 -60 0 spacecraft:vehicle_assembler[facing=south]
+cmd setblock 66 -60 0 create:mechanical_crafter
+espera 40
+cmd tp @a 3.8 -59.2 7 180 17
+espera 20
+foto perto_0
+cmd tp @a 11.8 -59.2 7 180 17
+espera 20
+foto perto_1
+cmd tp @a 19.8 -59.2 7 180 17
+espera 20
+foto perto_2
+cmd tp @a 27.8 -59.2 7 180 17
+espera 20
+foto perto_3
+cmd tp @a 35.8 -59.2 7 180 17
+espera 20
+foto perto_4
+cmd tp @a 43.8 -59.2 7 180 17
+espera 20
+foto perto_5
+cmd tp @a 51.8 -59.2 7 180 17
+espera 20
+foto perto_6
+cmd tp @a 59.8 -59.2 7 180 17
+espera 20
+foto perto_7
+cmd tp @a 67.8 -59.2 7 180 17
+espera 20
+foto perto_8
+fim

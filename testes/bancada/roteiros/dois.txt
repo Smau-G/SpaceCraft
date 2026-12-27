@@ -1,0 +1,262 @@
+mundo flat dois
+hud nao
+espera 40
+cmd gamemode spectator
+cmd difficulty peaceful
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+fov 50
+cmd tp @s 12 -56 14 180 8
+espera 60
+cmd setblock 0 -58 0 spacecraft:arc_furnace[facing=south,lit=false]
+cmd setblock 1 -58 0 spacecraft:arc_furnace[facing=west,lit=false]
+cmd setblock 0 -60 1 spacecraft:arc_furnace[facing=south,lit=true]
+cmd setblock 1 -60 1 spacecraft:arc_furnace[facing=west,lit=true]
+cmd setblock 4 -58 0 spacecraft:atmosphere_collector[facing=south,lit=false]
+cmd setblock 5 -58 0 spacecraft:atmosphere_collector[facing=west,lit=false]
+cmd setblock 4 -60 1 spacecraft:atmosphere_collector[facing=south,lit=true]
+cmd setblock 5 -60 1 spacecraft:atmosphere_collector[facing=west,lit=true]
+cmd setblock 8 -58 0 spacecraft:battery_bank[facing=south,lit=false]
+cmd setblock 9 -58 0 spacecraft:battery_bank[facing=west,lit=false]
+cmd setblock 8 -60 1 spacecraft:battery_bank[facing=south,lit=true]
+cmd setblock 9 -60 1 spacecraft:battery_bank[facing=west,lit=true]
+cmd setblock 12 -58 0 spacecraft:circuit_fabricator[facing=south,lit=false]
+cmd setblock 13 -58 0 spacecraft:circuit_fabricator[facing=west,lit=false]
+cmd setblock 12 -60 1 spacecraft:circuit_fabricator[facing=south,lit=true]
+cmd setblock 13 -60 1 spacecraft:circuit_fabricator[facing=west,lit=true]
+cmd setblock 16 -58 0 spacecraft:combustion_generator[facing=south,lit=false]
+cmd setblock 17 -58 0 spacecraft:combustion_generator[facing=west,lit=false]
+cmd setblock 16 -60 1 spacecraft:combustion_generator[facing=south,lit=true]
+cmd setblock 17 -60 1 spacecraft:combustion_generator[facing=west,lit=true]
+cmd setblock 20 -58 0 spacecraft:crusher[facing=south,lit=false]
+cmd setblock 21 -58 0 spacecraft:crusher[facing=west,lit=false]
+cmd setblock 20 -60 1 spacecraft:crusher[facing=south,lit=true]
+cmd setblock 21 -60 1 spacecraft:crusher[facing=west,lit=true]
+cmd setblock 0 -58 -9 spacecraft:electrolyzer[facing=south,lit=false]
+cmd setblock 1 -58 -9 spacecraft:electrolyzer[facing=west,lit=false]
+cmd setblock 0 -60 -8 spacecraft:electrolyzer[facing=south,lit=true]
+cmd setblock 1 -60 -8 spacecraft:electrolyzer[facing=west,lit=true]
+cmd setblock 4 -58 -9 spacecraft:fluid_tank[facing=south,lit=false]
+cmd setblock 5 -58 -9 spacecraft:fluid_tank[facing=west,lit=false]
+cmd setblock 4 -60 -8 spacecraft:fluid_tank[facing=south,lit=true]
+cmd setblock 5 -60 -8 spacecraft:fluid_tank[facing=west,lit=true]
+cmd setblock 8 -58 -9 spacecraft:fusion_generator[facing=south,lit=false]
+cmd setblock 9 -58 -9 spacecraft:fusion_generator[facing=west,lit=false]
+cmd setblock 8 -60 -8 spacecraft:fusion_generator[facing=south,lit=true]
+cmd setblock 9 -60 -8 spacecraft:fusion_generator[facing=west,lit=true]
+cmd setblock 12 -58 -9 spacecraft:hydroponic_bay[facing=south,lit=false]
+cmd setblock 13 -58 -9 spacecraft:hydroponic_bay[facing=west,lit=false]
+cmd setblock 12 -60 -8 spacecraft:hydroponic_bay[facing=south,lit=true]
+cmd setblock 13 -60 -8 spacecraft:hydroponic_bay[facing=west,lit=true]
+cmd setblock 16 -58 -9 spacecraft:ice_melter[facing=south,lit=false]
+cmd setblock 17 -58 -9 spacecraft:ice_melter[facing=west,lit=false]
+cmd setblock 16 -60 -8 spacecraft:ice_melter[facing=south,lit=true]
+cmd setblock 17 -60 -8 spacecraft:ice_melter[facing=west,lit=true]
+cmd setblock 20 -58 -9 spacecraft:metal_press[facing=south,lit=false]
+cmd setblock 21 -58 -9 spacecraft:metal_press[facing=west,lit=false]
+cmd setblock 20 -60 -8 spacecraft:metal_press[facing=south,lit=true]
+cmd setblock 21 -60 -8 spacecraft:metal_press[facing=west,lit=true]
+cmd setblock 0 -58 -18 spacecraft:navigation_computer[facing=south,lit=false]
+cmd setblock 1 -58 -18 spacecraft:navigation_computer[facing=west,lit=false]
+cmd setblock 0 -60 -17 spacecraft:navigation_computer[facing=south,lit=true]
+cmd setblock 1 -60 -17 spacecraft:navigation_computer[facing=west,lit=true]
+cmd setblock 4 -58 -18 spacecraft:oxygen_distributor[facing=south,lit=false]
+cmd setblock 5 -58 -18 spacecraft:oxygen_distributor[facing=west,lit=false]
+cmd setblock 4 -60 -17 spacecraft:oxygen_distributor[facing=south,lit=true]
+cmd setblock 5 -60 -17 spacecraft:oxygen_distributor[facing=west,lit=true]
+cmd setblock 8 -58 -18 spacecraft:refinery[facing=south,lit=false]
+cmd setblock 9 -58 -18 spacecraft:refinery[facing=west,lit=false]
+cmd setblock 8 -60 -17 spacecraft:refinery[facing=south,lit=true]
+cmd setblock 9 -60 -17 spacecraft:refinery[facing=west,lit=true]
+cmd setblock 12 -58 -18 spacecraft:suit_station[facing=south,lit=false]
+cmd setblock 13 -58 -18 spacecraft:suit_station[facing=west,lit=false]
+cmd setblock 12 -60 -17 spacecraft:suit_station[facing=south,lit=true]
+cmd setblock 13 -60 -17 spacecraft:suit_station[facing=west,lit=true]
+cmd setblock 16 -58 -18 spacecraft:thermal_regulator[facing=south,lit=false]
+cmd setblock 17 -58 -18 spacecraft:thermal_regulator[facing=west,lit=false]
+cmd setblock 16 -60 -17 spacecraft:thermal_regulator[facing=south,lit=true]
+cmd setblock 17 -60 -17 spacecraft:thermal_regulator[facing=west,lit=true]
+cmd setblock 20 -58 -18 spacecraft:vehicle_assembler[facing=south,lit=false]
+cmd setblock 21 -58 -18 spacecraft:vehicle_assembler[facing=west,lit=false]
+cmd setblock 20 -60 -17 spacecraft:vehicle_assembler[facing=south,lit=true]
+cmd setblock 21 -60 -17 spacecraft:vehicle_assembler[facing=west,lit=true]
+cmd tp @s 11 -57.6 8.3 180 12
+espera 40
+foto maq_0
+cmd tp @s 11 -57.6 -0.6999999999999993 180 12
+espera 40
+foto maq_1
+cmd tp @s 11 -57.6 -9.7 180 12
+espera 40
+foto maq_2
+cmd tp @s 220 -57 10 180 5
+espera 60
+cmd fill 200 -60 0 202 -58 0 spacecraft:aluminum_block
+cmd fill 204 -60 0 206 -58 0 spacecraft:cobalt_block
+cmd fill 208 -60 0 210 -58 0 spacecraft:titanium_block
+cmd fill 212 -60 0 214 -58 0 spacecraft:tungsten_block
+cmd fill 216 -60 0 218 -58 0 spacecraft:raw_aluminum_block
+cmd fill 220 -60 0 222 -58 0 spacecraft:raw_cobalt_block
+cmd fill 224 -60 0 226 -58 0 spacecraft:raw_titanium_block
+cmd fill 228 -60 0 230 -58 0 spacecraft:raw_tungsten_block
+cmd fill 200 -60 -12 202 -58 -12 spacecraft:machine_casing
+cmd fill 204 -60 -12 206 -58 -12 spacecraft:hull_plating
+cmd fill 208 -60 -12 210 -58 -12 spacecraft:hull_panel
+cmd fill 212 -60 -12 214 -58 -12 spacecraft:hull_window
+cmd fill 216 -60 -12 218 -58 -12 spacecraft:landing_pad
+cmd fill 220 -60 -12 222 -58 -12 spacecraft:lunar_tear_ore
+cmd fill 224 -60 -12 226 -58 -12 spacecraft:mars_opal_ore
+cmd tp @s 215 -57.6 11 180 8
+espera 40
+foto novo_0
+cmd tp @s 215 -57.6 -1 180 8
+espera 40
+foto novo_1
+cmd tp @s 407 -53 8 180 0
+espera 60
+cmd fill 398 -61 -1 418 -46 -1 minecraft:light_gray_concrete
+cmd summon minecraft:item_display 400.5 -47.5 0.3 {item:{id:"spacecraft:advanced_circuit",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 401.5 -47.5 0.3 {item:{id:"spacecraft:aerospace_frame",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 402.5 -47.5 0.3 {item:{id:"spacecraft:airlock_door",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 403.5 -47.5 0.3 {item:{id:"spacecraft:algae",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 404.5 -47.5 0.3 {item:{id:"spacecraft:aluminum_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 405.5 -47.5 0.3 {item:{id:"spacecraft:aluminum_ingot",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 406.5 -47.5 0.3 {item:{id:"spacecraft:aluminum_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 407.5 -47.5 0.3 {item:{id:"spacecraft:anti_radiation_pills",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 408.5 -47.5 0.3 {item:{id:"spacecraft:basic_circuit",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 409.5 -47.5 0.3 {item:{id:"spacecraft:battery_cell",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 410.5 -47.5 0.3 {item:{id:"spacecraft:broken_star_map",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 411.5 -47.5 0.3 {item:{id:"spacecraft:circuit_board",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 412.5 -47.5 0.3 {item:{id:"spacecraft:cobalt_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 413.5 -47.5 0.3 {item:{id:"spacecraft:cobalt_ingot",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 400.5 -48.5 0.3 {item:{id:"spacecraft:cobalt_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 401.5 -48.5 0.3 {item:{id:"spacecraft:combustion_chamber",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 402.5 -48.5 0.3 {item:{id:"spacecraft:copper_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 403.5 -48.5 0.3 {item:{id:"spacecraft:copper_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 404.5 -48.5 0.3 {item:{id:"spacecraft:copper_wire",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 405.5 -48.5 0.3 {item:{id:"spacecraft:dust_fur",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 406.5 -48.5 0.3 {item:{id:"spacecraft:electric_motor",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 407.5 -48.5 0.3 {item:{id:"spacecraft:exo_legs",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 408.5 -48.5 0.3 {item:{id:"spacecraft:flight_computer",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 409.5 -48.5 0.3 {item:{id:"spacecraft:fuel_canister",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 410.5 -48.5 0.3 {item:{id:"spacecraft:fuel_tank_part",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 411.5 -48.5 0.3 {item:{id:"spacecraft:glass_fang",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 412.5 -48.5 0.3 {item:{id:"spacecraft:glide_membrane",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 413.5 -48.5 0.3 {item:{id:"spacecraft:gold_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 400.5 -49.5 0.3 {item:{id:"spacecraft:gold_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 401.5 -49.5 0.3 {item:{id:"spacecraft:gyroscope",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 402.5 -49.5 0.3 {item:{id:"spacecraft:heat_shield_tile",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 403.5 -49.5 0.3 {item:{id:"spacecraft:helium3_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 404.5 -49.5 0.3 {item:{id:"spacecraft:ilmenite",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 405.5 -49.5 0.3 {item:{id:"spacecraft:iron_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 406.5 -49.5 0.3 {item:{id:"spacecraft:iron_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 407.5 -49.5 0.3 {item:{id:"spacecraft:jet_module",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 408.5 -49.5 0.3 {item:{id:"spacecraft:landing_gear",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 409.5 -49.5 0.3 {item:{id:"spacecraft:leak_detector",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 410.5 -49.5 0.3 {item:{id:"spacecraft:lunar_ice",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 411.5 -49.5 0.3 {item:{id:"spacecraft:lunar_tear",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 412.5 -49.5 0.3 {item:{id:"spacecraft:magnetic_module",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 413.5 -49.5 0.3 {item:{id:"spacecraft:mars_opal",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 400.5 -50.5 0.3 {item:{id:"spacecraft:maw_tooth",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 401.5 -50.5 0.3 {item:{id:"spacecraft:mission_log_mars",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 402.5 -50.5 0.3 {item:{id:"spacecraft:mission_log_moon",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 403.5 -50.5 0.3 {item:{id:"spacecraft:music_disc_mars",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 404.5 -50.5 0.3 {item:{id:"spacecraft:music_disc_moon",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 405.5 -50.5 0.3 {item:{id:"spacecraft:nutrient_paste",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 406.5 -50.5 0.3 {item:{id:"spacecraft:oxygen_candle",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 407.5 -50.5 0.3 {item:{id:"spacecraft:oxygen_canister",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 408.5 -50.5 0.3 {item:{id:"spacecraft:oxygen_filter",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 409.5 -50.5 0.3 {item:{id:"spacecraft:oxygen_tank",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 410.5 -50.5 0.3 {item:{id:"spacecraft:parachute",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 411.5 -50.5 0.3 {item:{id:"spacecraft:perchlorate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 412.5 -50.5 0.3 {item:{id:"spacecraft:polymer",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 413.5 -50.5 0.3 {item:{id:"spacecraft:pressure_fabric",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 400.5 -51.5 0.3 {item:{id:"spacecraft:pressure_valve",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 401.5 -51.5 0.3 {item:{id:"spacecraft:pump",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 402.5 -51.5 0.3 {item:{id:"spacecraft:radar_dish",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 403.5 -51.5 0.3 {item:{id:"spacecraft:radiation_module",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 404.5 -51.5 0.3 {item:{id:"spacecraft:raw_aluminum",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 405.5 -51.5 0.3 {item:{id:"spacecraft:raw_bauxite",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 406.5 -51.5 0.3 {item:{id:"spacecraft:raw_cobalt",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 407.5 -51.5 0.3 {item:{id:"spacecraft:raw_titanium",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 408.5 -51.5 0.3 {item:{id:"spacecraft:raw_tungsten",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 409.5 -51.5 0.3 {item:{id:"spacecraft:recycler_module",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 410.5 -51.5 0.3 {item:{id:"spacecraft:rocket_nozzle",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 411.5 -51.5 0.3 {item:{id:"spacecraft:rust_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 412.5 -51.5 0.3 {item:{id:"spacecraft:seal_patch",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 413.5 -51.5 0.3 {item:{id:"spacecraft:signal_recorder",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 400.5 -52.5 0.3 {item:{id:"spacecraft:silicon",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 401.5 -52.5 0.3 {item:{id:"spacecraft:silicon_wafer",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 402.5 -52.5 0.3 {item:{id:"spacecraft:solar_cell",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 403.5 -52.5 0.3 {item:{id:"spacecraft:solar_module",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 404.5 -52.5 0.3 {item:{id:"spacecraft:space_ration",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 405.5 -52.5 0.3 {item:{id:"spacecraft:space_suit_boots",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 406.5 -52.5 0.3 {item:{id:"spacecraft:space_suit_chestplate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 407.5 -52.5 0.3 {item:{id:"spacecraft:space_suit_helmet",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 408.5 -52.5 0.3 {item:{id:"spacecraft:space_suit_leggings",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 409.5 -52.5 0.3 {item:{id:"spacecraft:star_chart_fragment",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 410.5 -52.5 0.3 {item:{id:"spacecraft:star_map",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 411.5 -52.5 0.3 {item:{id:"spacecraft:star_sextant",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 412.5 -52.5 0.3 {item:{id:"spacecraft:steel_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 413.5 -52.5 0.3 {item:{id:"spacecraft:steel_ingot",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 400.5 -53.5 0.3 {item:{id:"spacecraft:steel_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 401.5 -53.5 0.3 {item:{id:"spacecraft:thermal_fabric",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 402.5 -53.5 0.3 {item:{id:"spacecraft:thermal_module",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 403.5 -53.5 0.3 {item:{id:"spacecraft:titanium_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 404.5 -53.5 0.3 {item:{id:"spacecraft:titanium_ingot",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 405.5 -53.5 0.3 {item:{id:"spacecraft:titanium_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 406.5 -53.5 0.3 {item:{id:"spacecraft:tungsten_dust",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 407.5 -53.5 0.3 {item:{id:"spacecraft:tungsten_ingot",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+cmd summon minecraft:item_display 408.5 -53.5 0.3 {item:{id:"spacecraft:tungsten_plate",count:1},item_display:"gui",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.85f,0.85f,0.85f]},brightness:{sky:15,block:15}}
+espera 30
+cmd tp @s 407.0 -52.2 7.8 180 0
+espera 30
+foto itens
+cmd tp @s 612 -57 12 180 8
+espera 60
+modelo DustHopperModel 600 -60 0 35
+modelo TubeStalkerModel 604 -60 0 35
+modelo ShadeWispModel 608 -60 0 35
+modelo RustStriderModel 613 -60 0 35
+modelo CanyonRayModel 619 -60 0 35
+modelo DuneMawModel 625 -60 0 35
+modelo ProbeModel 630 -60 0 35
+modelo SatelliteModel 637 -60 0 35
+cmd tp @s 606 -57.5 7 180 12
+espera 30
+foto bichos_1
+cmd tp @s 621 -56.5 9 180 12
+espera 30
+foto bichos_2
+cmd tp @s 633 -57 9 180 8
+espera 20
+foto sondas
+modelo SparrowModel 700 -60 0 40
+cmd tp @s 700 -56.5 11 180 14
+espera 60
+foto pardal_1
+cmd tp @s 700 -56 -11 0 14
+espera 20
+foto pardal_2
+cmd tp @s 700 -52 7 180 45
+espera 20
+foto pardal_3
+cmd time set 18000
+cmd tp @s 700 -57 10 180 10
+espera 20
+foto pardal_noite
+cmd time set 6000
+cmd tp @s 810 -57 9 180 5
+espera 60
+cmd fill 800 -60 0 802 -58 0 spacecraft:perchlorate_crust
+cmd fill 803 -60 0 805 -58 0 spacecraft:polished_mars_rock
+cmd fill 806 -60 0 808 -58 0 spacecraft:polished_moon_rock
+cmd fill 809 -60 0 811 -58 0 minecraft:polished_andesite
+cmd fill 812 -60 0 814 -58 0 spacecraft:moon_rock_bricks
+cmd fill 815 -60 0 817 -58 0 minecraft:stone_bricks
+cmd fill 818 -60 0 820 -58 0 spacecraft:moon_iron_ore
+cmd fill 821 -60 0 823 -58 0 minecraft:iron_ore
+cmd tp @s 812 -58.2 12 180 4
+espera 40
+foto lado_a_lado
+fim

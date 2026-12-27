@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="sctest"
+version="1"
+displayName="Teste"
+[[dependencies.sctest]]
+modId="spacecraft"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
