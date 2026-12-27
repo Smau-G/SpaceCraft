@@ -22,6 +22,7 @@ public class Preview {
         return b != null ? b : Universe.lone(id, Body.Kind.PLANET, 100).body(id);
     }
     static final java.util.concurrent.ConcurrentHashMap<Integer, java.util.concurrent.ConcurrentHashMap<Integer, Integer>> TREES = new java.util.concurrent.ConcurrentHashMap<>();
+    static Terrain S;
     static double d(String s) { return Double.parseDouble(s); }
     static int i(String s) { return Integer.parseInt(s); }
 
@@ -35,6 +36,7 @@ public class Preview {
 
     /** Camera do jogo (yaw 0 = sul, pitch para baixo). Voxels com sombra de sol e nevoa leve. y relativo ao chao. */
     static void view(Terrain s, double x, double up, double z, double yaw, double pitch, double fov, int range, String out) throws Exception {
+        S = s;
         int R = range / 16 + 1, cx = (int) Math.floor(x / 16), cz = (int) Math.floor(z / 16), N = (2 * R + 1) * 16;
         Terrain.Column[] g = new Terrain.Column[N * N];
         IntStream.range(0, (2 * R + 1) * (2 * R + 1)).parallel().forEach(k -> {
@@ -98,8 +100,18 @@ public class Preview {
                     if (k == yb) break;
                 }
             }
-            if (yy < top && t > 0) return new double[] {i, Math.floor(yy), j, face, x + v[0] * t, yy, z + v[2] * t, t};
-            if (y2 < top && v[1] < 0) { double q = (top - y) / v[1]; return new double[] {i, top - 1, j, 1, x + v[0] * q, top, z + v[2] * q, q}; }
+            var col = g[j * N + i];
+            if (col.spans > 0 && t > 0) {
+                int ya = (int) Math.floor(yy), yb = (int) Math.floor(y2), st = yb >= ya ? 1 : -1;
+                for (int k = ya; ; k += st) {
+                    if (k < top && !(col.open(k) && S.block(col, k) == Terrain.AIR) && k > -64) {
+                        double q = k == ya ? t : ((st > 0 ? k : k + 1) - y) / v[1];
+                        return new double[] {i, k, j, k == ya ? face : 1, x + v[0] * q, y + v[1] * q, z + v[2] * q, q};
+                    }
+                    if (k == yb || k < -64) break;
+                }
+            } else if (yy < top && t > 0) return new double[] {i, Math.floor(yy), j, face, x + v[0] * t, yy, z + v[2] * t, t};
+            if (col.spans == 0 && y2 < top && v[1] < 0) { double q = (top - y) / v[1]; return new double[] {i, top - 1, j, 1, x + v[0] * q, top, z + v[2] * q, q}; }
             if (y2 > 330 && v[1] > 0) return null;
             t = t2;
             if (tx < tz) { i += v[0] > 0 ? 1 : -1; tx += dx; face = 0; } else { j += v[2] > 0 ? 1 : -1; tz += dz; face = 2; }

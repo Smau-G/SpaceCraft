@@ -119,6 +119,22 @@ abstract class Relief extends Terrain {
 
     static final class Cell { double near, edge, dx, dz; int i, j; }
 
+    /** Placas hexagonais que fecham a volta: distancia ate a borda em o.edge, sorteio em rand(). size = largura. */
+    final void hex(double x, double z, double size, Cell o) {
+        int n = (int) Math.max(4, Math.round(circ / size));
+        double w = circ / n, v = w * 0.8660254, a = 1e9, b = 1e9;
+        int j0 = Noise.floor(z / v);
+        for (int j = j0 - 1; j <= j0 + 2; j++) {
+            double off = (j & 1) == 0 ? 0 : 0.5;
+            int i0 = Noise.floor(x / w - off);
+            for (int i = i0; i <= i0 + 1; i++) {
+                double dx = x - (i + off) * w, dz = z - j * v, d = Math.sqrt(dx * dx + dz * dz);
+                if (d < a) { b = a; a = d; o.i = Math.floorMod(i, n); o.j = j; o.dx = dx; o.dz = dz; } else if (d < b) b = d;
+            }
+        }
+        o.near = a; o.edge = (b - a) * 0.5;
+    }
+
     /** Uma bacia por vez: soma ao relevo o perfil de cada cratera da camada. */
     final double dents(Craters layer, double x, double z, double strength) {
         double[] h = {0};

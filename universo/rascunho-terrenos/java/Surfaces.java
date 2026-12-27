@@ -35,6 +35,19 @@ public final class Surfaces {
             case "toi_700d" -> new Toi700dTerrain(b);
             case "teegarden_b" -> new TeegardenBTerrain(b);
             case "kepler_62f" -> new Kepler62fTerrain(b);
+            case "proxima_b" -> new ProximaBTerrain(b);
+            case "trappist_1e" -> new Trappist1eTerrain(b);
+            case "trappist_1f" -> new Trappist1fTerrain(b);
+            case "farewell" -> new FarewellTerrain(b);
+            case "twinshade" -> new TwinshadeTerrain(b);
+            case "janssen" -> new JanssenTerrain(b);
+            case "draugr" -> new DraugrTerrain(b);
+            case "poltergeist" -> new PoltergeistTerrain(b);
+            case "sirius_mirror" -> new SiriusMirrorTerrain(b);
+            case "shallows" -> new ShallowsTerrain(b);
+            case "hardcloud" -> new HardcloudTerrain(b);
+            case "daybreak" -> new DaybreakTerrain(b);
+            case "tarval" -> new TarvalTerrain(b);
             default -> new GenericTerrain(b);
         };
     }
