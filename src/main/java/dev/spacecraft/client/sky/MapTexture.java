@@ -15,13 +15,18 @@ final class MapTexture {
         int argb(double x, double y, double z);
     }
 
-    private static final ExecutorService WORKER = new java.util.concurrent.ThreadPoolExecutor(1, 1, 0, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.LinkedBlockingDeque<>() {
-        // o pedido mais novo vai na frente: quem chega a um sistema quer ver os mundos dele, nao os que ficaram para tras
-        @Override public boolean offer(Runnable r) { return offerFirst(r); }
-    }, r -> {
+    /** Rascunho na frente de mapa inteiro, e entre iguais o pedido mais novo: quem chega a um sistema quer ver os mundos dele. */
+    private record Job(boolean sketch, long number, Runnable body) implements Runnable, Comparable<Job> {
+        private static final java.util.concurrent.atomic.AtomicLong COUNT = new java.util.concurrent.atomic.AtomicLong();
+        Job(boolean sketch, Runnable body) { this(sketch, COUNT.incrementAndGet(), body); }
+        @Override public void run() { body.run(); }
+        @Override public int compareTo(Job o) { return sketch != o.sketch ? sketch ? -1 : 1 : Long.compare(o.number, number); }
+    }
+
+    private static final ExecutorService WORKER = new java.util.concurrent.ThreadPoolExecutor(2, 2, 0, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.PriorityBlockingQueue<>(), r -> {
         Thread t = new Thread(r, "SpaceCraft mapas do ceu");
         t.setDaemon(true);
-        t.setPriority(Thread.MIN_PRIORITY);
+        t.setPriority(3);
         return t;
     });
     private static boolean uploadedThisFrame;
@@ -29,8 +34,10 @@ final class MapTexture {
     final int size, levels;
     private final int flat;
     private int id = -1;
-    private volatile NativeImage[] ready;
+    private final java.util.concurrent.atomic.AtomicReference<NativeImage[]> ready = new java.util.concurrent.atomic.AtomicReference<>();
+    private static final int SKETCH = 32;
     private volatile int version;
+    private volatile boolean whole;
 
     MapTexture(int size, int flat) {
         this.size = size;
@@ -40,21 +47,30 @@ final class MapTexture {
 
     static void newFrame() { uploadedThisFrame = false; }
 
-    static void run(Runnable r) { WORKER.execute(r); }
+    static void run(Runnable r) { WORKER.execute(new Job(true, r)); }
 
     /** O pintor antigo continua valendo ate o novo terminar. */
     MapTexture paint(java.util.function.Supplier<Painter> make) {
         int mine = ++version;
-        WORKER.execute(() -> {
-            if (mine != version) return;
-            try {
-                NativeImage[] n = build(make.get(), mine);
-                if (n != null) ready = n;
-            } catch (Throwable t) {
-                com.mojang.logging.LogUtils.getLogger().error("Mapa do ceu falhou", t);
-            }
-        });
+        // primeiro um rascunho de poucos pontos, que sai na hora: nenhum mundo fica como disco liso enquanto o mapa inteiro nao chega
+        if (size > SKETCH) WORKER.execute(new Job(true, () -> work(make, mine, size / SKETCH)));
+        WORKER.execute(new Job(false, () -> work(make, mine, 1)));
         return this;
+    }
+
+    private void work(java.util.function.Supplier<Painter> make, int mine, int step) {
+        if (mine != version || step > 1 && id != -1) return;
+        try {
+            NativeImage[] n = build(make.get(), mine, step);
+            if (n == null) return;
+            if (step == 1) whole = true;
+            else if (whole) { for (NativeImage o : n) o.close(); return; }
+            // o rascunho nunca passa por cima do mapa inteiro
+            NativeImage[] old = step > 1 ? ready.compareAndSet(null, n) ? null : n : ready.getAndSet(n);
+            if (old != null) for (NativeImage o : old) o.close();
+        } catch (Throwable t) {
+            com.mojang.logging.LogUtils.getLogger().error("Mapa do ceu falhou", t);
+        }
     }
 
     boolean isReady() { return id != -1; }
@@ -72,14 +88,15 @@ final class MapTexture {
         };
     }
 
-    private NativeImage[] build(Painter p, int mine) {
+    private NativeImage[] build(Painter p, int mine, int step) {
         int[] px = new int[size * 3 * size * 2];
         int w = size * 3;
-        for (int f = 0; f < 6; f++) for (int j = 0; j < size; j++) {
+        for (int f = 0; f < 6; f++) for (int j = 0; j < size; j += step) {
             if (mine != version) return null;
-            for (int i = 0; i < size; i++) {
-                double[] d = direction(f, (i + 0.5) / size, (j + 0.5) / size);
-                px[(f / 3 * size + j) * w + f % 3 * size + i] = p.argb(d[0], d[1], d[2]);
+            for (int i = 0; i < size; i += step) {
+                double[] d = direction(f, (i + step * 0.5) / size, (j + step * 0.5) / size);
+                int c = p.argb(d[0], d[1], d[2]), at = (f / 3 * size + j) * w + f % 3 * size + i;
+                for (int y = 0; y < step; y++) java.util.Arrays.fill(px, at + y * w, at + y * w + step, c);
             }
         }
         NativeImage[] out = new NativeImage[levels + 1];
@@ -109,9 +126,8 @@ final class MapTexture {
 
     /** No maximo um envio para a placa por quadro. */
     int id() {
-        if (ready != null && !uploadedThisFrame) {
-            NativeImage[] n = ready;
-            ready = null;
+        NativeImage[] n = uploadedThisFrame ? null : ready.getAndSet(null);
+        if (n != null) {
             uploadedThisFrame = true;
             if (id == -1) {
                 id = TextureUtil.generateTextureId();

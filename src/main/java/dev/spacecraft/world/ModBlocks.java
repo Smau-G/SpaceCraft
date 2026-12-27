@@ -68,6 +68,13 @@ public final class ModBlocks {
 
     static void init(IEventBus bus) { GenBlocks.init(bus); BLOCKS.register(bus); ITEMS.register(bus); TABS.register(bus); }
 
+    /** O desenho do bloco tem um lado de cima proprio e deita conforme se coloca, como tronco? Quem diz e o proprio blockstate. */
+    private static boolean lies(String id) {
+        try (var in = ModBlocks.class.getResourceAsStream("/assets/spacecraft/blockstates/" + id + ".json")) {
+            return in != null && new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).contains("\"axis=y\"");
+        } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+    }
+
     private static void world(JsonObject o) {
         for (JsonElement e : o.getAsJsonArray("blocks")) {
             JsonObject b = e.getAsJsonObject();
@@ -79,7 +86,7 @@ public final class ModBlocks {
                 case "glass" -> () -> new TransparentBlock(p.get().noOcclusion().isValidSpawn((s, l, q, t) -> false).isRedstoneConductor((s, l, q) -> false)
                         .isSuffocating((s, l, q) -> false).isViewBlocking((s, l, q) -> false));
                 case "ice" -> () -> new Frozen(p.get().friction(0.96F), id.equals("mars_dry_ice"));
-                default -> id.equals("mars_layered_rock") ? () -> new Layered(p.get()) : id.endsWith("_log") ? () -> new RotatedPillarBlock(p.get()) : () -> new Block(p.get());
+                default -> id.equals("mars_layered_rock") ? () -> new Layered(p.get()) : lies(id) ? () -> new RotatedPillarBlock(p.get()) : () -> new Block(p.get());
             });
             if (b.has("family")) for (JsonElement f : b.getAsJsonArray("family")) {
                 switch (f.getAsString()) {
