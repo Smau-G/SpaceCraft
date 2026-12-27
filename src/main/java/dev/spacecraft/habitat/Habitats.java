@@ -12,6 +12,7 @@ import dev.spacecraft.world.ModWorld;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -329,6 +330,7 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
             case CRUISE -> h.leg = new Leg(Leg.Kind.ORBIT, l.start() + l.length(), 0, l.to(), l.to(), l.planeB(), l.phaseB(), l.planeB(), 0, l.altB(), l.altB(), 0);
             case DESCENT -> {
                 ServerLevel to = b.isEarth() ? s.overworld() : cosmos;
+                clear(to, h);
                 shift(s, h, to, h.site);
                 h.leg = Leg.landed(now, b.id, siteOf(h, b), h.min.getY(), true);
                 h.site = null;
@@ -372,13 +374,37 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
         for (int x = 0; x < h.size.getX(); x++) for (int z = 0; z < h.size.getZ(); z++) {
             BlockPos p = h.site.offset(x, 0, z);
             if (!to.hasChunkAt(p)) return;
-            if (x % 2 == 0 && z % 2 == 0) top = Math.max(top, to.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ()));
+            if (x % 2 == 0 && z % 2 == 0) {
+                int y = to.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getX(), p.getZ());
+                while (y > to.getMinBuildHeight() && tree(to, p.atY(y - 1))) y--;
+                top = Math.max(top, y);
+            }
         }
         if (top == h.site.getY()) return;
         h.site = h.site.atY(top);
         Leg l = h.leg;
         h.leg = new Leg(l.kind(), l.start(), l.length(), l.from(), l.to(), l.planeA(), l.phaseA(), l.planeB(), l.phaseB(), l.altA(), top, l.sweep());
         changed(s, h);
+    }
+
+    /** Arvore ou mato: os motores queimam, em vez de a nave pousar na copa. Tronco sem folha natural por perto e obra de alguem. */
+    private static boolean tree(ServerLevel l, BlockPos p) {
+        var s = l.getBlockState(p);
+        if (s.is(net.minecraft.tags.BlockTags.LEAVES)) return !s.getOptionalValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT).orElse(false);
+        if (!s.is(net.minecraft.tags.BlockTags.LOGS)) return s.isAir() || s.canBeReplaced() && s.getFluidState().isEmpty();
+        for (int y = 0; y < 14; y++) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) {
+            var q = l.getBlockState(p.offset(x, y, z));
+            if (q.is(net.minecraft.tags.BlockTags.LEAVES) && !q.getOptionalValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT).orElse(false)) return true;
+        }
+        return false;
+    }
+
+    /** Tira as arvores de onde a nave vai ficar e de um pouco em volta. De cima para baixo, para o tronco ainda ver as folhas. */
+    private static void clear(ServerLevel l, Habitat h) {
+        List<BlockPos> gone = new java.util.ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(h.site.offset(-2, 0, -2), h.site.offset(h.size.getX() + 1, h.size.getY() + 12, h.size.getZ() + 1)))
+            if (!l.getBlockState(p).isAir() && tree(l, p)) gone.add(p.immutable());
+        for (BlockPos p : gone) l.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
     }
 
     private void shift(MinecraftServer s, Habitat h, ServerLevel to, BlockPos at) {

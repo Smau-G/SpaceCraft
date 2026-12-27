@@ -85,7 +85,7 @@ public final class Course {
                 double pitch = Math.toRadians(24) * smooth(0.16, 0.45, t) * (1 - smooth(0.62, 0.8, t)) + NOSE * smooth(0.78, 1, t);
                 double low = alt - l.altA();
                 yield body(a, along(l.planeA(), front, arc), front, pitch, alt, dayTime, smooth(0.14, 0.4, t) * (1 - smooth(0.85, 1, t)), 1 - smooth(0.25, 0.5, t), 0,
-                        1 - smooth(45, 150, low));
+                        1 - smooth(25, 90, low));
             }
             case ORBIT -> body(a, along(l.planeA(), front, l.phaseA() + age * RATE), front, NOSE, l.altA(), dayTime, 0, 0, 0, 0);
             case CRUISE -> cruise(l, front, now, dayTime);
@@ -96,7 +96,7 @@ public final class Course {
                 Quaterniond q = begin.slerp(near(end, begin), smooth(0, 0.4, t));
                 double low = alt - l.altB(), hot = a.pressure() <= 0 ? 0 : Math.min(1, a.pressure() * 3) * smooth(150, 420, low) * (1 - smooth(900, 1300, low));
                 double pitch = NOSE * (1 - smooth(0.05, 0.25, t)) + Math.toRadians(16) * smooth(0.3, 0.5, t) * (1 - smooth(0.6, 0.85, t));
-                yield body(a, q, front, pitch, alt, dayTime, 0, smooth(0.55, 0.75, t) * (1 - 0.35 * smooth(0.95, 1, t)), hot, 1 - smooth(20, 90, low));
+                yield body(a, q, front, pitch, alt, dayTime, 0, smooth(0.55, 0.75, t) * (1 - 0.35 * smooth(0.95, 1, t)), hot, 1 - smooth(15, 70, low));
             }
         };
     }
@@ -185,7 +185,8 @@ public final class Course {
 
     /** Altura em escala de logaritmo: devagar perto do chao, depressa no alto. */
     private static double climb(double low, double high, double t) {
-        double k = 6, s = t * t * (3 - 2 * t);
+        // sai do chao devagar, ganha altura logo e chega em cima sem tranco
+        double k = 50, u = t * t / (t + 0.08) * 1.08, s = 1 - (1 - u) * (1 - u);
         return low + k * (Math.exp(Math.log((high - low) / k + 1) * s) - 1);
     }
 

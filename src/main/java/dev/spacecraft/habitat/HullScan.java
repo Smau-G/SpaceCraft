@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * dentro vai junto, seja qual for o bloco. Nao ha forma nem tamanho certo.
  */
 public final class HullScan {
-    public static final int MAX_X = 160, MAX_Y = 96, MAX_Z = 160, MAX_HULL = 60_000;
+    public static final int MAX_X = 256, MAX_Y = 128, MAX_Z = 256, MAX_HULL = 250_000;
 
     public enum Problem { NO_HULL, TOO_BIG, OPEN }
 

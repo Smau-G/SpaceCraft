@@ -78,6 +78,7 @@ final class ShipPonder implements PonderPlugin {
 
     static void systems(SceneBuilder s, SceneBuildingUtil u) {
         start(s, "habitat_systems", "Fuel, Air and Power");
+        s.scaleSceneView(0.6F);
         var tanks = u.select().fromTo(3, 3, 5, 3, 4, 6);
         BlockPos support = new BlockPos(5, 3, 6);
         var farm = u.select().fromTo(5, 3, 4, 5, 4, 5);
@@ -96,6 +97,10 @@ final class ShipPonder implements PonderPlugin {
         for (int i = 0; i < 40; i++) { float o = (i + 1) / 40F; s.world().modifyBlockEntity(new BlockPos(7, 5, 5), SolarWingBlock.Entity.class, w -> { w.openO = w.open; w.open = o; }); s.idle(1); }
         s.world().modifyBlockEntity(new BlockPos(7, 5, 5), SolarWingBlock.Entity.class, w -> w.openO = 1);
         say(s, 80, "Solar Wings unfold by themselves in space and charge the battery", u.vector().topOf(7, 5, 5));
+        say(s, 80, "The Sun-Tracking Wing turns to face the sun and makes much more", u.vector().topOf(7, 5, 5));
+        // a estrutura perde a plantacao ao carregar, por falta de luz
+        s.world().setBlock(new BlockPos(5, 4, 4), Blocks.WHEAT.defaultBlockState().setValue(BlockStateProperties.AGE_7, 7), false);
+        s.world().setBlock(new BlockPos(5, 4, 5), Blocks.CARROTS.defaultBlockState().setValue(BlockStateProperties.AGE_7, 7), false);
         s.world().showSection(farm, Direction.DOWN);
         s.idle(15);
         say(s, 70, "Plants give air back: 20 of them keep one person breathing", u.vector().topOf(5, 4, 4));
@@ -112,11 +117,11 @@ final class ShipPonder implements PonderPlugin {
         s.overlay().showOutline(PonderPalette.OUTPUT, "baixo", below, 140);
         say(s, 60, "Engines facing down lift the ship off the ground", u.vector().blockSurface(new BlockPos(3, 2, 2), Direction.DOWN));
         say(s, 70, "Each one lifts 200 tonnes on Earth. Everything aboard has weight", u.vector().blockSurface(new BlockPos(2, 3, 3), Direction.WEST));
-        s.rotateCameraY(110);
-        s.idle(25);
+        s.rotateCameraY(180);
+        s.idle(40);
         say(s, 70, "Engines facing back carry the ship to other worlds", u.vector().blockSurface(new BlockPos(4, 4, 7), Direction.SOUTH));
-        s.rotateCameraY(-110);
-        s.idle(25);
+        s.rotateCameraY(-180);
+        s.idle(40);
         say(s, 70, "At the Helm, pick a destination on the map and press the button", u.vector().blockSurface(new BlockPos(4, 5, 1), Direction.NORTH));
         s.world().modifyBlocks(below, b -> b.setValue(BlockStateProperties.LIT, true), false);
         for (int[] e : new int[][] {{3, 2}, {5, 2}, {3, 6}, {5, 6}}) {

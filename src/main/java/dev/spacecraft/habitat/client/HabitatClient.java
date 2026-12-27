@@ -161,7 +161,7 @@ public final class HabitatClient {
         HabitatMesh mesh = new HabitatMesh(mc.level, h), old = MESHES.put(h.id, mesh);
         if (old != null) old.close();
         ShipSmoke.remember(mc.level, h);
-        if (h.near(mc.player.position(), 1)) { filled = h; filledSince = Util.getMillis(); }
+        if (h.near(mc.player.position(), 1)) { stand = mc.player.position().subtract(Vec3.atLowerCornerOf(h.min)); filled = h; filledSince = Util.getMillis(); }
         h.min = s.to();
         LOG.info("nave guardada: {} blocos em {} ms", mesh.blocks, (Util.getNanos() - t) / 1_000_000);
     }
@@ -213,7 +213,7 @@ public final class HabitatClient {
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS) {
             if (filled != null) {
                 HabitatMesh mesh = MESHES.get(filled.id);
-                if (mesh == null || ready(mc, filled) || Util.getMillis() - filledSince > 15_000) {
+                if (mesh == null || ready(mc, filled) || Util.getMillis() - filledSince > 40_000) {
                     LOG.info("chunks do lugar novo prontos em {} ms", Util.getMillis() - filledSince);
                     filled = null;
                 } else if (filled.near(cam, 200)) {
@@ -233,7 +233,7 @@ public final class HabitatClient {
                 if (at == null && h.dim == mc.level.dimension() && h.near(cam, 256))
                     at = new Matrix4f().translation((float) (h.min.getX() - cam.x), (float) (h.min.getY() - cam.y), (float) (h.min.getZ() - cam.z));
                 if (at != null) ShipSmoke.fire(h, fix(h), new Matrix4f(e.getModelViewMatrix()).mul(at));
-                if (h.dim == mc.level.dimension() && h.near(cam, -0.2)) ShipSmoke.curtain(h, fix(h), e, cam);
+                if (h.dim == mc.level.dimension() && h.near(cam, -0.2)) { ShipSmoke.plasma(h, fix(h), e, cam); ShipSmoke.curtain(h, fix(h), e, cam); }
             }
         }
     }
@@ -246,6 +246,8 @@ public final class HabitatClient {
         return cam.add(c.x, c.y, c.z);
     }
 
+    /** Onde a pessoa estava na nave quando os blocos mudaram de lugar. */
+    private static Vec3 stand;
     static double frameTicks;
 
     static boolean settled() { return filled == null; }
@@ -288,22 +290,23 @@ public final class HabitatClient {
     @SubscribeEvent static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused() || Double.isNaN(gameTime)) return;
+        // enquanto o piso nao chega do servidor, ninguem cai
+        if (filled != null && stand != null && mc.player != null && !mc.player.isSpectator()) {
+            if (!filled.dim.equals(mc.level.dimension()) || mc.level.getBlockState(filled.min.offset(filled.helm)).is(dev.spacecraft.habitat.HabitatContent.HELM.get())) stand = null;
+            else { mc.player.setPos(Vec3.atLowerCornerOf(filled.min).add(stand)); mc.player.setDeltaMovement(Vec3.ZERO); mc.player.fallDistance = 0; }
+        }
         if (mc.level.getGameTime() % 10 == 0) for (Habitat h : SHIPS.values()) ask(h, mc.gameRenderer.getMainCamera().getPosition());
         for (Habitat h : SHIPS.values()) ShipSmoke.tick(mc.level, h, fix(h));
     }
 
-    /** Todas as secoes com blocos da nave ja foram montadas? */
+    /** Tudo o que da para ver da nave ja foi montado? Partes tapadas pelo casco o jogo nunca monta, entao nao se espera por elas. */
     private static boolean ready(Minecraft mc, Habitat h) {
+        if (Util.getMillis() - filledSince < 1500 || !h.dim.equals(mc.level.dimension())) return false;
         BlockPos a = h.min, b = h.min.offset(h.size).offset(-1, -1, -1);
         int far = mc.options.getEffectiveRenderDistance() - 1, cx = mc.player.chunkPosition().x, cz = mc.player.chunkPosition().z;
-        for (int x = a.getX() >> 4; x <= b.getX() >> 4; x++) for (int z = a.getZ() >> 4; z <= b.getZ() >> 4; z++) {
-            if (Math.max(Math.abs(x - cx), Math.abs(z - cz)) > far) continue;
-            for (int y = a.getY() >> 4; y <= b.getY() >> 4; y++) {
-                BlockPos p = new BlockPos(x << 4 | 8, y << 4 | 8, z << 4 | 8);
-                if (!mc.level.getChunkSource().hasChunk(x, z) || !mc.levelRenderer.isSectionCompiled(p)) return false;
-            }
-        }
-        return true;
+        for (int x = a.getX() >> 4; x <= b.getX() >> 4; x++) for (int z = a.getZ() >> 4; z <= b.getZ() >> 4; z++)
+            if (Math.max(Math.abs(x - cx), Math.abs(z - cz)) <= far && !mc.level.getChunkSource().hasChunk(x, z)) return false;
+        return mc.levelRenderer.hasRenderedAllSections() && mc.levelRenderer.isSectionCompiled(mc.player.blockPosition());
     }
 
     /** O casco treme com os motores. */
