@@ -1,0 +1,36 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:sand*16"
+   ],
+   "give": "minecraft:glass*20"
+  },
+  {
+   "want": [
+    "minecraft:kelp*20"
+   ],
+   "give": "minecraft:sea_lantern*3"
+  },
+  {
+   "want": [
+    "minecraft:prismarine_shard*8"
+   ],
+   "give": "minecraft:tinted_glass*8"
+  },
+  {
+   "want": [
+    "minecraft:amethyst_shard*6"
+   ],
+   "give": "minecraft:spyglass",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:copper_ingot*6"
+   ],
+   "give": "minecraft:glass_bottle*12"
+  }
+ ]
+}

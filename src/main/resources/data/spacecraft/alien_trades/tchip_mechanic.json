@@ -1,0 +1,43 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:iron_ingot*4"
+   ],
+   "give": "repair_plate"
+  },
+  {
+   "want": [
+    "minecraft:copper_ingot*8"
+   ],
+   "give": "repair_plate*3"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*6"
+   ],
+   "give": "ship_welder",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:redstone*12"
+   ],
+   "give": "create:precision_mechanism",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:iron_ingot*8"
+   ],
+   "give": "create:andesite_alloy*12"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*2"
+   ],
+   "give": "create:brass_ingot*4"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:copper_ingot*24"
+   ],
+   "give": "minecraft:heart_of_the_sea",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:iron_ingot*8"
+   ],
+   "give": "create:andesite_alloy*20"
+  },
+  {
+   "want": [
+    "minecraft:copper_ingot*12"
+   ],
+   "give": "create:brass_ingot*8"
+  },
+  {
+   "want": [
+    "minecraft:kelp*32"
+   ],
+   "give": "minecraft:nautilus_shell",
+   "uses": 3
+  },
+  {
+   "want": [
+    "minecraft:coal*16"
+   ],
+   "give": "minecraft:chain*12"
+  }
+ ]
+}

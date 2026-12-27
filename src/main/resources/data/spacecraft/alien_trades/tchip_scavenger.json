@@ -1,0 +1,41 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:copper_ingot*6"
+   ],
+   "give": "raw_titanium"
+  },
+  {
+   "want": [
+    "minecraft:gold_nugget*9"
+   ],
+   "give": "minecraft:redstone*8"
+  },
+  {
+   "want": [
+    "minecraft:bread*4"
+   ],
+   "give": "minecraft:iron_ingot*3"
+  },
+  {
+   "want": [
+    "minecraft:glass*8"
+   ],
+   "give": "minecraft:chain*6"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot"
+   ],
+   "give": "minecraft:hopper"
+  },
+  {
+   "want": [
+    "minecraft:apple*4"
+   ],
+   "give": "minecraft:rail*16"
+  }
+ ]
+}

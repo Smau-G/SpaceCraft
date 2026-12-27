@@ -1,0 +1,43 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:gold_ingot*6"
+   ],
+   "give": "star_chart_fragment",
+   "uses": 2
+  },
+  {
+   "want": [
+    "resonant_copper*10"
+   ],
+   "give": "star_chart_fragment*2",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:compass"
+   ],
+   "give": "minecraft:lantern*4"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*3"
+   ],
+   "give": "minecraft:spyglass"
+  },
+  {
+   "want": [
+    "minecraft:paper*12"
+   ],
+   "give": "minecraft:map*3"
+  },
+  {
+   "want": [
+    "dust_fur*4"
+   ],
+   "give": "minecraft:lead*2"
+  }
+ ]
+}

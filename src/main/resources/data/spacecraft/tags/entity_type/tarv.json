@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "spacecraft:tarv_scout",
+  "spacecraft:tarv_soldier",
+  "spacecraft:tarv_shieldbearer",
+  "spacecraft:tarv_breaker",
+  "spacecraft:tarv_commander"
+ ]
+}

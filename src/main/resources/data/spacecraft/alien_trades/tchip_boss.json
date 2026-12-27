@@ -1,0 +1,39 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:gold_ingot*12"
+   ],
+   "give": "raw_iridium*3",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:diamond*3"
+   ],
+   "give": "create:precision_mechanism*2",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:gold_block"
+   ],
+   "give": "signal_recorder",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:emerald*8"
+   ],
+   "give": "minecraft:ender_pearl*4"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*5"
+   ],
+   "give": "minecraft:saddle",
+   "uses": 1
+  }
+ ]
+}

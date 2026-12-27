@@ -1,5 +1,42 @@
 {
-  "values": [
-    "spacecraft:shade_wisp"
-  ]
+ "values": [
+  "spacecraft:shade_wisp",
+  "spacecraft:tarv_scout",
+  "spacecraft:tarv_soldier",
+  "spacecraft:tarv_shieldbearer",
+  "spacecraft:tarv_breaker",
+  "spacecraft:tarv_commander",
+  "spacecraft:numi_trader",
+  "spacecraft:numi_porter",
+  "spacecraft:numi_guide",
+  "spacecraft:numi_cook",
+  "spacecraft:tchip_scavenger",
+  "spacecraft:tchip_mechanic",
+  "spacecraft:tchip_thief",
+  "spacecraft:tchip_boss",
+  "spacecraft:pauru_sprout",
+  "spacecraft:pauru_healer",
+  "spacecraft:pauru_walker",
+  "spacecraft:pauru_rootmother",
+  "spacecraft:okrun_spark",
+  "spacecraft:okrun_smith",
+  "spacecraft:okrun_guardian",
+  "spacecraft:okrun_colossus",
+  "spacecraft:drenn_rider",
+  "spacecraft:drenn_harpooner",
+  "spacecraft:drenn_tamer",
+  "spacecraft:drenn_hurr",
+  "spacecraft:ixel_swarm",
+  "spacecraft:ixel_walker",
+  "spacecraft:ixel_claw",
+  "spacecraft:ixel_tower",
+  "spacecraft:bolm_diver",
+  "spacecraft:bolm_glassmaker",
+  "spacecraft:bolm_engineer",
+  "spacecraft:bolm_fry",
+  "spacecraft:sarn_apprentice",
+  "spacecraft:sarn_hunter",
+  "spacecraft:sarn_tracker",
+  "spacecraft:sarn_elder"
+ ]
 }

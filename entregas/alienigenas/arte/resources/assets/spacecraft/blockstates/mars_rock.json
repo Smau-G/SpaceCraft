@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "spacecraft:block/mars_rock"
+      },
+      {
+        "model": "spacecraft:block/mars_rock_1"
+      },
+      {
+        "model": "spacecraft:block/mars_rock_2"
+      },
+      {
+        "model": "spacecraft:block/mars_rock_3"
+      }
+    ]
+  }
+}
