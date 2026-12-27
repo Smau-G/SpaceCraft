@@ -5,6 +5,7 @@ import dev.spacecraft.creature.gen.GenKind;
 import dev.spacecraft.creature.gen.GenKinds;
 import dev.spacecraft.creature.entity.GenCreature;
 import dev.spacecraft.creature.entity.CanyonRay;
+import dev.spacecraft.creature.entity.ChoirSong;
 import dev.spacecraft.creature.entity.CliffGoat;
 import dev.spacecraft.creature.entity.CloudWhale;
 import dev.spacecraft.creature.entity.CraterGrazer;
@@ -181,6 +182,9 @@ public final class ModCreatures {
         bus.addListener(ModCreatures::tabs);
         NeoForge.EVENT_BUS.addListener(CreatureSpawner::tick);
         NeoForge.EVENT_BUS.addListener(Steps::tick);
+        NeoForge.EVENT_BUS.addListener(ChoirSong::note);
+        NeoForge.EVENT_BUS.addListener(ChoirSong::strike);
+        NeoForge.EVENT_BUS.addListener(ChoirSong::tune);
     }
 
     /** Os sons vem de sounds.json, registrados por ModSounds; se um faltar, o bicho fica mudo em vez de derrubar o jogo. */

@@ -49,6 +49,7 @@ public class GenCreature extends SpaceCreature {
     private enum Mode { WALK, HOP, AIR, WATER, DIG, ROOT, HOVER }
 
     @Nullable private GenKind kind;
+    @Nullable private Habit habit;
     private Mode mode = Mode.WALK;
 
     // cabeca do servidor
@@ -80,6 +81,7 @@ public class GenCreature extends SpaceCreature {
     }
 
     @Nullable public GenKind kind() { return kind; }
+    @Nullable Habit habit() { return habit; }
 
     public void become(GenKind k) {
         entityData.set(KIND, k.id());
@@ -95,6 +97,7 @@ public class GenCreature extends SpaceCreature {
         super.onSyncedDataUpdated(key);
         if (!KIND.equals(key)) return;
         kind = GenKinds.get(entityData.get(KIND));
+        habit = kind == null ? null : Habit.of(this);
         if (kind == null) return;
         mode = switch (kind.body()) {
             case "sessile" -> Mode.ROOT;
@@ -131,6 +134,7 @@ public class GenCreature extends SpaceCreature {
             else become(all.get(random.nextInt(all.size())));
             return;
         }
+        if (habit != null && habit.tick()) return;
         cool--;
         // encostar numa medusa da choque
         if (kind.id().equals("void_jelly") && tickCount % 10 == 0)
@@ -447,6 +451,7 @@ public class GenCreature extends SpaceCreature {
     /** O iaque da la de chumbo na tesoura; ela cresce de novo em alguns minutos. */
     @Override
     protected net.minecraft.world.InteractionResult mobInteract(Player p, net.minecraft.world.InteractionHand hand) {
+        if (habit != null && habit.use(p, hand)) return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
         ItemStack s = p.getItemInHand(hand);
         if (kind == null || !kind.id().equals("galena_yak") || !s.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHEARS_HARVEST)) return super.mobInteract(p, hand);
         if (!level().isClientSide && shorn < tickCount) {
@@ -461,6 +466,7 @@ public class GenCreature extends SpaceCreature {
 
     @Override
     public boolean hurt(DamageSource s, float amount) {
+        if (habit != null && !level().isClientSide && habit.shrug(s)) return false;
         if (kind != null && state() == HIDE && !s.is(DamageTypes.FELL_OUT_OF_WORLD) && kind.body().matches("snail|roller|plated_crawler")) amount *= 0.25F;
         boolean done = super.hurt(s, amount);
         if (!done || kind == null || level().isClientSide || !isAlive()) return done;
@@ -574,7 +580,7 @@ public class GenCreature extends SpaceCreature {
 
     // ---------------------------------------------------------------- movimento
 
-    private void still() {
+    void still() {
         Vec3 v = getDeltaMovement();
         if (mode == Mode.AIR && kind.body().equals("bird") && (state() == IDLE || state() == SHOW) && !Double.isNaN(WorldSense.ground(level(), getX(), getY(), getZ(), 0, 1))) {
             setDeltaMovement(v.x * 0.5, onGround() ? 0 : -0.12, v.z * 0.5);
@@ -586,7 +592,7 @@ public class GenCreature extends SpaceCreature {
     }
 
     /** Vai ate um ponto do jeito deste corpo. Falso quando chegou ou nao da mais. */
-    private boolean advance(Vec3 to, double speed) {
+    boolean advance(Vec3 to, double speed) {
         double dx = to.x - getX(), dz = to.z - getZ(), flat = Math.sqrt(dx * dx + dz * dz);
         switch (mode) {
             case ROOT -> { return false; }
@@ -646,7 +652,7 @@ public class GenCreature extends SpaceCreature {
     @Override protected boolean shouldDespawnInPeaceful() { return kind != null && kind.hunts(); }
     @Override public boolean isPushable() { return kind == null || !kind.giant() && mode != Mode.ROOT; }
     /** Da para subir nos gigantes mansos que andam no chao. */
-    @Override public boolean canBeCollidedWith() { return kind != null && kind.giant() && mode == Mode.WALK && isAlive() && kind.width() > 1.6; }
+    @Override public boolean canBeCollidedWith() { return kind != null && kind.giant() && (mode == Mode.WALK || habit instanceof LodeBack) && isAlive() && kind.width() > 1.6; }
     @Override public boolean isInvulnerableTo(DamageSource s) { return super.isInvulnerableTo(s) || s.is(DamageTypes.CACTUS) || s.is(DamageTypes.DROWN); }
     @Override protected void playStepSound(BlockPos p, BlockState b) { if (kind != null && kind.width() * kind.height() > 1.5) super.playStepSound(p, b); }
 
@@ -689,9 +695,11 @@ public class GenCreature extends SpaceCreature {
         return Mth.clamp((float) (1.25 - Math.log(kind.width() * kind.height() + 0.4) * 0.16) + (kind.seed() & 15) / 60F, 0.55F, 1.8F) * (0.94F + random.nextFloat() * 0.12F);
     }
 
-    private boolean spawn(GenKind.Loot d) {
+    private boolean spawn(GenKind.Loot d) { return spawn(d, position()); }
+
+    boolean spawn(GenKind.Loot d, Vec3 at) {
         ResourceLocation id = ResourceLocation.parse(d.item().contains(":") ? d.item() : "spacecraft:" + d.item());
-        return BuiltInRegistries.ITEM.getOptional(id).map(i -> { spawnAtLocation(new ItemStack(i, d.min() + random.nextInt(d.max() - d.min() + 1))); return true; }).orElse(false);
+        return BuiltInRegistries.ITEM.getOptional(id).map(i -> { level().addFreshEntity(new ItemEntity(level(), at.x, at.y, at.z, new ItemStack(i, d.min() + random.nextInt(d.max() - d.min() + 1)))); return true; }).orElse(false);
     }
 
     @Override
@@ -706,6 +714,7 @@ public class GenCreature extends SpaceCreature {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("Kind", entityData.get(KIND));
+        if (habit != null) habit.save(tag);
     }
 
     @Override
@@ -715,6 +724,7 @@ public class GenCreature extends SpaceCreature {
         if (k != null) become(k);
         super.readAdditionalSaveData(tag);
         if (k != null && hp > 0) setHealth(hp);
+        if (habit != null) habit.load(tag);
     }
 
     // ---------------------------------------------------------------- cliente
@@ -727,6 +737,7 @@ public class GenCreature extends SpaceCreature {
     @Override
     protected void animate() {
         if (kind == null) return;
+        if (habit != null) habit.show();
         int s = state();
         boolean grounded = onGround() || !Double.isNaN(WorldSense.ground(level(), getX(), getY(), getZ(), 0, 1)) && Math.abs(moved.y) < 0.02;
         act.tick(s == WINDUP ? 1 : 0);
