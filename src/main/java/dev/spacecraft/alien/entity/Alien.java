@@ -49,6 +49,9 @@ public abstract class Alien extends SpaceCreature {
         sway.tick(Mth.clamp((float) moved.horizontalDistance() * 3.2F, 0, 0.9F));
     }
 
+    /** Mostra um estado na hora; so as cenas de teste usam. */
+    public final void show(int s) { getNavigation().stop(); setState(s); }
+
     /** 0 fechado, 1 aberto. */
     protected float openness() { return 0.35F; }
 

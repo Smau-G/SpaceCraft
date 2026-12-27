@@ -42,9 +42,10 @@ public class Sarn extends Folk {
     @Override protected float openness() { return state() == ALERT ? 0 : state() == IDLE ? 0.5F : 1; }
 
     /** Quem merece: bem armado, ou ja venceu um deles. */
-    private boolean worthy(Player p) {
-        int need = is("apprentice") ? 7 : is("hunter") ? 14 : is("tracker") ? 11 : 0;
-        return Steps.prey(p) && (is("elder") ? wins(p) >= 3 : p.getArmorValue() >= need || wins(p) > 0);
+    private boolean worthy(Player p) { return worthy(kind().id(), p); }
+    public static boolean worthy(String id, Player p) {
+        int need = id.endsWith("apprentice") ? 7 : id.endsWith("hunter") ? 14 : id.endsWith("tracker") ? 11 : 0;
+        return Steps.prey(p) && (id.endsWith("elder") ? wins(p) >= 3 : p.getArmorValue() >= need || wins(p) > 0);
     }
 
     @Nullable private Player rival() { return rival == null ? null : level().getPlayerByUUID(rival); }

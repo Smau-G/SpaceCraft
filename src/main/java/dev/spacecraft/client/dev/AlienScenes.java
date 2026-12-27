@@ -167,6 +167,34 @@ public final class AlienScenes implements Scene {
             case "fila-tchip" -> parade(n, 0.8, "tchip_scavenger", "tchip_mechanic", "tchip_thief", "tchip_boss");
             case "fila-pauru" -> parade(n, 0.8, "pauru_sprout", "pauru_healer", "pauru_walker");
             case "fila-okrun" -> parade(n, 1, "okrun_spark", "okrun_smith", "okrun_guardian");
+            case "fila-drenn" -> parade(n, 1, "drenn_harpooner", "drenn_tamer", "drenn_rider", "drenn_hurr");
+            case "fila-ixel" -> parade(n, 1, "ixel_swarm", "ixel_walker", "ixel_claw", "ixel_tower");
+            case "fila-bolm" -> parade(n, 1, "bolm_fry", "bolm_diver", "bolm_glassmaker", "bolm_engineer");
+            case "fila-sarn" -> parade(n, 0.8, "sarn_apprentice", "sarn_tracker", "sarn_hunter", "sarn_elder");
+            case "galope" -> new Take(n, "mars", 0.25, 20, 220, () -> {
+                floor("spacecraft:mars_sand", 24);
+                player(8, 0, 90, "survival");
+                mob("drenn_hurr", -9, 1, -90); mob("drenn_rider", -11, 1, -90); mob("drenn_tamer", -13, -4, -90);
+                camera(0, 2.2, 10, 0, 1.4, 0);
+            }, i -> { if (i > 20) { follow = "drenn_rider"; far = 1.3; } });
+            case "arpao" -> duel("drenn_harpooner", "spacecraft:mars_sand");
+            case "juntar" -> new Take(n, "mars", 0.25, 10, 260, () -> {
+                floor("spacecraft:mars_sand", 24);
+                player(0, 24, 180, "spectator");
+                camera(0, 2.6, 8, 0, 1.4, 0);
+            }, i -> { if (i == 2) for (int k = 0; k < 9; k++) mob("ixel_swarm", Math.cos(k * 0.7) * (2 + k % 3), Math.sin(k * 0.7) * (2 + k % 3), k * 40); if (i == 170) c("damage @e[type=spacecraft:ixel_claw,limit=1] 34"); if (i == 200) c("kill @e[type=spacecraft:ixel_claw]"); });
+            case "oficio" -> new Take(n, "mars", 0.25, 10, 150, () -> {
+                floor("spacecraft:mars_sand", 24);
+                player(0, 24, 180, "spectator");
+                mob("bolm_glassmaker", -2.2, 0, 10); mob("bolm_engineer", 1.6, 0, -10); mob("bolm_fry", 0, 2.5, 0);
+                camera(0, 2, 7, 0, 1.2, 0);
+            }, i -> { if (i == 5) server(p -> { for (Alien a : p.serverLevel().getEntitiesOfClass(Alien.class, p.getBoundingBox().inflate(60))) if (!a.is("fry")) a.show(Alien.CALL); }); });
+            case "duelo" -> new Take(n, "mars", 0.25, 20, 520, () -> {
+                floor("spacecraft:mars_sand", 24);
+                player(0, 0, -90, "survival");
+                c("item replace entity @s armor.chest with diamond_chestplate"); c("item replace entity @s armor.legs with diamond_leggings"); c("item replace entity @s armor.head with diamond_helmet");
+                camera(-3, 2.4, 9, 1, 1.4, 0);
+            }, i -> { if (i == 2) mob("sarn_hunter", 6, 0, 90); if (i == 60) { follow = "sarn_hunter"; far = 0.95; } if (i == 430) server(p -> { for (Alien a : p.serverLevel().getEntitiesOfClass(Alien.class, p.getBoundingBox().inflate(40))) a.hurt(p.damageSources().playerAttack(p), 200); }); });
             case "furto" -> new Take(n, "mars", 0.25, 20, 200, () -> {
                 floor("spacecraft:mars_sand", 24);
                 player(0, 0, -90, "survival");
