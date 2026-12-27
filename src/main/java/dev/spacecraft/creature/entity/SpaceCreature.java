@@ -112,6 +112,27 @@ public abstract class SpaceCreature extends PathfinderMob {
         yBodyRot = yHeadRot = getYRot();
     }
 
+    /** Anda em linha reta para um ponto, virando no maximo turn graus por tick. Falso quando ja chegou ou travou na parede. */
+    protected boolean go(Vec3 to, double speed, float turn) {
+        double dx = to.x - getX(), dz = to.z - getZ(), d = Math.sqrt(dx * dx + dz * dz);
+        if (d < 0.5 || horizontalCollision && onGround() && random.nextInt(12) == 0) return false;
+        face(to.x, to.z, turn);
+        Vec3 f = Vec3.directionFromRotation(0, getYRot()), v = getDeltaMovement();
+        double toward = (f.x * dx + f.z * dz) / d;
+        if (onGround()) setDeltaMovement(f.x * speed * Math.max(0.15, toward), v.y, f.z * speed * Math.max(0.15, toward));
+        return true;
+    }
+
+    /** Um lugar firme e livre em volta de c, ou nulo. */
+    @Nullable
+    protected Vec3 spotNear(Vec3 c, double radius, int up, int down) {
+        for (int i = 0; i < 4; i++) {
+            double x = c.x + (random.nextDouble() * 2 - 1) * radius, z = c.z + (random.nextDouble() * 2 - 1) * radius, y = WorldSense.ground(level(), x, c.y, z, up, down);
+            if (!Double.isNaN(y)) return new Vec3(x, y, z);
+        }
+        return null;
+    }
+
     @Nullable
     protected Player nearestPrey(double range) {
         Player best = null;

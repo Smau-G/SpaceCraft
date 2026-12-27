@@ -1,10 +1,13 @@
 {
-  "values": [
-    "spacecraft:dust_hopper",
-    "spacecraft:tube_stalker",
-    "spacecraft:shade_wisp",
-    "spacecraft:rust_strider",
-    "spacecraft:canyon_ray",
-    "spacecraft:dune_maw"
-  ]
+ "values": [
+  "spacecraft:dust_hopper",
+  "spacecraft:tube_stalker",
+  "spacecraft:shade_wisp",
+  "spacecraft:rust_strider",
+  "spacecraft:canyon_ray",
+  "spacecraft:dune_maw",
+  "spacecraft:ember_crab",
+  "spacecraft:cloud_whale",
+  "spacecraft:pressure_golem"
+ ]
 }

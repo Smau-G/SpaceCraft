@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.creature.ModCreatures;
 import dev.spacecraft.creature.entity.CanyonRay;
+import dev.spacecraft.creature.entity.CloudWhale;
 import dev.spacecraft.creature.entity.DuneMaw;
 import dev.spacecraft.creature.entity.DustHopper;
 import dev.spacecraft.creature.entity.TubeStalker;
@@ -36,6 +37,9 @@ public final class CreatureClient {
         e.registerLayerDefinition(layer("rust_strider"), dev.spacecraft.client.model.RustStriderModel::createBodyLayer);
         e.registerLayerDefinition(layer("canyon_ray"), dev.spacecraft.client.model.CanyonRayModel::createBodyLayer);
         e.registerLayerDefinition(layer("dune_maw"), dev.spacecraft.client.model.DuneMawModel::createBodyLayer);
+        e.registerLayerDefinition(layer("ember_crab"), dev.spacecraft.client.model.EmberCrabModel::createBodyLayer);
+        e.registerLayerDefinition(layer("cloud_whale"), dev.spacecraft.client.model.CloudWhaleModel::createBodyLayer);
+        e.registerLayerDefinition(layer("pressure_golem"), dev.spacecraft.client.model.PressureGolemModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -49,6 +53,12 @@ public final class CreatureClient {
         e.registerEntityRenderer(ModCreatures.RUST_STRIDER.get(), c -> new CreatureRenderer<>(c, new RustStriderModel(c.bakeLayer(layer("rust_strider"))), 0.7F, "rust_strider", (m, p) -> 1));
         e.registerEntityRenderer(ModCreatures.CANYON_RAY.get(), Ray::new);
         e.registerEntityRenderer(ModCreatures.DUNE_MAW.get(), Maw::new);
+        // as juntas respiram como carvao soprado e acendem de vez quando ele se fecha
+        e.registerEntityRenderer(ModCreatures.EMBER_CRAB.get(), c -> new CreatureRenderer<>(c, new EmberCrabModel(c.bakeLayer(layer("ember_crab"))), 0.6F, "ember_crab",
+                (m, p) -> 0.35F + 0.1F * Mth.sin((m.tickCount + p) * 0.08F + m.getId()) + 0.6F * m.heat.get(p)));
+        e.registerEntityRenderer(ModCreatures.PRESSURE_GOLEM.get(), c -> new CreatureRenderer<>(c, new PressureGolemModel(c.bakeLayer(layer("pressure_golem"))), 1.1F, "pressure_golem",
+                (m, p) -> Mth.clamp(0.7F + 0.5F * m.arms.get(p) - 0.45F * m.crack.get(p), 0.1F, 1)));
+        e.registerEntityRenderer(ModCreatures.CLOUD_WHALE.get(), Whale::new);
     }
 
     /** Vira de cabeca para baixo em volta do proprio centro ao agarrar o teto. */
@@ -81,6 +91,17 @@ public final class CreatureClient {
             s.mulPose(Axis.ZP.rotation(-e.roll.get(pt)));
             s.mulPose(Axis.XP.rotation(e.pitch.get(pt) + on * Mth.HALF_PI));
             s.translate(0, -0.2, 0);
+        }
+    }
+
+    private static final class Whale extends CreatureRenderer<CloudWhale> {
+        Whale(EntityRendererProvider.Context c) { super(c, new CloudWhaleModel(c.bakeLayer(layer("cloud_whale"))), 0, "cloud_whale", (m, p) -> 0.25F + 0.75F * m.song.get(p)); }
+        @Override protected void setupRotations(CloudWhale e, PoseStack s, float bob, float yaw, float pt, float scale) {
+            super.setupRotations(e, s, bob, yaw, pt, scale);
+            s.translate(0, 2.7, 0);
+            s.mulPose(Axis.ZP.rotation(-e.roll.get(pt)));
+            s.mulPose(Axis.XP.rotation(e.pitch.get(pt)));
+            s.translate(0, -2.7, 0);
         }
     }
 

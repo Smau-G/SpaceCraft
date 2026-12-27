@@ -19,6 +19,11 @@ public final class SoundScene implements Scene {
     private String at;
     private static void log(String s) { System.out.println("[SONS] " + s); }
 
+    /** Um item parado no ar em frente ao jogador, para a foto. */
+    private static void show(int slot, String item, String components) {
+        Scene.command("execute at @s run summon item_display ^" + (1.5 - slot * .6) + " ^1.7 ^2.2 {brightness:{sky:15,block:15},billboard:\"center\",item_display:\"gui\",transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[.55f,.55f,.55f]},item:{id:\"" + item + "\",count:1" + components + "}}");
+    }
+
     @Override public boolean tick(int t, Minecraft mc) {
         if (t == 10) {
             int ok = 0, bad = 0;
@@ -29,9 +34,19 @@ public final class SoundScene implements Scene {
             Scene.command("setblock " + at + " minecraft:jukebox");
         }
         String set = "item replace block " + at + " container.0 with ";
-        if (t == 60) { log("disco da Lua"); Scene.command(set + "spacecraft:music_disc_moon"); }
+        String[] fixed = {"moon", "venus", "europa"};
+        for (int i = 0; i < fixed.length; i++)
+            if (t == 60 + 65 * i) { log("disco " + fixed[i] + " " + mc.getSoundManager().getDebugString()); Scene.command(set + "minecraft:air"); Scene.command(set + "spacecraft:music_disc_" + fixed[i]); }
         if (t == 260) Scene.command(set + "minecraft:air");
-        if (t == 320) { log("disco gerado"); Scene.command(set + "spacecraft:music_disc_uncharted[spacecraft:uncharted_song={world:\"teste\",name:\"Velmora\",traits:{seed:42L,pressure:0.3f,wind:0.6f,celsius:20f,gravity:0.8f,danger:0.4f,sea:0b}}]"); }
+        if (t == 320) { log("disco gerado"); Scene.command(set + "spacecraft:music_disc_uncharted[spacecraft:uncharted_song={world:\"teste\",name:\"Velmora\",ground:12868155,traits:{seed:42L,pressure:0.3f,wind:0.6f,celsius:20f,gravity:0.8f,danger:0.4f,sea:0b}}]"); }
+        if (t == 325) {
+            Scene.command("tp @s ~ ~ ~ 0 0");
+            String[] discs = {"moon", "mars", "uncharted"};
+            for (int i = 0; i < discs.length; i++) show(i, "spacecraft:music_disc_" + discs[i], "");
+            int[] grounds = {0xC4593B, 0x4F9A5B, 0x5B7FC4};
+            for (int i = 0; i < grounds.length; i++)
+                show(3 + i, "spacecraft:music_disc_uncharted", ",components:{\"spacecraft:uncharted_song\":{world:\"teste\",name:\"Velmora\",ground:" + grounds[i] + ",traits:{seed:42L,pressure:0.3f,wind:0.6f,celsius:20f,gravity:0.8f,danger:0.4f,sea:0b}}}");
+        }
         if (t == 360) Scene.shot("toca_discos");
         if (t == 330 || t == 900 || t == 1000) log(t + " " + mc.getSoundManager().getDebugString());
         if (t == 920) { log("tira o disco"); Scene.command(set + "minecraft:air"); }

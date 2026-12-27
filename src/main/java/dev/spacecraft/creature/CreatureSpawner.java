@@ -1,6 +1,7 @@
 package dev.spacecraft.creature;
 
 import dev.spacecraft.core.Body;
+import dev.spacecraft.creature.entity.CloudWhale;
 import dev.spacecraft.creature.entity.TubeStalker;
 import dev.spacecraft.world.ModWorld;
 import java.util.List;
@@ -24,7 +25,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * aqui a conta e por jogador e pelo corpo em que ele pisa.
  */
 public final class CreatureSpawner {
-    private enum Place { SURFACE, AIR, TUBE }
+    private enum Place { SURFACE, AIR, TUBE, CLOUD }
 
     /** chance: por tentativa, uma tentativa a cada 2 s. cap: quantos cabem em volta do jogador. */
     private record Rule(String world, Supplier<? extends EntityType<? extends Mob>> type, Place place, boolean night, boolean hostile,
@@ -37,7 +38,10 @@ public final class CreatureSpawner {
             new Rule("moon", ModCreatures.SHADE_WISP, Place.SURFACE, true, true, 1, 3, 4, 0.15F, "lunar_shadow_crater"),
             new Rule("mars", ModCreatures.RUST_STRIDER, Place.SURFACE, false, false, 4, 8, 8, 0.08F, "mars_dunes"),
             new Rule("mars", ModCreatures.CANYON_RAY, Place.AIR, false, false, 2, 5, 6, 0.12F, "mars_canyon"),
-            new Rule("mars", ModCreatures.DUNE_MAW, Place.SURFACE, true, true, 1, 1, 1, 0.06F, "mars_dunes"));
+            new Rule("mars", ModCreatures.DUNE_MAW, Place.SURFACE, true, true, 1, 1, 1, 0.06F, "mars_dunes"),
+            new Rule("venus", ModCreatures.EMBER_CRAB, Place.SURFACE, false, false, 2, 4, 6, 0.10F, "venus_lava_plains"),
+            new Rule("venus", ModCreatures.CLOUD_WHALE, Place.CLOUD, false, false, 1, 1, 1, 0.05F),
+            new Rule("venus", ModCreatures.PRESSURE_GOLEM, Place.SURFACE, false, true, 1, 1, 2, 0.05F, "venus_tessera"));
 
     private CreatureSpawner() {}
 
@@ -91,6 +95,7 @@ public final class CreatureSpawner {
             if (level.getBiome(at).unwrapKey().map(k -> !k.location().getPath().equals("lunar_shadow_crater")).orElse(true)) return null;
         }
         if (r.type == ModCreatures.DUNE_MAW && !level.getBlockState(at.below()).is(ModCreatures.MAW_SWIM)) return null;
+        if (r.place == Place.CLOUD) return gy > CloudWhale.LOW - 16 ? null : new Vec3(x, CloudWhale.LOW + rnd.nextInt(CloudWhale.HIGH - CloudWhale.LOW), z);
         return new Vec3(x, r.place == Place.AIR ? gy + 12 + rnd.nextInt(8) : gy, z);
     }
 

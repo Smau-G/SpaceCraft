@@ -32,7 +32,10 @@ public class CanyonRay extends SpaceCreature {
     public float beat, beatO;
 
     /** Rumo atual, em radianos, e subida, de -1 a 1. */
-    private double heading = Double.NaN, slope;
+    /** Espaco entre duas no bando: uma envergadura e meia. */
+    private static final double ROOM = 3.6;
+    private double heading = Double.NaN, slope, pace = 1;
+    private Vec3 apart = Vec3.ZERO;
     @Nullable private Vec3 thermal, wall;
     private boolean rising = true;
     private int circle = 1, restless;
@@ -75,11 +78,24 @@ public class CanyonRay extends SpaceCreature {
         List<CanyonRay> group = level().getEntitiesOfClass(CanyonRay.class, getBoundingBox().inflate(40, 24, 40), r -> r.state() != PERCHED);
         CanyonRay lead = this;
         int rank = 0;
+        pace = 1;
+        apart = Vec3.ZERO;
+        for (CanyonRay r : group) {
+            Vec3 away = position().subtract(r.position());
+            double d = away.length();
+            if (r == this || d >= ROOM) continue;
+            // no mesmo ponto nao ha para onde fugir: o id decide o lado
+            Vec3 n = d < 0.2 ? new Vec3(Math.cos(getId() * 2.4), 0.3, Math.sin(getId() * 2.4)) : away.scale(1 / d);
+            apart = apart.add(n.scale((ROOM - d) / ROOM * 0.35));
+        }
         for (CanyonRay r : group) { if (r.getId() < lead.getId()) lead = r; if (r.getId() < getId()) rank++; }
         if (lead != this && !Double.isNaN(lead.heading)) {
             double side = (rank & 1) == 0 ? 1 : -1, row = (rank + 1) / 2 * 3.2;
             Vec3 f = new Vec3(Math.cos(lead.heading), 0, Math.sin(lead.heading));
-            return lead.position().add(f.scale(6 - row)).add(-f.z * side * row, 0.4 * rank, f.x * side * row);
+            Vec3 slot = lead.position().add(f.scale(-row)).add(-f.z * side * row, 0.4 * rank, f.x * side * row);
+            // adiantada no lugar dela, segura; atrasada, aperta
+            pace = 1 + Mth.clamp(slot.subtract(position()).dot(f) * 0.06, -0.3, 0.3);
+            return slot.add(f.scale(6));
         }
         double ground = WorldSense.ground(level(), getX(), getY(), getZ(), 2, 60);
         double above = Double.isNaN(ground) ? 60 : getY() - ground;
@@ -116,7 +132,8 @@ public class CanyonRay extends SpaceCreature {
         heading += Mth.clamp(turn * 0.12, -agility, agility);
         slope += (up - slope) * 0.06;
         double speed = CRUISE * (1 - slope * 0.35) * (state() == APPROACH ? Mth.clamp(d.length() / 8, 0.35, 1) : 1);
-        Vec3 v = new Vec3(Math.cos(heading) * speed, slope * speed, Math.sin(heading) * speed);
+        if (state() == APPROACH) apart = Vec3.ZERO; else speed *= pace;
+        Vec3 v = new Vec3(Math.cos(heading) * speed, slope * speed, Math.sin(heading) * speed).add(apart);
         setDeltaMovement(getDeltaMovement().lerp(v, 0.25));
         faceYaw((float) Math.toDegrees(heading) - 90, 40);
     }

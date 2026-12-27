@@ -297,5 +297,17 @@
  "item.spacecraft.glass_fang": "Presa de Vidro",
  "item.spacecraft.rust_plate": "Placa de Ferrugem",
  "item.spacecraft.glide_membrane": "Membrana Planadora",
- "item.spacecraft.maw_tooth": "Dente da Boca"
+ "item.spacecraft.maw_tooth": "Dente da Boca",
+ "entity.spacecraft.ember_crab": "Caranguejo-Brasa",
+ "item.spacecraft.ember_crab_spawn_egg": "Ovo de Caranguejo-Brasa",
+ "entity.spacecraft.cloud_whale": "Baleia das Nuvens",
+ "item.spacecraft.cloud_whale_spawn_egg": "Ovo de Baleia das Nuvens",
+ "entity.spacecraft.pressure_golem": "Prensado",
+ "item.spacecraft.pressure_golem_spawn_egg": "Ovo de Prensado",
+ "item.spacecraft.ember_shell": "Casca em Brasa",
+ "item.spacecraft.buoyant_membrane": "Membrana Flutuante",
+ "item.spacecraft.music_disc_europa": "Disco de Música",
+ "item.spacecraft.music_disc_venus": "Disco de Música",
+ "jukebox_song.spacecraft.europa": "SpaceCraft - O Canto que Vem de Baixo",
+ "jukebox_song.spacecraft.venus": "SpaceCraft - Acima das Nuvens"
 }

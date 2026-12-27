@@ -1137,6 +1137,14 @@
   ],
   "subtitle": "subtitles.spacecraft.meteor.micro"
  },
+ "music.europa": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/europa",
+    "stream": true
+   }
+  ]
+ },
  "music.mars": {
   "sounds": [
    {
@@ -1149,6 +1157,22 @@
   "sounds": [
    {
     "name": "spacecraft:music/moon",
+    "stream": true
+   }
+  ]
+ },
+ "music.venus": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/venus",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.europa": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/disc/europa",
     "stream": true
    }
   ]
@@ -1173,6 +1197,14 @@
   "sounds": [
    {
     "name": "spacecraft:music/uncharted",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.venus": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/disc/venus",
     "stream": true
    }
   ]

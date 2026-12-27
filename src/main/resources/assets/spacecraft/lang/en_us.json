@@ -297,5 +297,17 @@
  "item.spacecraft.glass_fang": "Glass Fang",
  "item.spacecraft.rust_plate": "Rust Plate",
  "item.spacecraft.glide_membrane": "Glide Membrane",
- "item.spacecraft.maw_tooth": "Maw Tooth"
+ "item.spacecraft.maw_tooth": "Maw Tooth",
+ "entity.spacecraft.ember_crab": "Ember Crab",
+ "item.spacecraft.ember_crab_spawn_egg": "Ember Crab Spawn Egg",
+ "entity.spacecraft.cloud_whale": "Cloud Whale",
+ "item.spacecraft.cloud_whale_spawn_egg": "Cloud Whale Spawn Egg",
+ "entity.spacecraft.pressure_golem": "Pressed One",
+ "item.spacecraft.pressure_golem_spawn_egg": "Pressed One Spawn Egg",
+ "item.spacecraft.ember_shell": "Ember Shell",
+ "item.spacecraft.buoyant_membrane": "Buoyant Membrane",
+ "item.spacecraft.music_disc_europa": "Music Disc",
+ "item.spacecraft.music_disc_venus": "Music Disc",
+ "jukebox_song.spacecraft.europa": "SpaceCraft - The Song from Below",
+ "jukebox_song.spacecraft.venus": "SpaceCraft - Above the Clouds"
 }

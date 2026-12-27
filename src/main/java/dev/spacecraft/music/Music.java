@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Discos e sinfonias. No construtor do mod: Music.init(bus). */
 public final class Music {
     /** Mundos cuja sinfonia ja existe em sounds/music/. Cada um tem um jukebox_song com o mesmo nome. */
-    public static final List<String> WORLDS = List.of(/*WORLDS*/"moon", "mars"/*END*/);
+    public static final List<String> WORLDS = List.of(/*WORLDS*/"moon", "mars", "venus", "europa"/*END*/);
 
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpaceCraft.ID);
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, SpaceCraft.ID);

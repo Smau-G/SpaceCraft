@@ -17,6 +17,7 @@ public final class Steps {
     private Vec3 last, drift = Vec3.ZERO;
     private boolean wasGround = true;
     private float fast, slow;
+    private int climb;
     /** Raio, em blocos, em que a vibracao e sentida agora. */
     public float noise;
     /** 0 a RHYTHM_MAX. Sobe com passo constante sobre areia, cai com pausa, mudanca de passo ou chao firme. */
@@ -39,6 +40,8 @@ public final class Steps {
         Vec3 now = walker.position();
         double d = last == null ? 0 : now.subtract(last).horizontalDistance();
         Vec3 step = last == null || d > 3 ? Vec3.ZERO : now.subtract(last).multiply(1, 0, 1);
+        // subir e descer degrau quebra a velocidade, mas nao o ritmo de quem anda em frente
+        climb = last != null && Math.abs(now.y - last.y) > 0.08 ? 14 : climb - 1;
         last = now;
         if (d > 3) d = 0;
         drift = drift.lerp(step, 0.3);
@@ -56,6 +59,7 @@ public final class Steps {
 
         boolean sand = p.level().getBlockState(walker.getOnPos()).is(ModCreatures.MAW_SWIM);
         if (ground && !sand) rhythm -= 6;
+        else if (climb > 0 && slow > 0.05F && !quiet) rhythm += 1;
         else if (fast < 0.05F || quiet) rhythm -= 2;
         else if (Math.abs(fast - slow) < slow * 0.22F) rhythm += fast > 0.24F ? 2 : 1;
         else if (ground) rhythm -= 1.5F;

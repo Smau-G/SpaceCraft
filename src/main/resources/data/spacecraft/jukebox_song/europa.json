@@ -1,0 +1,8 @@
+{
+ "sound_event": "spacecraft:music_disc.europa",
+ "description": {
+  "translate": "jukebox_song.spacecraft.europa"
+ },
+ "length_in_seconds": 202.0,
+ "comparator_output": 6
+}

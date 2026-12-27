@@ -2,8 +2,11 @@ package dev.spacecraft.creature;
 
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.creature.entity.CanyonRay;
+import dev.spacecraft.creature.entity.CloudWhale;
 import dev.spacecraft.creature.entity.DuneMaw;
 import dev.spacecraft.creature.entity.DustHopper;
+import dev.spacecraft.creature.entity.EmberCrab;
+import dev.spacecraft.creature.entity.PressureGolem;
 import dev.spacecraft.creature.entity.RustStrider;
 import dev.spacecraft.creature.entity.ShadeWisp;
 import dev.spacecraft.creature.entity.TubeStalker;
@@ -51,11 +54,20 @@ public final class ModCreatures {
     public static final DeferredHolder<EntityType<?>, EntityType<DuneMaw>> DUNE_MAW = type("dune_maw", DuneMaw::new, MobCategory.MONSTER,
             0xA84E2C, 0x4A2018, b -> b.sized(2.0F, 2.0F).eyeHeight(1.6F).clientTrackingRange(8).updateInterval(1));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<EmberCrab>> EMBER_CRAB = type("ember_crab", EmberCrab::new, MobCategory.CREATURE,
+            0x241E1E, 0xF07A20, b -> b.sized(1.4F, 0.8F).eyeHeight(0.6F).fireImmune().clientTrackingRange(8).updateInterval(2));
+    public static final DeferredHolder<EntityType<?>, EntityType<CloudWhale>> CLOUD_WHALE = type("cloud_whale", CloudWhale::new, MobCategory.CREATURE,
+            0xF2E4C0, 0xD8A850, b -> b.sized(6, 4.5F).eyeHeight(2.4F).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<PressureGolem>> PRESSURE_GOLEM = type("pressure_golem", PressureGolem::new, MobCategory.MONSTER,
+            0x5A4632, 0xFF8A2A, b -> b.sized(1.8F, 1.6F).eyeHeight(1.2F).fireImmune().clientTrackingRange(8).updateInterval(2));
+
     public static final DeferredItem<Item> DUST_FUR = ITEMS.registerSimpleItem("dust_fur");
     public static final DeferredItem<Item> GLASS_FANG = ITEMS.registerSimpleItem("glass_fang");
     public static final DeferredItem<Item> RUST_PLATE = ITEMS.registerSimpleItem("rust_plate");
     public static final DeferredItem<Item> GLIDE_MEMBRANE = ITEMS.registerSimpleItem("glide_membrane");
     public static final DeferredItem<Item> MAW_TOOTH = ITEMS.registerSimpleItem("maw_tooth");
+    public static final DeferredItem<Item> EMBER_SHELL = ITEMS.registerSimpleItem("ember_shell");
+    public static final DeferredItem<Item> BUOYANT_MEMBRANE = ITEMS.registerSimpleItem("buoyant_membrane");
 
     /** Chao onde o Saltapo cava. */
     public static final TagKey<Block> HOPPER_BURROW = blockTag("dust_hopper_burrow");
@@ -64,6 +76,10 @@ public final class ModCreatures {
     /** Luzes quentes que espantam o Vulto Frio, no chao ou na mao. */
     public static final TagKey<Block> WARM_LIGHTS = blockTag("warm_lights");
     public static final TagKey<Item> WARM_LIGHT_ITEMS = itemTag("warm_lights");
+    /** Frio que racha o Prensado: bloco perto dele, ou item na mao de quem bate. */
+    public static final TagKey<Block> COLD_BLOCKS = blockTag("cold");
+    public static final TagKey<Item> COLD_ITEMS = itemTag("cold");
+    public static final TagKey<Item> CRAB_TREATS = itemTag("ember_crab_treats");
     public static final TagKey<Item> HOPPER_LURES = itemTag("dust_hopper_lures");
     public static final TagKey<Item> STRIDER_TREATS = itemTag("rust_strider_treats");
 
@@ -91,12 +107,15 @@ public final class ModCreatures {
         e.put(RUST_STRIDER.get(), RustStrider.attributes().build());
         e.put(CANYON_RAY.get(), CanyonRay.attributes().build());
         e.put(DUNE_MAW.get(), DuneMaw.attributes().build());
+        e.put(EMBER_CRAB.get(), EmberCrab.attributes().build());
+        e.put(CLOUD_WHALE.get(), CloudWhale.attributes().build());
+        e.put(PRESSURE_GOLEM.get(), PressureGolem.attributes().build());
     }
 
     private static void tabs(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) EGGS.forEach(e::accept);
         if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            e.accept(DUST_FUR); e.accept(GLASS_FANG); e.accept(RUST_PLATE); e.accept(GLIDE_MEMBRANE); e.accept(MAW_TOOTH);
+            e.accept(DUST_FUR); e.accept(GLASS_FANG); e.accept(RUST_PLATE); e.accept(GLIDE_MEMBRANE); e.accept(MAW_TOOTH); e.accept(EMBER_SHELL); e.accept(BUOYANT_MEMBRANE);
         }
     }
 
