@@ -1,0 +1,216 @@
+mundo flat perto
+hud nao
+espera 40
+cmd gamemode spectator
+cmd difficulty peaceful
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+fov 50
+cmd fill 0 -60 0 3 -57 0 spacecraft:aluminum_block
+cmd fill 0 -61 1 3 -61 4 spacecraft:aluminum_block
+cmd fill 4 -60 0 7 -57 0 spacecraft:arc_furnace
+cmd fill 4 -61 1 7 -61 4 spacecraft:arc_furnace
+cmd fill 8 -60 0 11 -57 0 spacecraft:atmosphere_collector
+cmd fill 8 -61 1 11 -61 4 spacecraft:atmosphere_collector
+cmd fill 12 -60 0 15 -57 0 spacecraft:battery_bank
+cmd fill 12 -61 1 15 -61 4 spacecraft:battery_bank
+cmd fill 16 -60 0 19 -57 0 spacecraft:chiseled_mars_sandstone
+cmd fill 16 -61 1 19 -61 4 spacecraft:chiseled_mars_sandstone
+cmd fill 20 -60 0 23 -57 0 spacecraft:circuit_fabricator
+cmd fill 20 -61 1 23 -61 4 spacecraft:circuit_fabricator
+cmd fill 24 -60 0 27 -57 0 spacecraft:cobalt_block
+cmd fill 24 -61 1 27 -61 4 spacecraft:cobalt_block
+cmd fill 28 -60 0 31 -57 0 spacecraft:combustion_generator
+cmd fill 28 -61 1 31 -61 4 spacecraft:combustion_generator
+cmd fill 32 -60 0 35 -57 0 spacecraft:crusher
+cmd fill 32 -61 1 35 -61 4 spacecraft:crusher
+cmd fill 36 -60 0 39 -57 0 spacecraft:cut_mars_sandstone
+cmd fill 36 -61 1 39 -61 4 spacecraft:cut_mars_sandstone
+cmd fill 40 -60 0 43 -57 0 spacecraft:electrolyzer
+cmd fill 40 -61 1 43 -61 4 spacecraft:electrolyzer
+cmd fill 44 -60 0 47 -57 0 spacecraft:fluid_tank
+cmd fill 44 -61 1 47 -61 4 spacecraft:fluid_tank
+cmd fill 48 -60 0 51 -57 0 spacecraft:fusion_generator
+cmd fill 48 -61 1 51 -61 4 spacecraft:fusion_generator
+cmd fill 52 -60 0 55 -57 0 spacecraft:helium3_regolith
+cmd fill 52 -61 1 55 -61 4 spacecraft:helium3_regolith
+cmd fill 56 -60 0 59 -57 0 spacecraft:hull_panel
+cmd fill 56 -61 1 59 -61 4 spacecraft:hull_panel
+cmd fill 60 -60 0 63 -57 0 spacecraft:hull_plating
+cmd fill 60 -61 1 63 -61 4 spacecraft:hull_plating
+cmd fill 64 -60 0 67 -57 0 spacecraft:hydroponic_bay
+cmd fill 64 -61 1 67 -61 4 spacecraft:hydroponic_bay
+cmd fill 68 -60 0 71 -57 0 spacecraft:ice_melter
+cmd fill 68 -61 1 71 -61 4 spacecraft:ice_melter
+cmd fill 72 -60 0 75 -57 0 spacecraft:landing_pad
+cmd fill 72 -61 1 75 -61 4 spacecraft:landing_pad
+cmd fill 76 -60 0 79 -57 0 spacecraft:lunar_glass
+cmd fill 76 -61 1 79 -61 4 spacecraft:lunar_glass
+cmd fill 80 -60 0 83 -57 0 spacecraft:lunar_tear_ore
+cmd fill 80 -61 1 83 -61 4 spacecraft:lunar_tear_ore
+cmd fill 84 -60 0 87 -57 0 spacecraft:machine_casing
+cmd fill 84 -61 1 87 -61 4 spacecraft:machine_casing
+cmd fill 88 -60 0 91 -57 0 spacecraft:mars_basalt
+cmd fill 88 -61 1 91 -61 4 spacecraft:mars_basalt
+cmd fill 92 -60 0 95 -57 0 spacecraft:mars_basalt_bricks
+cmd fill 92 -61 1 95 -61 4 spacecraft:mars_basalt_bricks
+cmd fill 96 -60 0 99 -57 0 spacecraft:mars_buried_ice
+cmd fill 96 -61 1 99 -61 4 spacecraft:mars_buried_ice
+cmd fill 100 -60 0 103 -57 0 spacecraft:mars_clay
+cmd fill 100 -61 1 103 -61 4 spacecraft:mars_clay
+cmd fill 104 -60 0 107 -57 0 spacecraft:mars_cobalt_ore
+cmd fill 104 -61 1 107 -61 4 spacecraft:mars_cobalt_ore
+cmd fill 108 -60 0 111 -57 0 spacecraft:mars_dry_ice
+cmd fill 108 -61 1 111 -61 4 spacecraft:mars_dry_ice
+cmd fill 112 -60 0 115 -57 0 spacecraft:mars_iron_ore
+cmd fill 112 -61 1 115 -61 4 spacecraft:mars_iron_ore
+cmd fill 116 -60 0 119 -57 0 spacecraft:mars_layered_rock
+cmd fill 116 -61 1 119 -61 4 spacecraft:mars_layered_rock
+cmd fill 120 -60 0 123 -57 0 spacecraft:mars_opal_ore
+cmd fill 120 -61 1 123 -61 4 spacecraft:mars_opal_ore
+cmd fill 124 -60 0 127 -57 0 spacecraft:mars_rock
+cmd fill 124 -61 1 127 -61 4 spacecraft:mars_rock
+cmd fill 128 -60 0 131 -57 0 spacecraft:mars_rock_bricks
+cmd fill 128 -61 1 131 -61 4 spacecraft:mars_rock_bricks
+cmd fill 132 -60 0 135 -57 0 spacecraft:mars_sand
+cmd fill 132 -61 1 135 -61 4 spacecraft:mars_sand
+cmd fill 136 -60 0 139 -57 0 spacecraft:mars_sandstone
+cmd fill 136 -61 1 139 -61 4 spacecraft:mars_sandstone
+cmd fill 140 -60 0 143 -57 0 spacecraft:metal_press
+cmd fill 140 -61 1 143 -61 4 spacecraft:metal_press
+cmd fill 144 -60 0 147 -57 0 spacecraft:moon_basalt
+cmd fill 144 -61 1 147 -61 4 spacecraft:moon_basalt
+cmd fill 148 -60 0 151 -57 0 spacecraft:moon_basalt_bricks
+cmd fill 148 -61 1 151 -61 4 spacecraft:moon_basalt_bricks
+cmd fill 152 -60 0 155 -57 0 spacecraft:moon_dark_regolith
+cmd fill 152 -61 1 155 -61 4 spacecraft:moon_dark_regolith
+cmd fill 156 -60 0 159 -57 0 spacecraft:moon_frosted_regolith
+cmd fill 156 -61 1 159 -61 4 spacecraft:moon_frosted_regolith
+cmd fill 160 -60 0 163 -57 0 spacecraft:moon_ice_ore
+cmd fill 160 -61 1 163 -61 4 spacecraft:moon_ice_ore
+cmd fill 164 -60 0 167 -57 0 spacecraft:moon_ilmenite_ore
+cmd fill 164 -61 1 167 -61 4 spacecraft:moon_ilmenite_ore
+cmd fill 168 -60 0 171 -57 0 spacecraft:moon_iron_ore
+cmd fill 168 -61 1 171 -61 4 spacecraft:moon_iron_ore
+cmd fill 172 -60 0 175 -57 0 spacecraft:moon_regolith
+cmd fill 172 -61 1 175 -61 4 spacecraft:moon_regolith
+cmd fill 176 -60 0 179 -57 0 spacecraft:moon_rock
+cmd fill 176 -61 1 179 -61 4 spacecraft:moon_rock
+cmd fill 180 -60 0 183 -57 0 spacecraft:moon_rock_bricks
+cmd fill 180 -61 1 183 -61 4 spacecraft:moon_rock_bricks
+cmd fill 184 -60 0 187 -57 0 spacecraft:navigation_computer
+cmd fill 184 -61 1 187 -61 4 spacecraft:navigation_computer
+cmd fill 188 -60 0 191 -57 0 spacecraft:oxygen_distributor
+cmd fill 188 -61 1 191 -61 4 spacecraft:oxygen_distributor
+cmd fill 192 -60 0 195 -57 0 spacecraft:perchlorate_crust
+cmd fill 192 -61 1 195 -61 4 spacecraft:perchlorate_crust
+cmd fill 196 -60 0 199 -57 0 spacecraft:polished_mars_basalt
+cmd fill 196 -61 1 199 -61 4 spacecraft:polished_mars_basalt
+cmd fill 200 -60 0 203 -57 0 spacecraft:polished_mars_rock
+cmd fill 200 -61 1 203 -61 4 spacecraft:polished_mars_rock
+cmd fill 204 -60 0 207 -57 0 spacecraft:polished_moon_basalt
+cmd fill 204 -61 1 207 -61 4 spacecraft:polished_moon_basalt
+cmd fill 208 -60 0 211 -57 0 spacecraft:polished_moon_rock
+cmd fill 208 -61 1 211 -61 4 spacecraft:polished_moon_rock
+cmd fill 212 -60 0 215 -57 0 spacecraft:raw_aluminum_block
+cmd fill 212 -61 1 215 -61 4 spacecraft:raw_aluminum_block
+cmd fill 216 -60 0 219 -57 0 spacecraft:raw_cobalt_block
+cmd fill 216 -61 1 219 -61 4 spacecraft:raw_cobalt_block
+cmd fill 220 -60 0 223 -57 0 spacecraft:raw_titanium_block
+cmd fill 220 -61 1 223 -61 4 spacecraft:raw_titanium_block
+cmd fill 224 -60 0 227 -57 0 spacecraft:raw_tungsten_block
+cmd fill 224 -61 1 227 -61 4 spacecraft:raw_tungsten_block
+cmd fill 228 -60 0 231 -57 0 spacecraft:refinery
+cmd fill 228 -61 1 231 -61 4 spacecraft:refinery
+cmd fill 232 -60 0 235 -57 0 spacecraft:solar_panel
+cmd fill 232 -61 1 235 -61 4 spacecraft:solar_panel
+cmd fill 236 -60 0 239 -57 0 spacecraft:suit_station
+cmd fill 236 -61 1 239 -61 4 spacecraft:suit_station
+cmd fill 240 -60 0 243 -57 0 spacecraft:thermal_regulator
+cmd fill 240 -61 1 243 -61 4 spacecraft:thermal_regulator
+cmd fill 244 -60 0 247 -57 0 spacecraft:titanium_block
+cmd fill 244 -61 1 247 -61 4 spacecraft:titanium_block
+cmd fill 248 -60 0 251 -57 0 spacecraft:tungsten_block
+cmd fill 248 -61 1 251 -61 4 spacecraft:tungsten_block
+cmd fill 252 -60 0 255 -57 0 spacecraft:vehicle_assembler
+cmd fill 252 -61 1 255 -61 4 spacecraft:vehicle_assembler
+cmd fill 256 -60 0 259 -57 0 minecraft:stone
+cmd fill 256 -61 1 259 -61 4 minecraft:stone
+cmd fill 260 -60 0 263 -57 0 minecraft:deepslate
+cmd fill 260 -61 1 263 -61 4 minecraft:deepslate
+cmd fill 264 -60 0 267 -57 0 minecraft:iron_ore
+cmd fill 264 -61 1 267 -61 4 minecraft:iron_ore
+cmd fill 268 -60 0 271 -57 0 minecraft:stone_bricks
+cmd fill 268 -61 1 271 -61 4 minecraft:stone_bricks
+cmd fill 272 -60 0 275 -57 0 minecraft:red_sandstone
+cmd fill 272 -61 1 275 -61 4 minecraft:red_sandstone
+cmd tp @s 6.0 -59.2 8 180 8
+espera 40
+foto perto_00
+cmd tp @s 18.0 -59.2 8 180 8
+espera 40
+foto perto_01
+cmd tp @s 30.0 -59.2 8 180 8
+espera 40
+foto perto_02
+cmd tp @s 42.0 -59.2 8 180 8
+espera 40
+foto perto_03
+cmd tp @s 54.0 -59.2 8 180 8
+espera 40
+foto perto_04
+cmd tp @s 66.0 -59.2 8 180 8
+espera 40
+foto perto_05
+cmd tp @s 78.0 -59.2 8 180 8
+espera 40
+foto perto_06
+cmd tp @s 90.0 -59.2 8 180 8
+espera 40
+foto perto_07
+cmd tp @s 102.0 -59.2 8 180 8
+espera 40
+foto perto_08
+cmd tp @s 114.0 -59.2 8 180 8
+espera 40
+foto perto_09
+cmd tp @s 126.0 -59.2 8 180 8
+espera 40
+foto perto_10
+cmd tp @s 138.0 -59.2 8 180 8
+espera 40
+foto perto_11
+cmd tp @s 150.0 -59.2 8 180 8
+espera 40
+foto perto_12
+cmd tp @s 162.0 -59.2 8 180 8
+espera 40
+foto perto_13
+cmd tp @s 174.0 -59.2 8 180 8
+espera 40
+foto perto_14
+cmd tp @s 186.0 -59.2 8 180 8
+espera 40
+foto perto_15
+cmd tp @s 198.0 -59.2 8 180 8
+espera 40
+foto perto_16
+cmd tp @s 210.0 -59.2 8 180 8
+espera 40
+foto perto_17
+cmd tp @s 222.0 -59.2 8 180 8
+espera 40
+foto perto_18
+cmd tp @s 234.0 -59.2 8 180 8
+espera 40
+foto perto_19
+cmd tp @s 246.0 -59.2 8 180 8
+espera 40
+foto perto_20
+cmd tp @s 258.0 -59.2 8 180 8
+espera 40
+foto perto_21
+cmd tp @s 270.0 -59.2 8 180 8
+espera 40
+foto perto_22
+fim

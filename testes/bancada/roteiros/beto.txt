@@ -1,0 +1,26 @@
+conectar
+aguarda 1
+vista 8
+espera 10
+naves pousada
+foto beto_1
+espera 60
+naves subindo
+foto beto_2
+espera 60
+naves subindo2
+aguarda 4
+naves voltou
+foto beto_3
+aguarda 5
+espera 100
+naves terra
+foto beto_4
+aguarda 6
+espera 20
+naves juntos
+foto beto_5
+aguarda 7
+estado morto
+foto beto_6
+fim

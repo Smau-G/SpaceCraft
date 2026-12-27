@@ -1,0 +1,187 @@
+mundo normal chao
+hud nao
+espera 40
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd difficulty peaceful
+cmd gamemode creative
+cmd execute in spacecraft:cosmos run tp @s 40960 250 24576 0 15
+espera 160
+cmd execute at @s positioned over motion_blocking run tp @s ~ ~ ~ 0 5
+espera 40
+foto moon_chao1
+cmd tp @s ~ ~ ~ 120 5
+espera 25
+foto moon_chao2
+cmd fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 minecraft:stone
+cmd fill ~-3 ~ ~-3 ~3 ~14 ~3 minecraft:air
+cmd gamemode survival
+espera 15
+estado moon_parado
+tecla key.jump 1
+espera 2
+tecla key.jump 0
+espera 6
+estado moon_pulo0
+espera 6
+estado moon_pulo1
+espera 6
+estado moon_pulo2
+espera 6
+estado moon_pulo3
+espera 6
+estado moon_pulo4
+espera 6
+estado moon_pulo5
+espera 6
+estado moon_pulo6
+espera 6
+estado moon_pulo7
+espera 6
+estado moon_pulo8
+espera 40
+estado moon_fim
+cmd fill ~8 ~-1 ~8 ~10 ~-1 ~10 minecraft:stone
+cmd gamemode creative
+cmd execute in spacecraft:cosmos run tp @s -40960 250 24576 0 15
+espera 160
+cmd execute at @s positioned over motion_blocking run tp @s ~ ~ ~ 0 5
+espera 40
+foto mars_chao1
+cmd tp @s ~ ~ ~ 120 5
+espera 25
+foto mars_chao2
+cmd fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 minecraft:stone
+cmd fill ~-3 ~ ~-3 ~3 ~14 ~3 minecraft:air
+cmd gamemode survival
+espera 15
+estado mars_parado
+tecla key.jump 1
+espera 2
+tecla key.jump 0
+espera 6
+estado mars_pulo0
+espera 6
+estado mars_pulo1
+espera 6
+estado mars_pulo2
+espera 6
+estado mars_pulo3
+espera 6
+estado mars_pulo4
+espera 6
+estado mars_pulo5
+espera 6
+estado mars_pulo6
+espera 6
+estado mars_pulo7
+espera 6
+estado mars_pulo8
+espera 40
+estado mars_fim
+cmd fill ~8 ~-1 ~8 ~10 ~-1 ~10 minecraft:stone
+cmd gamemode creative
+cmd execute in spacecraft:cosmos run tp @s 24576 250 24576 0 15
+espera 160
+cmd execute at @s positioned over motion_blocking run tp @s ~ ~ ~ 0 5
+espera 40
+foto venus_chao1
+cmd tp @s ~ ~ ~ 120 5
+espera 25
+foto venus_chao2
+cmd fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 minecraft:stone
+cmd fill ~-3 ~ ~-3 ~3 ~14 ~3 minecraft:air
+cmd gamemode survival
+espera 15
+estado venus_parado
+tecla key.jump 1
+espera 2
+tecla key.jump 0
+espera 6
+estado venus_pulo0
+espera 6
+estado venus_pulo1
+espera 6
+estado venus_pulo2
+espera 6
+estado venus_pulo3
+espera 6
+estado venus_pulo4
+espera 6
+estado venus_pulo5
+espera 6
+estado venus_pulo6
+espera 6
+estado venus_pulo7
+espera 6
+estado venus_pulo8
+espera 40
+estado venus_fim
+cmd fill ~8 ~-1 ~8 ~10 ~-1 ~10 minecraft:stone
+cmd gamemode creative
+cmd execute in spacecraft:cosmos run tp @s 73728 250 24576 0 15
+espera 160
+cmd execute at @s positioned over motion_blocking run tp @s ~ ~ ~ 0 5
+espera 40
+foto europa_chao1
+cmd tp @s ~ ~ ~ 120 5
+espera 25
+foto europa_chao2
+cmd fill ~-3 ~-1 ~-3 ~3 ~-1 ~3 minecraft:stone
+cmd fill ~-3 ~ ~-3 ~3 ~14 ~3 minecraft:air
+cmd gamemode survival
+espera 15
+estado europa_parado
+tecla key.jump 1
+espera 2
+tecla key.jump 0
+espera 6
+estado europa_pulo0
+espera 6
+estado europa_pulo1
+espera 6
+estado europa_pulo2
+espera 6
+estado europa_pulo3
+espera 6
+estado europa_pulo4
+espera 6
+estado europa_pulo5
+espera 6
+estado europa_pulo6
+espera 6
+estado europa_pulo7
+espera 6
+estado europa_pulo8
+espera 40
+estado europa_fim
+cmd fill ~8 ~-1 ~8 ~10 ~-1 ~10 minecraft:stone
+cmd gamemode creative
+cmd execute in spacecraft:cosmos run tp @s 40960 250 24576 0 15
+espera 120
+cmd execute at @s run summon spacecraft:sparrow ~20 200 ~20
+cmd execute at @s run summon minecraft:cow ~10 200 ~10
+espera 30
+cmd execute as @e[type=minecraft:cow,limit=1] run data get entity @s Motion
+espera 240
+cmd execute as @e[type=spacecraft:sparrow,limit=1] run data get entity @s Pos
+cmd execute at @e[type=spacecraft:sparrow,limit=1] positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["chao"]}
+espera 3
+cmd data get entity @e[tag=chao,limit=1] Pos
+cmd execute in spacecraft:cosmos run tp @s 0 200 -392000 0 0
+espera 80
+foto espaco_vazio
+cmd give @s minecraft:diamond 5
+espera 3
+cmd gamemode survival
+espera 100
+estado espaco
+cmd gamerule doImmediateRespawn true
+cmd kill @s
+espera 60
+estado renasceu
+cmd execute in spacecraft:cosmos run tp @s 0 200 -392000
+espera 40
+cmd execute if entity @e[type=minecraft:item,distance=..40]
+cmd execute as @e[type=minecraft:item,distance=..40] run data get entity @s Item
+fim

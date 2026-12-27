@@ -1,0 +1,55 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+configurations { localRuntime; runtimeClasspath.extendsFrom localRuntime }
+version = mod_version
+group = 'dev.spacecraft'
+base { archivesName = 'spacecraft-neoforge-1.21.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+sourceSets {
+    teste { compileClasspath += sourceSets.main.output; runtimeClasspath += sourceSets.main.output }
+}
+sourceSets.main.resources.srcDir 'src/entregas'
+sourceSets.main.java.srcDir 'src/modelos'
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo sourceSets.teste
+    runs {
+        client {
+            client()
+            programArguments.addAll('--width', (project.findProperty('larg') ?: '1280'), '--height', (project.findProperty('alt') ?: '720'))
+            if (project.hasProperty('nome')) programArguments.addAll('--username', project.property('nome'))
+            systemProperty 'teste.roteiro', project.findProperty('roteiro') ?: ''
+            gameDirectory = project.file('run')
+            // cenas automaticas para conferir o visual: ./gradlew runClient -Pcena=voo
+            if (project.hasProperty('cena')) systemProperty 'spacecraft.cena', project.property('cena')
+        }
+        server { server(); gameDirectory = project.file('run-server'); programArgument '--nogui' }
+    }
+    mods { spacecraft { sourceSet sourceSets.main }; sctest { sourceSet sourceSets.teste } }
+}
+repositories {
+    maven { url = 'https://maven.createmod.net' } // Create, Ponder, Flywheel
+    maven { url = 'https://maven.ithundxr.dev/snapshots' } // Registrate
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } } // JEI
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+dependencies {
+    implementation("com.simibubi.create:create-1.21.1:${create_version}:slim") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc1.21.1") { transitive = false }
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-1.21.1:${flywheel_version}")
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+    // JEI 19.76.1.484 (o codigo do Modrinth separa NeoForge de Forge); o jogador escolhe se usa
+    compileOnly("maven.modrinth:jei:${jei_version}")
+    localRuntime("maven.modrinth:jei:${jei_version}")
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    duplicatesStrategy = 'exclude'
+    inputs.property 'version', version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: version }
+}
