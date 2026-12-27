@@ -64,9 +64,9 @@ public final class LifeClient {
         }
         @SubscribeEvent static void fluids(RegisterClientExtensionsEvent e) {
             LifeContent.FLUID_TYPE.forEach((n, t) -> e.registerFluidType(new IClientFluidTypeExtensions() {
-                @Override public ResourceLocation getStillTexture() { return ResourceLocation.withDefaultNamespace("block/water_still"); }
-                @Override public ResourceLocation getFlowingTexture() { return ResourceLocation.withDefaultNamespace("block/water_flow"); }
-                @Override public int getTintColor() { return LifeContent.FLUID_COLORS.get(n); }
+                @Override public ResourceLocation getStillTexture() { return SpaceCraft.id("block/fluid/" + n + "_still"); }
+                @Override public ResourceLocation getFlowingTexture() { return SpaceCraft.id("block/fluid/" + n + "_flow"); }
+                @Override public int getTintColor() { return 0xFFFFFFFF; }
             }, t.get()));
         }
     }

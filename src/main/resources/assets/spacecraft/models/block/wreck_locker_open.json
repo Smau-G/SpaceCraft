@@ -1,0 +1,9 @@
+{
+ "parent": "block/orientable_with_bottom",
+ "textures": {
+  "front": "spacecraft:block/wreck_locker_front_open",
+  "side": "spacecraft:block/wreck_locker_side",
+  "top": "spacecraft:block/wreck_locker_side",
+  "bottom": "spacecraft:block/wreck_locker_side"
+ }
+}

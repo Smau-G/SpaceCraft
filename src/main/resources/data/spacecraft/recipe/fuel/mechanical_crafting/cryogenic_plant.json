@@ -1,0 +1,39 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "V": {
+   "item": "create:item_vault"
+  },
+  "T": {
+   "item": "create:fluid_tank"
+  },
+  "F": {
+   "item": "create:encased_fan"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "M": {
+   "item": "create:precision_mechanism"
+  },
+  "X": {
+   "item": "spacecraft:pump"
+  }
+ },
+ "pattern": [
+  "PPPV",
+  "PPPV",
+  "TTFV",
+  "BMXB"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:cryogenic_plant"
+ },
+ "show_notification": false
+}

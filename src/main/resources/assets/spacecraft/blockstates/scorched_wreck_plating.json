@@ -1,0 +1,59 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/scorched_wreck_plating"
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "x": 90
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "x": 180
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 90
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 90,
+    "x": 90
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 90,
+    "x": 180
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 180
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 180,
+    "x": 90
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 180,
+    "x": 180
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 270
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 270,
+    "x": 90
+   },
+   {
+    "model": "spacecraft:block/scorched_wreck_plating",
+    "y": 270,
+    "x": 180
+   }
+  ]
+ }
+}

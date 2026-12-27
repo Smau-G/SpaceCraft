@@ -57,7 +57,6 @@ public final class GenBlocks {
             ModBlocks.material(o.drops(), Rarity.COMMON);
         }
         for (var f : Generated.seas()) sea("gen_sea_" + f.id(), f.id(), f.texture(), f.swim(), -1);
-        sea("liquid_methane", "", "gen_fluid_still", true, 0xFF6A4A2A);
         sea("ceres_brine", "", "gen_fluid_still", true, 0xFFB8C4B0);
         TYPES.register(bus);
         FLUIDS.register(bus);
@@ -115,6 +114,10 @@ public final class GenBlocks {
         holder.props = new BaseFlowingFluid.Properties(type, still, flow).block(block).slopeFindDistance(thick ? 2 : 4).levelDecreasePerBlock(thick ? 2 : 1).tickRate(thick ? 25 : 5).explosionResistance(100);
         SEAS.put(name, new Sea(name, texture, type, still, flow, block, color));
     }
+
+    /** O mar de Tita: o mesmo metano liquido das maquinas de combustivel, entao da para bombear. */
+    public static final DeferredBlock<LiquidBlock> METHANE_SEA = ModBlocks.BLOCKS.register("liquid_methane", () -> new LiquidBlock((FlowingFluid) dev.spacecraft.fuel.FuelContent.fluid("liquid_methane"),
+            BlockBehaviour.Properties.of().replaceable().noCollission().strength(100).pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY)));
 
     private static final class Pool extends LiquidBlock {
         private final boolean hot;

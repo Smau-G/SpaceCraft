@@ -42,6 +42,14 @@
   "spacecraft:tide_zinc_ore",
   "spacecraft:triton_nitrogen_ore",
   "spacecraft:triton_tholin_ore",
-  "spacecraft:wave_prismarine_ore"
+  "spacecraft:wave_prismarine_ore",
+  "spacecraft:wreck_plating",
+  "spacecraft:scorched_wreck_plating",
+  "spacecraft:striped_wreck_plating",
+  "spacecraft:wreck_deck",
+  "spacecraft:wreck_girder",
+  "spacecraft:wreck_vent",
+  "spacecraft:dead_console",
+  "spacecraft:wreck_locker"
  ]
 }

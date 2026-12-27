@@ -1,0 +1,21 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 60,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:naphtha",
+   "amount": 250
+  }
+ ],
+ "item_outputs": [
+  {
+   "item": {
+    "id": "spacecraft:polymer",
+    "count": 2
+   },
+   "chance": 1
+  }
+ ]
+}

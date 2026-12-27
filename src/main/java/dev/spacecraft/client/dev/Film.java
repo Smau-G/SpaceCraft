@@ -20,7 +20,7 @@ public final class Film {
 
     public static boolean on() { return out != null; }
 
-    static void start(String name) {
+    public static void start(String name) {
         var w = Minecraft.getInstance().getMainRenderTarget();
         try {
             new File("filmes").mkdirs();
@@ -51,7 +51,7 @@ public final class Film {
         } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
     }
 
-    static void stop() {
+    public static void stop() {
         if (out == null) return;
         OutputStream o = out;
         out = null;

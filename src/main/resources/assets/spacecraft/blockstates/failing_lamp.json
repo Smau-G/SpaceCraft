@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "spacecraft:block/failing_lamp_on"
+  },
+  "lit=false": {
+   "model": "spacecraft:block/failing_lamp"
+  }
+ }
+}

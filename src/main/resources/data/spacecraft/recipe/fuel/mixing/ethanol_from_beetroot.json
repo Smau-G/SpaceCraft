@@ -1,0 +1,26 @@
+{
+ "type": "create:mixing",
+ "heat_requirement": "heated",
+ "ingredients": [
+  {
+   "item": "minecraft:beetroot"
+  },
+  {
+   "item": "minecraft:beetroot"
+  },
+  {
+   "item": "minecraft:beetroot"
+  },
+  {
+   "type": "neoforge:single",
+   "amount": 250,
+   "fluid": "minecraft:water"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:ethanol",
+   "amount": 250
+  }
+ ]
+}

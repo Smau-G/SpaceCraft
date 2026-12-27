@@ -1,0 +1,21 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "type": "neoforge:single",
+   "amount": 250,
+   "fluid": "spacecraft:ethanol"
+  },
+  {
+   "type": "neoforge:single",
+   "amount": 250,
+   "fluid": "spacecraft:liquid_oxygen"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:ethanol_fuel",
+   "amount": 500
+  }
+ ]
+}

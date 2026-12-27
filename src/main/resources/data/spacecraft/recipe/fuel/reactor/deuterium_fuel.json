@@ -1,0 +1,24 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 100,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:hydrogen",
+   "amount": 250
+  }
+ ],
+ "item_inputs": [
+  {
+   "item": "spacecraft:deuterium_ice",
+   "count": 1
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:deuterium_fuel",
+   "amount": 250
+  }
+ ]
+}
