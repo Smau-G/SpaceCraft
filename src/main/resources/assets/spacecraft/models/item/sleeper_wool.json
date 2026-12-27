@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/sleeper_wool"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/sleeper_wool"}}

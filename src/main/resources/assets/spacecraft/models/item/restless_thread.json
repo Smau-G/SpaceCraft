@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/restless_thread"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/restless_thread"}}

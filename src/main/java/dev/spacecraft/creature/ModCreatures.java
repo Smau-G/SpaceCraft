@@ -1,6 +1,9 @@
 package dev.spacecraft.creature;
 
 import dev.spacecraft.SpaceCraft;
+import dev.spacecraft.creature.gen.GenKind;
+import dev.spacecraft.creature.gen.GenKinds;
+import dev.spacecraft.creature.entity.GenCreature;
 import dev.spacecraft.creature.entity.CanyonRay;
 import dev.spacecraft.creature.entity.CliffGoat;
 import dev.spacecraft.creature.entity.CloudWhale;
@@ -26,7 +29,9 @@ import dev.spacecraft.creature.entity.TideMimic;
 import dev.spacecraft.creature.entity.TubeStalker;
 import dev.spacecraft.creature.entity.VaultCrawler;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -114,6 +119,14 @@ public final class ModCreatures {
     public static final DeferredHolder<EntityType<?>, EntityType<StormCrow>> STORM_CROW = type("storm_crow", StormCrow::new, MobCategory.MONSTER,
             0x1C1A20, 0xD23A30, b -> b.sized(0.8F, 0.7F).eyeHeight(0.45F).clientTrackingRange(10).updateInterval(1));
 
+    /** Bichos montados por pecas: um tipo por corpo, muitas especies em cada um. */
+    public static final Map<String, DeferredHolder<EntityType<?>, EntityType<GenCreature>>> GEN = new LinkedHashMap<>();
+    static {
+        for (String body : GenKinds.BODIES) GEN.put(body, TYPES.register("gen_" + body, () -> EntityType.Builder.<GenCreature>of(GenCreature::new, MobCategory.CREATURE)
+                .sized(1, 1).clientTrackingRange(10).updateInterval(2).build(SpaceCraft.ID + ":gen_" + body)));
+    }
+    public static final DeferredItem<GenEgg> GEN_EGG = ITEMS.registerItem("creature_egg", GenEgg::new);
+
     /** Veneno da Vibora-Opala: leite colorido no visor. O desenho por cima da tela esta em CreatureClient. */
     public static final DeferredHolder<MobEffect, MobEffect> FOGGED_VISOR = EFFECTS.register("fogged_visor", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xBFE8E0) {});
 
@@ -162,6 +175,7 @@ public final class ModCreatures {
         TYPES.register(bus);
         EFFECTS.register(bus);
         ITEMS.register(bus);
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, ModCreatures::spoils);
         bus.addListener(ModCreatures::attributes);
         bus.addListener(ModCreatures::tabs);
         NeoForge.EVENT_BUS.addListener(CreatureSpawner::tick);
@@ -175,6 +189,7 @@ public final class ModCreatures {
     }
 
     private static void attributes(EntityAttributeCreationEvent e) {
+        GEN.values().forEach(t -> e.put(t.get(), GenCreature.attributes().build()));
         e.put(DUST_HOPPER.get(), DustHopper.attributes().build());
         e.put(TUBE_STALKER.get(), TubeStalker.attributes().build());
         e.put(SHADE_WISP.get(), ShadeWisp.attributes().build());
@@ -201,9 +216,32 @@ public final class ModCreatures {
         e.put(STORM_CROW.get(), StormCrow.attributes().build());
     }
 
+    /** O que os bichos dos planetas gerados podem soltar. */
+    private static final List<String> COMMON = List.of("woven_fur", "elastic_hide", "chitin_plate", "living_gravel", "bio_metal_scale", "hard_wax", "hum_crystal", "never_ice_chip", "flex_glass",
+            "clear_membrane", "alien_meat", "gland_glow", "core_mote");
+    private static final List<Item> SPOILS = new java.util.ArrayList<>();
+
+    /** Registra o que as fichas dizem que os bichos soltam e ninguem registrou ainda. Roda por ultimo, para nunca repetir um item de outra parte do mod. */
+    private static void spoils(net.neoforged.neoforge.registries.RegisterEvent e) {
+        if (!e.getRegistryKey().equals(Registries.ITEM)) return;
+        var ids = new java.util.LinkedHashSet<>(COMMON);
+        for (GenKind k : GenKinds.fixed()) for (GenKind.Loot d : k.drops()) if (!d.item().contains(":")) ids.add(d.item());
+        for (String id : ids) if (!BuiltInRegistries.ITEM.containsKey(SpaceCraft.id(id))) {
+            Item i = new Item(new Item.Properties());
+            e.register(Registries.ITEM, SpaceCraft.id(id), () -> i);
+            SPOILS.add(i);
+        }
+    }
+
     private static void tabs(BuildCreativeModeTabContentsEvent e) {
-        if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) EGGS.forEach(e::accept);
-        if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) DROPS.forEach(e::accept);
+        if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            EGGS.forEach(e::accept);
+            for (GenKind k : GenKinds.fixed()) e.accept(GenEgg.of(k));
+        }
+        if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            DROPS.forEach(e::accept);
+            SPOILS.forEach(e::accept);
+        }
     }
 
     private static <T extends Mob> DeferredHolder<EntityType<?>, EntityType<T>> type(String id, EntityType.EntityFactory<T> f, MobCategory cat,

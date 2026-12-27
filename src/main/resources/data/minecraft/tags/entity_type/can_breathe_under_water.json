@@ -1,0 +1,26 @@
+{
+  "values": [
+    "spacecraft:gen_quadruped",
+    "spacecraft:gen_hopper",
+    "spacecraft:gen_strider",
+    "spacecraft:gen_plated_crawler",
+    "spacecraft:gen_serpent",
+    "spacecraft:gen_floater",
+    "spacecraft:gen_glider",
+    "spacecraft:gen_shoal_fish",
+    "spacecraft:gen_long_fish",
+    "spacecraft:gen_leviathan",
+    "spacecraft:gen_golem",
+    "spacecraft:gen_stalker",
+    "spacecraft:gen_tripod",
+    "spacecraft:gen_burrower",
+    "spacecraft:gen_sessile",
+    "spacecraft:gen_roller",
+    "spacecraft:gen_wisp",
+    "spacecraft:gen_swarm_mite",
+    "spacecraft:gen_bird",
+    "spacecraft:gen_squat",
+    "spacecraft:gen_crab",
+    "spacecraft:gen_snail"
+  ]
+}

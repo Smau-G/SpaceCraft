@@ -17,6 +17,10 @@ public final class SpaceCraft {
         ModShips.init(bus);
         dev.spacecraft.music.Music.init(bus);
         dev.spacecraft.creature.ModCreatures.init(bus);
+        dev.spacecraft.creature.gen.GenKinds.maker = id -> {
+            var b = dev.spacecraft.core.Universe.body(id);
+            return b == null || b.planet == null ? java.util.List.of() : dev.spacecraft.creature.gen.GenMaker.of(b.planet);
+        };
         dev.spacecraft.peril.Peril.init(bus);
         dev.spacecraft.life.Life.init(bus);
         dev.spacecraft.fuel.FuelContent.init(bus);

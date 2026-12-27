@@ -85,7 +85,7 @@ public final class Universe {
     public static synchronized void generate(long seed, java.util.List<String> ids) {
         Slots old = visited;
         boolean same = seed == generatedSeed;
-        if (!same) { Generated.seed(seed); generatedSeed = seed; }
+        if (!same) { Generated.seed(seed); generatedSeed = seed; dev.spacecraft.creature.gen.GenKinds.forget(); }
         else if (old.ids.equals(ids)) return;
         var at = new java.util.HashMap<String, Integer>();
         var made = new java.util.concurrent.atomic.AtomicReferenceArray<StarSystem>(ids.size());

@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/right_angle_horn"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/right_angle_horn"}}

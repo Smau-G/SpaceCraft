@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/haze_wisp"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/haze_wisp"}}

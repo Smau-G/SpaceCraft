@@ -4,6 +4,8 @@ import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.core.Body;
 import dev.spacecraft.core.Universe;
 import dev.spacecraft.creature.Steps;
+import dev.spacecraft.creature.gen.GenKind;
+import dev.spacecraft.creature.gen.GenKinds;
 import dev.spacecraft.creature.entity.SpaceCreature;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -75,7 +77,7 @@ public final class CreatureScenes implements Scene {
             ox += Math.floor(l[0]) + 0.5; oz += Math.floor(l[1]) + 0.5;
             c("gamemode creative");
             c("effect give @s night_vision 1000 0 true");
-            c("tp @s " + at(0, g.height(l[0], l[1]) + 2 - Y, 0));
+            c("tp @s " + at(0, g.height(l[0], l[1]) + 2 - Y - (n.endsWith("-fundo") ? 60 : 0), 0));
             System.out.println("BICHO lugar " + n + " bioma " + g.biomes.get(g.biome(l[0], l[1])) + " y " + g.height(l[0], l[1]) + " lugares " + g.landmarks().keySet());
         }, i -> {
             if (i == 1) {
@@ -96,7 +98,7 @@ public final class CreatureScenes implements Scene {
             Entity prey = go ? first(mc, follow) : null;
             if (prey != null && (follow.equals("dune_maw") ? shots < 6 : prey.distanceTo(mc.player) > 6)) mc.player.setYRot((float) Math.toDegrees(Math.atan2(prey.getZ() - mc.player.getZ(), prey.getX() - mc.player.getX())) - 90 + (follow.equals("dune_maw") ? 25 : 0));
             walk(go, false);
-            if (follow == null) for (Entity e : mc.level.entitiesForRendering()) if (e instanceof SpaceCreature && (a.length < 5 || net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath().equals(a[4]))) {
+            if (follow == null) for (Entity e : mc.level.entitiesForRendering()) if (e instanceof SpaceCreature && (a.length < 5 || a[4].equals("fundo") || a[4].equals("montado") && e instanceof dev.spacecraft.creature.entity.GenCreature || net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath().equals(a[4]))) {
                 follow = net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath();
                 look = e.position(); cam = look.add(3, 2, 6);
                 stage(mc);
@@ -115,8 +117,70 @@ public final class CreatureScenes implements Scene {
         });
     }
 
+    private void gen(GenKind k, double x, double y, double z, String more) { mob("gen_" + k.body(), x, y, z, "{Kind:\"" + k.id() + "\"" + more + "}"); }
+
+    /** Palco com cara de mundo: chao dele quando ja existe, senao basalto; tanque quando o bicho nada. */
+    private void ground(GenKind k, int r) {
+        String w = body(k.world()) == null ? "moon" : k.world(), f = "moon_basalt";
+        for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK.keySet()) if (b.getNamespace().equals("spacecraft") && b.getPath().matches(w + "_(rock|sand|regolith|cracked_rock|ice)")) f = b.getPath();
+        floor(f, r);
+        if (k.medium().equals("water")) { c("fill " + b(-r, 0, -r) + " " + b(r, 9, r) + " glass hollow"); c("fill " + b(-r + 1, 0, -r + 1) + " " + b(r - 1, 8, r - 1) + " water"); }
+    }
+
+    /** g.especie.especie...: as especies lado a lado, vivendo sossegadas. */
+    private Take parade(String n) {
+        List<GenKind> l = new ArrayList<>();
+        for (String i : n.substring(2).split("\\.")) l.add(java.util.Objects.requireNonNull(GenKinds.get(i), i));
+        String w = body(l.get(0).world()) == null ? "moon" : l.get(0).world();
+        double total = l.stream().mapToDouble(k -> k.width() + 1.6).sum(), tall = l.stream().mapToDouble(GenKind::height).max().orElse(1);
+        return new Take(n, w, 0.25, 40, 160, () -> {
+            boolean wet = l.get(0).medium().equals("water");
+            ground(l.get(0), wet ? 14 : 30);
+            player(0, wet ? 10 : 0, wet ? 20 : 26, 180, "creative");
+            c("effect give @s night_vision 1000 0 true");
+            double x = -total / 2, far = Math.max(total * 0.62, tall * 1.25) + 1.5;
+            for (GenKind k : l) {
+                gen(k, x + k.width() / 2 + 0.8, wet ? 3 : k.medium().equals("air") ? 1.2 : 0, 0, ",Rotation:[" + (20 + (int) (x * 7) % 25) + "f,0f],PersistenceRequired:1b");
+                x += k.width() + 1.6;
+            }
+            camera(-far * 0.25, (wet ? 3 : 0) + tall * 0.6 + 0.8, wet ? Math.min(12, far) : far, 0, (wet ? 3 : 0) + tall * 0.42, 0);
+        }, i -> {});
+    }
+
+    /** v.especie: um so, andando a vontade com a camera perto. */
+    private Take alone(String n) {
+        GenKind k = java.util.Objects.requireNonNull(GenKinds.get(n.substring(2)), n);
+        return new Take(n, body(k.world()) == null ? "moon" : k.world(), 0.25, 24, 120, () -> {
+            boolean wet = k.medium().equals("water");
+            ground(k, wet ? 22 : 40);
+            player(0, wet ? 12 : 0, 34, 180, "creative");
+            c("effect give @s night_vision 1000 0 true");
+            gen(k, 0, wet ? 3 : k.medium().equals("air") ? 2 : 0, 0, ",Rotation:[-60f,0f],PersistenceRequired:1b");
+            camera(1, 2 + k.height(), 3 + k.width() * 2, 0, k.height() / 2, 0);
+            follow = "gen_" + k.body();
+        }, i -> {});
+    }
+
+    /** f.especie: o jogador no caminho dela, para ver aviso, golpe e descanso. */
+    private Take fight(String n) {
+        GenKind k = java.util.Objects.requireNonNull(GenKinds.get(n.substring(2)), n);
+        return new Take(n, body(k.world()) == null ? "moon" : k.world(), 0.25, 20, 280, () -> {
+            ground(k, 30);
+            player(-5 - k.width(), 0, 0, -90, "survival");
+            c("effect give @s resistance 1000 4 true");
+            c("effect give @s night_vision 1000 0 true");
+            if (k.medium().equals("water")) c("effect give @s water_breathing 1000 0 true");
+            gen(k, 3, k.medium().equals("air") ? 3 : 0, 0, ",Tags:[\"m\"],PersistenceRequired:1b");
+            camera(0, 2, 7 + k.width(), 0, 1, 0);
+            follow = "gen_" + k.body();
+        }, i -> { if (i == 40) c("damage @e[tag=m,limit=1] 1 minecraft:player_attack by @s"); });
+    }
+
     private Take take(String n) {
         if (n.startsWith("real-")) return real(n);
+        if (n.startsWith("g.")) return parade(n);
+        if (n.startsWith("v.")) return alone(n);
+        if (n.startsWith("f.")) return fight(n);
         return switch (n) {
             case "hopper" -> new Take(n, "moon", 0.25, 60, 240, () -> {
                 floor("moon_regolith", 24);
@@ -410,8 +474,13 @@ public final class CreatureScenes implements Scene {
             if (f != null) {
                 Vec3 to = f.position().add(0, f.getBbHeight() * 0.5, 0);
                 look = look.lerp(to, 0.3);
-                double far = 3.5 + f.getBbWidth() * 2 + (f instanceof dev.spacecraft.creature.entity.CloudWhale ? 6 : 0);
-                Vec3 want = to.add(far * 0.35, 0.9, far);
+                double far = f instanceof dev.spacecraft.creature.entity.GenCreature g0 ? 1.2 + Math.max(f.getBbWidth(), f.getBbHeight() * 0.8) * (g0.kind() != null && g0.kind().body().matches("serpent|long_fish|leviathan") ? 3.6 : 1.7) : 3.5 + f.getBbWidth() * 2 + (f instanceof dev.spacecraft.creature.entity.CloudWhale ? 6 : 0);
+                Vec3 want = to.add(far * 0.35, far * 0.22 + 0.2, far);
+                if (f instanceof dev.spacecraft.creature.entity.GenCreature g) {
+                    // tres quartos de frente: e pela cara que se julga um bicho
+                    double a = Math.toRadians(g.yBodyRot + 130);
+                    want = to.add(Math.cos(a) * far, far * 0.22 + 0.2, Math.sin(a) * far);
+                }
                 var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(to, want, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, f));
                 cam = cam.lerp(to.lerp(hit.getLocation(), 0.92), 0.2);
             }

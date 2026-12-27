@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/soot_silk"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/soot_silk"}}
