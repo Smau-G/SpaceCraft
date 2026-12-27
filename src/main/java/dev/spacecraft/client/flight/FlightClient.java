@@ -50,7 +50,7 @@ public final class FlightClient {
 
     public static FlightClient get() { return instance; }
     /** Ha uma travessia combinada com o servidor; vence em 10 s para uma falha nao prender o jogo sem telas. */
-    public static boolean armed() { return arm != null && instance != null && Util.getMillis() < armExpires; }
+    public static boolean armed() { return dev.spacecraft.habitat.client.HabitatClient.armed() || arm != null && instance != null && Util.getMillis() < armExpires; }
     static void arm(Net.Arm a) { arm = a; armExpires = Util.getMillis() + 10_000; }
     static void correct(Net.Correct c) {
         if (instance == null) return;

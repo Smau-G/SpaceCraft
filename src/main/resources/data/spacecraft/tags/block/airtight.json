@@ -1,6 +1,18 @@
 {
   "values": [
     "spacecraft:airlock_door",
-    "#c:glass_panes"
-  ]
+    "#c:glass_panes",
+  "spacecraft:ship_armor",
+  "spacecraft:ship_armor_white",
+  "spacecraft:ship_armor_slope",
+  "spacecraft:ship_armor_white_slope",
+  "spacecraft:ship_armor_slab",
+  "spacecraft:ship_armor_white_slab",
+  "spacecraft:ship_hazard",
+  "spacecraft:ship_ribs",
+  "spacecraft:ship_lights",
+  "spacecraft:ship_engine",
+  "spacecraft:ship_solar_wing",
+  "spacecraft:ship_ramp"
+ ]
 }

@@ -1,0 +1,46 @@
+package dev.spacecraft.habitat;
+
+import dev.spacecraft.SpaceCraft;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+public final class HabitatNet {
+    /** A ficha inteira de uma nave; vai para todos quando ela muda de trecho, e para quem entra no jogo. */
+    public record Sheet(Habitat ship) implements CustomPacketPayload {
+        public static final Type<Sheet> TYPE = new Type<>(SpaceCraft.id("habitat_sheet"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Sheet> CODEC = Habitat.CODEC.map(Sheet::new, Sheet::ship);
+        @Override public Type<Sheet> type() { return TYPE; }
+    }
+
+    /** Vai logo antes do teleporte: os blocos sairam de from e agora estao em to. */
+    public record Shift(UUID ship, BlockPos from, BlockPos to, boolean otherLevel) implements CustomPacketPayload {
+        public static final Type<Shift> TYPE = new Type<>(SpaceCraft.id("habitat_shift"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Shift> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Shift::ship, BlockPos.STREAM_CODEC, Shift::from,
+                BlockPos.STREAM_CODEC, Shift::to, net.minecraft.network.codec.ByteBufCodecs.BOOL, Shift::otherLevel, Shift::new);
+        @Override public Type<Shift> type() { return TYPE; }
+    }
+
+    public record Gone(UUID ship) implements CustomPacketPayload {
+        public static final Type<Gone> TYPE = new Type<>(SpaceCraft.id("habitat_gone"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Gone> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Gone::ship, Gone::new);
+        @Override public Type<Gone> type() { return TYPE; }
+    }
+
+    /** Preenchidos so no cliente. */
+    public static Consumer<Habitat> onSheet = h -> {};
+    public static Consumer<Shift> onShift = s -> {};
+    public static Consumer<UUID> onGone = i -> {};
+
+    static void register(RegisterPayloadHandlersEvent e) {
+        var r = e.registrar("habitat1");
+        r.playToClient(Sheet.TYPE, Sheet.CODEC, (p, c) -> onSheet.accept(p.ship));
+        r.playToClient(Shift.TYPE, Shift.CODEC, (p, c) -> onShift.accept(p));
+        r.playToClient(Gone.TYPE, Gone.CODEC, (p, c) -> onGone.accept(p.ship));
+    }
+}

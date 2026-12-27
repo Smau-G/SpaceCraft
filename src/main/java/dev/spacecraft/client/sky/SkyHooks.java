@@ -50,6 +50,8 @@ public final class SkyHooks {
             SkyView v = SkyViews.current(e.getCamera(), e.getPartialTick().getGameTimeDeltaPartialTick(false));
             if (v == null) return;
             if (!sky) {
+                // dentro da nave habitavel os blocos sao a propria nave: nada se desfaz no globo
+                if (dev.spacecraft.habitat.client.HabitatClient.aloft(e.getCamera().getPosition()) != null) return;
                 SkyRenderer.dissolve(v, e.getModelViewMatrix(), e.getProjectionMatrix(), e.getCamera(), mc.options.getEffectiveRenderDistance() * 16);
                 return;
             }
@@ -102,7 +104,7 @@ public final class SkyHooks {
                 float k = (float) (1 + 40 * w * w + 3 * w);
                 e.scaleNearPlaneDistance(k);
                 e.scaleFarPlaneDistance(k);
-            } else if (v.ground() == null || !AirLook.of(v.ground()).exists()) {
+            } else if (v.ground() == null || dev.spacecraft.habitat.client.HabitatClient.aloft(e.getCamera().getPosition()) != null || !AirLook.of(v.ground()).exists()) {
                 e.setNearPlaneDistance(1e8F);
                 e.setFarPlaneDistance(2e8F);
             } else {

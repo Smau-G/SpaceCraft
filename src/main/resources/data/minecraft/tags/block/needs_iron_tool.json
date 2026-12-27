@@ -39,6 +39,19 @@
   "spacecraft:tide_zinc_ore",
   "spacecraft:triton_nitrogen_ore",
   "spacecraft:triton_tholin_ore",
-  "spacecraft:wave_prismarine_ore"
+  "spacecraft:wave_prismarine_ore",
+  "spacecraft:ship_helm",
+  "spacecraft:ship_armor",
+  "spacecraft:ship_armor_white",
+  "spacecraft:ship_armor_slope",
+  "spacecraft:ship_armor_white_slope",
+  "spacecraft:ship_armor_slab",
+  "spacecraft:ship_armor_white_slab",
+  "spacecraft:ship_hazard",
+  "spacecraft:ship_ribs",
+  "spacecraft:ship_lights",
+  "spacecraft:ship_engine",
+  "spacecraft:ship_solar_wing",
+  "spacecraft:ship_ramp"
  ]
 }

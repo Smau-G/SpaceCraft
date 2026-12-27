@@ -16,13 +16,13 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Pinta o globo da Terra com os biomas de verdade em volta de onde a nave decolou. So consulta ruido, nao gera chunk. */
-final class EarthPainter {
+public final class EarthPainter {
     private static final int W = 512, H = 256, QUART_Y = 16;
     private record Key(ServerLevel level, int x, int z) {}
     private static Key lastKey;
     private static CompletableFuture<Net.Earth> last;
 
-    static void send(ServerPlayer p) {
+    public static void send(ServerPlayer p) {
         ServerLevel l = p.serverLevel();
         Key k = new Key(l, p.getBlockX(), p.getBlockZ());
         if (lastKey == null || lastKey.level != l || Math.hypot(lastKey.x - k.x, lastKey.z - k.z) > 32) {

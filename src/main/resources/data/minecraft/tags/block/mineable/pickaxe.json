@@ -501,6 +501,19 @@
   "spacecraft:wave_stone_bricks",
   "spacecraft:wave_stone_slab",
   "spacecraft:wave_stone_stairs",
-  "spacecraft:wave_stone_wall"
+  "spacecraft:wave_stone_wall",
+  "spacecraft:ship_helm",
+  "spacecraft:ship_armor",
+  "spacecraft:ship_armor_white",
+  "spacecraft:ship_armor_slope",
+  "spacecraft:ship_armor_white_slope",
+  "spacecraft:ship_armor_slab",
+  "spacecraft:ship_armor_white_slab",
+  "spacecraft:ship_hazard",
+  "spacecraft:ship_ribs",
+  "spacecraft:ship_lights",
+  "spacecraft:ship_engine",
+  "spacecraft:ship_solar_wing",
+  "spacecraft:ship_ramp"
  ]
 }
