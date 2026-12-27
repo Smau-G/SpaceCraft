@@ -40,5 +40,11 @@ public final class TideMimicModel extends CreatureModel<TideMimic> {
             shin[i].zRot -= s * (low * 0.45F + lift * 0.1F - wide * 0.9F - on * 0.1F);
             foot[i].zRot -= s * (low * 0.05F + lift * 0.3F + wide * 0.35F);
         }
+        // o pe mais baixo encosta no chao, seja qual for a dobra das pernas
+        if (e.onGround()) {
+            float low4 = -1e9F;
+            for (int i = 0; i < 4; i++) low4 = Math.max(low4, lowest(body, leg[i], shin[i], foot[i]));
+            body.y += (24 - low4) * Math.min(1, on);
+        }
     }
 }

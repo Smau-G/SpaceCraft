@@ -78,6 +78,11 @@ public final class SkyHooks {
 
         @SubscribeEvent
         static void fogColor(ViewportEvent.ComputeFogColor e) {
+            if (sunken(e.getCamera())) {
+                // o jogo clareia a agua ate o azul puro; no mar fechado a cor certa e quase preta
+                e.setRed(0.012F); e.setGreen(0.035F); e.setBlue(0.085F);
+                return;
+            }
             if (e.getCamera().getFluidInCamera() != FogType.NONE || blind(e.getCamera())) return;
             SkyView v = SkyViews.current(e.getCamera(), (float) e.getPartialTick());
             if (v == null) return;
@@ -117,6 +122,12 @@ public final class SkyHooks {
         }
     }
 
+    /** Mergulhado debaixo de gelo ou pedra: nao ha ceu, so a cor da agua. */
+    private static boolean sunken(Camera c) {
+        Minecraft mc = Minecraft.getInstance();
+        return c.getFluidInCamera() == FogType.WATER && mc.level != null && mc.level.dimension() != Level.OVERWORLD && mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, c.getBlockPosition()) == 0;
+    }
+
     private static boolean blind(Camera c) {
         return c.getFluidInCamera() == FogType.LAVA || c.getFluidInCamera() == FogType.POWDER_SNOW
                 || c.getEntity() instanceof LivingEntity l && (l.hasEffect(MobEffects.BLINDNESS) || l.hasEffect(MobEffects.DARKNESS));
@@ -141,8 +152,7 @@ public final class SkyHooks {
         @Override
         public boolean renderSky(ClientLevel level, int ticks, float partial, Matrix4f modelView, Camera camera, Matrix4f projection, boolean foggy, Runnable setupFog) {
             SkyView v = SkyViews.current(camera, partial);
-            // mergulhado debaixo de gelo ou pedra nao ha ceu: so a cor da agua
-            if (camera.getFluidInCamera() == FogType.WATER && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, camera.getBlockPosition()) == 0) return true;
+            if (sunken(camera)) return true;
             if (v != null && !blind(camera)) SkyRenderer.render(v, modelView, projection, camera);
             return true;
         }
