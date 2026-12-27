@@ -1,5 +1,10 @@
 package dev.spacecraft.client.flight;
 
+import org.joml.Vector3d;
+import org.joml.Vector3f;
+import net.minecraft.util.Mth;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.client.ship.ShipDraw;
@@ -82,8 +87,25 @@ final class FlightEvents {
         // no alto e no espaco nada faz sombra: nao espera a luz dos chunks novos, que chega alguns quadros depois da troca
         int light = f.altitude() > 400 ? LightTexture.pack(0, 15) : LevelRenderer.getLightColor(mc.level, BlockPos.containing(f.pos.x, f.pos.y + 2, f.pos.z));
         var buf = mc.renderBuffers().bufferSource();
+        buf.endBatch();
+        light(f, e.getCamera());
         ShipDraw.draw(f.spec, f.parts, ps, buf, f.rot, f.pose(), light, f.cockpit() || !f.seated() ? null : mc.player);
         buf.endBatch();
+        if (mc.level.effects().constantAmbientLight()) Lighting.setupNetherLevel(); else Lighting.setupLevel();
+    }
+
+    /**
+     * O Minecraft ilumina de cima do mundo. No espaco "em cima" nao quer dizer nada e a nave escurecia na travessia,
+     * entao subindo a luz passa a ser a do Sol mais uma de apoio que acompanha a camera, igual dos dois lados.
+     */
+    private static void light(FlightClient f, net.minecraft.client.Camera camera) {
+        double k = Mth.clamp((f.altitude() - 400) / 500, 0, 1);
+        if (k <= 0) return;
+        var v = f.skyView();
+        Vector3f sun = v.toLocal().transform(new Vector3d(v.system().star().pos).sub(v.cam()).normalize()).get(new Vector3f());
+        Vector3f fill = new Vector3f(camera.getUpVector()).mul(0.8F).sub(new Vector3f(camera.getLookVector()).mul(0.6F));
+        RenderSystem.setupLevelDiffuseLighting(new Vector3f(0.16F, 0.81F, -0.57F).lerp(sun, (float) k).normalize(),
+                new Vector3f(-0.16F, 0.81F, 0.57F).lerp(fill, (float) k).normalize());
     }
 
     @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
