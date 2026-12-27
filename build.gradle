@@ -18,6 +18,7 @@ neoForge {
             if (project.hasProperty('estudio')) systemProperty 'spacecraft.estudio', '1'
             if (project.hasProperty('cena')) systemProperty 'spacecraft.cena', project.property('cena')
         }
+        gameTestServer { type = 'gameTestServer'; gameDirectory = project.file('run-teste'); systemProperty 'neoforge.enabledGameTestNamespaces', 'spacecraft' }
         server { server(); gameDirectory = project.file('run-server'); programArgument '--nogui' }
     }
     mods { spacecraft { sourceSet sourceSets.main } }
