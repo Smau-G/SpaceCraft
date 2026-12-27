@@ -64,6 +64,7 @@
   "spacecraft:ship_engine",
   "spacecraft:ship_solar_wing",
   "spacecraft:ship_solar_tracker",
+  "spacecraft:ship_dock",
   "spacecraft:ship_ramp",
   "spacecraft:ship_life_support"
  ]

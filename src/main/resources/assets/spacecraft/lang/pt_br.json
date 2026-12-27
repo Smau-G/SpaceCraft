@@ -1495,5 +1495,16 @@
  "spacecraft.helm.walls": "Paredes: %s",
  "spacecraft.helm.low_air": "Ar vai acabar",
  "spacecraft.helm.low_power": "Energia não dá",
- "spacecraft.helm.thin_hull": "Fundo vai queimar"
+ "spacecraft.helm.thin_hull": "Fundo vai queimar",
+ "block.spacecraft.ship_dock": "Escotilha de Acoplagem",
+ "spacecraft.helm.docked": "Solte a escotilha antes",
+ "spacecraft.dock.no_ship": "Abra o Painel de Comando uma vez para a nave existir",
+ "spacecraft.dock.flat": "A nave ainda está conferindo esta escotilha",
+ "spacecraft.dock.board": "Agache e use para voltar à nave que está presa aqui",
+ "spacecraft.dock.orbit": "Só dá para acoplar em órbita",
+ "spacecraft.dock.nobody": "Nenhuma nave com escotilha livre nesta órbita",
+ "spacecraft.dock.ask": "Há uma nave nesta órbita. Agache e use para acoplar",
+ "spacecraft.dock.coming": "Aproximando para acoplar",
+ "spacecraft.dock.leaving": "Soltando",
+ "spacecraft.dock.done": "Acoplada. Use a escotilha para atravessar"
 }

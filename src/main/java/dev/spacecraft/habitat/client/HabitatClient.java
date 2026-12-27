@@ -89,7 +89,10 @@ public final class HabitatClient {
     @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
         @SubscribeEvent static void setup(FMLClientSetupEvent e) {
-            HabitatNet.onSheet = h -> { SHIPS.put(h.id, h); if (filled != null && filled.id.equals(h.id)) filled = h; };
+            HabitatNet.onSheet = h -> { Habitat was = SHIPS.put(h.id, h); Habitat.relink(SHIPS);
+                // vai encostar em alguem: pede de novo a imagem das duas, que podem ter mudado por dentro
+                if (h.link != null && (was == null || was.link == null)) { stale(h.id); stale(h.link.host()); }
+                if (filled != null && filled.id.equals(h.id)) filled = h; };
             HabitatNet.onGauges = g -> {
                 Habitat h = SHIPS.get(g.ship());
                 if (h == null) return;
@@ -97,6 +100,14 @@ public final class HabitatClient {
                 if (g.open()) Minecraft.getInstance().setScreen(new HelmScreen(h.id));
             };
             HabitatNet.onGone = SHIPS::remove;
+            HabitatNet.onLook = l -> {
+                Habitat h = SHIPS.get(l.ship());
+                dev.spacecraft.habitat.Replica r = h == null ? null : dev.spacecraft.habitat.Replica.unpack(h, l.blocks());
+                if (r == null) return;
+                HabitatMesh now = new HabitatMesh(r, h), old = MESHES.put(h.id, now);
+                if (old != null) { now.open = old.open; old.close(); }
+                else if (!h.leg.kind().aloft() || h.leg.kind() == Leg.Kind.ORBIT || h.leg.kind() == Leg.Kind.CRUISE) now.open = 1;
+            };
             HabitatNet.onShift = HabitatClient::shifted;
             ShipFx.init();
             net.createmod.ponder.foundation.PonderIndex.addPlugin(new ShipPonder());
@@ -106,6 +117,39 @@ public final class HabitatClient {
             e.registerBlockEntityRenderer(dev.spacecraft.habitat.HabitatContent.SOLAR_WING_ENTITY.get(), c -> new ShipFx.Wing());
             e.registerBlockEntityRenderer(dev.spacecraft.habitat.HabitatContent.RAMP_ENTITY.get(), c -> new ShipFx.Ramp());
         }
+    }
+
+    private static final Map<UUID, Long> ASKED = new java.util.HashMap<>();
+    private static void stale(UUID ship) { ASKED.put(ship, 0L); }
+
+    /** Pede ao servidor a imagem de uma nave que da para ver e que este cliente nao tem. */
+    private static void ask(Habitat h, Vec3 cam) {
+        Long at = ASKED.get(h.id);
+        boolean old = at != null && at == 0;
+        if (MESHES.containsKey(h.id) && !old || at != null && Util.getMillis() - at < 5000 || outside(h, cam) == null) return;
+        ASKED.put(h.id, Util.getMillis());
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new HabitatNet.Ask(h.id));
+    }
+
+    /** Uma escotilha vista no espaco: centro, lado de fora e se esta livre. */
+    public record Port(UUID ship, BlockPos hatch, Vec3 at, Vec3 out, boolean free) {}
+
+    /** A escotilha de nave habitavel mais proxima deste ponto do espaco, livre ou nao; null se nenhuma ate range. */
+    public static Port port(Vec3 p, double range) {
+        Port best = null;
+        for (Habitat h : SHIPS.values()) {
+            if (!h.leg.kind().aloft() || Double.isNaN(gameTime)) continue;
+            Course.Fix f = fix(h);
+            for (var k : h.hatches) {
+                Vector3d a = dev.spacecraft.habitat.Docking.where(h, f, k), o = dev.spacecraft.habitat.Docking.outward(f, k);
+                double d = a.distance(p.x, p.y, p.z);
+                if (d > range) continue;
+                boolean free = !h.guests.containsKey(k.at()) && SHIPS.values().stream().noneMatch(g -> g.link != null && (g == h && g.link.mine().at().equals(k.at()) || g.link.host().equals(h.id) && g.link.theirs().at().equals(k.at())));
+                range = d;
+                best = new Port(h.id, k.at(), new Vec3(a.x, a.y, a.z), new Vec3(o.x, o.y, o.z), free);
+            }
+        }
+        return best;
     }
 
     private static void shifted(HabitatNet.Shift s) {
@@ -127,6 +171,7 @@ public final class HabitatClient {
         gameTime = Double.NaN;
         MESHES.values().forEach(HabitatMesh::close);
         MESHES.clear();
+        ASKED.clear();
         filled = null;
     }
 
@@ -136,6 +181,7 @@ public final class HabitatClient {
         last = t;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused()) return;
+        frameTicks = dt * 20;
         double tick = dt * (Film.on() ? 20 : mc.level.tickRateManager().tickrate()), g = mc.level.getGameTime(), d = mc.level.getDayTime();
         if (Double.isNaN(gameTime) || Math.abs(g - gameTime) > 60) { gameTime = g; dayTime = d; return; }
         gameTime += tick;
@@ -178,6 +224,12 @@ public final class HabitatClient {
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) {
             for (Habitat h : SHIPS.values()) {
                 Matrix4f at = outside(h, cam);
+                HabitatMesh far = at == null ? null : MESHES.get(h.id);
+                if (far != null) {
+                    var buf = mc.renderBuffers().bufferSource();
+                    ShipFx.wings(h, far, at, buf);
+                    buf.endBatch();
+                }
                 if (at == null && h.dim == mc.level.dimension() && h.near(cam, 256))
                     at = new Matrix4f().translation((float) (h.min.getX() - cam.x), (float) (h.min.getY() - cam.y), (float) (h.min.getZ() - cam.z));
                 if (at != null) ShipSmoke.fire(h, fix(h), new Matrix4f(e.getModelViewMatrix()).mul(at));
@@ -194,12 +246,27 @@ public final class HabitatClient {
         return cam.add(c.x, c.y, c.z);
     }
 
+    static double frameTicks;
+
     static boolean settled() { return filled == null; }
 
     /** Leva os blocos da nave (a partir do canto minimo) para onde ela esta voando, em relacao a camera; null se daqui nao se ve. */
     private static Matrix4f outside(Habitat h, Vec3 cam) {
         Minecraft mc = Minecraft.getInstance();
-        if (!h.leg.kind().aloft() || Cells.inside(mc.level, cam.x, cam.z)) return null;
+        if (!h.leg.kind().aloft()) return null;
+        Habitat here = aloft(cam);
+        if (here != null) {
+            // de dentro de uma nave: a outra aparece em relacao a esta, em tamanho real
+            if (here == h || !here.leg.kind().aloft()) return null;
+            Course.Fix a = fix(here), b = fix(h);
+            Quaterniond back = new Quaterniond(a.rot()).conjugate();
+            Vector3d to = back.transform(new Vector3d(b.pos()).sub(a.pos()));
+            if (to.length() > 600) return null;
+            Vec3 c = here.pivot().subtract(cam);
+            return new Matrix4f().translation((float) (to.x + c.x), (float) (to.y + c.y), (float) (to.z + c.z)).rotate(new org.joml.Quaternionf(back.mul(b.rot())))
+                    .translate(-h.size.getX() / 2F, 0, -h.size.getZ() / 2F);
+        }
+        if (Cells.inside(mc.level, cam.x, cam.z)) return null;
         Course.Fix f = fix(h);
         boolean earth = mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD;
         if (!earth && mc.level.dimension() != dev.spacecraft.world.ModWorld.COSMOS) return null;
@@ -221,6 +288,7 @@ public final class HabitatClient {
     @SubscribeEvent static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.isPaused() || Double.isNaN(gameTime)) return;
+        if (mc.level.getGameTime() % 10 == 0) for (Habitat h : SHIPS.values()) ask(h, mc.gameRenderer.getMainCamera().getPosition());
         for (Habitat h : SHIPS.values()) ShipSmoke.tick(mc.level, h, fix(h));
     }
 

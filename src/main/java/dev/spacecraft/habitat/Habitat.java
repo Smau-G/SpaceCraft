@@ -51,6 +51,14 @@ public final class Habitat {
     public BlockPos leak;
     /** Combustivel que o trecho atual ainda vai gastar. */
     double owed, spare, airDebt;
+    /** Toneladas de outras naves presas nesta. */
+    public int towed;
+    /** Escotilhas no casco, o que esta preso em cada uma, e a nave em que esta se prendeu. */
+    public java.util.List<Docking.Hatch> hatches = java.util.List.of();
+    public final java.util.Map<BlockPos, CompoundTag> guests = new java.util.HashMap<>();
+    public Docking.Link link;
+    /** A nave de link; ligada de novo sempre que as fichas chegam. */
+    public Habitat host;
     java.util.List<BlockPos> tanks = java.util.List.of();
     dev.spacecraft.life.env.AirZone zone;
     net.minecraft.server.level.ServerLevel zoneLevel;
@@ -67,7 +75,13 @@ public final class Habitat {
     /** Centro da base, em torno do qual a nave gira. */
     public Vec3 pivot() { return new Vec3(min.getX() + size.getX() / 2.0, min.getY(), min.getZ() + size.getZ() / 2.0); }
 
-    public Course.Fix fix(double now, double dayTime) { return Course.at(leg, frontVector(), now, dayTime); }
+    public Course.Fix fix(double now, double dayTime) {
+        Course.Fix own = Course.at(leg, frontVector(), now, dayTime);
+        return link == null || host == null || host == this || host.link != null ? own : Docking.fix(this, own, host.fix(now, dayTime), now);
+    }
+
+    /** Liga de novo cada visitante a sua anfitria. */
+    public static void relink(java.util.Map<UUID, Habitat> all) { for (Habitat h : all.values()) h.host = h.link == null ? null : all.get(h.link.host()); }
 
     /** O ponto esta na nave, com folga em volta? */
     public boolean near(Vec3 p, double margin) {
@@ -122,6 +136,14 @@ public final class Habitat {
         if (bound != null) t.putString("Bound", bound);
         gauges(t);
         t.putDouble("Owed", owed);
+        t.putInt("Towed", towed);
+        var k = new net.minecraft.nbt.ListTag();
+        for (Docking.Hatch d : hatches) k.add(Docking.hatch(d));
+        t.put("Hatches", k);
+        var g = new net.minecraft.nbt.ListTag();
+        guests.forEach((p, e) -> { CompoundTag x = new CompoundTag(); x.put("At", NbtUtils.writeBlockPos(p)); x.put("Ship", e); g.add(x); });
+        t.put("Guests", g);
+        if (link != null) t.put("Link", link.save());
         return t;
     }
 
@@ -139,6 +161,12 @@ public final class Habitat {
         h.anchor = pos(t, "Anchor");
         h.readGauges(t);
         h.owed = t.getDouble("Owed");
+        h.towed = t.getInt("Towed");
+        java.util.List<Docking.Hatch> k = new java.util.ArrayList<>();
+        for (var e : t.getList("Hatches", 10)) k.add(Docking.hatch((CompoundTag) e));
+        h.hatches = k;
+        for (var e : t.getList("Guests", 10)) h.guests.put(pos((CompoundTag) e, "At"), ((CompoundTag) e).getCompound("Ship"));
+        if (t.contains("Link")) h.link = Docking.Link.load(t.getCompound("Link"));
 
         if (t.contains("Site")) h.site = pos(t, "Site");
         if (t.contains("Bound")) h.bound = t.getString("Bound");

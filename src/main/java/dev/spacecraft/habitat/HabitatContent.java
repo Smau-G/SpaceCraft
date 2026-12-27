@@ -59,6 +59,7 @@ public final class HabitatContent {
     public static final DeferredBlock<SolarWingBlock> SOLAR_WING = BLOCKS.registerBlock("ship_solar_wing", SolarWingBlock::new, metal());
     public static final DeferredBlock<SolarWingBlock> SOLAR_TRACKER = BLOCKS.registerBlock("ship_solar_tracker", SolarWingBlock::new, metal());
     public static final DeferredBlock<SupportBlock> SUPPORT = BLOCKS.registerBlock("ship_life_support", SupportBlock::new, metal().noOcclusion().lightLevel(s -> 5));
+    public static final DeferredBlock<dev.spacecraft.habitat.part.DockBlock> DOCK = BLOCKS.registerBlock("ship_dock", dev.spacecraft.habitat.part.DockBlock::new, metal().noOcclusion());
     public static final DeferredBlock<RampBlock> RAMP = BLOCKS.registerBlock("ship_ramp", RampBlock::new, metal().noOcclusion());
     public static final DeferredBlock<RampBlock.Step> RAMP_STEP = BLOCKS.registerBlock("ship_ramp_step", RampBlock.Step::new, BlockBehaviour.Properties.of().replaceable().noLootTable().noOcclusion().sound(SoundType.METAL));
 
@@ -74,7 +75,7 @@ public final class HabitatContent {
         TABS.register("habitat", () -> net.minecraft.world.item.CreativeModeTab.builder().title(net.minecraft.network.chat.Component.translatable("itemGroup.spacecraft.habitat"))
                 .icon(() -> new net.minecraft.world.item.ItemStack(HELM.get())).displayItems((x, out) -> { for (var i : ITEMS.getEntries()) if (i != INCOMPLETE) out.accept(i.get()); }).build());
         TABS.register(bus);
-        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, SOLAR_TRACKER, SUPPORT, RAMP, PANEL, FLOOR)) ITEMS.registerSimpleBlockItem(b);
+        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, SOLAR_TRACKER, SUPPORT, DOCK, RAMP, PANEL, FLOOR)) ITEMS.registerSimpleBlockItem(b);
         ENTITIES.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
                 e.registerBlock(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, (l, p, s, be, side) -> l instanceof ServerLevel sl ? SupportBlock.battery(sl, p) : null, SUPPORT.get()));

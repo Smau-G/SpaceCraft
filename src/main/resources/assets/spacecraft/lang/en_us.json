@@ -1495,5 +1495,16 @@
  "spacecraft.helm.walls": "Walls: %s",
  "spacecraft.helm.low_air": "Air will run out",
  "spacecraft.helm.low_power": "Not enough power",
- "spacecraft.helm.thin_hull": "Hull will burn"
+ "spacecraft.helm.thin_hull": "Hull will burn",
+ "block.spacecraft.ship_dock": "Docking Hatch",
+ "spacecraft.helm.docked": "Release the hatch first",
+ "spacecraft.dock.no_ship": "Open the Helm once so the ship exists",
+ "spacecraft.dock.flat": "The ship is still checking this hatch",
+ "spacecraft.dock.board": "Sneak and use to go back to the ship held here",
+ "spacecraft.dock.orbit": "Docking only works in orbit",
+ "spacecraft.dock.nobody": "No ship with a free hatch in this orbit",
+ "spacecraft.dock.ask": "There is a ship in this orbit. Sneak and use to dock",
+ "spacecraft.dock.coming": "Closing in to dock",
+ "spacecraft.dock.leaving": "Undocking",
+ "spacecraft.dock.done": "Docked. Use the hatch to cross over"
 }

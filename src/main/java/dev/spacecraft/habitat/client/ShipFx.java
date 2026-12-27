@@ -35,23 +35,46 @@ final class ShipFx {
         SolarWingBlock.Entity.animate = w -> {
             Habitat h = HabitatClient.aloft(Vec3.atCenterOf(w.getBlockPos()));
             boolean out = false;
-            if (h != null) {
-                Course.Fix f = HabitatClient.fix(h);
-                out = f.heat() <= 0 && (f.body() == null || f.altitude() > 900 || f.altitude() > 260 && f.body().pressure() < 0.01) && f.lift() < 0.05;
-            }
+            if (h != null) out = clear(HabitatClient.fix(h));
             w.openO = w.open;
             w.open = Mth.approach(w.open, out ? 1 : 0, 1 / 160F);
             w.turnO = w.turn;
             if (!w.tracks()) return;
             float want = 0;
             if (h != null && w.open > 0.95F) {
-                var sun = dev.spacecraft.habitat.Habitats.sunward(HabitatClient.fix(h));
-                Vector3f s = new Matrix4f().rotate(base(w.getBlockState().getValue(SolarWingBlock.FACING))).invert().transformDirection(new Vector3f((float) sun.x, (float) sun.y, (float) sun.z));
-                want = (float) Math.toDegrees(Math.atan2(s.z, s.y));
+                want = toSun(HabitatClient.fix(h), w.getBlockState().getValue(SolarWingBlock.FACING));
             }
             // meio grau por tick: da para ver girando, sem pressa
             w.turn += Mth.clamp(Mth.wrapDegrees(want - w.turn), -0.8F, 0.8F);
         };
+    }
+
+    /** Ja da para abrir as asas? Fora do ar e sem motor de pouso. */
+    private static boolean clear(Course.Fix f) {
+        return f.heat() <= 0 && (f.body() == null || f.altitude() > 900 || f.altitude() > 260 && f.body().pressure() < 0.01) && f.lift() < 0.05;
+    }
+
+    /** Giro, em graus, que poe a face azul de frente para o sol. */
+    private static float toSun(Course.Fix f, Direction d) {
+        var sun = dev.spacecraft.habitat.Habitats.sunward(f);
+        Vector3f s = new Matrix4f().rotate(base(d)).invert().transformDirection(new Vector3f((float) sun.x, (float) sun.y, (float) sun.z));
+        return (float) Math.toDegrees(Math.atan2(s.z, s.y));
+    }
+
+    /** Asas de uma nave vista de longe, onde nao ha blocos de verdade; at leva o canto dela para a camera. */
+    static void wings(Habitat h, HabitatMesh mesh, Matrix4f at, MultiBufferSource buf) {
+        if (mesh.wings.isEmpty()) return;
+        Course.Fix f = HabitatClient.fix(h);
+        mesh.open = Mth.approach(mesh.open, clear(f) ? 1 : 0, (float) HabitatClient.frameTicks / 160F);
+        if (mesh.open <= 0) return;
+        PoseStack ps = new PoseStack();
+        ps.mulPose(at);
+        for (HabitatMesh.WingAt w : mesh.wings) {
+            ps.pushPose();
+            ps.translate(w.pos().getX() + 0.5, w.pos().getY() + 0.5, w.pos().getZ() + 0.5);
+            Wing.draw(ps, buf, net.minecraft.client.renderer.LightTexture.FULL_SKY, w.out(), w.tracks(), mesh.open, w.tracks() ? toSun(f, w.out()) * Math.clamp(mesh.open * 20 - 19, 0, 1) : 0);
+            ps.popPose();
+        }
     }
 
     /** Leva +X para fora do casco e +Y para o lado azul. */
@@ -85,22 +108,27 @@ final class ShipFx {
         @Override public void render(SolarWingBlock.Entity w, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             float t = Mth.lerp(pt, w.openO, w.open);
             if (t <= 0) return;
-            t = t * t * (3 - 2 * t);
             Direction d = w.getBlockState().getValue(SolarWingBlock.FACING);
             light = net.minecraft.client.renderer.LevelRenderer.getLightColor(w.getLevel(), w.getBlockPos().relative(d));
             ps.pushPose();
             ps.translate(0.5, 0.5, 0.5);
+            draw(ps, buf, light, d, w.tracks(), t, Mth.rotLerp(pt, w.turnO, w.turn));
+            ps.popPose();
+        }
+
+        static void draw(PoseStack ps, MultiBufferSource buf, int light, Direction d, boolean tracks, float t, float turn) {
+            t = t * t * (3 - 2 * t);
+            ps.pushPose();
             // daqui em diante o painel sai para +X, com a face azul para cima
             ps.mulPose(base(d));
             ps.translate(0.5, 0, 0);
-            boolean tracks = w.tracks();
             if (tracks) {
                 // braco fixo e colar de latao; do colar em diante tudo gira
                 float arm = 2 * Math.min(1, t * 5);
                 VertexConsumer brass = buf.getBuffer(RenderType.entityCutoutNoCull(BRASS));
                 box(ps.last(), brass, light, 0, -0.125F, -0.125F, arm, 0.125F, 0.125F, 0, 6 / 16F, 1, 10 / 16F);
                 ps.translate(arm, 0, 0);
-                ps.mulPose(Axis.XP.rotationDegrees(Mth.rotLerp(pt, w.turnO, w.turn)));
+                ps.mulPose(Axis.XP.rotationDegrees(turn));
                 box(ps.last(), brass, light, -0.25F, -0.25F, -0.25F, 0.05F, 0.25F, 0.25F, 4 / 16F, 4 / 16F, 12 / 16F, 12 / 16F);
             }
             VertexConsumer b = buf.getBuffer(RenderType.entityCutoutNoCull(WING));

@@ -85,6 +85,7 @@ final class DemoShip {
             if (ax <= 11 && (y == 1 || y == 6)) return HabitatContent.HAZARD.get().defaultBlockState();
         }
         if (y == 0 && ax >= 3 && ax <= 5 && (z >= 7 && z <= 10 || z >= 38 && z <= 42)) return HabitatContent.ENGINE.get().defaultBlockState().setValue(EngineBlock.FACING, Direction.DOWN);
+        if (x == 0 && y == 2 && z == 0) return HabitatContent.DOCK.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH);
         // janelas: ponte de comando na proa, vigias nos lados, torre em cima
         if (z <= 11 && y >= 3 && y <= 4 && (z == 0 ? ax <= 2 : ax == h || !in(x, y, z - 1) && ax < h)) return LifeContent.WINDOW.get().defaultBlockState();
         if (y == 7 && z >= 12 && z <= 20 && ax <= 3) return LifeContent.WINDOW.get().defaultBlockState();

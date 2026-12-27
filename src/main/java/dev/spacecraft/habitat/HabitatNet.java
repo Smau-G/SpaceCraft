@@ -48,7 +48,21 @@ public final class HabitatNet {
         @Override public Type<Order> type() { return TYPE; }
     }
 
+    /** O cliente ve uma nave voando e nao tem a imagem dela. */
+    public record Ask(UUID ship) implements CustomPacketPayload {
+        public static final Type<Ask> TYPE = new Type<>(SpaceCraft.id("habitat_ask"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Ask> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Ask::ship, Ask::new);
+        @Override public Type<Ask> type() { return TYPE; }
+    }
+
+    public record Look(UUID ship, byte[] blocks) implements CustomPacketPayload {
+        public static final Type<Look> TYPE = new Type<>(SpaceCraft.id("habitat_look"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Look> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Look::ship, net.minecraft.network.codec.ByteBufCodecs.byteArray(1 << 20), Look::blocks, Look::new);
+        @Override public Type<Look> type() { return TYPE; }
+    }
+
     /** Preenchidos so no cliente. */
+    public static Consumer<Look> onLook = l -> {};
     public static Consumer<Gauges> onGauges = g -> {};
     public static Consumer<Habitat> onSheet = h -> {};
     public static Consumer<Shift> onShift = s -> {};
@@ -60,6 +74,8 @@ public final class HabitatNet {
         r.playToClient(Shift.TYPE, Shift.CODEC, (p, c) -> onShift.accept(p));
         r.playToClient(Gauges.TYPE, Gauges.CODEC, (p, c) -> onGauges.accept(p));
         r.playToServer(Order.TYPE, Order.CODEC, (p, c) -> { if (c.player() instanceof net.minecraft.server.level.ServerPlayer sp) Habitats.order(p, sp); });
+        r.playToServer(Ask.TYPE, Ask.CODEC, (p, c) -> { if (c.player() instanceof net.minecraft.server.level.ServerPlayer sp) Habitats.look(p, sp); });
+        r.playToClient(Look.TYPE, Look.CODEC, (p, c) -> onLook.accept(p));
         r.playToClient(Gone.TYPE, Gone.CODEC, (p, c) -> onGone.accept(p.ship));
     }
 }

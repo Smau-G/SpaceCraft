@@ -10,7 +10,6 @@ import dev.spacecraft.habitat.Habitat;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -26,9 +25,13 @@ import org.joml.Vector3f;
 public final class HabitatMesh implements AutoCloseable {
     private final Map<RenderType, VertexBuffer> layers = new LinkedHashMap<>();
     public final int blocks;
+    /** Asas solares, que se mexem e por isso ficam fora da malha; open: quanto estao abertas nesta copia. */
+    record WingAt(BlockPos pos, net.minecraft.core.Direction out, boolean tracks) {}
+    final java.util.List<WingAt> wings = new java.util.ArrayList<>();
+    float open;
 
     /** Coordenadas relativas ao canto minimo da nave. */
-    public HabitatMesh(ClientLevel level, Habitat h) {
+    public HabitatMesh(net.minecraft.world.level.BlockAndTintGetter level, Habitat h) {
         BlockRenderDispatcher render = Minecraft.getInstance().getBlockRenderer();
         Map<RenderType, ByteBufferBuilder> bytes = new LinkedHashMap<>();
         Map<RenderType, BufferBuilder> building = new LinkedHashMap<>();
@@ -42,6 +45,8 @@ public final class HabitatMesh implements AutoCloseable {
             BlockState s = level.getBlockState(p);
             if (s.isAir()) continue;
             n++;
+            if (s.getBlock() instanceof dev.spacecraft.habitat.part.SolarWingBlock)
+                wings.add(new WingAt(new BlockPos(x, y, z), s.getValue(dev.spacecraft.habitat.part.SolarWingBlock.FACING), s.is(dev.spacecraft.habitat.HabitatContent.SOLAR_TRACKER.get())));
             var fluid = s.getFluidState();
             if (!fluid.isEmpty()) {
                 RenderType t = ItemBlockRenderTypes.getRenderLayer(fluid);

@@ -57,6 +57,7 @@ public final class Works {
         double mass = 0;
         int lift = 0, main = 0, wings = 0, trackers = 0, plants = 0, support = 0, open = 0;
         List<BlockPos> tanks = new ArrayList<>();
+        List<Docking.Hatch> hatches = new ArrayList<>();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int i = h.cells.nextSetBit(0); i >= 0; i = h.cells.nextSetBit(i + 1)) {
             BlockShift.at(p, h.min, h.size, i);
@@ -72,11 +73,13 @@ public final class Works {
             else if (s.is(HabitatContent.SUPPORT.get())) support++;
             else if (s.is(BlockTags.CROPS) || s.is(BlockTags.SAPLINGS) || s.is(BlockTags.LEAVES) || s.is(BlockTags.FLOWERS)) plants++;
             else if (s.is(HabitatContent.RAMP.get()) && s.getValue(dev.spacecraft.habitat.part.RampBlock.MOVE).down()) open++;
+            else if (s.is(HabitatContent.DOCK.get())) hatches.add(new Docking.Hatch(p.subtract(h.min), s.getValue(dev.spacecraft.habitat.part.DockBlock.FACING)));
             else if (s.is(TANKS)) tanks.add(p.immutable());
         }
         h.mass = (int) Math.ceil(mass);
         h.lifters = lift; h.pushers = main; h.wings = wings; h.trackers = trackers; h.plants = plants; h.supports = support; h.rampsOpen = open;
         h.tanks = tanks;
+        h.hatches = hatches;
         walls(l, h);
         h.energy = Math.min(h.energy, energyMax(h));
         measure(l, h);
@@ -163,7 +166,7 @@ public final class Works {
     // ---------------------------------------------------------------- combustivel
 
     /** Peso total em toneladas: um balde de liquido pesa uma. */
-    public static double heavy(Habitat h) { return h.mass + (h.fuelLift + h.oxygen) / 1000.0; }
+    public static double heavy(Habitat h) { return h.mass + h.towed + (h.fuelLift + h.oxygen) / 1000.0; }
 
     public static double liftCost(Habitat h, Body b) { return heavy(h) * (6 * b.gravity() + 1.5 * Math.min(1, b.pressure())); }
     public static double landCost(Habitat h, Body b) { return 0.4 * liftCost(h, b); }
@@ -230,7 +233,9 @@ public final class Works {
             use += draw(h, hull(s)) / 16;
         }
         double make = dev.spacecraft.habitat.part.SolarWingBlock.Entity.FULL * sun * (0.35 * h.wings + 0.85 * h.trackers);
-        return new Plan(ticks / 1200, (int) Math.ceil(BREATH * Math.max(0, h.people - (double) h.plants / PLANTS_PER_PERSON) * ticks / 20), (long) (Math.max(0, use - make) * ticks));
+        return new Plan(ticks / 1200, (int) Math.ceil(BREATH * Math.max(0, h.people - (double) h.plants / PLANTS_PER_PERSON) * ticks / 20), (long) (Math.max(0, use - make) * ticks
+                // a subida e feita com as asas fechadas, so na bateria
+                + (h.leg.kind() == Leg.Kind.LANDED ? use * (Course.IGNITION_TICKS + Course.ASCENT_TICKS) : 0)));
     }
 
     /** O fogo da descida come, por baixo, o que nao aguenta. */

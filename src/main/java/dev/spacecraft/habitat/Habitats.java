@@ -62,6 +62,7 @@ public final class Habitats extends SavedData {
         Habitats h = new Habitats();
         h.nextCell = t.getInt("NextCell");
         for (var e : t.getList("Ships", 10)) { Habitat s = Habitat.load((CompoundTag) e); h.ships.put(s.id, s); }
+        Habitat.relink(h.ships);
         return h;
     }
 
@@ -81,7 +82,7 @@ public final class Habitats extends SavedData {
         return null;
     }
 
-    private void changed(MinecraftServer s, Habitat h) {
+    void changed(MinecraftServer s, Habitat h) {
         setDirty();
         PacketDistributor.sendToAllPlayers(new HabitatNet.Sheet(h));
     }
@@ -100,11 +101,11 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
         Body to = o.body().isEmpty() ? null : Universe.SOL.body(o.body());
         if (to == null && !o.body().isEmpty()) return;
         String err = o.land() ? all.land(p.server, h) : all.launch(p.server, h, o.body().isEmpty() ? null : o.body());
-        if (err != null) p.displayClientMessage(Component.translatable("spacecraft.helm.refused"), true);
+        if (err != null) p.displayClientMessage(Component.translatable(err.equals("docked") ? "spacecraft.helm.docked" : "spacecraft.helm.refused"), true);
     }
 
     /** Confere o casco e atualiza a ficha; cria a nave na primeira vez. null se o casco nao serve, ja avisando o jogador. */
-    Habitat refresh(ServerLevel l, BlockPos helm, Direction front, ServerPlayer p) {
+    public Habitat refresh(ServerLevel l, BlockPos helm, Direction front, ServerPlayer p) {
         HullScan.Result r = HullScan.run(l, helm);
         Habitat old = at(l, helm);
         if (r.problem() == HullScan.Problem.OPEN && old != null && old.leg != null) old.leak = r.leak().subtract(old.min);
@@ -158,6 +159,8 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
 
     /** Decola; bound = para onde seguir depois, ou null para ficar em orbita. */
     public String launch(MinecraftServer s, Habitat h, String bound) {
+        String held = Docking.refuse(this, h, false, s.overworld().getGameTime());
+        if (held != null) return held;
         if (h.leg.kind() == Leg.Kind.LANDED) {
             ServerLevel l = s.getLevel(h.dim);
             Habitat fresh = refresh(l, h.min.offset(h.helm), h.front, null);
@@ -204,6 +207,8 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
 
     /** Desce no local escolhido, ou no melhor lugar plano perto da origem do mundo. */
     public String land(MinecraftServer s, Habitat h) {
+        String held = Docking.refuse(this, h, true, s.overworld().getGameTime());
+        if (held != null) return held;
         if (h.leg.kind() != Leg.Kind.ORBIT) return "busy";
         Body b = Universe.SOL.body(h.leg.from());
         if (!b.landable()) return "no_ground";
@@ -258,6 +263,18 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
         return Math.pow(8500 / Math.max(star.radius, d), 2);
     }
 
+    /** Uma nave pequena encostou: fica presa na escotilha livre mais proxima e o piloto entra. false se nenhuma esta ao alcance. */
+    public static boolean dock(MinecraftServer s, net.minecraft.world.entity.Entity ship, ServerPlayer pilot) { return Docking.dockSmall(of(s), s, ship, pilot); }
+
+    /** Os blocos de uma nave para quem nunca a viu de perto. */
+    static void look(HabitatNet.Ask a, ServerPlayer p) {
+        Habitat h = of(p.server).ships.get(a.ship());
+        if (h == null) return;
+        ServerLevel l = p.server.getLevel(h.dim);
+        if (!l.hasChunkAt(h.min) || !l.hasChunkAt(h.min.offset(h.size))) return;
+        PacketDistributor.sendToPlayer(p, new HabitatNet.Look(h.id, Replica.pack(l, h)));
+    }
+
     // ---------------------------------------------------------------- relogio
 
     @SubscribeEvent
@@ -271,6 +288,7 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
     private void step(MinecraftServer s, Habitat h) {
         ServerLevel cosmos = s.getLevel(ModWorld.COSMOS), here = s.getLevel(h.dim);
         long now = cosmos.getGameTime();
+        Docking.step(this, s, h, now);
         Leg l = h.leg;
         if (now % 5 == 0) engines(here, h, now);
         if (here.hasChunkAt(h.min)) {
@@ -298,7 +316,8 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
         switch (l.kind()) {
             case IGNITION -> {
                 shift(s, h, cosmos, Cells.corner(h.cell, h.min, h.size.getY()));
-                double arc = Course.ascentArc();
+                // cada nave chega a um ponto da orbita, para duas do mesmo lugar nao ficarem uma dentro da outra
+                double arc = Course.ascentArc() + 0.2 * (h.cell % 6);
                 h.leg = new Leg(Leg.Kind.ASCENT, now, Course.ASCENT_TICKS, b.id, b.id, l.planeA(), 0, l.planeA(), arc, l.altA(), Course.orbitAltitude(b), 0);
                 h.owed = Works.liftCost(h, b);
                 h.site = null;
