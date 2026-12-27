@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/t700_blown_ice"
-   },
-   {
-    "model": "spacecraft:block/t700_blown_ice_1"
-   },
-   {
-    "model": "spacecraft:block/t700_blown_ice_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/t700_blown_ice"}, {"model": "spacecraft:block/t700_blown_ice_1"}, {"model": "spacecraft:block/t700_blown_ice_2"}, {"model": "spacecraft:block/t700_blown_ice_3"}]}}

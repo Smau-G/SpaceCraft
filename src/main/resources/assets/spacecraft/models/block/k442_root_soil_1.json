@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/k442_root_soil_1"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/k442_root_soil_1"}}

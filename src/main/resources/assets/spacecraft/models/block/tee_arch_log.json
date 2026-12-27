@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/tee_arch_log"
- }
-}
+{"parent": "minecraft:block/cube_column", "textures": {"end": "spacecraft:block/tee_arch_log_top", "side": "spacecraft:block/tee_arch_log"}}

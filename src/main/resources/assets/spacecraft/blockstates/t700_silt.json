@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/t700_silt"
-   },
-   {
-    "model": "spacecraft:block/t700_silt_1"
-   },
-   {
-    "model": "spacecraft:block/t700_silt_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/t700_silt"}, {"model": "spacecraft:block/t700_silt_1"}, {"model": "spacecraft:block/t700_silt_2"}, {"model": "spacecraft:block/t700_silt_3"}]}}

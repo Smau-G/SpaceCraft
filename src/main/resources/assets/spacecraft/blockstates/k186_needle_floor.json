@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/k186_needle_floor"
-   },
-   {
-    "model": "spacecraft:block/k186_needle_floor_1"
-   },
-   {
-    "model": "spacecraft:block/k186_needle_floor_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/k186_needle_floor", "y": 0}, {"model": "spacecraft:block/k186_needle_floor", "y": 90}, {"model": "spacecraft:block/k186_needle_floor", "y": 180}, {"model": "spacecraft:block/k186_needle_floor", "y": 270}, {"model": "spacecraft:block/k186_needle_floor_1", "y": 0}, {"model": "spacecraft:block/k186_needle_floor_1", "y": 90}, {"model": "spacecraft:block/k186_needle_floor_1", "y": 180}, {"model": "spacecraft:block/k186_needle_floor_1", "y": 270}, {"model": "spacecraft:block/k186_needle_floor_2", "y": 0}, {"model": "spacecraft:block/k186_needle_floor_2", "y": 90}, {"model": "spacecraft:block/k186_needle_floor_2", "y": 180}, {"model": "spacecraft:block/k186_needle_floor_2", "y": 270}, {"model": "spacecraft:block/k186_needle_floor_3", "y": 0}, {"model": "spacecraft:block/k186_needle_floor_3", "y": 90}, {"model": "spacecraft:block/k186_needle_floor_3", "y": 180}, {"model": "spacecraft:block/k186_needle_floor_3", "y": 270}]}}

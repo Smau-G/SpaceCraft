@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/k62_sea_floor"
-   },
-   {
-    "model": "spacecraft:block/k62_sea_floor_1"
-   },
-   {
-    "model": "spacecraft:block/k62_sea_floor_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/k62_sea_floor"}, {"model": "spacecraft:block/k62_sea_floor_1"}, {"model": "spacecraft:block/k62_sea_floor_2"}, {"model": "spacecraft:block/k62_sea_floor_3"}]}}

@@ -42,10 +42,11 @@ public final class WarpClient {
                 from = color(Universe.systemAt(f.pos.x, f.pos.z).star().palette);
                 StarSystem s = Universe.system(m.system());
                 var g = s == null ? Generated.find(m.system()) : null;
+                if (s != null) WarpTunnel.prepare(s);
                 to = s != null ? color(s.star().palette) : g != null ? rgb(g.star().type().color()) : from;
                 sound("ship.warp_charge");
             }
-            case 1 -> { sound("ship.warp_jump"); sound("ship.warp_tunnel"); f.shake = 3; }
+            case 1 -> { if (Universe.system(m.system()) != null) WarpTunnel.prepare(Universe.system(m.system())); sound("ship.warp_jump"); sound("ship.warp_tunnel"); f.shake = 3; }
             case 2 -> { arrive(f, m); sound("ship.warp_jump"); f.shake = 2.5; }
             default -> { stage = -1; return; }
         }

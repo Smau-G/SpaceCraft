@@ -9,6 +9,14 @@ import org.joml.Vector3f;
 public final class WarpTunnel {
     private WarpTunnel() {}
 
+    /** Comeca a pintar o mundo da chegada enquanto o tunel esconde tudo. */
+    public static void prepare(dev.spacecraft.core.StarSystem s) {
+        var host = dev.spacecraft.ship.Warp.host(s);
+        for (var b : s.bodies) if (b != host && b.kind == dev.spacecraft.core.Body.Kind.STAR) BodyMaps.of(b);
+        BodyMaps.of(host);
+        BodyMaps.clouds(host);
+    }
+
     public static void paint(Matrix4f mat, Vector3f axis, float mouth, float hole, float charge, float time, Vector3f from, Vector3f to) {
         var s = SkyShaders.tunnel;
         if (s == null) return;

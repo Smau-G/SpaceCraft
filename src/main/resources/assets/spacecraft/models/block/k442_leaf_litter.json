@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/k442_leaf_litter"
- }
-}
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/k442_leaf_litter_top", "side": "spacecraft:block/k442_leaf_litter_side", "bottom": "spacecraft:block/k442_root_soil"}}

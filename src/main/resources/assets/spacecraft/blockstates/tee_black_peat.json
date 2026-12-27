@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/tee_black_peat"
-   },
-   {
-    "model": "spacecraft:block/tee_black_peat_1"
-   },
-   {
-    "model": "spacecraft:block/tee_black_peat_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/tee_black_peat", "y": 0}, {"model": "spacecraft:block/tee_black_peat", "y": 90}, {"model": "spacecraft:block/tee_black_peat", "y": 180}, {"model": "spacecraft:block/tee_black_peat", "y": 270}, {"model": "spacecraft:block/tee_black_peat_1", "y": 0}, {"model": "spacecraft:block/tee_black_peat_1", "y": 90}, {"model": "spacecraft:block/tee_black_peat_1", "y": 180}, {"model": "spacecraft:block/tee_black_peat_1", "y": 270}, {"model": "spacecraft:block/tee_black_peat_2", "y": 0}, {"model": "spacecraft:block/tee_black_peat_2", "y": 90}, {"model": "spacecraft:block/tee_black_peat_2", "y": 180}, {"model": "spacecraft:block/tee_black_peat_2", "y": 270}, {"model": "spacecraft:block/tee_black_peat_3", "y": 0}, {"model": "spacecraft:block/tee_black_peat_3", "y": 90}, {"model": "spacecraft:block/tee_black_peat_3", "y": 180}, {"model": "spacecraft:block/tee_black_peat_3", "y": 270}]}}

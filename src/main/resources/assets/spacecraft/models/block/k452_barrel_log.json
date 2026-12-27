@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/k452_barrel_log"
- }
-}
+{"parent": "minecraft:block/cube_column", "textures": {"end": "spacecraft:block/k452_barrel_log_top", "side": "spacecraft:block/k452_barrel_log"}}

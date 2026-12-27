@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/t700_bent_grass_2"
- }
-}
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/t700_bent_grass_top_2", "side": "spacecraft:block/t700_bent_grass_side_2", "bottom": "spacecraft:block/t700_silt"}}

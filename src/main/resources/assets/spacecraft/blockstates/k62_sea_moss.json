@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/k62_sea_moss"
-   },
-   {
-    "model": "spacecraft:block/k62_sea_moss_1"
-   },
-   {
-    "model": "spacecraft:block/k62_sea_moss_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/k62_sea_moss", "y": 0}, {"model": "spacecraft:block/k62_sea_moss", "y": 90}, {"model": "spacecraft:block/k62_sea_moss", "y": 180}, {"model": "spacecraft:block/k62_sea_moss", "y": 270}, {"model": "spacecraft:block/k62_sea_moss_1", "y": 0}, {"model": "spacecraft:block/k62_sea_moss_1", "y": 90}, {"model": "spacecraft:block/k62_sea_moss_1", "y": 180}, {"model": "spacecraft:block/k62_sea_moss_1", "y": 270}, {"model": "spacecraft:block/k62_sea_moss_2", "y": 0}, {"model": "spacecraft:block/k62_sea_moss_2", "y": 90}, {"model": "spacecraft:block/k62_sea_moss_2", "y": 180}, {"model": "spacecraft:block/k62_sea_moss_2", "y": 270}, {"model": "spacecraft:block/k62_sea_moss_3", "y": 0}, {"model": "spacecraft:block/k62_sea_moss_3", "y": 90}, {"model": "spacecraft:block/k62_sea_moss_3", "y": 180}, {"model": "spacecraft:block/k62_sea_moss_3", "y": 270}]}}

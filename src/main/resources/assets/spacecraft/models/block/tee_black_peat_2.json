@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/tee_black_peat_2"
- }
-}
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/tee_black_peat_top_2", "side": "spacecraft:block/tee_black_peat_side_2", "bottom": "spacecraft:block/tee_black_peat_bottom"}}

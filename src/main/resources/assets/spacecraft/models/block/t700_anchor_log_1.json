@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/t700_anchor_log_1"
- }
-}
+{"parent": "minecraft:block/cube_column", "textures": {"end": "spacecraft:block/t700_anchor_log_top", "side": "spacecraft:block/t700_anchor_log_1"}}

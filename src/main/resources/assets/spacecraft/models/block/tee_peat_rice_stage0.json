@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": "spacecraft:block/tee_peat_rice_stage0"}}
