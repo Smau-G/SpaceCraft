@@ -1,0 +1,1903 @@
+{
+ "note": "Ids de peças vêm de spacecraft/entregas/sobrevivencia/CATALOGO.md. `recipe` já está no formato de montagem. tier = nível em que se fabrica; nave de nível N usa só material de mundos de nível menor que N.",
+ "vehicles": [
+  {
+   "id": "sounding_rocket",
+   "kind": "probe",
+   "tier": 0,
+   "size": [
+    1,
+    5,
+    1
+   ],
+   "fuel": "rocket_fuel",
+   "look": "Tubo branco fino de 5 blocos, ponta vermelha, 3 aletas.",
+   "does": "Sobe até a beira do espaço e volta de paraquedas em 3 minutos. Cai a até 200 blocos; tem que ir buscar.",
+   "gives": "mission_data_orbit",
+   "anim": "Tremida de 1 s, sobe com fio de fumaça que fica 40 s no céu; na volta, ponto laranja balançando.",
+   "name": {
+    "pt": "Foguete-Sonda",
+    "en": "Sounding Rocket"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 0,
+    "result": {
+     "id": "spacecraft:sounding_rocket",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "casco",
+      "ticks": 400,
+      "energy": 20,
+      "items": [
+       {
+        "item": "spacecraft:aluminum_plate",
+        "count": 16
+       },
+       {
+        "item": "spacecraft:steel_plate",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 400,
+      "energy": 20,
+      "items": [
+       {
+        "item": "spacecraft:rocket_nozzle",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:combustion_chamber",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:fuel_tank_part",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "instrumentos",
+      "ticks": 300,
+      "energy": 20,
+      "items": [
+       {
+        "item": "spacecraft:basic_circuit",
+        "count": 3
+       },
+       {
+        "item": "spacecraft:battery_cell",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:parachute",
+        "count": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "relay_satellite",
+   "kind": "satellite",
+   "tier": 2,
+   "size": [
+    3,
+    2,
+    1
+   ],
+   "look": "Caixa dourada com dois painéis azuis e um prato.",
+   "does": "Mantém o mapa e o rádio ligados em volta de um mundo. Cada mundo precisa do seu: é a corrente que liga você à Terra.",
+   "anim": "Solta da nave, painéis abrem em 5 dobras, prato vira para a Terra e pisca verde.",
+   "name": {
+    "pt": "Satélite Ponte",
+    "en": "Relay Satellite"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 2,
+    "result": {
+     "id": "spacecraft:relay_satellite",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "corpo",
+      "ticks": 600,
+      "energy": 40,
+      "items": [
+       {
+        "item": "spacecraft:aluminum_plate",
+        "count": 12
+       },
+       {
+        "item": "spacecraft:gold_plate",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "energia",
+      "ticks": 400,
+      "energy": 40,
+      "items": [
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:battery_cell",
+        "count": 2
+       }
+      ]
+     },
+     {
+      "name": "rádio",
+      "ticks": 600,
+      "energy": 40,
+      "items": [
+       {
+        "item": "spacecraft:radar_dish",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:basic_circuit",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:gyroscope",
+        "count": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sparrow",
+   "kind": "ship",
+   "tier": 1,
+   "seats": 1,
+   "size": [
+    3,
+    9,
+    3
+   ],
+   "cargo": 9,
+   "cruise_u": 20,
+   "fuel": "rocket_fuel",
+   "tank": 6,
+   "look": "Cápsula-foguete atarracada, branca e laranja, uma janela redonda, 4 pés dobráveis. Dá para ver as rebitagens.",
+   "does": "Terra, órbita e Lua. Aguenta a reentrada por pouco.",
+   "hull": 60,
+   "air_min": 20,
+   "interior": "Só o banco: 1 pessoa, painel com 3 mostradores.",
+   "anim": "Contagem de 10 s com pássaros fugindo, chama de 8 blocos, corpo inteiro vibra até o y 400; o som some em 6 s quando o ar acaba.",
+   "name": {
+    "pt": "Pardal",
+    "en": "Sparrow"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 1,
+    "result": {
+     "id": "spacecraft:sparrow",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "estrutura",
+      "ticks": 1200,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:steel_plate",
+        "count": 24
+       },
+       {
+        "item": "spacecraft:aluminum_plate",
+        "count": 48
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 1200,
+      "energy": 80,
+      "items": [
+       {
+        "item": "spacecraft:rocket_nozzle",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:combustion_chamber",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:fuel_tank_part",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:pump",
+        "count": 2
+       }
+      ]
+     },
+     {
+      "name": "cabine",
+      "ticks": 900,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:pressure_valve",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:oxygen_filter",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:pressure_fabric",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:hull_window",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 900,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:flight_computer",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:gyroscope",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:battery_cell",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:mission_data_orbit",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "volta",
+      "ticks": 600,
+      "energy": 40,
+      "items": [
+       {
+        "item": "spacecraft:parachute",
+        "count": 2
+       },
+       {
+        "item": "minecraft:clay",
+        "count": 32
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "armadillo_rover",
+   "kind": "rover",
+   "tier": 2,
+   "seats": 2,
+   "size": [
+    3,
+    2,
+    4
+   ],
+   "cargo": 27,
+   "look": "Seis rodas de malha, casco em gomos que fecha sobre os bancos.",
+   "does": "14 blocos por segundo no chão, sobe 1 bloco, fecha a casca em tempestade e vira abrigo com 30 min de ar.",
+   "anim": "Cada roda sobe sozinha na pedra; gomos fecham em leque, 1 s.",
+   "name": {
+    "pt": "Jipe Tatu",
+    "en": "Armadillo Rover"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 2,
+    "result": {
+     "id": "spacecraft:armadillo_rover",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "chassi",
+      "ticks": 800,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:titanium_plate",
+        "count": 12
+       },
+       {
+        "item": "spacecraft:electric_motor",
+        "count": 6
+       }
+      ]
+     },
+     {
+      "name": "rodas",
+      "ticks": 600,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:steel_plate",
+        "count": 18
+       },
+       {
+        "item": "spacecraft:copper_wire",
+        "count": 12
+       }
+      ]
+     },
+     {
+      "name": "casca",
+      "ticks": 800,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:aluminum_plate",
+        "count": 16
+       },
+       {
+        "tag": "spacecraft:space_fiber",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:oxygen_filter",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "energia",
+      "ticks": 400,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:battery_cell",
+        "count": 6
+       },
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "firefly_probe",
+   "kind": "probe",
+   "tier": 2,
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "fuel": "rocket_fuel",
+   "look": "Bolinha de espelhos com 4 antenas e uma luz verde atrás.",
+   "does": "Vai sozinha a um mundo do mesmo sistema, volta em 1 a 3 dias. Traz foto do céu, perigos, gravidade e materiais. 1 em 8 não volta em mundo de perigo alto.",
+   "gives": "mission_data_inner",
+   "anim": "Parte em curva com rastro verde piscando.",
+   "name": {
+    "pt": "Sonda Vaga-Lume",
+    "en": "Firefly Probe"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 2,
+    "result": {
+     "id": "spacecraft:firefly_probe",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "corpo",
+      "ticks": 600,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:titanium_plate",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:gold_plate",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 600,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:rocket_nozzle",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:fuel_tank_part",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "olhos",
+      "ticks": 800,
+      "energy": 80,
+      "items": [
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:radar_dish",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:lunar_glass",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "survey_satellite",
+   "kind": "satellite",
+   "tier": 2,
+   "size": [
+    3,
+    2,
+    2
+   ],
+   "look": "Prisma prateado com lente grande para baixo.",
+   "does": "Desenha o mapa do mundo em volta do qual gira, 1 faixa por minuto, e marca estruturas comuns. As raras aparecem como \"?\".",
+   "anim": "Feixe fino varre o chão; no mapa a faixa surge pixel a pixel.",
+   "name": {
+    "pt": "Satélite Cartógrafo",
+    "en": "Survey Satellite"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 2,
+    "result": {
+     "id": "spacecraft:survey_satellite",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "corpo",
+      "ticks": 700,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:titanium_plate",
+        "count": 10
+       },
+       {
+        "item": "spacecraft:aluminum_plate",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "name": "lente",
+      "ticks": 900,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:lunar_glass",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:gold_plate",
+        "count": 2
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 600,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 3
+       },
+       {
+        "item": "spacecraft:gyroscope",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:battery_cell",
+        "count": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weather_satellite",
+   "kind": "satellite",
+   "tier": 2,
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "look": "Olho branco com três pétalas laranja.",
+   "does": "Dobra o tempo de aviso de tempestades, meteoros e erupções.",
+   "anim": "Pétalas abrem; antes de tempestade elas ficam vermelhas.",
+   "name": {
+    "pt": "Satélite Sentinela",
+    "en": "Sentinel Satellite"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 2,
+    "result": {
+     "id": "spacecraft:weather_satellite",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "corpo",
+      "ticks": 600,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:titanium_plate",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "name": "sensores",
+      "ticks": 800,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:radar_dish",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:thermal_fabric",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "energia",
+      "ticks": 400,
+      "energy": 60,
+      "items": [
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 6
+       },
+       {
+        "item": "spacecraft:battery_cell",
+        "count": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "swallow",
+   "kind": "ship",
+   "tier": 2,
+   "seats": 2,
+   "size": [
+    9,
+    4,
+    12
+   ],
+   "cargo": 36,
+   "cruise_u": 60,
+   "fuel": "rocket_fuel",
+   "tank": 12,
+   "hull": 120,
+   "air_min": 60,
+   "look": "Avião espacial de asa em V, barriga preta de ladrilho, cauda dupla azul.",
+   "does": "Marte, Fobos, Deimos, Vênus e Mercúrio. Pousa deitada e decola na vertical.",
+   "interior": "Dois bancos, um armário e um beliche dobrável que serve de cama.",
+   "anim": "Asas recolhem ao sair do ar e abrem na reentrada; ladrilhos brilham da ponta para trás.",
+   "name": {
+    "pt": "Andorinha",
+    "en": "Swallow"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 2,
+    "result": {
+     "id": "spacecraft:swallow",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "estrutura",
+      "ticks": 2400,
+      "energy": 100,
+      "items": [
+       {
+        "item": "spacecraft:sparrow",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:aerospace_frame",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:aerospace_alloy_plate",
+        "count": 32
+       }
+      ]
+     },
+     {
+      "name": "asas",
+      "ticks": 1800,
+      "energy": 100,
+      "items": [
+       {
+        "item": "spacecraft:titanium_plate",
+        "count": 24
+       },
+       {
+        "item": "spacecraft:heat_shield_tile",
+        "count": 48
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 2400,
+      "energy": 120,
+      "items": [
+       {
+        "item": "spacecraft:rocket_nozzle",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:combustion_chamber",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:fuel_tank_part",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:pump",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "pouso",
+      "ticks": 900,
+      "energy": 80,
+      "items": [
+       {
+        "item": "spacecraft:landing_gear",
+        "count": 3
+       }
+      ]
+     },
+     {
+      "name": "cabine",
+      "ticks": 1500,
+      "energy": 80,
+      "items": [
+       {
+        "item": "spacecraft:thermal_fabric",
+        "count": 12
+       },
+       {
+        "item": "spacecraft:oxygen_filter",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:hull_window",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:lunar_ice",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 1800,
+      "energy": 100,
+      "items": [
+       {
+        "item": "spacecraft:flight_computer",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 6
+       },
+       {
+        "item": "spacecraft:radar_dish",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:mission_data_orbit",
+        "count": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "nav_beacon",
+   "kind": "satellite",
+   "tier": 3,
+   "size": [
+    2,
+    4,
+    2
+   ],
+   "look": "Haste com lanterna giratória âmbar.",
+   "does": "Ponto fixo no mapa. Três faróis num sistema impedem que tempestade solar apague a rota ali.",
+   "anim": "Facho âmbar gira a cada 4 s, visível a 2000 u.",
+   "name": {
+    "pt": "Farol de Rota",
+    "en": "Route Beacon"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 3,
+    "result": {
+     "id": "spacecraft:nav_beacon",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "haste",
+      "ticks": 600,
+      "energy": 80,
+      "items": [
+       {
+        "item": "spacecraft:titanium_plate",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:cobalt_plate",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "luz",
+      "ticks": 600,
+      "energy": 80,
+      "items": [
+       {
+        "item": "spacecraft:lunar_glass",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:mars_opal",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "rádio",
+      "ticks": 600,
+      "energy": 80,
+      "items": [
+       {
+        "item": "spacecraft:radar_dish",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mole_drone",
+   "kind": "probe",
+   "tier": 3,
+   "size": [
+    2,
+    2,
+    2
+   ],
+   "cargo": 18,
+   "look": "Bola amarela com broca e três garras.",
+   "does": "Gruda num asteroide e minera um raio de 6 blocos em 20 minutos. Carrapatos de Minério adoram roer ele.",
+   "anim": "Garras fecham em sequência; broca solta faísca sem som.",
+   "name": {
+    "pt": "Drone Toupeira",
+    "en": "Mole Drone"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 3,
+    "result": {
+     "id": "spacecraft:mole_drone",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "corpo",
+      "ticks": 900,
+      "energy": 90,
+      "items": [
+       {
+        "item": "spacecraft:tungsten_plate",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:electric_motor",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "broca",
+      "ticks": 900,
+      "energy": 90,
+      "items": [
+       {
+        "item": "spacecraft:chromium_plate",
+        "count": 6
+       },
+       {
+        "item": "minecraft:diamond",
+        "count": 3
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 600,
+      "energy": 90,
+      "items": [
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 3
+       },
+       {
+        "item": "spacecraft:battery_cell",
+        "count": 4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hawk",
+   "kind": "ship",
+   "tier": 3,
+   "seats": 4,
+   "size": [
+    13,
+    6,
+    19
+   ],
+   "cargo": 81,
+   "cruise_u": 160,
+   "fuel": "deuterium_fuel",
+   "tank": 16,
+   "hull": 260,
+   "air_min": 240,
+   "look": "Nave de casco cinza-azul com bico curvo, dois motores de íon azuis e garras de pouso.",
+   "does": "Cinturão, Ceres, Júpiter, Saturno e luas. Blindada contra radiação.",
+   "interior": "Cabine, corredor, 2 beliches, oficina pequena e escotilha. Dá para andar dentro em voo.",
+   "anim": "Motores acendem em anel, a nave agacha nas garras e salta; no espaço, o brilho azul deixa um risco de 2 s.",
+   "name": {
+    "pt": "Gavião",
+    "en": "Hawk"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 3,
+    "result": {
+     "id": "spacecraft:hawk",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "estrutura",
+      "ticks": 3600,
+      "energy": 160,
+      "items": [
+       {
+        "item": "spacecraft:swallow",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:aerospace_frame",
+        "count": 16
+       },
+       {
+        "item": "spacecraft:carbon_fiber",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:cobalt_plate",
+        "count": 24
+       }
+      ]
+     },
+     {
+      "name": "blindagem",
+      "ticks": 3000,
+      "energy": 160,
+      "items": [
+       {
+        "item": "spacecraft:radiation_shielding",
+        "count": 24
+       },
+       {
+        "item": "spacecraft:tungsten_plate",
+        "count": 24
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 3600,
+      "energy": 200,
+      "items": [
+       {
+        "item": "spacecraft:ion_thruster",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:superalloy_plate",
+        "count": 16
+       },
+       {
+        "item": "spacecraft:fuel_tank_part",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "name": "casa",
+      "ticks": 2400,
+      "energy": 120,
+      "items": [
+       {
+        "item": "spacecraft:thermal_regulator",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:oxygen_distributor",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:hull_window",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:sulfur",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 2400,
+      "energy": 160,
+      "items": [
+       {
+        "item": "spacecraft:navigation_core",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:mars_opal",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:mission_data_inner",
+        "count": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wanderer_probe",
+   "kind": "probe",
+   "tier": 3,
+   "size": [
+    3,
+    3,
+    3
+   ],
+   "fuel": "deuterium_fuel",
+   "look": "Antena grande com três pernas finas e um disco dourado.",
+   "does": "Vai aos mundos externos e à beira do sistema. Volta em 3 a 6 dias.",
+   "gives": "mission_data_outer",
+   "anim": "Abre a antena como guarda-chuva e gira devagar ao partir.",
+   "name": {
+    "pt": "Sonda Andarilha",
+    "en": "Wanderer Probe"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 3,
+    "result": {
+     "id": "spacecraft:wanderer_probe",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "corpo",
+      "ticks": 1200,
+      "energy": 120,
+      "items": [
+       {
+        "item": "spacecraft:carbon_fiber",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:gold_plate",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 1200,
+      "energy": 120,
+      "items": [
+       {
+        "item": "spacecraft:ion_thruster",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:fuel_tank_part",
+        "count": 2
+       }
+      ]
+     },
+     {
+      "name": "memória",
+      "ticks": 1200,
+      "energy": 120,
+      "items": [
+       {
+        "item": "spacecraft:navigation_core",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:signal_recorder",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:radar_dish",
+        "count": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "station_core",
+   "kind": "station",
+   "tier": 4,
+   "size": [
+    5,
+    5,
+    5
+   ],
+   "look": "Cubo branco com seis portas redondas.",
+   "does": "Começa uma estação em órbita. Constrói-se bloco a bloco; o núcleo segura ar, energia e doca para 4 naves.",
+   "anim": "Seis portas acendem uma a uma.",
+   "name": {
+    "pt": "Núcleo de Estação",
+    "en": "Station Core"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 4,
+    "result": {
+     "id": "spacecraft:station_core",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "casco",
+      "ticks": 2400,
+      "energy": 160,
+      "items": [
+       {
+        "item": "spacecraft:hull_plating",
+        "count": 64
+       },
+       {
+        "item": "spacecraft:aerospace_frame",
+        "count": 12
+       }
+      ]
+     },
+     {
+      "name": "vida",
+      "ticks": 2400,
+      "energy": 160,
+      "items": [
+       {
+        "item": "spacecraft:life_support_core",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:thermal_regulator",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:oxygen_distributor",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "energia",
+      "ticks": 1800,
+      "energy": 160,
+      "items": [
+       {
+        "item": "spacecraft:fusion_core",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 32
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "long_eye",
+   "kind": "satellite",
+   "tier": 4,
+   "size": [
+    6,
+    3,
+    3
+   ],
+   "look": "Telescópio de 18 espelhos hexagonais dourados.",
+   "does": "Descobre 1 sistema gerado por dia, do mais perto ao mais longe, e diz a cor da estrela e quantos mundos tem.",
+   "gives": "mission_data_edge",
+   "anim": "Espelhos abrem em flor, um hexágono por vez.",
+   "name": {
+    "pt": "Olho Longo",
+    "en": "Long Eye"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 4,
+    "result": {
+     "id": "spacecraft:long_eye",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "espelhos",
+      "ticks": 2400,
+      "energy": 200,
+      "items": [
+       {
+        "item": "spacecraft:gold_plate",
+        "count": 36
+       },
+       {
+        "item": "spacecraft:silica_pearl",
+        "count": 18
+       }
+      ]
+     },
+     {
+      "name": "corpo",
+      "ticks": 1800,
+      "energy": 160,
+      "items": [
+       {
+        "item": "spacecraft:carbon_fiber",
+        "count": 16
+       },
+       {
+        "item": "spacecraft:thermal_fabric",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 1800,
+      "energy": 200,
+      "items": [
+       {
+        "item": "spacecraft:quantum_circuit",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:gyroscope",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 16
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "power_satellite",
+   "kind": "satellite",
+   "tier": 4,
+   "size": [
+    9,
+    1,
+    9
+   ],
+   "look": "Flor de painéis de 9 blocos.",
+   "does": "Manda energia por feixe para uma antena no chão, mesmo na noite lunar.",
+   "anim": "Gira seguindo a estrela; feixe dourado fino.",
+   "name": {
+    "pt": "Satélite Girassol",
+    "en": "Sunflower Satellite"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 4,
+    "result": {
+     "id": "spacecraft:power_satellite",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "pétalas",
+      "ticks": 2400,
+      "energy": 200,
+      "items": [
+       {
+        "item": "spacecraft:solar_cell",
+        "count": 64
+       },
+       {
+        "item": "spacecraft:aluminum_plate",
+        "count": 32
+       }
+      ]
+     },
+     {
+      "name": "feixe",
+      "ticks": 1800,
+      "energy": 200,
+      "items": [
+       {
+        "item": "spacecraft:ionite",
+        "count": 16
+       },
+       {
+        "item": "spacecraft:advanced_circuit",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:natural_magnet",
+        "count": 4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "macaw",
+   "kind": "ship",
+   "tier": 4,
+   "seats": 6,
+   "size": [
+    19,
+    9,
+    31
+   ],
+   "cargo": 162,
+   "cruise_u": 600,
+   "fuel": "deuterium_fuel",
+   "tank": 32,
+   "hull": 480,
+   "air_min": 1200,
+   "look": "Cargueiro colorido, vermelho, azul e amarelo gastos, asas em leque que viram radiadores.",
+   "does": "Urano, Netuno, Plutão, Kuiper e o buraco de minhoca.",
+   "interior": "Dois andares: ponte, cozinha, horta de 9 vasos, 4 quartos, oficina, porão para o Jipe Tatu.",
+   "anim": "Leques abrem brilhando em brasa ao acelerar; ao frear, o corpo todo gira meia volta e acende os motores para a frente.",
+   "name": {
+    "pt": "Arara",
+    "en": "Macaw"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 4,
+    "result": {
+     "id": "spacecraft:macaw",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "estrutura",
+      "ticks": 4800,
+      "energy": 240,
+      "items": [
+       {
+        "item": "spacecraft:hawk",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:aerospace_frame",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:iridium_alloy_plate",
+        "count": 24
+       },
+       {
+        "item": "spacecraft:nickel_plate",
+        "count": 48
+       }
+      ]
+     },
+     {
+      "name": "reator",
+      "ticks": 6000,
+      "energy": 300,
+      "items": [
+       {
+        "item": "spacecraft:fusion_core",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:pallasite_gem",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:natural_magnet",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 4800,
+      "energy": 240,
+      "items": [
+       {
+        "item": "spacecraft:ion_thruster",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:superalloy_plate",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:fuel_tank_part",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "name": "radiadores",
+      "ticks": 3000,
+      "energy": 200,
+      "items": [
+       {
+        "item": "spacecraft:tholin",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:silica_pearl",
+        "count": 16
+       },
+       {
+        "item": "spacecraft:copper_plate",
+        "count": 48
+       }
+      ]
+     },
+     {
+      "name": "casa",
+      "ticks": 4800,
+      "energy": 200,
+      "items": [
+       {
+        "item": "spacecraft:life_support_core",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:hydroponic_bay",
+        "count": 3
+       },
+       {
+        "item": "spacecraft:ring_ice",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:hull_window",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 3600,
+      "energy": 240,
+      "items": [
+       {
+        "item": "spacecraft:quantum_circuit",
+        "count": 6
+       },
+       {
+        "item": "spacecraft:navigation_core",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:mission_data_outer",
+        "count": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dandelion_probe",
+   "kind": "probe",
+   "tier": 5,
+   "size": [
+    2,
+    3,
+    2
+   ],
+   "fuel": "antimatter_fuel",
+   "look": "Haste com 12 sementes brilhantes.",
+   "does": "Salta para um sistema vizinho e solta 12 sondinhas. Em 1 dia você sabe tudo de lá sem ir.",
+   "gives": "mission_data_stars",
+   "anim": "As sementes se soltam uma a uma e somem em pontos de luz.",
+   "name": {
+    "pt": "Sonda Dente-de-Leão",
+    "en": "Dandelion Probe"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 5,
+    "result": {
+     "id": "spacecraft:dandelion_probe",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "corpo",
+      "ticks": 2400,
+      "energy": 300,
+      "items": [
+       {
+        "item": "spacecraft:carbon_fiber",
+        "count": 12
+       },
+       {
+        "item": "spacecraft:iridium_alloy_plate",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "salto",
+      "ticks": 3000,
+      "energy": 300,
+      "items": [
+       {
+        "item": "spacecraft:warp_coil",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:antimatter_cell",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "sementes",
+      "ticks": 2400,
+      "energy": 300,
+      "items": [
+       {
+        "item": "spacecraft:quantum_circuit",
+        "count": 3
+       },
+       {
+        "item": "spacecraft:pressed_diamond",
+        "count": 12
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "harpy",
+   "kind": "ship",
+   "tier": 5,
+   "seats": 8,
+   "size": [
+    27,
+    12,
+    45
+   ],
+   "cargo": 324,
+   "cruise_u": 800,
+   "jump_ly": 80,
+   "fuel": "antimatter_fuel",
+   "tank": 32,
+   "hull": 900,
+   "air_min": 6000,
+   "look": "Longa e elegante, casco negro-azulado com penacho de duas cristas, linhas de luz clara.",
+   "does": "Outras estrelas e sistemas gerados. É casa: dá para nunca mais descer.",
+   "interior": "Ponte de vidro, sala com teto que mostra o céu, horta de 25 vasos, 8 quartos, doca para Andorinha ou Jipe.",
+   "anim": "Cristas abrem, as estrelas à frente se juntam num ponto, o casco estica 1 bloco e volta, túnel de luz por 40 a 90 s; na chegada, silêncio de 2 s antes do som.",
+   "name": {
+    "pt": "Harpia",
+    "en": "Harpy"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 5,
+    "result": {
+     "id": "spacecraft:harpy",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "estrutura",
+      "ticks": 9600,
+      "energy": 400,
+      "items": [
+       {
+        "item": "spacecraft:macaw",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:aerospace_frame",
+        "count": 64
+       },
+       {
+        "item": "spacecraft:iridium_alloy_plate",
+        "count": 64
+       },
+       {
+        "item": "spacecraft:pressed_diamond",
+        "count": 32
+       }
+      ]
+     },
+     {
+      "name": "motor de dobra",
+      "ticks": 12000,
+      "energy": 600,
+      "items": [
+       {
+        "item": "spacecraft:warp_coil",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:origin_stone",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:corona_thread",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "contenção",
+      "ticks": 7200,
+      "energy": 500,
+      "items": [
+       {
+        "item": "spacecraft:antimatter_cell",
+        "count": 4
+       },
+       {
+        "item": "spacecraft:superionic_ice",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:magnetic_trap",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "casco",
+      "ticks": 6000,
+      "energy": 400,
+      "items": [
+       {
+        "item": "spacecraft:radiation_shielding",
+        "count": 64
+       },
+       {
+        "item": "spacecraft:nitrogen_ice",
+        "count": 64
+       },
+       {
+        "item": "spacecraft:red_tholin",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "name": "casa",
+      "ticks": 7200,
+      "energy": 300,
+      "items": [
+       {
+        "item": "spacecraft:life_support_core",
+        "count": 3
+       },
+       {
+        "item": "spacecraft:hydroponic_bay",
+        "count": 6
+       },
+       {
+        "item": "spacecraft:fractured_quartz",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:hibernation_pod",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 6000,
+      "energy": 500,
+      "items": [
+       {
+        "item": "spacecraft:quantum_circuit",
+        "count": 16
+       },
+       {
+        "item": "spacecraft:storm_sapphire",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:mission_data_edge",
+        "count": 3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ciranda",
+   "kind": "ship",
+   "tier": 6,
+   "seats": 16,
+   "size": [
+    75,
+    20,
+    75
+   ],
+   "cargo": 972,
+   "cruise_u": 800,
+   "jump_ly": 800,
+   "fuel": "antimatter_fuel",
+   "tank": 64,
+   "hull": 2400,
+   "air_min": 24000,
+   "look": "Anel de doze casas brancas em volta de um eixo, girando devagar como uma roda de ciranda; cada casa com uma cor na porta.",
+   "does": "Pulsares, buracos negros e viagens sem volta. O giro faz a gravidade.",
+   "interior": "Doze módulos que o jogador decora: jardim, escola, oficina, museu dos discos. No eixo não há peso.",
+   "anim": "As doze casas se soltam do casco e abrem em roda durante 20 s, o anel começa a girar, as portas acendem em sequência. Perto do buraco negro ela gira mais rápido para compensar.",
+   "name": {
+    "pt": "Ciranda",
+    "en": "Ciranda"
+   },
+   "recipe": {
+    "type": "spacecraft:assembly",
+    "tier": 6,
+    "result": {
+     "id": "spacecraft:ciranda",
+     "count": 1
+    },
+    "stages": [
+     {
+      "name": "eixo",
+      "ticks": 18000,
+      "energy": 800,
+      "items": [
+       {
+        "item": "spacecraft:harpy",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:singularity_core",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:iridium_alloy_plate",
+        "count": 128
+       },
+       {
+        "item": "spacecraft:raw_niobium",
+        "count": 64
+       }
+      ]
+     },
+     {
+      "name": "anel",
+      "ticks": 18000,
+      "energy": 800,
+      "items": [
+       {
+        "item": "spacecraft:aerospace_frame",
+        "count": 144
+       },
+       {
+        "item": "spacecraft:exotic_glass",
+        "count": 12
+       },
+       {
+        "item": "spacecraft:star_carbon",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "motor",
+      "ticks": 18000,
+      "energy": 1000,
+      "items": [
+       {
+        "item": "spacecraft:warp_coil",
+        "count": 8
+       },
+       {
+        "item": "spacecraft:flare_heart",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:dobra_crystal",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "name": "peso",
+      "ticks": 12000,
+      "energy": 800,
+      "items": [
+       {
+        "item": "spacecraft:gravity_lens",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:tide_pearl",
+        "count": 2
+       },
+       {
+        "item": "spacecraft:gravity_plate",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "name": "doze casas",
+      "ticks": 24000,
+      "energy": 600,
+      "items": [
+       {
+        "item": "spacecraft:life_support_core",
+        "count": 12
+       },
+       {
+        "item": "spacecraft:hydroponic_bay",
+        "count": 12
+       },
+       {
+        "item": "spacecraft:hull_window",
+        "count": 48
+       },
+       {
+        "item": "spacecraft:raw_rhenium",
+        "count": 32
+       }
+      ]
+     },
+     {
+      "name": "comando",
+      "ticks": 12000,
+      "energy": 1000,
+      "items": [
+       {
+        "item": "spacecraft:quantum_circuit",
+        "count": 32
+       },
+       {
+        "item": "spacecraft:sevenfold_prism",
+        "count": 1
+       },
+       {
+        "item": "spacecraft:mission_data_stars",
+        "count": 6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

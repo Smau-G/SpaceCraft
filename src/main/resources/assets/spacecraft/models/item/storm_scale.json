@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/storm_scale"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/storm_scale"}}

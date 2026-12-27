@@ -1,0 +1,36 @@
+{
+ "type": "create:mixing",
+ "heat_requirement": "superheated",
+ "ingredients": [
+  {
+   "item": "create:chromatic_compound"
+  },
+  {
+   "item": "spacecraft:solar_plasma"
+  },
+  {
+   "item": "spacecraft:solar_plasma"
+  },
+  {
+   "item": "spacecraft:light_thread"
+  },
+  {
+   "item": "spacecraft:light_thread"
+  },
+  {
+   "item": "minecraft:nether_star"
+  },
+  {
+   "item": "spacecraft:aurora_shard"
+  },
+  {
+   "item": "spacecraft:aurora_shard"
+  }
+ ],
+ "results": [
+  {
+   "id": "create:refined_radiance",
+   "count": 4
+  }
+ ]
+}

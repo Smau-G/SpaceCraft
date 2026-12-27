@@ -143,7 +143,7 @@ public class ShipEntity extends Entity implements Vessel {
             }
             groundDust();
         } else {
-            for (Entity e : getPassengers()) dev.spacecraft.life.env.Air.addShelter(e);
+            if (ShipHooks.airtight.test(this)) for (Entity e : getPassengers()) dev.spacecraft.life.env.Air.addShelter(e);
             if (!isVehicle()) idle();
         }
     }

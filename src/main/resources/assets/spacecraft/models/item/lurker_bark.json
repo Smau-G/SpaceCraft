@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/lurker_bark"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/lurker_bark"}}

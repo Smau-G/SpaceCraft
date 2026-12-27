@@ -1,0 +1,1022 @@
+{
+ "id": "kepler_442b",
+ "name": {
+  "pt": "Kepler-442 b",
+  "en": "Kepler-442 b"
+ },
+ "system": "kepler_442",
+ "kind": "planet",
+ "parent": "kepler_442_star",
+ "tier": 6,
+ "theme": "Um jardim que venceu: calor manso, luz de mel e vida em cima de vida até não sobrar chão.",
+ "wow": "Você procura onde pousar e não há onde: tudo é copa. A nave desce entre folhas cor de cobre, e o chão da floresta está aceso.",
+ "orbit": {
+  "radius_u": 5200,
+  "period_days": 112,
+  "body_radius_u": 315,
+  "tilt_deg": 8,
+  "parking_u": 410
+ },
+ "gravity": 1.2,
+ "day_ticks": 34000,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1.8,
+  "wind": 0.15,
+  "sound": "Zumbido, pio, estalo, resposta: nunca há silêncio.",
+  "gases": {
+   "N2": 66,
+   "O2": 30,
+   "CO2": 3,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 24,
+  "night": 14,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#6C8CB4",
+  "horizon": "#F4D8A0",
+  "fog": "#D8C090",
+  "fog_end_chunks": 16,
+  "sunset": [
+   "#F08838",
+   "#B05848"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 1.35,
+  "bodies": [],
+  "note": "Estrela laranja grande; meio-dia parece quatro da tarde."
+ },
+ "descent": "Copa sem fim, cor de cobre e vinho, com rios de névoa clara entre as árvores.",
+ "palette": [
+  "#2C1E1C",
+  "#6A3428",
+  "#A85C34",
+  "#D89048",
+  "#7C8C3C",
+  "#F0D090"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 66,
+  "amplitude": 40,
+  "recipe": "Terra baixa e úmida em três andares: chão da mata, terraços de raiz a 12 blocos e copa a 30. Clareiras redondas onde caiu uma gigante. Pântanos espelhados no y 62. Morros de calcário em torre, cobertos de verde.",
+  "caves": "Grutas de calcário com rios, raízes que furam o teto e fungos acesos."
+ },
+ "biomes": [
+  {
+   "id": "k442_copper_forest",
+   "name": "Mata de Cobre",
+   "share": 0.4,
+   "surface": "k442_leaf_litter",
+   "under": "k442_root_soil",
+   "features": [
+    "árvores de 30 blocos",
+    "terraços de raiz",
+    "cipós"
+   ],
+   "mood": "cheio e quente"
+  },
+  {
+   "id": "k442_glow_understory",
+   "name": "Chão Aceso",
+   "share": 0.2,
+   "surface": "k442_glow_moss",
+   "under": "k442_root_soil",
+   "features": [
+    "musgo que acende onde se pisa",
+    "cogumelos"
+   ],
+   "mood": "mágico sem ser"
+  },
+  {
+   "id": "k442_mirror_marsh",
+   "name": "Brejo Espelho",
+   "share": 0.2,
+   "surface": "k442_marsh_mud",
+   "under": "k442_limestone",
+   "features": [
+    "água parada",
+    "juncos",
+    "névoa ao amanhecer"
+   ],
+   "mood": "quieto e cheio de olhos",
+   "water_y": 62
+  },
+  {
+   "id": "k442_karst_towers",
+   "name": "Torres Verdes",
+   "share": 0.2,
+   "surface": "k442_limestone",
+   "under": "k442_limestone",
+   "features": [
+    "torres de 60 blocos",
+    "cascatas",
+    "ninhos"
+   ],
+   "mood": "vertical"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "k442_leaf_litter",
+   "name": "Folhiço de Cobre",
+   "kind": "grass",
+   "colors": [
+    "#A85C34",
+    "#96502C",
+    "#BA6E42",
+    "#7C4024"
+   ],
+   "look": "Topo de folhas caídas sobrepostas; lado de terra preta.",
+   "hardness": 0.6
+  },
+  {
+   "id": "k442_root_soil",
+   "name": "Terra de Raiz",
+   "kind": "soft",
+   "colors": [
+    "#3E2A20",
+    "#342218",
+    "#4A3428",
+    "#281A12"
+   ],
+   "look": "Terra preta costurada por raízes finas claras.",
+   "hardness": 0.6
+  },
+  {
+   "id": "k442_glow_moss",
+   "name": "Musgo Aceso",
+   "kind": "soft",
+   "colors": [
+    "#7C8C3C",
+    "#6C7C32",
+    "#90A04C",
+    "#D8E070"
+   ],
+   "look": "Musgo com pontinhos que acendem quando alguém pisa.",
+   "hardness": 0.4
+  },
+  {
+   "id": "k442_marsh_mud",
+   "name": "Lodo Espelho",
+   "kind": "soft",
+   "colors": [
+    "#4A3E34",
+    "#3E342A",
+    "#564A3E",
+    "#30281F"
+   ],
+   "look": "Lodo liso e brilhante.",
+   "hardness": 0.5
+  },
+  {
+   "id": "k442_limestone",
+   "name": "Calcário de Torre",
+   "kind": "stone",
+   "colors": [
+    "#D8CCB4",
+    "#CABCA2",
+    "#E4DAC6",
+    "#B4A68A"
+   ],
+   "look": "Pedra clara com furinhos e riscos de água.",
+   "hardness": 1.5,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "k442_copper_log",
+   "name": "Tronco de Cobre",
+   "kind": "wood",
+   "colors": [
+    "#7C3E2A",
+    "#6C3424",
+    "#8E4C34",
+    "#5A2A1C"
+   ],
+   "look": "Casca avermelhada em tiras compridas.",
+   "hardness": 2.0,
+   "family": [
+    "planks",
+    "stairs",
+    "slab",
+    "fence",
+    "door",
+    "trapdoor",
+    "sign"
+   ]
+  },
+  {
+   "id": "k442_copper_leaves",
+   "name": "Folha de Cobre",
+   "kind": "leaves",
+   "colors": [
+    "#B8643A",
+    "#A45630",
+    "#CC7848",
+    "#8A4626"
+   ],
+   "look": "Folha larga, cobre em cima e vinho embaixo.",
+   "hardness": 0.2
+  }
+ ],
+ "plants": [
+  {
+   "id": "k442_copper_giant",
+   "name": "Gigante de Cobre",
+   "look": "Tronco de 3 blocos de largura com raízes em terraço, copa em guarda-chuva.",
+   "use": "Madeira vermelha; dá para morar na raiz."
+  },
+  {
+   "id": "k442_honey_vine",
+   "name": "Cipó de Mel",
+   "look": "Cipó grosso com gotas douradas.",
+   "use": "Mel e corda para escalar."
+  },
+  {
+   "id": "k442_lamp_fungus",
+   "name": "Fungo-Lampião",
+   "look": "Cogumelo em sino com luz morna dentro.",
+   "use": "Lâmpada que cresce."
+  },
+  {
+   "id": "k442_bucket_flower",
+   "name": "Flor-Balde",
+   "look": "Flor do tamanho de um balde, cheia de água.",
+   "use": "Água limpa; sapinhos moram dentro."
+  },
+  {
+   "id": "k442_red_cane",
+   "name": "Cana Vinho",
+   "look": "Junco vinho de 4 blocos.",
+   "use": "Açúcar e papel."
+  },
+  {
+   "id": "k442_strangler",
+   "name": "Abraça-Tronco",
+   "look": "Raiz em rede em volta de outra árvore, oca por dentro.",
+   "use": "Escada natural até a copa."
+  }
+ ],
+ "ores": [
+  {
+   "block": "gen_coal_ore",
+   "drops": "minecraft:coal",
+   "host": "k442_limestone",
+   "y": [
+    0,
+    140
+   ],
+   "vein": 14,
+   "per_chunk": 4,
+   "tool": "wood",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é raro."
+  },
+  {
+   "block": "gen_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "k442_limestone",
+   "y": [
+    -64,
+    100
+   ],
+   "vein": 9,
+   "per_chunk": 4,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é raro."
+  },
+  {
+   "block": "gen_copper_ore",
+   "drops": "minecraft:raw_copper",
+   "host": "k442_limestone",
+   "y": [
+    0,
+    110
+   ],
+   "vein": 10,
+   "per_chunk": 10,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "k442_limestone",
+   "y": [
+    -40,
+    80
+   ],
+   "vein": 10,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "k442_limestone",
+   "y": [
+    -64,
+    30
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_redstone_ore",
+   "drops": "minecraft:redstone",
+   "host": "k442_limestone",
+   "y": [
+    -64,
+    15
+   ],
+   "vein": 7,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_lapis_ore",
+   "drops": "minecraft:lapis_lazuli",
+   "host": "k442_limestone",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 6,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "k442_limestone",
+   "y": [
+    -64,
+    14
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_bauxite_ore",
+   "drops": "raw_bauxite",
+   "host": "k442_limestone",
+   "y": [
+    -20,
+    120
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "k442_copper_tapir",
+   "name": "Anta de Cobre",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, barriga clara; tromba.",
+   "size": [
+    1.5,
+    1.5
+   ],
+   "hp": 41,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Abre trilhas na mata; siga e chegue à água.",
+   "spawn": "Mata de Cobre, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "belly_fade",
+    "behavior": "herd_graze",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k442_cart_beetle",
+   "name": "Besouro-Carroça",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de casca, pintas; coroa de chifres.",
+   "size": [
+    3.0,
+    2.0
+   ],
+   "hp": 32,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Muito oxigênio, inseto enorme: dá para montar e pôr carga.",
+   "spawn": "Mata de Cobre, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "spots",
+    "behavior": "follow_light",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k442_honey_climber",
+   "name": "Sauim de Mel",
+   "look": "Corpo chato, seis patas finas dobradas acima do dorso. Pele de casca, pintas; mandíbula partida.",
+   "size": [
+    1.0,
+    0.7
+   ],
+   "hp": 50,
+   "damage": 12,
+   "temper": "hostil",
+   "behavior": "Caça na copa e desce de cabeça para baixo.",
+   "spawn": "Mata de Cobre, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Anda no teto em tremor curto e para de repente; antes de cair acende por 15 ticks.",
+   "build": {
+    "body": "stalker",
+    "niche": "predator",
+    "medium": "ceiling",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "spots",
+    "behavior": "circle_hunt",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k442_wine_macaw",
+   "name": "Arara Vinho",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, faixas; bico longo.",
+   "size": [
+    0.7,
+    0.8
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Repete sons de máquina; entrega onde fica a base dos outros.",
+   "spawn": "Torres Verdes, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "carry_seeds",
+    "attack": "bite",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k442_sheet_moth",
+   "name": "Mariposa-Lençol",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, barriga clara; tromba, antenas.",
+   "size": [
+    5.0,
+    0.8
+   ],
+   "hp": 51,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Asas de 5 blocos; pousa na luz e apaga a lâmpada.",
+   "spawn": "Chão Aceso, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "trunk_face",
+    "back": "long_antennae",
+    "skin": "skin",
+    "pattern": "belly_fade",
+    "behavior": "herd_graze",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k442_bucket_frog",
+   "name": "Sapo-Balde",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, faixas; isca de luz.",
+   "size": [
+    0.7,
+    0.6
+   ],
+   "hp": 19,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Mora na flor-balde e puxa quem bebe.",
+   "spawn": "Mata de Cobre, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "ambusher",
+    "medium": "ground",
+    "head": "lure_lamp",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "bands",
+    "behavior": "sound_hunt",
+    "attack": "bite",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "k442_coin_fish",
+   "name": "Piranha-Moeda",
+   "look": "Folha fina com nadadeira em volta toda; sempre em cardume. Pele de couro, olhos falsos; luz no peito.",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "hp": 4,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Cardume redondo e dourado, dentes de verdade.",
+   "spawn": "Brejo Espelho, 6 a 14",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Cardume vira junto com 2 a 5 ticks de atraso entre vizinhos.",
+   "build": {
+    "body": "shoal_fish",
+    "niche": "swarm",
+    "medium": "water",
+    "head": "core_light",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "follow_light",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k442_mud_eel",
+   "name": "Enguia de Lodo",
+   "look": "Dez a catorze segmentos que diminuem, sem pernas, barriga lisa. Pele de couro, mármore; mandíbula partida.",
+   "size": [
+    1.0,
+    0.7
+   ],
+   "hp": 63,
+   "damage": 14,
+   "temper": "hostil",
+   "behavior": "Só os olhos ficam fora da água.",
+   "spawn": "Brejo Espelho, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Cada segmento repete o anterior com 2 ticks de atraso; bote em S de 8 ticks.",
+   "build": {
+    "body": "serpent",
+    "niche": "predator",
+    "medium": "water",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "circle_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k442_shovel_ant",
+   "name": "Formiga-Pá",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, líquen; luz no peito, antenas.",
+   "size": [
+    0.7,
+    0.4
+   ],
+   "hp": 7,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Corta folha e leva para um jardim embaixo da terra.",
+   "spawn": "Mata de Cobre, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "long_antennae",
+    "skin": "shell",
+    "pattern": "lichen",
+    "behavior": "follow_light",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k442_moss_shell",
+   "name": "Casa-Musgo",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, líquen; tromba, jardim nas costas.",
+   "size": [
+    3.8,
+    3.2
+   ],
+   "hp": 32,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Do tamanho de uma cabana, com jardim aceso em cima.",
+   "spawn": "Chão Aceso, 1",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "giant",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "back_garden",
+    "skin": "shell",
+    "pattern": "lichen",
+    "behavior": "carry_seeds",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k442_root_maw",
+   "name": "Boca de Raiz",
+   "look": "Base presa no chão, haste flexível e copa que abre em quatro gomos. Pele de couro, barriga clara; anel de olhos.",
+   "size": [
+    1.6,
+    1.8
+   ],
+   "hp": 39,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Parece uma flor-balde vazia.",
+   "spawn": "Brejo Espelho, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Respira parado; abre em 5 ticks e fecha em 2.",
+   "build": {
+    "body": "sessile",
+    "niche": "ambusher",
+    "medium": "rooted",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "belly_fade",
+    "behavior": "wait_still",
+    "attack": "snare",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "k442_tower_guard",
+   "name": "Guardiã da Torre",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de casca, linhas acesas; testa-escudo, fileira de espinhos.",
+   "size": [
+    1.8,
+    1.1
+   ],
+   "hp": 44,
+   "damage": 8,
+   "temper": "territorial",
+   "behavior": "Não deixa ninguém chegar aos ninhos por cima.",
+   "spawn": "Torres Verdes, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "spine_row",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "hold_ground",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "k442_oxygen_fire",
+   "name": "Fogo Solto",
+   "trigger": "Qualquer chama",
+   "effect": "Com 30% de oxigênio, fogo se espalha três vezes mais rápido.",
+   "warning": "Folhas em volta enrolam e estalam 3 s antes de pegar.",
+   "counter": "Lampião de fungo em vez de tocha; faixa de calcário em volta da base."
+  },
+  {
+   "id": "k442_giant_fall",
+   "name": "Queda de Gigante",
+   "trigger": "Tempestade, ou cortar uma raiz-terraço",
+   "effect": "Uma árvore de 30 blocos cai e abre uma clareira.",
+   "warning": "Estalo longo e pássaros saindo todos juntos, 8 s antes.",
+   "counter": "Correr de lado, nunca para longe em linha reta."
+  }
+ ],
+ "structures": [
+  {
+   "id": "k442_canopy_road",
+   "name": "Estrada da Copa",
+   "look": "Pontes de cipó e tábua velha entre três gigantes, com uma cozinha no fim.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "minecraft:honey_bottle",
+    "star_chart_fragment"
+   ],
+   "biome": "k442_copper_forest"
+  },
+  {
+   "id": "k442_drowned_library",
+   "name": "Biblioteca do Brejo",
+   "look": "Torre de calcário meio afundada, estantes acima da linha d'água.",
+   "rarity": "1 a cada 350 chunks",
+   "loot": [
+    "minecraft:book",
+    "minecraft:lapis_lazuli",
+    "star_chart_fragment"
+   ],
+   "biome": "k442_mirror_marsh"
+  }
+ ],
+ "rare": {
+  "item": "amber_honey",
+  "where": "Colmeia no topo da torre de calcário mais alta da região; 1 a cada 250 chunks.",
+  "use": "Cura tudo e dá 10 minutos sem fome; uma gota faz qualquer planta crescer inteira.",
+  "look": "Gota de mel sólida com uma luz dentro."
+ },
+ "facts": "Real: estrela K, luz laranja, ano de 112 dias, 1,35 vez o raio da Terra, a uns 1200 anos-luz. Alguns estudos o põem entre os mais promissores para vida. Ar e mata são inventados.",
+ "music": "Marimba, flauta baixa e muitos bichos entrando no compasso.",
+ "disc": {
+  "item": "music_disc_kepler_442b",
+  "structure": "k442_drowned_library",
+  "where": "Na estante mais alta da Biblioteca do Brejo."
+ },
+ "home": true,
+ "conditions": {
+  "magnetic_field": 1.1,
+  "sea": true,
+  "formations": [
+   "karst_towers",
+   "sinkholes",
+   "geodes"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "heavy",
+   "oxygen_rich",
+   "mild",
+   "sea"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_08"
+ ]
+}

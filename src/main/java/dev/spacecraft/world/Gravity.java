@@ -24,7 +24,7 @@ public final class Gravity {
     /** Distancia x g: a altura segura vira 3 / g blocos, e acima dela o dano cresce na mesma proporcao. */
     @SubscribeEvent
     static void fall(LivingFallEvent e) {
-        double g = at(e.getEntity());
+        double g = at(e.getEntity()) * dev.spacecraft.rift.Rift.weight(e.getEntity().level());
         if (g != 1) e.setDistance((float) (e.getDistance() * g));
     }
 }

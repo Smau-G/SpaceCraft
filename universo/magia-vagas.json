@@ -1,0 +1,280 @@
+{
+ "note": "Vagas de minério para o mod de magia do Uelder. O lugar, a altura e a raridade já estão escolhidos; falta dizer o que cada uma solta (`drops`). Enquanto `drops` for nulo, o jogo não coloca nada e não registra bloco. `wild` são vagas dos mundos gerados: 1 mundo em cada 3 recebe uma, conforme as condições.",
+ "how_to_fill": "Troque null por um id de item, por exemplo \"modmagia:raw_xyz\", e rode ferramentas/validar.py.",
+ "fixed": [
+  {
+   "id": "arcane_slot_01",
+   "world": "moon",
+   "host": "moon_rock",
+   "y": [
+    -40,
+    10
+   ],
+   "vein": 3,
+   "per_chunk": 1,
+   "conditions": "Só na sombra eterna dos polos.",
+   "theme": "frio e silêncio",
+   "tier": 1,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_02",
+   "world": "mars",
+   "host": "mars_rock",
+   "y": [
+    -50,
+    0
+   ],
+   "vein": 4,
+   "per_chunk": 2,
+   "conditions": "No fundo de cânion.",
+   "theme": "ferro, sangue e memória",
+   "tier": 2,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_03",
+   "world": "venus",
+   "host": "venus_rock",
+   "y": [
+    -60,
+    20
+   ],
+   "vein": 4,
+   "per_chunk": 2,
+   "conditions": "Perto de lava, sob pressão 90.",
+   "theme": "calor e pressão",
+   "tier": 2,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_04",
+   "world": "europa",
+   "host": "europa_seabed",
+   "y": [
+    -64,
+    -30
+   ],
+   "vein": 3,
+   "per_chunk": 1,
+   "conditions": "No fundo do mar, sem luz nenhuma.",
+   "theme": "água funda",
+   "tier": 3,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_05",
+   "world": "ganymede",
+   "host": "ganymede_rock",
+   "y": [
+    -40,
+    40
+   ],
+   "vein": 4,
+   "per_chunk": 2,
+   "conditions": "Onde o campo magnético é forte.",
+   "theme": "aurora e magnetismo",
+   "tier": 3,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_06",
+   "world": "iapetus",
+   "host": "iapetus_ridge_stone",
+   "y": [
+    -30,
+    60
+   ],
+   "vein": 3,
+   "per_chunk": 1,
+   "conditions": "Dentro da muralha.",
+   "theme": "segredo antigo",
+   "tier": 3,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_07",
+   "world": "kepler_452b",
+   "host": "k452_old_granite",
+   "y": [
+    -64,
+    20
+   ],
+   "vein": 5,
+   "per_chunk": 3,
+   "conditions": "Pedra de 6 bilhões de anos.",
+   "theme": "terra e tempo",
+   "tier": 6,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_08",
+   "world": "kepler_442b",
+   "host": "k442_limestone",
+   "y": [
+    -40,
+    60
+   ],
+   "vein": 5,
+   "per_chunk": 3,
+   "conditions": "Onde raízes tocam a pedra.",
+   "theme": "vida",
+   "tier": 6,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_09",
+   "world": "kepler_186f",
+   "host": "k186_dark_shale",
+   "y": [
+    -50,
+    40
+   ],
+   "vein": 4,
+   "per_chunk": 2,
+   "conditions": "Sob geleira.",
+   "theme": "fogo guardado no frio",
+   "tier": 6,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_10",
+   "world": "toi_700d",
+   "host": "t700_wind_stone",
+   "y": [
+    20,
+    110
+   ],
+   "vein": 4,
+   "per_chunk": 2,
+   "conditions": "No alto das cristas, onde o vento nunca parou.",
+   "theme": "ar e movimento",
+   "tier": 6,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_11",
+   "world": "teegarden_b",
+   "host": "tee_dark_tuff",
+   "y": [
+    -50,
+    30
+   ],
+   "vein": 4,
+   "per_chunk": 2,
+   "conditions": "Debaixo de poça acesa.",
+   "theme": "sombra e luz própria",
+   "tier": 5,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_12",
+   "world": "kepler_62f",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -64,
+    0
+   ],
+   "vein": 4,
+   "per_chunk": 2,
+   "conditions": "Em volta de chaminé quente no fundo do mar.",
+   "theme": "fogo dentro da água",
+   "tier": 6,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_13",
+   "world": "draugr",
+   "host": "revenant_rock",
+   "y": [
+    -40,
+    40
+   ],
+   "vein": 3,
+   "per_chunk": 1,
+   "conditions": "Onde o feixe do pulsar bate.",
+   "theme": "morte e ritmo",
+   "tier": 6,
+   "drops": null
+  },
+  {
+   "id": "arcane_slot_14",
+   "world": "tarval",
+   "host": "tarval_shell_stone",
+   "y": [
+    -64,
+    0
+   ],
+   "vein": 3,
+   "per_chunk": 1,
+   "conditions": "No centro das conchas.",
+   "theme": "som e silêncio",
+   "tier": 6,
+   "drops": null
+  }
+ ],
+ "wild": [
+  {
+   "id": "arcane_wild_heat",
+   "weight": 1,
+   "temperature": [
+    90,
+    1000
+   ],
+   "theme": "calor"
+  },
+  {
+   "id": "arcane_wild_cold",
+   "weight": 1,
+   "temperature": [
+    -300,
+    -80
+   ],
+   "theme": "frio"
+  },
+  {
+   "id": "arcane_wild_life",
+   "weight": 1.5,
+   "temperature": [
+    -15,
+    50
+   ],
+   "pressure": [
+    0.5,
+    3
+   ],
+   "theme": "vida"
+  },
+  {
+   "id": "arcane_wild_weight",
+   "weight": 1,
+   "gravity": [
+    1.2,
+    2
+   ],
+   "theme": "peso"
+  },
+  {
+   "id": "arcane_wild_void",
+   "weight": 0.7,
+   "pressure": [
+    0,
+    0.03
+   ],
+   "theme": "vazio"
+  },
+  {
+   "id": "arcane_wild_storm",
+   "weight": 0.8,
+   "wind": [
+    0.6,
+    1
+   ],
+   "pressure": [
+    0.3,
+    100
+   ],
+   "theme": "tempestade"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "id": "earth",
+ "name": {
+  "pt": "Terra",
+  "en": "Earth"
+ },
+ "system": "sol",
+ "kind": "planet",
+ "parent": "sun",
+ "tier": 0,
+ "overworld": true,
+ "theme": "Casa. O único azul que respira.",
+ "wow": "Na primeira subida, o azul fica embaixo, o preto em cima, e a linha fina entre os dois é todo o ar que você já respirou.",
+ "orbit": {
+  "radius_u": 8000,
+  "period_days": 51,
+  "body_radius_u": 320,
+  "tilt_deg": 23,
+  "parking_u": 416
+ },
+ "gravity": 1.0,
+ "day_ticks": 24000,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1,
+  "wind": 0.3,
+  "sound": "O do jogo.",
+  "gases": {
+   "N2": 78,
+   "O2": 21,
+   "Ar": 0.9
+  }
+ },
+ "temperature": {
+  "day": 25,
+  "night": 10,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "palette": [
+  "#1E4A8C",
+  "#3C7CC8",
+  "#4C8C3C",
+  "#8CB860",
+  "#D8C890",
+  "#F4F8FA"
+ ],
+ "note": "É o Overworld normal; o mod só acrescenta a bauxita. Vista do espaço: mares azuis, nuvens em 2 camadas, luzes no lado da noite.",
+ "blocks": [
+  {
+   "id": "bauxite_ore",
+   "name": "Minério de Bauxita",
+   "kind": "stone",
+   "colors": [
+    "#C08A6A",
+    "#A8704E",
+    "#D8A888",
+    "#7F7F7F"
+   ],
+   "look": "Bolinhas ferrugem claras em pedra, como as do jogo.",
+   "hardness": 3.0
+  },
+  {
+   "id": "deepslate_bauxite_ore",
+   "name": "Minério de Bauxita em Ardósia",
+   "kind": "stone",
+   "colors": [
+    "#C08A6A",
+    "#A8704E",
+    "#D8A888",
+    "#50505A"
+   ],
+   "look": "O mesmo, em ardósia.",
+   "hardness": 4.5
+  }
+ ],
+ "ores": [
+  {
+   "block": "bauxite_ore",
+   "drops": "raw_bauxite",
+   "host": "minecraft:stone",
+   "y": [
+    0,
+    100
+   ],
+   "vein": 9,
+   "per_chunk": 10,
+   "tool": "stone",
+   "look": "Mais comum em selva e savana."
+  }
+ ],
+ "structures": [],
+ "creatures": [],
+ "disc": {
+  "item": "music_disc_earth",
+  "world": "kuiper_belt",
+  "structure": "greeting_probe",
+  "where": "Não está na Terra: está pregado na sonda que saúda, no Cinturão de Kuiper, indo embora para sempre. Quem se perdeu acha a música de casa no lugar mais longe dela."
+ },
+ "conditions": {
+  "magnetic_field": 1,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "raw_bauxite"
+  ],
+  "life": [
+   "mild"
+  ]
+ }
+}

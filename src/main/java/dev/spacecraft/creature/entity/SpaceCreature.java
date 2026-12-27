@@ -167,8 +167,11 @@ public abstract class SpaceCreature extends PathfinderMob {
         playSound(voice(name), volume, pitch * (0.92F + random.nextFloat() * 0.16F));
     }
 
+    /** De qual bicho sao os sons deste. */
+    protected String voiceOf() { return EntityType.getKey(getType()).getPath(); }
+
     private SoundEvent voice(String name) {
-        return ModCreatures.sound(EntityType.getKey(getType()).getPath() + "." + name);
+        return ModCreatures.sound(voiceOf() + "." + name);
     }
 
     @Override protected SoundEvent getAmbientSound() { return voice("ambient"); }

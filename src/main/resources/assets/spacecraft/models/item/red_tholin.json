@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/red_tholin"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/red_tholin"}}

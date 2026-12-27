@@ -1,1 +1,6 @@
-{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/desert_fur"}}
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "spacecraft:item/desert_fur"
+ }
+}

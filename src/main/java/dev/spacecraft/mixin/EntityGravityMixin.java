@@ -15,5 +15,9 @@ abstract class EntityGravityMixin {
     private void spacecraft$worldGravity(CallbackInfoReturnable<Double> info) {
         Entity self = (Entity) (Object) this;
         if (self.level().dimension() == ModWorld.COSMOS) info.setReturnValue(info.getReturnValue() * Gravity.at(self));
+        else {
+            double w = dev.spacecraft.rift.Rift.weight(self.level());
+            if (w != 1) info.setReturnValue(info.getReturnValue() * w);
+        }
     }
 }

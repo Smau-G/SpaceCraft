@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/focus_lens_shell"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/focus_lens_shell"}}

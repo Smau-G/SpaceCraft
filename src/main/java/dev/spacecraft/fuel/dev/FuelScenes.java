@@ -42,7 +42,24 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 /** ./gradlew runClient -Pcena=combustivel : monta as sete maquinas ao lado das do Create, confere cada uma e fotografa. Sai no log como [FUEL]. */
 @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class FuelScenes {
-    @SubscribeEvent static void setup(FMLClientSetupEvent e) { Scenes.ALL.put("combustivel", () -> new Run(false)); Scenes.ALL.put("combustivel-filme", () -> new Run(true)); }
+    @SubscribeEvent static void setup(FMLClientSetupEvent e) { Scenes.ALL.put("combustivel", () -> new Run(false)); Scenes.ALL.put("combustivel-filme", () -> new Run(true)); Scenes.ALL.put("combustivel-tutoriais", Tutorials::new); }
+
+    /** Abre cada tutorial do Ponder e fotografa do comeco ao fim. */
+    private static final class Tutorials implements Scene {
+        private static final String[] IDS = {"pumpjack", "distillation_tower", "chemical_reactor", "cryogenic_plant", "fuel_tower", "combustion_engine"};
+        private static final int EVERY = 50, SHOTS = 11;
+        private int n, age;
+
+        @Override public boolean tick(int t, Minecraft mc) {
+            if (t < 40) return false;
+            if (n >= IDS.length) { mc.setScreen(null); org.slf4j.LoggerFactory.getLogger("FUEL").info("[FUEL] FIM tutoriais"); return true; }
+            if (age == 0) net.createmod.catnip.gui.ScreenOpener.open(net.createmod.ponder.foundation.ui.PonderUI.of(SpaceCraft.id(IDS[n])));
+            age++;
+            if (age % EVERY == 0) Scene.shot("ponder_" + IDS[n] + "_" + String.format("%02d", age / EVERY));
+            if (age > EVERY * SHOTS) { age = 0; n++; }
+            return false;
+        }
+    }
 
     private record Step(int delay, Runnable act) {}
 

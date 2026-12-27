@@ -1,6 +1,9 @@
 #version 150
 #moj_import <spacecraft:cubo.glsl>
 uniform sampler2D Map;
+uniform sampler2D Scene;  // o ceu ja pintado: estrelas e planetas atras do buraco tambem se dobram
+uniform mat4 SkyMat;
+uniform float Live;       // 1 = usar Scene
 uniform float MapN;
 uniform vec3 BodyC;
 uniform vec4 BodyGeo;
@@ -39,6 +42,8 @@ vec4 disk(vec3 p, vec3 d) {
     return vec4(c * a, a);
 }
 
+#moj_import <spacecraft:ceu_vivo.glsl>
+
 void main() {
     vec3 d0 = normalize(dir), d = onGrid(d0, BodyC, BodyGeo.z);
     float dist = BodyGeo.x, b = dot(d, BodyC);
@@ -72,13 +77,12 @@ void main() {
     if (!eaten) {
         float keep = smoothstep(Edge, mix(Edge, 1.0, 0.35), b);
         vec3 e = normalize(mix(d0, normalize(vel), keep));
-        vec4 s = fetchCell(Map, cellOf(e, MapN), MapN, 0);
-        back = s.rgb + mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.88, 0.7), fract(s.a * 37.0)) * s.a;
+        back = liveSky(e);
         // anel de fotons
         float ph = exp(-pow((imp - 2.63) / 0.055, 2.0));
         back += vec3(1.0, 0.86, 0.6) * floor(ph * 4.0 + 0.4) / 4.0 * 0.9;
     }
-    vec3 c = acc.rgb + back * (1.0 - acc.a) + vec3(1.0, 0.5, 0.18) * floor(min(glow * 0.055, 0.5) * 26.0 + 0.5) / 26.0;
+    vec3 c = acc.rgb + back * (1.0 - acc.a) + vec3(1.0, 0.5, 0.18) * floor(min(glow * (eaten ? 0.018 : 0.055), 0.5) * 26.0 + 0.5) / 26.0;
     float a = smoothstep(Edge, mix(Edge, 1.0, 0.12), b);
     fragColor = vec4(c * a, a);
 }
