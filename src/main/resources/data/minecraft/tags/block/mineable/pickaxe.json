@@ -648,6 +648,24 @@
   "spacecraft:resonance_drive",
   "spacecraft:resonance_coil",
   "spacecraft:heart_pedestal",
-  "spacecraft:world_siphon"
+  "spacecraft:world_siphon",
+  "spacecraft:ship_helm",
+  "spacecraft:ship_armor",
+  "spacecraft:ship_armor_white",
+  "spacecraft:ship_armor_slope",
+  "spacecraft:ship_armor_white_slope",
+  "spacecraft:ship_armor_slab",
+  "spacecraft:ship_armor_white_slab",
+  "spacecraft:ship_hazard",
+  "spacecraft:ship_ribs",
+  "spacecraft:ship_lights",
+  "spacecraft:ship_engine",
+  "spacecraft:ship_solar_wing",
+  "spacecraft:ship_solar_tracker",
+  "spacecraft:ship_dock",
+  "spacecraft:ship_ramp",
+  "spacecraft:ship_life_support",
+  "spacecraft:ship_panel",
+  "spacecraft:ship_floor"
  ]
 }

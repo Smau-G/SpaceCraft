@@ -38,6 +38,8 @@ public final class SkyViews {
         // pilotando, quem manda e a nave, para a imagem nao mudar na travessia
         if (flight != null) return flight.skyView();
         Vec3 c = camera.getPosition();
+        SkyView aboard = dev.spacecraft.habitat.client.HabitatClient.sky(c);
+        if (aboard != null) return aboard;
         double time = level.getDayTime() + (level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT) ? partial : 0), seconds = Util.getMillis() / 1000.0;
         if (level.dimension() == Level.OVERWORLD) {
             Body earth = Universe.SOL.body("earth");

@@ -83,6 +83,8 @@
   "spacecraft:venus_rock_slab",
   "spacecraft:venus_tessera_rock_slab",
   "spacecraft:vitral_glass_slab",
-  "spacecraft:wave_stone_slab"
+  "spacecraft:wave_stone_slab",
+  "spacecraft:ship_armor_slab",
+  "spacecraft:ship_armor_white_slab"
  ]
 }

@@ -1,0 +1,63 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:hull_plating"
+ },
+ "transitional_item": {
+  "id": "spacecraft:incomplete_ship_armor"
+ },
+ "loops": 2,
+ "results": [
+  {
+   "id": "spacecraft:ship_armor",
+   "count": 8
+  }
+ ],
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ship_armor"
+    },
+    {
+     "item": "spacecraft:steel_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ship_armor"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ship_armor"
+    },
+    {
+     "item": "spacecraft:aluminum_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ship_armor"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ship_armor"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ship_armor"
+    }
+   ]
+  }
+ ]
+}

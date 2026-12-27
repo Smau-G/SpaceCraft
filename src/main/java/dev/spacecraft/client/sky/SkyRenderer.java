@@ -392,16 +392,34 @@ public final class SkyRenderer {
         return v.ground() != null && v.altitude() > (v.overworld() ? SkyViews.BLEND_LOW : 24) && v.altitude() < 1400;
     }
 
+    private static RenderTarget solid;
+
+    /** Copia a profundidade do que ja foi desenhado: o shader precisa saber a que distancia cada ponto esta de verdade. */
+    private static int solidDepth() {
+        RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
+        if (solid == null) solid = new TextureTarget(main.width, main.height, true, Minecraft.ON_OSX);
+        else if (solid.width != main.width || solid.height != main.height) solid.resize(main.width, main.height, Minecraft.ON_OSX);
+        // os dois precisam do mesmo formato para a copia valer
+        if (main.isStencilEnabled() && !solid.isStencilEnabled()) solid.enableStencil();
+        GlStateManager._glBindFramebuffer(36008, main.frameBufferId);
+        GlStateManager._glBindFramebuffer(36009, solid.frameBufferId);
+        GlStateManager._glBlitFrameBuffer(0, 0, main.width, main.height, 0, 0, solid.width, solid.height, 256, 9728);
+        main.bindWrite(true);
+        return solid.getDepthTextureId();
+    }
+
     /** Depois do chao solido e antes de criaturas e naves: a borda dos chunks se desfaz no globo pintado. */
     static void dissolve(SkyView v, Matrix4f modelView, Matrix4f projection, Camera camera, float renderDistance) {
         if (copy == null || !dissolves(v)) return;
         double end = (renderDistance - 14) * (1 - Noise3.step(380, 1080, v.altitude())), in = v.overworld() ? Noise3.step(150, 300, v.altitude()) : Noise3.step(24, 60, v.altitude());
+        int depth = solidDepth();
         begin();
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(519);
         RenderSystem.depthMask(true);
         ShaderInstance s = SkyShaders.dissolve;
         s.setSampler("Sky", copy);
+        s.setSampler("Solid", depth);
         s.safeGetUniform("Ground").set((float) v.altitude(), (float) (end - 72), (float) end + 0.01F, (float) in);
         s.safeGetUniform("CamCell").set((float) (camera.getPosition().x % 4096), (float) (camera.getPosition().z % 4096));
         cube(s, new Matrix4f(projection).mul(modelView));

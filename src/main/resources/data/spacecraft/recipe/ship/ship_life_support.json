@@ -1,0 +1,40 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "pattern": [
+  " SGS ",
+  "SOFOS",
+  "PTBTP",
+  "SOFOS",
+  " SSS "
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "G": {
+   "item": "create:display_board"
+  },
+  "O": {
+   "item": "spacecraft:oxygen_canister"
+  },
+  "F": {
+   "item": "spacecraft:oxygen_filter"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "T": {
+   "item": "create:fluid_tank"
+  },
+  "B": {
+   "item": "create:precision_mechanism"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_life_support",
+  "count": 1
+ },
+ "accept_mirrored": true,
+ "show_notification": true
+}

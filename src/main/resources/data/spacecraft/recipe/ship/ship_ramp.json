@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "APA",
+  "AGA",
+  "APA"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:ship_armor"
+  },
+  "P": {
+   "item": "create:mechanical_piston"
+  },
+  "G": {
+   "item": "create:gearbox"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_ramp",
+  "count": 4
+ }
+}

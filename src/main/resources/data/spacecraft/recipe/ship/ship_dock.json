@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "pattern": [
+  "SAAAS",
+  "A G A",
+  "AGPGA",
+  "A G A",
+  "SAAAS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "A": {
+   "item": "spacecraft:ship_armor"
+  },
+  "G": {
+   "item": "create:mechanical_piston"
+  },
+  "P": {
+   "item": "create:precision_mechanism"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_dock",
+  "count": 1
+ },
+ "accept_mirrored": true,
+ "show_notification": true
+}

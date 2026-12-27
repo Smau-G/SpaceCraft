@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"spacecraft:block/ship_ramp"},"facing=south":{"model":"spacecraft:block/ship_ramp","y":180},"facing=east":{"model":"spacecraft:block/ship_ramp","y":90},"facing=west":{"model":"spacecraft:block/ship_ramp","y":270}}}

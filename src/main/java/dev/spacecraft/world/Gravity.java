@@ -15,6 +15,7 @@ public final class Gravity {
     /** 1 fora do cosmos, 0 no espaco aberto. */
     public static double at(Level level, double x, double z) {
         if (level.dimension() != ModWorld.COSMOS) return 1;
+        if (dev.spacecraft.habitat.Cells.inside(level, x, z)) return 1;
         Body b = Universe.surfaceAt(x, z);
         return b == null ? 0 : b.gravity();
     }

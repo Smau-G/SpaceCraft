@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"spacecraft:block/ship_dock"},"facing=east":{"model":"spacecraft:block/ship_dock","y":90},"facing=south":{"model":"spacecraft:block/ship_dock","y":180},"facing=west":{"model":"spacecraft:block/ship_dock","y":270}}}

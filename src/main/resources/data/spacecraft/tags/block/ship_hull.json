@@ -1,0 +1,30 @@
+{
+  "values": [
+    "spacecraft:hull_plating",
+    "spacecraft:hull_window",
+    "spacecraft:airlock_door",
+    "spacecraft:led_lamp",
+    "spacecraft:ship_armor",
+    "spacecraft:ship_armor_white",
+    "spacecraft:ship_armor_slope",
+    "spacecraft:ship_armor_white_slope",
+    "spacecraft:ship_armor_slab",
+    "spacecraft:ship_armor_white_slab",
+    "spacecraft:ship_hazard",
+    "spacecraft:ship_ribs",
+    "spacecraft:ship_lights",
+    "spacecraft:ship_engine",
+    "spacecraft:ship_solar_wing",
+    "spacecraft:ship_solar_tracker",
+    "spacecraft:ship_dock",
+    "spacecraft:ship_ramp",
+    "spacecraft:ship_panel",
+    "spacecraft:ship_floor",
+    "minecraft:netherite_block",
+    "create:andesite_casing",
+    "create:brass_casing",
+    "create:copper_casing",
+    "create:railway_casing",
+    "#c:glass_blocks"
+  ]
+}

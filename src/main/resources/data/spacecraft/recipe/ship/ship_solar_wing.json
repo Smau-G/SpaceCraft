@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "pattern": [
+  "SSSSS",
+  "SSSSS",
+  "AKMKA",
+  "SSSSS",
+  "SSSSS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:solar_cell"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "K": {
+   "item": "create:encased_chain_drive"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_solar_wing",
+  "count": 1
+ },
+ "accept_mirrored": true,
+ "show_notification": true
+}

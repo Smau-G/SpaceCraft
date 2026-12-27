@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "APA",
+  "PAP",
+  "APA"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:ship_armor"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_ribs",
+  "count": 8
+ }
+}

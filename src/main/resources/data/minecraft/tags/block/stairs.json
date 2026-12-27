@@ -78,6 +78,8 @@
   "spacecraft:venus_rock_stairs",
   "spacecraft:venus_tessera_rock_stairs",
   "spacecraft:vitral_glass_stairs",
-  "spacecraft:wave_stone_stairs"
+  "spacecraft:wave_stone_stairs",
+  "spacecraft:ship_armor_slope",
+  "spacecraft:ship_armor_white_slope"
  ]
 }

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A  ",
+  "AA ",
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:ship_armor_white"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_armor_white_slope",
+  "count": 4
+ }
+}
