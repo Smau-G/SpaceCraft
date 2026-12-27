@@ -150,6 +150,36 @@ public final class CreatureScenes implements Scene {
     }
     private int opened;
 
+    /** dorso: em pe na Baleia-Filao que anda, tirando minerio com a picareta; ao lado, a Flor-Balao enche um balde e um caldeirao. */
+    private Take back() {
+        return new Take("dorso", "moon", 0.25, 60, 420, () -> {
+            floor("moon_basalt", 30);
+            gen(GenKinds.get("lode_whale"), 0, 6, 0, ",PersistenceRequired:1b");
+            gen(GenKinds.get("acid_petal"), 12, 5, 12, ",NoAI:0b,PersistenceRequired:1b");
+            c("fill " + b(4, 0, 4) + " " + b(20, 0, 20) + " cauldron");
+            player(0, 11, 0, 0, "survival");
+            c("item replace entity @s weapon.mainhand with iron_pickaxe");
+            c("item replace entity @s hotbar.1 with bucket");
+            follow = "gen_leviathan";
+            camera(8, 10, 12, 0, 8, 0);
+        }, i -> {
+            Minecraft mc = Minecraft.getInstance();
+            Entity whale = first(mc, "gen_leviathan"), petal = first(mc, "gen_floater");
+            if (whale == null) return;
+            mc.player.setXRot(80);
+            if (i >= 40 && i <= 240 && i % 20 == 0) { mc.gameMode.attack(mc.player, whale); mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND); }
+            if (i % 40 == 0) System.out.printf(java.util.Locale.ROOT, "BICHO dorso t=%d no dorso %b, longe do centro %.2f, bolsa %s%n", i, mc.player.getY() > whale.getY() + 3, mc.player.position().subtract(whale.position()).horizontalDistance(),
+                    mc.player.getInventory().items.stream().filter(x -> !x.isEmpty()).toList());
+            if (i == 300 && petal != null) { mc.player.getInventory().selected = 1; c(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f", petal.getX() + 1, petal.getY(), petal.getZ())); }
+            if (i == 320 && petal != null) mc.gameMode.interact(mc.player, petal, net.minecraft.world.InteractionHand.MAIN_HAND);
+            if (i == 419) {
+                int n = 0;
+                for (int x = 4; x <= 20; x++) for (int z = 4; z <= 20; z++) if (mc.level.getBlockState(net.minecraft.core.BlockPos.containing(ox + x, Y, oz + z)).is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON)) n++;
+                System.out.println("BICHO dorso caldeiroes com agua " + n);
+            }
+        });
+    }
+
     private void gen(GenKind k, double x, double y, double z, String more) { mob("gen_" + k.body(), x, y, z, "{Kind:\"" + k.id() + "\"" + more + "}"); }
 
     /** Palco com cara de mundo: chao dele quando ja existe, senao basalto; tanque quando o bicho nada. */
@@ -211,6 +241,7 @@ public final class CreatureScenes implements Scene {
 
     private Take take(String n) {
         if (n.equals("real-canto")) return choir();
+        if (n.equals("dorso")) return back();
         if (n.startsWith("real-")) return real(n);
         if (n.startsWith("g.")) return parade(n);
         if (n.startsWith("v.")) return alone(n);

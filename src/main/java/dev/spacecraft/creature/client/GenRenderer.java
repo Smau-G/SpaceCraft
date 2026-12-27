@@ -51,6 +51,14 @@ public final class GenRenderer extends MobRenderer<GenCreature, CreatureModel<Ge
         super.render(e, yaw, pt, s, out, light);
     }
 
+    /** No mar fechado, quem brilha clareia o proprio corpo; a Perola acende a concha por dentro. */
+    @Override
+    protected int getBlockLightLevel(GenCreature e, net.minecraft.core.BlockPos at) {
+        GenKind k = e.kind();
+        int own = k == null ? 0 : k.shape().equals("clam") ? (int) (12 * Mth.clamp(e.show.value(), 0, 1) * (e.getMainHandItem().isEmpty() ? 0.4F : 1)) : k.medium().equals("water") && (look == null || look.model != null) ? 7 : 0;
+        return Math.max(own, super.getBlockLightLevel(e, at));
+    }
+
     @Override protected float getShadowRadius(GenCreature e) {
         GenKind k = e.kind();
         return k == null ? 0 : (float) Math.min(2.5, k.width() * 0.5) * (1 - Mth.clamp(e.hide.value(), 0, 1) * (k.body().equals("burrower") ? 1 : 0.2F));

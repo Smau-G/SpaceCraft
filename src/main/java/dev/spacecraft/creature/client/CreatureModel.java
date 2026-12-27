@@ -53,6 +53,18 @@ public abstract class CreatureModel<T extends SpaceCreature> extends EntityModel
     /** Antes (on) e depois (!on) de desenhar o brilho: para acender so uma parte do corpo. */
     protected void lighting(T e, float partial, boolean on) {}
 
+    /** Ponto mais baixo da ultima peca da corrente, em pixels do modelo (24 e o chao), ja com a pose deste quadro. */
+    protected static float lowest(ModelPart... chain) {
+        PoseStack s = new PoseStack();
+        for (int i = 0; i < chain.length - 1; i++) chain[i].translateAndRotate(s);
+        float[] low = {-1e9F};
+        org.joml.Vector3f v = new org.joml.Vector3f();
+        chain[chain.length - 1].visit(s, (pose, path, i, c) -> {
+            for (int k = 0; k < 8; k++) low[0] = Math.max(low[0], pose.pose().transformPosition(((k & 1) == 0 ? c.minX : c.maxX) / 16, ((k & 2) == 0 ? c.minY : c.maxY) / 16, ((k & 4) == 0 ? c.minZ : c.maxZ) / 16, v).y * 16);
+        });
+        return low[0];
+    }
+
     protected static void scale(ModelPart p, float wide, float tall) { p.xScale = wide; p.zScale = wide; p.yScale = tall; }
 
     @Override

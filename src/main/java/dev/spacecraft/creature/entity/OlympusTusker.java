@@ -94,7 +94,7 @@ public class OlympusTusker extends SpaceCreature {
         for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.3).move(f.scale(0.6)), e -> e != this && !(e instanceof OlympusTusker)))
             if (struck.add(e.getId()) && e.hurt(damageSources().mobAttack(this), (float) attackDamage())) {
                 Vec3 side = new Vec3(-f.z, 0, f.x).scale(e.position().subtract(position()).dot(new Vec3(-f.z, 0, f.x)) > 0 ? 1 : -1);
-                e.push(f.x * 0.7 + side.x * 0.6, 0.5, f.z * 0.7 + side.z * 0.6);
+                e.push(f.x * 0.7 + side.x * 0.6, 0.5 * Math.sqrt(Math.min(1, Math.max(0.05, worldGravity()))), f.z * 0.7 + side.z * 0.6);
                 e.hurtMarked = true;
             }
         // passou do alvo: escorrega ate perder a forca

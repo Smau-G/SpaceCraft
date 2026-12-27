@@ -64,7 +64,7 @@ public final class GenKinds {
                 double g = o.get("gravity").getAsDouble();
                 GenKind k = new GenKind(text(o, "id"), null, text(o, "world"), body, o.has("shape") ? text(o, "shape") : body, face(body, text(o, "head")), text(o, "back"),
                         text(o, "skin"), text(o, "pattern"), text(o, "niche"), text(o, "medium"), text(o, "behavior"), text(o, "attack"),
-                        girth(body, o.get("width").getAsDouble(), o.get("height").getAsDouble()), o.get("height").getAsDouble(), o.get("hp").getAsInt(), o.get("damage").getAsInt(),
+                        girth(body, o.get("width").getAsDouble(), o.get("height").getAsDouble()), stature(body, o.get("width").getAsDouble(), o.get("height").getAsDouble()), o.get("hp").getAsInt(), o.get("damage").getAsInt(),
                         o.has("speed") ? o.get("speed").getAsDouble() : GenKind.pace(body) * Math.pow(Math.max(0.15, Math.min(2, g)), -0.1), o.get("min").getAsInt(), o.get("max").getAsInt(), g,
                         colors(o.getAsJsonArray("colors")), o.has("night"), biomes, loot);
                 all.put(k.id(), k);
@@ -77,6 +77,9 @@ public final class GenKinds {
 
     /** Nas fichas a largura das cobras e o comprimento delas; aqui vale a grossura. */
     static double girth(String body, double w, double h) { return body.equals("serpent") ? Math.min(w, h * 1.3) : w; }
+
+    /** Caranguejo e sempre mais largo do que alto. */
+    static double stature(String body, double w, double h) { return body.equals("crab") ? Math.min(h, w * 0.72) : h; }
 
     /** Agua-viva nao tem focinho: o pente de filtrar dela ja sao os tentaculos. */
     static String face(String body, String head) {

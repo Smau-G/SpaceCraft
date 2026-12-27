@@ -558,7 +558,7 @@ public class GenCreature extends SpaceCreature {
                     Vec3 g = spotNear(c, r * 0.6, 6, 24);
                     if (g != null) return g;
                 }
-                double y = lead != null && lead.goal != null ? lead.goal.y + random.nextGaussian() * 1.5 : sky(x, z, kind.height() > 2.5 ? 9 : 5, kind.height() > 2.5 ? 12 : 9);
+                double y = lead != null && lead.goal != null ? lead.goal.y + random.nextGaussian() * 1.5 : sky(x, z, (kind.height() > 2.5 ? 9 : 5) + (kind.body().equals("floater") ? (int) kind.height() : 0), kind.height() > 2.5 ? 12 : 9);
                 return new Vec3(x, y, z);
             }
             case WATER -> {
