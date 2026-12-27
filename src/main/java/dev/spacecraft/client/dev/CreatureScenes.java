@@ -131,7 +131,7 @@ public final class CreatureScenes implements Scene {
     private Take parade(String n) {
         List<GenKind> l = new ArrayList<>();
         for (String i : n.substring(2).split("\\.")) l.add(java.util.Objects.requireNonNull(GenKinds.get(i), i));
-        String w = body(l.get(0).world()) == null ? "moon" : l.get(0).world();
+        String w = Universe.body(l.get(0).world()) == null ? "moon" : l.get(0).world();
         double total = l.stream().mapToDouble(k -> k.width() + 1.6).sum(), tall = l.stream().mapToDouble(GenKind::height).max().orElse(1);
         return new Take(n, w, 0.25, 40, 160, () -> {
             boolean wet = l.get(0).medium().equals("water");
@@ -436,7 +436,17 @@ public final class CreatureScenes implements Scene {
         s.execute(() -> { var p = s.getPlayerList().getPlayers().get(0); dev.spacecraft.creature.Omens.announce(p.serverLevel(), k, p.position(), 300, in, 4000); });
     }
 
-    private static Body body(String id) { return Universe.SOL.body(id); }
+    /** Mundo pelo id; "sorteado3" e o terceiro mundo com chao dos sistemas gerados mais perto da Terra. */
+    private static Body body(String id) {
+        if (!id.startsWith("sorteado")) return Universe.body(id);
+        int left = Integer.parseInt(id.substring(8));
+        for (var s : dev.spacecraft.core.Generated.near(new double[] {0, 0, 0}, 3, 30)) for (var p : s.planets()) if (p.surface() != null && --left == 0) {
+            var server = Minecraft.getInstance().getSingleplayerServer();
+            server.submit(() -> dev.spacecraft.world.Home.open(server, s.id())).join();
+            return Universe.body(p.id());
+        }
+        throw new IllegalArgumentException(id);
+    }
 
     @Override
     public boolean tick(int tick, Minecraft mc) {
@@ -450,6 +460,7 @@ public final class CreatureScenes implements Scene {
             follow = null; cam = null; shots = 0;
             stand = null;
             walk(false, false);
+            c("gamerule doImmediateRespawn true");
             c("gamerule doMobSpawning false");
             c("gamerule commandModificationBlockLimit 2000000");
             c("gamerule sendCommandFeedback false");
@@ -460,6 +471,10 @@ public final class CreatureScenes implements Scene {
             c("time set " + (long) (w.dayTicks() * now.hour));
             c("gamerule doDaylightCycle false");
         }
+        // o palco nao tem ar: abrigo o tempo todo, e quem morreu numa cena volta para a seguinte
+        if (mc.player.isDeadOrDying()) mc.player.respawn();
+        var air = mc.getSingleplayerServer();
+        air.execute(() -> air.getPlayerList().getPlayers().forEach(dev.spacecraft.life.env.Air::addShelter));
         t++;
         if (t == -now.warm - 60 && !now.name.startsWith("real")) {
             c("kill @e[type=!player]");
