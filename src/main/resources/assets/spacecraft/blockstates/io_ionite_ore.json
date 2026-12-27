@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/io_ionite_ore"
-   },
-   {
-    "model": "spacecraft:block/io_ionite_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/io_ionite_ore"}, {"model": "spacecraft:block/io_ionite_ore_1"}]}}

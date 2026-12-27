@@ -50,6 +50,9 @@ public abstract class CreatureModel<T extends SpaceCreature> extends EntityModel
 
     protected abstract void pose(T e, float age, float headYaw, float headPitch);
 
+    /** Antes (on) e depois (!on) de desenhar o brilho: para acender so uma parte do corpo. */
+    protected void lighting(T e, float partial, boolean on) {}
+
     protected static void scale(ModelPart p, float wide, float tall) { p.xScale = wide; p.zScale = wide; p.yScale = tall; }
 
     @Override

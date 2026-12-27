@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/ion_filament"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/ion_filament"}}

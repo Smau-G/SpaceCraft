@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/asteroid_platinum_ore"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/asteroid_platinum_ore"}}

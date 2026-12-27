@@ -23,8 +23,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 /** Filma e mede os bichos: ./gradlew runClient -Pcena=bichos:hopper,stalker */
 @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class CreatureScenes implements Scene {
-    /** Altura do palco: um piso solto no ar, em cima da origem do mundo. */
-    private static final int Y = 200;
+    /** Altura do palco: uma clareira aberta no chao de verdade, na origem do mundo. */
+    private int Y;
     private static final String M = "spacecraft:";
 
     @SubscribeEvent
@@ -210,6 +210,124 @@ public final class CreatureScenes implements Scene {
                 camera(-14, 72, 24, 0, 68, 0);
                 follow = "cloud_whale";
             }, i -> { if (i == 5) c("execute at @e[tag=m,limit=1] run tp @s ~ ~4.6 ~"); });
+            case "lark" -> new Take(n, "moon", 0.25, 60, 300, () -> {
+                floor("moon_regolith", 30);
+                player(-14, 0, 0, -90, "creative");
+                for (int i = 0; i < 6; i++) mob("glass_lark", i * 1.5 - 4, 0, i % 3 - 1, i == 0 ? "{Tags:[\"m\"]}" : "{}");
+                camera(0, 1.6, 7, 0, 0.6, 0);
+            }, i -> { if (i == 60) c("damage @e[tag=m,limit=1] 1 minecraft:player_attack by @s"); if (i == 100) follow = "glass_lark"; if (i == 150) Minecraft.getInstance().getSingleplayerServer().execute(() -> {
+                var p = Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+                dev.spacecraft.creature.Omens.announce(p.serverLevel(), dev.spacecraft.creature.Omens.Kind.METEORS, p.position(), 200, 1200, 200);
+            }); });
+            case "grazer" -> new Take(n, "moon", 0.25, 60, 300, () -> {
+                floor("moon_regolith", 30);
+                player(-12, 0, 0, -90, "creative");
+                for (int i = 0; i < 2; i++) mob("crater_grazer", i * 4, 0, i * 3 - 1, i == 0 ? "{Tags:[\"m\"]}" : "{}");
+                camera(1, 1.8, 7, 1, 0.5, 0);
+                follow = "crater_grazer";
+            }, i -> { if (i == 110) c("damage @e[tag=m,limit=1] 2 minecraft:player_attack by @s"); });
+            case "mole" -> new Take(n, "moon", 0.25, 30, 300, () -> {
+                floor("moon_regolith", 30);
+                player(-12, 0, 0, -90, "creative");
+                for (int i = 0; i < 3; i++) mob("regolith_mole", i * 2.5 - 2, 0, i % 2 * 2 - 1, i == 0 ? "{Tags:[\"m\"]}" : "{}");
+                camera(0, 1.3, 5, 0, 0.3, 0);
+            }, i -> { if (i == 50) follow = "regolith_mole"; });
+            case "mimic" -> new Take(n, "moon", 0.25, 30, 300, () -> {
+                floor("moon_regolith", 30);
+                player(-12, 0, 0, -90, "survival");
+                c("effect give @s resistance 1000 3 true");
+                c("effect give @s regeneration 1000 4 true");
+                mob("tide_mimic", 0, 0, 0, "{}");
+                camera(-2, 2.2, 9, -1, 1.2, 0);
+            }, i -> { if (i == 20) walk(true, false); if (i == 62) walk(false, false); if (i == 120) follow = "tide_mimic"; });
+            case "moth" -> new Take(n, "moon", 0.75, 60, 300, () -> {
+                floor("moon_highland_regolith", 30);
+                player(-8, 0, 0, -90, "creative");
+                c("effect give @s night_vision 1000 0 true");
+                for (int i = 0; i < 8; i++) mob("earthshine_moth", i % 4 * 1.6 - 2, 0, i / 4 * 1.8 - 1, "{}");
+                camera(0.5, 2.4, 5, 0.5, 0.2, 0);
+            }, i -> { if (i == 130) c("setblock " + b(1, 0, 1) + " lantern"); });
+            case "vault" -> new Take(n, "moon", 0.25, 30, 300, () -> {
+                floor("moon_basalt", 24);
+                c("fill " + b(-24, 5, -9) + " " + b(24, 8, 9) + " " + M + "moon_basalt");
+                c("fill " + b(-24, 0, -9) + " " + b(24, 5, -8) + " " + M + "moon_basalt");
+                player(-14, 0, 0, -90, "creative");
+                c("effect give @s night_vision 1000 0 true");
+                for (int i = 0; i < 2; i++) mob("vault_crawler", i * 5 - 2, 4.55, i * 2 - 2, "{State:1b,NoGravity:1b}");
+                camera(1, 1.4, 6, 0, 4.4, 0);
+            }, i -> { if (i == 60) follow = "vault_crawler"; if (i == 200) mob("tube_stalker", 9, 4.05, 0, "{State:1b,NoGravity:1b}"); });
+            case "scarab" -> new Take(n, "moon", 0.25, 60, 300, () -> {
+                floor("moon_frosted_regolith", 30);
+                player(-6, 0, 5, -90, "survival");
+                c("effect give @s resistance 1000 4 true");
+                c("effect give @s night_vision 1000 0 true");
+                c("fill " + b(12, -1, -3) + " " + b(16, -1, 1) + " packed_ice");
+                for (int i = 0; i < 3; i++) mob("ice_scarab", i * 2.5 - 3, 0, i % 2 * 2 - 1, "{Ball:0.4f,State:1b}");
+                camera(0, 1.4, 5, 0, 0.4, 0);
+            }, i -> { if (i == 40) follow = "ice_scarab"; if (i == 200) Minecraft.getInstance().getSingleplayerServer().execute(() -> {
+                var p = Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
+                for (var s : p.serverLevel().getEntitiesOfClass(dev.spacecraft.creature.entity.IceScarab.class, p.getBoundingBox().inflate(40))) if (s.ballSize() > 0.2F) { s.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND); System.out.println("BICHO roubo " + p.getInventory().getItem(0)); break; }
+            }); });
+            case "sail" -> new Take(n, "mars", 0.25, 60, 300, () -> {
+                floor("mars_sand", 45);
+                player(-20, 0, 0, -90, "creative");
+                for (int i = 0; i < 14; i++) mob("sail_crab", i % 5 * 1.7 - 4, 0, i / 5 * 2 - 2, "{}");
+                camera(0, 1.8, 7, 0, 0.4, 0);
+                follow = "sail_crab";
+            }, i -> { if (i == 200) omen(dev.spacecraft.creature.Omens.Kind.STORM, 2400); });
+            case "fox" -> new Take(n, "mars", 0.25, 40, 320, () -> {
+                floor("mars_sand", 40);
+                player(-9, 0, 0, -90, "survival");
+                mob("dust_fox", 1, 0, 0, "{}");
+                mob("dust_fox", 4, 0, 2, "{}");
+                camera(1, 1.6, 6, 1, 0.5, 0);
+                follow = "dust_fox";
+            }, i -> { if (i == 150) c("give @s bread 3"); });
+            case "goat" -> new Take(n, "mars", 0.25, 40, 320, () -> {
+                floor("mars_layered_rock", 40);
+                c("fill " + b(6, 0, -14) + " " + b(9, 11, 14) + " " + M + "mars_layered_rock");
+                c("fill " + b(9, 11, -14) + " " + b(16, 16, 14) + " " + M + "mars_layered_rock");
+                player(-14, 0, 0, -90, "creative");
+                for (int i = 0; i < 4; i++) mob("cliff_goat", 1 + i * 0.6, 0, i * 2.4 - 4, i == 3 ? "{Kid:1b}" : "{}");
+                camera(0, 2, 8, 3, 1, 0);
+                follow = "cliff_goat";
+            }, i -> { if (i == 210) { c("gamemode survival"); c("effect give @s resistance 1000 3 true"); c("execute at @e[type=spacecraft:cliff_goat,limit=1,sort=random] run tp @s ~-2 ~ ~"); } });
+            case "shrimp" -> new Take(n, "mars", 0.25, 60, 260, () -> {
+                floor("mars_dry_ice", 30);
+                player(-6, 0, 0, -90, "survival");
+                for (int i = 0; i < 12; i++) mob("frost_shrimp", i % 4 * 0.9 - 1, 0, i / 4 * 0.9 - 1, "{}");
+                camera(0, 1.3, 4, 0, 0.2, 0);
+            }, i -> { if (i == 60) follow = "frost_shrimp"; if (i == 120) walk(true, false); if (i == 150) walk(false, false); });
+            case "tusker" -> new Take(n, "mars", 0.25, 40, 330, () -> {
+                floor("mars_basalt", 45);
+                c("fill " + b(-26, 0, -8) + " " + b(-24, 6, 8) + " " + M + "mars_basalt");
+                player(-14, 0, 0, -90, "survival");
+                c("effect give @s resistance 1000 4 true");
+                mob("olympus_tusker", 2, 0, 0, "{Tags:[\"m\"]}");
+                camera(-3, 3, 13, -3, 1.6, 0);
+            }, i -> { if (i == 70) c("damage @e[tag=m,limit=1] 2 minecraft:player_attack by @s"); if (i == 150) follow = "olympus_tusker"; });
+            case "ghost" -> new Take(n, "mars", 0.02, 60, 260, () -> {
+                floor("mars_clay", 30);
+                player(-6, 0, 0, -90, "creative");
+                for (int i = 0; i < 7; i++) mob("lake_ghost", i % 3 * 1.6 - 1, 1.4 + i % 4 * 0.5, i / 3 * 1.8 - 1, "{}");
+                camera(0, 2, 6, 0, 2, 0);
+            }, i -> { if (i == 90) follow = "lake_ghost"; if (i == 190) { c("gamemode survival"); walk(true, true); } if (i == 215) walk(false, false); });
+            case "viper" -> new Take(n, "mars", 0.25, 40, 300, () -> {
+                floor("mars_clay", 30);
+                player(-9, 0, 0, -90, "survival");
+                c("effect give @s resistance 1000 3 true");
+                mob("opal_viper", 1, 0, 0, "{}");
+                camera(-1, 1.6, 5, -0.5, 0.4, 0);
+            }, i -> { if (i == 20) walk(true, false); if (i == 50) walk(false, false); if (i == 70) follow = "opal_viper"; if (i == 230) Minecraft.getInstance().options.keyJump.setDown(true); if (i == 250) Minecraft.getInstance().options.keyJump.setDown(false); });
+            case "crow" -> new Take(n, "mars", 0.25, 20, 320, () -> {
+                floor("mars_sand", 30);
+                player(0, 0, 0, -90, "survival");
+                c("effect give @s resistance 1000 3 true");
+                omen(dev.spacecraft.creature.Omens.Kind.STORM, 0);
+                for (int i = 0; i < 4; i++) mob("storm_crow", i * 3 - 4, 6, i % 2 * 4 - 2, "{}");
+                c("setblock " + b(4, 0, 2) + " lantern");
+                camera(0, 3, 11, 0, 4, 0);
+            }, i -> { if (i == 120) follow = "storm_crow"; });
             // conta o que nasce sozinho em um minuto
             case "spawnmoon", "spawnmars", "spawnmarsnight" -> new Take(n, n.contains("mars") ? "mars" : "moon", n.endsWith("night") ? 0.75 : 0.25, 60, 1100, () -> {
                 c("gamemode creative");
@@ -249,6 +367,11 @@ public final class CreatureScenes implements Scene {
         };
     }
 
+    private static void omen(dev.spacecraft.creature.Omens.Kind k, int in) {
+        var s = Minecraft.getInstance().getSingleplayerServer();
+        s.execute(() -> { var p = s.getPlayerList().getPlayers().get(0); dev.spacecraft.creature.Omens.announce(p.serverLevel(), k, p.position(), 300, in, 4000); });
+    }
+
     private static Body body(String id) { return Universe.SOL.body(id); }
 
     @Override
@@ -259,6 +382,7 @@ public final class CreatureScenes implements Scene {
             t = -now.warm - (now.name.startsWith("real") ? 110 : 240);
             Body w = body(now.world);
             ox = w.originX(); oz = w.originZ();
+            Y = now.name.startsWith("real") ? 200 : (int) dev.spacecraft.core.Surface.of(w).height(0, 0) + 5;
             follow = null; cam = null; shots = 0;
             stand = null;
             walk(false, false);
@@ -277,6 +401,7 @@ public final class CreatureScenes implements Scene {
             c("kill @e[type=!player]");
             c("fill " + b(-60, -5, -60) + " " + b(60, 34, 60) + " air");
         }
+        if (t == -now.warm - 55 && !now.name.startsWith("real")) c("kill @e[type=!player]");
         if (t == -now.warm - 50) now.build.run();
         if (t == -now.warm) stage(mc);
         if (stand != null) {

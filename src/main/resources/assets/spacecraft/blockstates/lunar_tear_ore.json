@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/lunar_tear_ore"
-  }
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/lunar_tear_ore"}, {"model": "spacecraft:block/lunar_tear_ore_1"}]}}

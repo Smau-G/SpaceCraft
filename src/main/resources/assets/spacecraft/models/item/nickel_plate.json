@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/nickel_plate"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/nickel_plate"}}

@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/io_yellow_sulfur"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/io_yellow_sulfur"}}

@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/phobos_blue_regolith"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/phobos_blue_regolith"}}

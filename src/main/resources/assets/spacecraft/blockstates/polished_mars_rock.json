@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "spacecraft:block/polished_mars_rock"
-    }
-  }
-}
+{"variants": {"": [{"model": "spacecraft:block/polished_mars_rock"}]}}

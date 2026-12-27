@@ -8,6 +8,45 @@
   "spacecraft:dune_maw",
   "spacecraft:ember_crab",
   "spacecraft:cloud_whale",
-  "spacecraft:pressure_golem"
+  "spacecraft:pressure_golem",
+  "spacecraft:glass_lark",
+  "spacecraft:crater_grazer",
+  "spacecraft:regolith_mole",
+  "spacecraft:tide_mimic",
+  "spacecraft:earthshine_moth",
+  "spacecraft:vault_crawler",
+  "spacecraft:ice_scarab",
+  "spacecraft:dust_fox",
+  "spacecraft:sail_crab",
+  "spacecraft:cliff_goat",
+  "spacecraft:frost_shrimp",
+  "spacecraft:olympus_tusker",
+  "spacecraft:lake_ghost",
+  "spacecraft:opal_viper",
+  "spacecraft:storm_crow",
+  {
+   "id": "spacecraft:ore_tick",
+   "required": false
+  },
+  {
+   "id": "spacecraft:void_jelly",
+   "required": false
+  },
+  {
+   "id": "spacecraft:rock_mimic",
+   "required": false
+  },
+  {
+   "id": "spacecraft:lantern_shoal",
+   "required": false
+  },
+  {
+   "id": "spacecraft:choir_ray",
+   "required": false
+  },
+  {
+   "id": "spacecraft:under_ice_hunter",
+   "required": false
+  }
  ]
 }

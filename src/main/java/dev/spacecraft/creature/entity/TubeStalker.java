@@ -2,7 +2,6 @@ package dev.spacecraft.creature.entity;
 
 import dev.spacecraft.creature.Ease;
 import dev.spacecraft.creature.Steps;
-import dev.spacecraft.creature.WorldSense;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -142,6 +141,13 @@ public class TubeStalker extends SpaceCreature implements Enemy {
                 if (state() == GROUND) setTarget(p);
             }
         }
+        if (heard == null && tickCount % 10 == 0) {
+            VaultCrawler c = level().getNearestEntity(VaultCrawler.class, net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat().range(14).ignoreLineOfSight(), this, getX(), getY(), getZ(), getBoundingBox().inflate(14, 5, 14));
+            if (c != null && c.state() == VaultCrawler.CRAWL) {
+                if (distanceTo(c) < 1.8) { c.hurt(damageSources().mobAttack(this), (float) attackDamage()); sound("step", 1, 0.7F); }
+                else { heard = c.position(); heardTicks = 12; }
+            }
+        }
     }
 
     private void ground() {
@@ -201,25 +207,6 @@ public class TubeStalker extends SpaceCreature implements Enemy {
         double k = Math.abs(wantY - getY()) > 0.4 ? 0.25 : 1;
         setDeltaMovement(f.x * speed * k, vy, f.z * speed * k);
         if (speed > 0 && tickCount % (hunting ? 5 : 12) == 0) sound("step", 0.35F, 1);
-    }
-
-    /** Teto mais baixo sobre a area do corpo. Se from cair dentro de pedra, desce ate achar espaco. */
-    private double roof(double x, double z, double from, int up) {
-        double low = Double.NaN;
-        double r = getBbWidth() / 2 - 0.05;
-        for (int i = 0; i < 5; i++) {
-            double px = x + (i == 0 ? 0 : (i & 1) == 0 ? r : -r), pz = z + (i == 0 ? 0 : i < 3 ? r : -r), y = from;
-            for (int k = 0; k < 3 && solid(px, y, pz); k++) y -= 1;
-            double c = WorldSense.ceiling(level(), px, y, pz, up);
-            if (Double.isNaN(c)) return Double.NaN;
-            if (Double.isNaN(low) || c < low) low = c;
-        }
-        return low;
-    }
-
-    private boolean solid(double x, double y, double z) {
-        BlockPos p = BlockPos.containing(x, y, z);
-        return level().getBlockState(p).isCollisionShapeFullBlock(level(), p);
     }
 
     @Override

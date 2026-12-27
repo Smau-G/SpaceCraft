@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/mercury_graphite_ore"
-   },
-   {
-    "model": "spacecraft:block/mercury_graphite_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/mercury_graphite_ore"}, {"model": "spacecraft:block/mercury_graphite_ore_1"}]}}

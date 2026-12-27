@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "spacecraft:block/chiseled_mars_sandstone"
-    }
-  }
-}
+{"variants": {"": [{"model": "spacecraft:block/chiseled_mars_sandstone"}]}}

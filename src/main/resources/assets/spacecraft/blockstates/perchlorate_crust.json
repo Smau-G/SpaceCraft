@@ -1,15 +1,1 @@
-{
-  "variants": {
-    "": [
-      {
-        "model": "spacecraft:block/perchlorate_crust"
-      },
-      {
-        "model": "spacecraft:block/perchlorate_crust_1"
-      },
-      {
-        "model": "spacecraft:block/perchlorate_crust_2"
-      }
-    ]
-  }
-}
+{"variants": {"": [{"model": "spacecraft:block/perchlorate_crust"}, {"model": "spacecraft:block/perchlorate_crust_1"}, {"model": "spacecraft:block/perchlorate_crust_2"}]}}

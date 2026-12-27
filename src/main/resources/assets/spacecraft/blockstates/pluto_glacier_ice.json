@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/pluto_glacier_ice"
-   },
-   {
-    "model": "spacecraft:block/pluto_glacier_ice_1"
-   },
-   {
-    "model": "spacecraft:block/pluto_glacier_ice_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/pluto_glacier_ice"}, {"model": "spacecraft:block/pluto_glacier_ice_1"}, {"model": "spacecraft:block/pluto_glacier_ice_2"}, {"model": "spacecraft:block/pluto_glacier_ice_3"}]}}

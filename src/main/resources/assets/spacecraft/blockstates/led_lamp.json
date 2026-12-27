@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/led_lamp_on"
-  }
- }
-}
+{"variants": {"": {"model": "spacecraft:block/led_lamp"}}}

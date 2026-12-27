@@ -133,6 +133,25 @@ public abstract class SpaceCreature extends PathfinderMob {
         return null;
     }
 
+    /** Teto mais baixo sobre a area do corpo. Se from cair dentro de pedra, desce ate achar espaco. */
+    protected final double roof(double x, double z, double from, int up) {
+        double low = Double.NaN;
+        double r = getBbWidth() / 2 - 0.05;
+        for (int i = 0; i < 5; i++) {
+            double px = x + (i == 0 ? 0 : (i & 1) == 0 ? r : -r), pz = z + (i == 0 ? 0 : i < 3 ? r : -r), y = from;
+            for (int k = 0; k < 3 && solid(px, y, pz); k++) y -= 1;
+            double c = WorldSense.ceiling(level(), px, y, pz, up);
+            if (Double.isNaN(c)) return Double.NaN;
+            if (Double.isNaN(low) || c < low) low = c;
+        }
+        return low;
+    }
+
+    protected final boolean solid(double x, double y, double z) {
+        BlockPos p = BlockPos.containing(x, y, z);
+        return level().getBlockState(p).isCollisionShapeFullBlock(level(), p);
+    }
+
     @Nullable
     protected Player nearestPrey(double range) {
         Player best = null;

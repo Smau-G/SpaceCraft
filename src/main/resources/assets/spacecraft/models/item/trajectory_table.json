@@ -1,3 +1,1 @@
-{
- "parent": "spacecraft:block/navigation_computer"
-}
+{"parent": "spacecraft:block/trajectory_table"}

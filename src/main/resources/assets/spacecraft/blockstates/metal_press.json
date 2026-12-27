@@ -1,35 +1,33 @@
 {
  "variants": {
-  "facing=north,lit=true": {
-   "model": "spacecraft:block/metal_press_on",
-   "y": 0
-  },
   "facing=north,lit=false": {
-   "model": "spacecraft:block/metal_press",
-   "y": 0
+   "model": "spacecraft:block/metal_press"
   },
-  "facing=east,lit=true": {
-   "model": "spacecraft:block/metal_press_on",
-   "y": 90
+  "facing=north,lit=true": {
+   "model": "spacecraft:block/metal_press_on"
   },
   "facing=east,lit=false": {
    "model": "spacecraft:block/metal_press",
    "y": 90
   },
-  "facing=south,lit=true": {
+  "facing=east,lit=true": {
    "model": "spacecraft:block/metal_press_on",
-   "y": 180
+   "y": 90
   },
   "facing=south,lit=false": {
    "model": "spacecraft:block/metal_press",
    "y": 180
   },
-  "facing=west,lit=true": {
+  "facing=south,lit=true": {
    "model": "spacecraft:block/metal_press_on",
-   "y": 270
+   "y": 180
   },
   "facing=west,lit=false": {
    "model": "spacecraft:block/metal_press",
+   "y": 270
+  },
+  "facing=west,lit=true": {
+   "model": "spacecraft:block/metal_press_on",
    "y": 270
   }
  }

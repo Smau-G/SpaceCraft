@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/io_black_crust"
-   },
-   {
-    "model": "spacecraft:block/io_black_crust_1"
-   },
-   {
-    "model": "spacecraft:block/io_black_crust_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/io_black_crust"}, {"model": "spacecraft:block/io_black_crust_1"}, {"model": "spacecraft:block/io_black_crust_2"}, {"model": "spacecraft:block/io_black_crust_3"}]}}

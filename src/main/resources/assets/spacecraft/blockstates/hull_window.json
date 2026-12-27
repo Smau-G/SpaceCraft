@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/hull_window"
-  }
- }
-}
+{"variants": {"": {"model": "spacecraft:block/hull_window"}}}

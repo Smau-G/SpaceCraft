@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/venus_sulfur_ore"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/venus_sulfur_ore"}}

@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/asteroid_ice_ore"
-   },
-   {
-    "model": "spacecraft:block/asteroid_ice_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/asteroid_ice_ore"}, {"model": "spacecraft:block/asteroid_ice_ore_1"}]}}
