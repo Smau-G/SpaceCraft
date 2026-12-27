@@ -196,7 +196,7 @@ public final class CreatureScenes implements Scene {
         for (String i : n.substring(2).split("\\.")) l.add(java.util.Objects.requireNonNull(GenKinds.get(i), i));
         String w = Universe.body(l.get(0).world()) == null ? "moon" : l.get(0).world();
         double total = l.stream().mapToDouble(k -> k.width() + 1.6).sum(), tall = l.stream().mapToDouble(GenKind::height).max().orElse(1);
-        return new Take(n, w, 0.25, 40, 160, () -> {
+        return new Take(n, w, 0.25, 40, l.size() > 4 ? 12 : 160, () -> {
             boolean wet = l.get(0).medium().equals("water");
             ground(l.get(0), wet ? 14 : 30);
             player(0, wet ? 10 : 0, wet ? 20 : 26, 180, "creative");
