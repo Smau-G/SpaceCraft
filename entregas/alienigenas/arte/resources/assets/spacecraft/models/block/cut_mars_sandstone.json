@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "spacecraft:block/mars_sandstone_top",
+    "side": "spacecraft:block/cut_mars_sandstone"
+  }
+}

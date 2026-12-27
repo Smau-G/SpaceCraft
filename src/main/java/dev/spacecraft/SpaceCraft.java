@@ -23,6 +23,7 @@ public final class SpaceCraft {
         };
         dev.spacecraft.peril.Peril.init(bus);
         dev.spacecraft.life.Life.init(bus);
+        dev.spacecraft.alien.ModAliens.init(bus);
         dev.spacecraft.fuel.FuelContent.init(bus);
         NeoForge.EVENT_BUS.addListener(dev.spacecraft.ship.ShipServer::loggedOut);
         // o Vulto rouba calor do traje em vez de ferir direto

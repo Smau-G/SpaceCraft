@@ -1,0 +1,44 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:coal_block*4"
+   ],
+   "give": "minecraft:netherite_scrap",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:blaze_powder*6"
+   ],
+   "give": "minecraft:obsidian*8"
+  },
+  {
+   "want": [
+    "minecraft:coal*24"
+   ],
+   "give": "raw_titanium*6"
+  },
+  {
+   "want": [
+    "minecraft:lava_bucket"
+   ],
+   "give": "minecraft:magma_block*16"
+  },
+  {
+   "want": [
+    "minecraft:coal_block*2"
+   ],
+   "give": "raw_iridium",
+   "uses": 3
+  },
+  {
+   "want": [
+    "minecraft:diamond*2"
+   ],
+   "give": "minecraft:anvil",
+   "uses": 1
+  }
+ ]
+}

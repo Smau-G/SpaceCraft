@@ -1,0 +1,943 @@
+{
+ "kinds": {
+  "tarv_scout": [
+   "Batedor Tarv",
+   "Tarv Scout",
+   [
+    [
+     "resonant_copper",
+     0,
+     1,
+     1
+    ]
+   ]
+  ],
+  "tarv_soldier": [
+   "Soldado Tarv",
+   "Tarv Soldier",
+   [
+    [
+     "resonant_copper",
+     0,
+     2,
+     1
+    ]
+   ]
+  ],
+  "tarv_shieldbearer": [
+   "Escudeiro Tarv",
+   "Tarv Shieldbearer",
+   [
+    [
+     "resonant_copper",
+     1,
+     3,
+     1
+    ]
+   ]
+  ],
+  "tarv_breaker": [
+   "Quebra-muros Tarv",
+   "Tarv Breaker",
+   [
+    [
+     "resonant_copper",
+     3,
+     6,
+     1
+    ],
+    [
+     "hush_silver",
+     1,
+     2,
+     0.5
+    ]
+   ]
+  ],
+  "tarv_commander": [
+   "Comandante Tarv",
+   "Tarv Commander",
+   [
+    [
+     "resonant_copper",
+     4,
+     8,
+     1
+    ],
+    [
+     "hush_silver",
+     2,
+     4,
+     1
+    ],
+    [
+     "signal_recorder",
+     1,
+     1,
+     0.5
+    ]
+   ]
+  ],
+  "numi_trader": [
+   "Mercador Numi",
+   "Numi Trader",
+   []
+  ],
+  "numi_porter": [
+   "Carregador Numi",
+   "Numi Porter",
+   [
+    [
+     "minecraft:string",
+     1,
+     3,
+     1
+    ]
+   ]
+  ],
+  "numi_guide": [
+   "Guia Numi",
+   "Numi Guide",
+   []
+  ],
+  "numi_cook": [
+   "Cozinheiro Numi",
+   "Numi Cook",
+   []
+  ],
+  "tchip_scavenger": [
+   "Catador Tchip",
+   "Tchip Scavenger",
+   [
+    [
+     "minecraft:iron_nugget",
+     2,
+     7,
+     1
+    ]
+   ]
+  ],
+  "tchip_mechanic": [
+   "Mecânico Tchip",
+   "Tchip Mechanic",
+   [
+    [
+     "minecraft:iron_ingot",
+     0,
+     2,
+     1
+    ],
+    [
+     "minecraft:redstone",
+     1,
+     4,
+     0.6
+    ]
+   ]
+  ],
+  "tchip_thief": [
+   "Ladrão Tchip",
+   "Tchip Thief",
+   [
+    [
+     "minecraft:gold_nugget",
+     1,
+     5,
+     1
+    ]
+   ]
+  ],
+  "tchip_boss": [
+   "Chefe Tchip",
+   "Tchip Boss",
+   [
+    [
+     "minecraft:gold_ingot",
+     2,
+     5,
+     1
+    ],
+    [
+     "minecraft:copper_ingot",
+     4,
+     10,
+     1
+    ]
+   ]
+  ],
+  "pauru_sprout": [
+   "Broto Pauru",
+   "Pauru Sprout",
+   [
+    [
+     "minecraft:brown_mushroom",
+     0,
+     1,
+     1
+    ]
+   ]
+  ],
+  "pauru_healer": [
+   "Curandeiro Pauru",
+   "Pauru Healer",
+   [
+    [
+     "minecraft:glow_berries",
+     1,
+     3,
+     1
+    ]
+   ]
+  ],
+  "pauru_walker": [
+   "Andarilho Pauru",
+   "Pauru Walker",
+   [
+    [
+     "minecraft:bone_meal",
+     2,
+     6,
+     1
+    ],
+    [
+     "minecraft:moss_block",
+     1,
+     3,
+     1
+    ]
+   ]
+  ],
+  "pauru_rootmother": [
+   "Raiz-mãe Pauru",
+   "Pauru Rootmother",
+   [
+    [
+     "minecraft:shroomlight",
+     3,
+     6,
+     1
+    ]
+   ]
+  ],
+  "okrun_spark": [
+   "Faísca Okrun",
+   "Okrun Spark",
+   [
+    [
+     "minecraft:blaze_powder",
+     0,
+     1,
+     1
+    ]
+   ]
+  ],
+  "okrun_smith": [
+   "Ferreiro Okrun",
+   "Okrun Smith",
+   [
+    [
+     "minecraft:magma_cream",
+     1,
+     2,
+     1
+    ],
+    [
+     "minecraft:basalt",
+     3,
+     8,
+     1
+    ]
+   ]
+  ],
+  "okrun_guardian": [
+   "Guardião Okrun",
+   "Okrun Guardian",
+   [
+    [
+     "minecraft:obsidian",
+     1,
+     3,
+     1
+    ],
+    [
+     "minecraft:magma_cream",
+     1,
+     3,
+     1
+    ]
+   ]
+  ],
+  "okrun_colossus": [
+   "Colosso Okrun",
+   "Okrun Colossus",
+   [
+    [
+     "minecraft:magma_cream",
+     6,
+     12,
+     1
+    ],
+    [
+     "minecraft:netherite_scrap",
+     1,
+     2,
+     0.5
+    ],
+    [
+     "minecraft:obsidian",
+     6,
+     12,
+     1
+    ]
+   ]
+  ]
+ },
+ "text": {
+  "entity.spacecraft.tarv_pod": [
+   "Cápsula Tarv",
+   "Tarv Pod"
+  ],
+  "entity.spacecraft.tone_bolt": [
+   "Nota Tarv",
+   "Tarv Tone"
+  ],
+  "entity.spacecraft.tarv_mothership": [
+   "Nave-mãe Tarv",
+   "Tarv Mothership"
+  ],
+  "invasion.spacecraft.whisper": [
+   "O rádio chia por um instante. Parece que alguém respondeu.",
+   "The radio hisses for a moment. It sounds like something answered."
+  ],
+  "invasion.spacecraft.lights": [
+   "Luzes âmbar no céu. Elas não piscam como estrelas.",
+   "Amber lights in the sky. They do not blink like stars."
+  ],
+  "invasion.spacecraft.forgotten": [
+   "O chiado do rádio sumiu.",
+   "The radio hiss is gone."
+  ],
+  "invasion.spacecraft.scout": [
+   "Algo caiu perto daqui. Não deixe tocar a corneta.",
+   "Something fell nearby. Do not let it sound the horn."
+  ],
+  "invasion.spacecraft.averted_scout": [
+   "O batedor caiu antes de avisar os outros. Por hoje, silêncio.",
+   "The scout fell before it could call. Silence, for now."
+  ],
+  "invasion.spacecraft.countdown": [
+   "A corneta tocou. Eles sabem onde você está. Desligue tudo ou prepare a base.",
+   "The horn sounded. They know where you are. Shut everything down or brace the base."
+  ],
+  "invasion.spacecraft.averted_silence": [
+   "Sem barulho, eles perderam você. As luzes vão embora.",
+   "With no noise, they lost you. The lights drift away."
+  ],
+  "invasion.spacecraft.wave": [
+   "As cápsulas estão descendo.",
+   "The pods are coming down."
+  ],
+  "invasion.spacecraft.last_wave": [
+   "O comandante desceu.",
+   "The commander has landed."
+  ],
+  "invasion.spacecraft.won": [
+   "Os Tarv recuaram. A base começa a se refazer.",
+   "The Tarv fall back. The base begins to mend."
+  ],
+  "invasion.spacecraft.lost": [
+   "Os Tarv calaram o lugar e foram embora. O que quebrou ficou quebrado.",
+   "The Tarv silenced the place and left. What broke stays broken."
+  ],
+  "invasion.spacecraft.answered": [
+   "A nota soa inteira. Depois de séculos, alguém respondeu. Eles vão embora.",
+   "The note rings whole. After centuries, someone answered. They leave."
+  ],
+  "invasion.spacecraft.called_off": [
+   "A invasão acabou.",
+   "The invasion is over."
+  ],
+  "invasion.spacecraft.bar.countdown": [
+   "Os Tarv estão chegando",
+   "The Tarv are coming"
+  ],
+  "invasion.spacecraft.bar.wave": [
+   "Invasão Tarv: %1$s de %2$s",
+   "Tarv Invasion: %1$s of %2$s"
+  ],
+  "invasion.spacecraft.status": [
+   "Sinal %1$s, atenção %2$s de %3$s, fase %4$s",
+   "Signal %1$s, attention %2$s of %3$s, stage %4$s"
+  ],
+  "spacecraft.config.invasion_strength": [
+   "Força da invasão Tarv",
+   "Tarv invasion strength"
+  ],
+  "spacecraft.config.invasion_damage": [
+   "Dano da invasão na base",
+   "Invasion damage to the base"
+  ],
+  "spacecraft.configuration.section.spacecraft.invasao.toml": [
+   "Invasão Tarv",
+   "Tarv Invasion"
+  ],
+  "spacecraft.configuration.section.spacecraft.invasao.toml.title": [
+   "Invasão Tarv",
+   "Tarv Invasion"
+  ],
+  "alien.spacecraft.tchip.stole": [
+   "O Tchip levou %s!",
+   "The Tchip took %s!"
+  ],
+  "alien.spacecraft.tchip.iron": [
+   "Ele mostra um lingote de ferro com os dedos.",
+   "It draws an iron ingot in the air with its fingers."
+  ],
+  "alien.spacecraft.pauru.foe": [
+   "Todos eles lembram do que você fez.",
+   "All of them remember what you did."
+  ],
+  "alien.spacecraft.pauru.wary": [
+   "Os olhos dela não abrem para você.",
+   "Her eyes do not open for you."
+  ],
+  "alien.spacecraft.pauru.new": [
+   "Ela não conhece você ainda. Cheira a adubo o que ela espera.",
+   "She does not know you yet. She hopes for something that feeds the soil."
+  ],
+  "alien.spacecraft.pauru.friend": [
+   "Em todos os mundos dela, já falam bem de você.",
+   "In all her worlds, they speak well of you."
+  ],
+  "alien.spacecraft.pauru.kin": [
+   "Você já faz parte da memória dela.",
+   "You are part of her memory now."
+  ]
+ },
+ "trades": {
+  "numi_trader": {
+   "show": 6,
+   "trades": [
+    {
+     "want": [
+      "dust_fur*6"
+     ],
+     "give": "glide_membrane*2"
+    },
+    {
+     "want": [
+      "glide_membrane*3"
+     ],
+     "give": "glass_fang*2"
+    },
+    {
+     "want": [
+      "rust_plate*4"
+     ],
+     "give": "raw_titanium*3"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*4"
+     ],
+     "give": "maw_tooth"
+    },
+    {
+     "want": [
+      "maw_tooth*2"
+     ],
+     "give": "mars_opal",
+     "uses": 2
+    },
+    {
+     "want": [
+      "resonant_copper*8"
+     ],
+     "give": "raw_iridium*2"
+    },
+    {
+     "want": [
+      "minecraft:diamond*2",
+      "lunar_glass*4"
+     ],
+     "give": "lunar_tear",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:honeycomb*8"
+     ],
+     "give": "tholin*4"
+    },
+    {
+     "want": [
+      "minecraft:glowstone_dust*12"
+     ],
+     "give": "minecraft:amethyst_shard*8"
+    },
+    {
+     "want": [
+      "minecraft:iron_ingot*10"
+     ],
+     "give": "minecraft:quartz*12"
+    },
+    {
+     "want": [
+      "minecraft:book*3"
+     ],
+     "give": "minecraft:experience_bottle*5"
+    }
+   ]
+  },
+  "numi_guide": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:gold_ingot*6"
+     ],
+     "give": "star_chart_fragment",
+     "uses": 2
+    },
+    {
+     "want": [
+      "resonant_copper*10"
+     ],
+     "give": "star_chart_fragment*2",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:compass"
+     ],
+     "give": "minecraft:lantern*4"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*3"
+     ],
+     "give": "minecraft:spyglass"
+    },
+    {
+     "want": [
+      "minecraft:paper*12"
+     ],
+     "give": "minecraft:map*3"
+    },
+    {
+     "want": [
+      "dust_fur*4"
+     ],
+     "give": "minecraft:lead*2"
+    }
+   ]
+  },
+  "numi_cook": {
+   "show": 5,
+   "trades": [
+    {
+     "want": [
+      "alien_meat*4"
+     ],
+     "give": "minecraft:rabbit_stew*2"
+    },
+    {
+     "want": [
+      "minecraft:potato*12"
+     ],
+     "give": "minecraft:golden_carrot*4"
+    },
+    {
+     "want": [
+      "minecraft:gold_nugget*6"
+     ],
+     "give": "minecraft:mushroom_stew*3"
+    },
+    {
+     "want": [
+      "minecraft:wheat*16"
+     ],
+     "give": "minecraft:pumpkin_pie*6"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*5"
+     ],
+     "give": "minecraft:golden_apple",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:sugar*8"
+     ],
+     "give": "minecraft:cookie*16"
+    }
+   ]
+  },
+  "numi_porter": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:gold_ingot*8"
+     ],
+     "give": "minecraft:shulker_shell",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot"
+     ],
+     "give": "minecraft:oak_log*32"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot"
+     ],
+     "give": "minecraft:dirt*48"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*2"
+     ],
+     "give": "minecraft:white_wool*24"
+    },
+    {
+     "want": [
+      "minecraft:iron_ingot*6"
+     ],
+     "give": "minecraft:barrel*6"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*2"
+     ],
+     "give": "minecraft:glass*48"
+    }
+   ]
+  },
+  "tchip_scavenger": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:copper_ingot*6"
+     ],
+     "give": "raw_titanium"
+    },
+    {
+     "want": [
+      "minecraft:gold_nugget*9"
+     ],
+     "give": "minecraft:redstone*8"
+    },
+    {
+     "want": [
+      "minecraft:bread*4"
+     ],
+     "give": "minecraft:iron_ingot*3"
+    },
+    {
+     "want": [
+      "minecraft:glass*8"
+     ],
+     "give": "minecraft:chain*6"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot"
+     ],
+     "give": "minecraft:hopper"
+    },
+    {
+     "want": [
+      "minecraft:apple*4"
+     ],
+     "give": "minecraft:rail*16"
+    }
+   ]
+  },
+  "tchip_mechanic": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:iron_ingot*4"
+     ],
+     "give": "repair_plate"
+    },
+    {
+     "want": [
+      "minecraft:copper_ingot*8"
+     ],
+     "give": "repair_plate*3"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*6"
+     ],
+     "give": "ship_welder",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:redstone*12"
+     ],
+     "give": "create:precision_mechanism",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:iron_ingot*8"
+     ],
+     "give": "create:andesite_alloy*12"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*2"
+     ],
+     "give": "create:brass_ingot*4"
+    }
+   ]
+  },
+  "tchip_boss": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:gold_ingot*12"
+     ],
+     "give": "raw_iridium*3",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:diamond*3"
+     ],
+     "give": "create:precision_mechanism*2",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:gold_block"
+     ],
+     "give": "signal_recorder",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:emerald*8"
+     ],
+     "give": "minecraft:ender_pearl*4"
+    },
+    {
+     "want": [
+      "minecraft:gold_ingot*5"
+     ],
+     "give": "minecraft:saddle",
+     "uses": 1
+    }
+   ]
+  },
+  "pauru_healer": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:bone_meal*16"
+     ],
+     "give": "minecraft:glow_berries*8"
+    },
+    {
+     "want": [
+      "minecraft:bone_meal*24"
+     ],
+     "give": "minecraft:golden_apple",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:rotten_flesh*16"
+     ],
+     "give": "minecraft:ghast_tear",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:glass_bottle*3"
+     ],
+     "give": "minecraft:honey_bottle*3"
+    },
+    {
+     "want": [
+      "minecraft:bone_block*4"
+     ],
+     "give": "minecraft:shroomlight*2"
+    }
+   ]
+  },
+  "pauru_rootmother": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:bone_block*16"
+     ],
+     "give": "minecraft:totem_of_undying",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:bone_block*4"
+     ],
+     "give": "minecraft:mycelium*4"
+    },
+    {
+     "want": [
+      "minecraft:bone_block*6"
+     ],
+     "give": "minecraft:spore_blossom*2"
+    },
+    {
+     "want": [
+      "minecraft:bone_block*3"
+     ],
+     "give": "minecraft:moss_block*16"
+    },
+    {
+     "want": [
+      "minecraft:glow_berries*16"
+     ],
+     "give": "minecraft:glow_lichen*12"
+    }
+   ]
+  },
+  "okrun_smith": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:coal_block*4"
+     ],
+     "give": "minecraft:netherite_scrap",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:blaze_powder*6"
+     ],
+     "give": "minecraft:obsidian*8"
+    },
+    {
+     "want": [
+      "minecraft:coal*24"
+     ],
+     "give": "raw_titanium*6"
+    },
+    {
+     "want": [
+      "minecraft:lava_bucket"
+     ],
+     "give": "minecraft:magma_block*16"
+    },
+    {
+     "want": [
+      "minecraft:coal_block*2"
+     ],
+     "give": "raw_iridium",
+     "uses": 3
+    },
+    {
+     "want": [
+      "minecraft:diamond*2"
+     ],
+     "give": "minecraft:anvil",
+     "uses": 1
+    }
+   ]
+  }
+ },
+ "tags": {
+  "entity_type/tarv": [
+   "spacecraft:tarv_scout",
+   "spacecraft:tarv_soldier",
+   "spacecraft:tarv_shieldbearer",
+   "spacecraft:tarv_breaker",
+   "spacecraft:tarv_commander"
+  ],
+  "block/tarv_spare": [
+   "#minecraft:beds",
+   {
+    "id": "spacecraft:airlock_door",
+    "required": false
+   }
+  ],
+  "block/radio_noise_low": [
+   "minecraft:blast_furnace",
+   {
+    "id": "spacecraft:arc_furnace",
+    "required": false
+   },
+   {
+    "id": "spacecraft:atmosphere_collector",
+    "required": false
+   },
+   {
+    "id": "spacecraft:battery_bank",
+    "required": false
+   },
+   {
+    "id": "spacecraft:circuit_fabricator",
+    "required": false
+   },
+   {
+    "id": "spacecraft:combustion_generator",
+    "required": false
+   },
+   {
+    "id": "spacecraft:crusher",
+    "required": false
+   },
+   {
+    "id": "spacecraft:electrolyzer",
+    "required": false
+   },
+   {
+    "id": "spacecraft:fusion_generator",
+    "required": false
+   },
+   {
+    "id": "spacecraft:ice_melter",
+    "required": false
+   },
+   {
+    "id": "spacecraft:metal_press",
+    "required": false
+   },
+   {
+    "id": "spacecraft:oxygen_distributor",
+    "required": false
+   },
+   {
+    "id": "spacecraft:refinery",
+    "required": false
+   },
+   {
+    "id": "spacecraft:suit_station",
+    "required": false
+   },
+   {
+    "id": "spacecraft:thermal_regulator",
+    "required": false
+   },
+   {
+    "id": "spacecraft:vehicle_assembler",
+    "required": false
+   }
+  ],
+  "block/radio_noise_high": [
+   "minecraft:beacon",
+   "minecraft:conduit"
+  ]
+ }
+}
