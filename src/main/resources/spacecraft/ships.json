@@ -28,5 +28,20 @@
   "cruise": 800,
   "tank": 64000,
   "fuel": "antimatter_fuel"
+ },
+ "spacecraft:uirapuru": {
+  "cruise": 700,
+  "tank": 24000,
+  "fuel": "antimatter_fuel"
+ },
+ "spacecraft:carcara": {
+  "cruise": 20,
+  "tank": 8000,
+  "fuel": "rocket_fuel"
+ },
+ "spacecraft:beija_flor": {
+  "cruise": 5,
+  "tank": 3000,
+  "fuel": "rocket_fuel"
  }
 }

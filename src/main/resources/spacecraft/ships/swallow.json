@@ -1,0 +1,34 @@
+{
+ "kind": "ship",
+ "width": 4.5,
+ "height": 4.2,
+ "pivot": 2.0,
+ "seats": 2,
+ "cargo": 36,
+ "weight": 2.0,
+ "thrust": 2.4,
+ "cruise": 60,
+ "low_speed": 54,
+ "turn": 0.95,
+ "camera": 17,
+ "hull": 120,
+ "burn": 1.0,
+ "fluid": "rocket_fuel",
+ "fuel": 12000,
+ "mass": 1,
+ "length": 12,
+ "span": 12.5,
+ "draft": 0.84,
+ "sound": "ship.sparrow",
+ "eye": [
+  0.0,
+  1.625,
+  -2.875
+ ],
+ "board": {
+  "type": "ladder",
+  "x": -27,
+  "z": -40,
+  "y": 40
+ }
+}

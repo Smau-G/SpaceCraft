@@ -1,0 +1,37 @@
+{
+ "kind": "ship",
+ "width": 6.5,
+ "height": 6.0,
+ "pivot": 3.6,
+ "seats": 4,
+ "cargo": 81,
+ "weight": 5.0,
+ "thrust": 5.5,
+ "cruise": 160,
+ "low_speed": 48,
+ "turn": 0.7,
+ "camera": 27,
+ "hull": 260,
+ "burn": 1.0,
+ "perks": [
+  "radiation"
+ ],
+ "fluid": "deuterium_fuel",
+ "fuel": 16000,
+ "mass": 1,
+ "length": 19,
+ "span": 24.6,
+ "draft": 1.2,
+ "sound": "ship.sparrow",
+ "eye": [
+  0.0,
+  2.525,
+  -4.25
+ ],
+ "board": {
+  "type": "ladder",
+  "x": -39,
+  "z": -66,
+  "y": 76
+ }
+}

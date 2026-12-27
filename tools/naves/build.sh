@@ -1,0 +1,3 @@
+#!/bin/bash
+# esculpe varias naves ao mesmo tempo: build.sh NOME...
+cd "$(dirname "$0")/.."; printf '%s\n' "$@" | xargs -P "$(( $(nproc) > 4 ? 4 : $(nproc) ))" -I{} sh -c 'python3 tools/naves.py {} 2>&1 | tail -4'
