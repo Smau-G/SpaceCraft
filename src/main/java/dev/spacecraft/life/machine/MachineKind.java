@@ -45,26 +45,32 @@ public enum MachineKind {
     public int tanks() { return tanksIn + tanksOut; }
     public int tankSize() { return this == TANK ? 16_000 : this == STATION || this == DISTRIBUTOR ? 8_000 : 4_000; }
 
-    /** Posicao de cada espaco na tela. */
+    /** Posicoes da tela. O fundo de textures/gui/maquina/<id>.png ja traz tudo desenhado nestes mesmos lugares (telas.py). */
+    private boolean wide() { return in > 2 || in == 2 && tanksIn == 0; }
+    public int arrowX() { return this == ASSEMBLER ? 128 : wide() ? 122 : 104; }
     public int slotX(int i) {
-        if (this == ASSEMBLER) return i < 12 ? 8 + i % 6 * 18 : 146;
-        if (this == ROUTE) return 9;
-        if (this == STATION) return i == 0 ? 62 : i == 1 ? 44 : 80;
-        if (i >= in) return 116;
-        if (in == 1) return processor() ? 62 : 80;
-        return 44 + i % 2 * 18;
+        if (this == ASSEMBLER) return i < 12 ? 18 + i % 6 * 18 : 162;
+        if (this == ROUTE) return 206;
+        if (this == STATION) return i == 0 ? 100 : i == 1 ? 82 : 118;
+        if (i >= in) return arrowX() + 31;
+        return in == 2 && !wide() ? 82 : 82 + i % 2 * 18;
     }
 
     public int slotY(int i) {
-        if (this == ASSEMBLER) return i < 12 ? 84 + i / 6 * 18 : 93;
-        if (this == ROUTE) return 101;
-        if (this == STATION) return i == 0 ? 24 : 48;
-        if (i >= in) return out == 1 ? 36 : 27 + (i - in) * 18;
-        if (in <= 2) return 36;
-        return 27 + i / 2 * 18;
+        if (this == ASSEMBLER) return i < 12 ? 84 + i / 6 * 18 : 94;
+        if (this == ROUTE) return 56;
+        if (this == STATION) return i == 0 ? 24 : 51;
+        if (this == COMBUSTION || this == FUSION) return 29;
+        if (i >= in) return out == 1 ? 40 : 31 + (i - in) * 18;
+        if (in == 1 || in == 2 && wide()) return 40;
+        return 31 + (in == 2 ? i : i / 2) * 18;
     }
 
+    public int width() { return this == ROUTE ? 310 : 196; }
     /** Onde comeca o inventario do jogador na tela. */
-    public int playerY() { return this == ASSEMBLER ? 136 : this == ROUTE ? 148 : 104; }
-    public int tankX(int i) { return i < tanksIn ? 24 : 152 - (tanks() - 1 - i) * 18; }
+    public int playerX() { return 18; }
+    public int playerY() { return this == ASSEMBLER ? 142 : this == ROUTE ? 140 : 109; }
+    /** Canto do tubo de vidro; o liquido fica 3 para dentro e 4 abaixo da tampa. */
+    public int tankX(int i) { return this == TANK ? 58 : i < tanksIn ? 56 : 168 - (tanks() - 1 - i) * 22; }
+    public int tankWidth() { return this == TANK ? 80 : 20; }
 }

@@ -4,11 +4,9 @@ import dev.spacecraft.core.Body;
 import net.minecraft.client.gui.GuiGraphics;
 import org.joml.Vector2d;
 
-import java.util.Random;
-
-/** O mapa da mesa de trajetoria, em pixels do jogo: orbitas inclinadas, mundos e a rota que aparece ponto a ponto. */
+/** O mapa da mesa de trajetoria, riscado em papel azul: orbitas inclinadas, mundos e a rota que aparece ponto a ponto. */
 final class RouteMap {
-    private static final double TILT = 0.36;
+    private static final double TILT = 0.5;
     private final int cx, cy;
     private final double reach;
     private final Body center;
@@ -40,15 +38,11 @@ final class RouteMap {
 
     /** done de 0 a 1: quanto da rota ja apareceu; ready: conta pronta, a nave anda pela linha. */
     static void draw(GuiGraphics g, int x, int y, int w, int h, Body from, Body to, boolean back, double done, boolean ready) {
-        Random r = new Random(from.system.index * 31L + 7);
-        for (int i = 0; i < 46; i++) dot(g, x + 2 + r.nextInt(w - 4), y + 2 + r.nextInt(h - 4), r.nextInt(5) == 0 ? 0xFF8890A8 : 0xFF3A4258);
-        for (int i = x + 16; i < x + w - 1; i += 16) g.fill(i, y + 1, i + 1, y + h - 1, 0x18408090);
-        for (int i = y + 15; i < y + h - 1; i += 15) g.fill(x + 1, i, x + w - 1, i + 1, 0x18408090);
         RouteMap m = new RouteMap(x + w / 2, y + h / 2, w, from, to);
         for (Body b : from.system.bodies) if (b.parent == m.center && m.far(b) <= m.reach) m.orbit(g, b, b == from || b == to);
         if (done > 0) {
-            if (back) m.path(g, to, from, 0xFFF0A040, done * 2 - 1, -1);
-            m.path(g, from, to, 0xFF60E8F0, back ? done * 2 : done, 1);
+            if (back) m.path(g, to, from, 0xFFFFE49A, done * 2 - 1, -1);
+            m.path(g, from, to, 0xFFFFB060, back ? done * 2 : done, 1);
         }
         m.planet(g, m.center, m.center.kind == Body.Kind.STAR ? 5 : 4);
         for (Body b : from.system.bodies) if (b.parent == m.center && b != from && b != to && m.far(b) <= m.reach) m.planet(g, b, b.radius > 400 ? 3 : 2);
@@ -75,7 +69,7 @@ final class RouteMap {
         int n = (int) Math.max(24, r * 3);
         for (int i = 0; i < n; i++) if (hot || i % 2 == 0) {
             Vector2d p = xy(r, Math.PI * 2 * i / n);
-            dot(g, (int) p.x, (int) p.y, hot ? 0xFF3E6A80 : 0xFF263648);
+            dot(g, (int) p.x, (int) p.y, hot ? 0xFFB8D4E0 : 0xFF5F8CAC);
         }
     }
 
