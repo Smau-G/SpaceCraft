@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:fusion_core",
      "count": 1
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 4
     }
    ]
   }

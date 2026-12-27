@@ -1,0 +1,42 @@
+{
+ "id": "planet_nine",
+ "name": {
+  "pt": "Planeta Nove",
+  "en": "Planet Nine"
+ },
+ "gravity": 1.6,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 4,
+  "wind": 0.05,
+  "sound": "Ar pesado e parado. O próprio passo volta com meio segundo de atraso, às vezes um a mais.",
+  "gases": {
+   "H2": 85,
+   "He": 14
+  }
+ },
+ "temperature": {
+  "day": -226,
+  "night": -226,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "spires"
+  ],
+  "minerals": [
+   "dark_ice",
+   "minecraft:diamond"
+  ],
+  "life": [
+   "heavy",
+   "thick",
+   "frozen",
+   "still"
+  ]
+ }
+}

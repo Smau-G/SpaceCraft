@@ -1,0 +1,34 @@
+{
+ "id": "endless_shelf",
+ "name": {
+  "pt": "Estante Sem Fim",
+  "en": "The Endless Shelf"
+ },
+ "gravity": 0.06,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1,
+  "wind": 0,
+  "sound": "Páginas, poeira, e bem baixo os sons dos lugares guardados.",
+  "gases": {
+   "N2": 78,
+   "O2": 21
+  }
+ },
+ "temperature": {
+  "day": 20,
+  "night": 20,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "light_thread",
+   "minecraft:paper"
+  ],
+  "life": []
+ }
+}

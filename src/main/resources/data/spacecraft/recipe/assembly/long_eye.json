@@ -12,8 +12,8 @@
    "energy": 200,
    "items": [
     {
-     "item": "spacecraft:gold_plate",
-     "count": 36
+     "count": 36,
+     "tag": "c:plates/gold"
     },
     {
      "item": "spacecraft:silica_pearl",

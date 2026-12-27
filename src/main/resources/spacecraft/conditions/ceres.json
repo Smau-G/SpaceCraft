@@ -1,0 +1,40 @@
+{
+ "id": "ceres",
+ "name": {
+  "pt": "Ceres",
+  "en": "Ceres"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Sal rangendo sob a bota; bolhas pesadas subindo pelo chão.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -38,
+  "night": -140,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "cryovolcano",
+   "crater_chain",
+   "salt_polygons"
+  ],
+  "minerals": [
+   "minecraft:clay_ball",
+   "minecraft:ice",
+   "sodium_salt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold"
+  ]
+ }
+}

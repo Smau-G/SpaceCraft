@@ -1,0 +1,42 @@
+{
+ "id": "moon",
+ "name": {
+  "pt": "Lua",
+  "en": "Moon"
+ },
+ "gravity": 0.17,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Só passos abafados, respiração e rádio.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": 120,
+  "night": -150,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "crater_chain",
+   "lava_tubes",
+   "boulder_field"
+  ],
+  "minerals": [
+   "helium3_dust",
+   "ilmenite",
+   "lunar_ice",
+   "minecraft:raw_iron"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "scorched",
+   "swing"
+  ]
+ }
+}

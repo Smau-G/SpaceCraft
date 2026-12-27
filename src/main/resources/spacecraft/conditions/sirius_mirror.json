@@ -1,0 +1,40 @@
+{
+ "id": "sirius_mirror",
+ "name": {
+  "pt": "Espelho",
+  "en": "Mirrorfall"
+ },
+ "gravity": 0.65,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Passos em sino de metal, eco que volta meio segundo depois.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": 390,
+  "night": -140,
+  "swing_s": 20
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "spires",
+   "salt_polygons"
+  ],
+  "minerals": [
+   "minecraft:lapis_lazuli",
+   "raw_rhodium"
+  ],
+  "life": [
+   "vacuum",
+   "scorched",
+   "swing",
+   "radiation",
+   "blue_star"
+  ]
+ }
+}

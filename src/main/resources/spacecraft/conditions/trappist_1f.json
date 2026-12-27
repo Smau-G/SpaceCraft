@@ -1,0 +1,41 @@
+{
+ "id": "trappist_1f",
+ "name": {
+  "pt": "TRAPPIST-1f",
+  "en": "TRAPPIST-1f"
+ },
+ "gravity": 0.95,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1.6,
+  "wind": 0.4,
+  "sound": "Água batendo em madeira oca, estalos de cipó esticando.",
+  "gases": {
+   "N2": 74,
+   "CO2": 18,
+   "O2": 7
+  }
+ },
+ "temperature": {
+  "day": 12,
+  "night": -20,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0.4,
+  "sea": true,
+  "formations": [
+   "reef_wall"
+  ],
+  "minerals": [
+   "raw_lithium",
+   "raw_zinc"
+  ],
+  "life": [
+   "mild",
+   "dim_star",
+   "sea"
+  ]
+ }
+}

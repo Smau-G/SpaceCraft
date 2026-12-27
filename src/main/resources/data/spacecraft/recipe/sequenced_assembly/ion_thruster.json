@@ -1,0 +1,95 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:rocket_nozzle"
+ },
+ "loops": 2,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_ion_thruster"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ion_thruster"
+    },
+    {
+     "item": "spacecraft:tungsten_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ion_thruster"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ion_thruster"
+    },
+    {
+     "item": "spacecraft:cobalt_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ion_thruster"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ion_thruster"
+    },
+    {
+     "item": "spacecraft:advanced_circuit"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ion_thruster"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ion_thruster"
+    },
+    {
+     "item": "spacecraft:copper_wire"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ion_thruster"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_ion_thruster"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_ion_thruster"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:ion_thruster",
+   "count": 1
+  }
+ ]
+}

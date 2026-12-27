@@ -1,0 +1,63 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:silicon_wafer"
+ },
+ "loops": 2,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_solar_cell"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_solar_cell"
+    },
+    {
+     "item": "spacecraft:copper_wire"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_solar_cell"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_solar_cell"
+    },
+    {
+     "item": "minecraft:glass_pane"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_solar_cell"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_solar_cell"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_solar_cell"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:solar_cell",
+   "count": 1
+  }
+ ]
+}

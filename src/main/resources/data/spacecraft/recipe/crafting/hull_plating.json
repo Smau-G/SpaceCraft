@@ -3,7 +3,7 @@
  "category": "misc",
  "pattern": [
   "SAS",
-  "AIA",
+  "ANA",
   "SAS"
  ],
  "key": {
@@ -13,8 +13,8 @@
   "A": {
    "item": "spacecraft:aluminum_plate"
   },
-  "I": {
-   "item": "minecraft:stone"
+  "N": {
+   "item": "create:andesite_alloy"
   }
  },
  "result": {

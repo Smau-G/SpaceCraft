@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "create:brass_casing"
+  },
+  {
+   "item": "create:electron_tube"
+  },
+  {
+   "item": "create:electron_tube"
+  },
+  {
+   "item": "spacecraft:basic_circuit"
+  },
+  {
+   "item": "spacecraft:basic_circuit"
+  },
+  {
+   "item": "minecraft:compass"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:condition_scanner",
+  "count": 1
+ }
+}

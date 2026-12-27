@@ -1,0 +1,37 @@
+{
+ "id": "kuiper_belt",
+ "name": {
+  "pt": "Cinturão de Kuiper",
+  "en": "Kuiper Belt"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "O rádio perde a Terra aos poucos: voz, chiado, nada. Depois só o seu coração.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -228,
+  "night": -235,
+  "swing_s": 20
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "antimatter_trace",
+   "comet_ice",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "radiation"
+  ]
+ }
+}

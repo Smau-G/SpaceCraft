@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "MBM",
+  "ICI"
+ ],
+ "key": {
+  "A": {
+   "item": "create:shaft"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "I": {
+   "tag": "c:plates/iron"
+  },
+  "C": {
+   "item": "spacecraft:basic_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:traction_motor",
+  "count": 1
+ }
+}

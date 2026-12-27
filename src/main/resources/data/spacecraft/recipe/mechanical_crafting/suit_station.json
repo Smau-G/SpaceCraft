@@ -1,0 +1,42 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "AGGGA",
+  "AG GA",
+  "PBCBP",
+  "SQRQS"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "C": {
+   "item": "create:brass_casing"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "Q": {
+   "item": "spacecraft:battery_cell"
+  },
+  "R": {
+   "item": "create:mechanical_arm"
+  }
+ },
+ "result": {
+  "id": "spacecraft:suit_station",
+  "count": 1
+ }
+}

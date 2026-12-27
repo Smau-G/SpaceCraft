@@ -22,6 +22,10 @@
     {
      "item": "minecraft:diamond",
      "count": 2
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 1
     }
    ]
   }

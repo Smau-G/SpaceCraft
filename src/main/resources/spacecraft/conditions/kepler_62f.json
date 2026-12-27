@@ -1,0 +1,51 @@
+{
+ "id": "kepler_62f",
+ "name": {
+  "pt": "Kepler-62 f",
+  "en": "Kepler-62 f"
+ },
+ "gravity": 1.1,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 3.0,
+  "wind": 0.5,
+  "sound": "Mar batendo em gelo, buzina funda de baleia, vapor.",
+  "gases": {
+   "N2": 52,
+   "CO2": 41,
+   "O2": 6,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 4,
+  "night": -16,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 1.5,
+  "sea": true,
+  "formations": [
+   "shield_volcano",
+   "caldera",
+   "lava_tubes"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "thick",
+   "cold",
+   "sea"
+  ]
+ }
+}

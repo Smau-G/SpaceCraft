@@ -3,8 +3,8 @@
  "category": "misc",
  "pattern": [
   "AAA",
-  "WFW",
-  "SRS"
+  "WBW",
+  "SCS"
  ],
  "key": {
   "A": {
@@ -13,14 +13,14 @@
   "W": {
    "item": "spacecraft:copper_wire"
   },
-  "F": {
-   "item": "minecraft:furnace"
+  "B": {
+   "item": "create:basin"
   },
   "S": {
    "item": "spacecraft:steel_plate"
   },
-  "R": {
-   "item": "minecraft:redstone"
+  "C": {
+   "item": "create:copper_casing"
   }
  },
  "result": {

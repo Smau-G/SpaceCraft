@@ -1,0 +1,39 @@
+{
+ "id": "iapetus",
+ "name": {
+  "pt": "Jápeto",
+  "en": "Iapetus"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "No lado preto, passos surdos; no branco, passos que rangem; na muralha, um eco oco por dentro.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -144,
+  "night": -173,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "boulder_field"
+  ],
+  "minerals": [
+   "dark_dust",
+   "minecraft:packed_ice",
+   "minecraft:quartz"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

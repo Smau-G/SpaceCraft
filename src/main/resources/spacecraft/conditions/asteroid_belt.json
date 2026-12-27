@@ -1,0 +1,40 @@
+{
+ "id": "asteroid_belt",
+ "name": {
+  "pt": "Cinturão de Asteroides",
+  "en": "Asteroid Belt"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Respiração, estalos do traje, batidas pelo casco.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -60,
+  "night": -110,
+  "swing_s": 20
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:ice",
+   "raw_iridium",
+   "raw_nickel",
+   "raw_platinum"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "cold",
+   "radiation"
+  ]
+ }
+}

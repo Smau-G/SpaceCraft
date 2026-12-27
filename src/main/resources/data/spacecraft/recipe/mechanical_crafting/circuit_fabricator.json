@@ -1,0 +1,43 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  " GGG ",
+  "GWPWG",
+  "SDTDS",
+  "SWBWS",
+  " SAS "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "P": {
+   "item": "create:precision_mechanism"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "D": {
+   "item": "create:deployer"
+  },
+  "T": {
+   "item": "create:electron_tube"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "A": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "id": "spacecraft:circuit_fabricator",
+  "count": 1
+ }
+}

@@ -20,8 +20,12 @@
      "count": 1
     },
     {
-     "item": "spacecraft:gold_plate",
+     "tag": "c:plates/gold",
      "count": 8
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
     }
    ]
   }

@@ -1,0 +1,40 @@
+{
+ "id": "tarval",
+ "name": {
+  "pt": "Tarval",
+  "en": "Tarval"
+ },
+ "gravity": 1.15,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1.4,
+  "wind": 0.25,
+  "sound": "Tudo ecoa três vezes. Quando o eco para de vir, alguém está escutando.",
+  "gases": {
+   "N2": 77,
+   "CO2": 20,
+   "Ar": 3
+  }
+ },
+ "temperature": {
+  "day": 52,
+  "night": -34,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "sinkholes",
+   "travertine_terraces"
+  ],
+  "minerals": [
+   "hush_silver",
+   "resonant_copper"
+  ],
+  "life": [
+   "heavy"
+  ]
+ }
+}

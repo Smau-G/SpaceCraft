@@ -1,0 +1,51 @@
+{
+ "id": "kepler_452b",
+ "name": {
+  "pt": "Kepler-452 b",
+  "en": "Kepler-452 b"
+ },
+ "gravity": 1.25,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1.5,
+  "wind": 0.25,
+  "sound": "Vento grosso e baixo; o canto dos pássaros chega de muito longe.",
+  "gases": {
+   "N2": 74,
+   "O2": 22,
+   "CO2": 3,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 29,
+  "night": 11,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 1.3,
+  "sea": true,
+  "formations": [
+   "mesas",
+   "boulder_field",
+   "reef_wall"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "heavy",
+   "mild",
+   "sea"
+  ]
+ }
+}

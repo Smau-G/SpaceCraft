@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:solar_cell",
      "count": 8
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 2
     }
    ]
   }

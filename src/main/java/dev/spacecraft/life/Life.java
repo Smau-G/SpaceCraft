@@ -18,6 +18,16 @@ public final class Life {
         LifeContent.register(bus);
         bus.addListener(Life::capabilities);
         bus.addListener(Life::network);
+        bus.addListener(dev.spacecraft.life.ship.Walls::register);
+        bus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            com.simibubi.create.api.stress.BlockStressValues.IMPACTS.register(LifeContent.DYNAMO.get(), () -> dev.spacecraft.life.kinetic.DynamoEntity.STRESS);
+            com.simibubi.create.api.stress.BlockStressValues.CAPACITIES.register(LifeContent.MOTOR.get(), () -> dev.spacecraft.life.kinetic.MotorEntity.CAPACITY);
+            com.simibubi.create.api.stress.BlockStressValues.setGeneratorSpeed(256, true).accept(LifeContent.MOTOR.get());
+            com.simibubi.create.api.stress.BlockStressValues.IMPACTS.register(LifeContent.SCANNER.get(), () -> dev.spacecraft.life.probe.ScannerEntity.STRESS);
+            com.simibubi.create.api.behaviour.display.DisplaySource.BY_BLOCK_ENTITY.add(LifeContent.DIAL_ENTITY.get(), LifeContent.DIAL_SOURCE.get());
+            for (MachineKind k : MachineKind.values()) if (k.shaft)
+                com.simibubi.create.api.stress.BlockStressValues.IMPACTS.register(LifeContent.MACHINES.get(k).get(), () -> dev.spacecraft.life.kinetic.DynamoEntity.STRESS);
+        }));
     }
 
     private static void capabilities(RegisterCapabilitiesEvent e) {
@@ -27,6 +37,11 @@ public final class Life {
             e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (m, side) -> m.energyFor(side));
             e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (m, side) -> m.fluidsFor(side));
         }
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, LifeContent.SCANNER_ENTITY.get(), (s, side) -> new net.neoforged.neoforge.items.wrapper.RangedWrapper(s.items, 0, 2) {
+            @Override public net.minecraft.world.item.ItemStack extractItem(int slot, int n, boolean sim) { return slot == dev.spacecraft.life.probe.ScannerEntity.REPORT ? super.extractItem(slot, n, sim) : net.minecraft.world.item.ItemStack.EMPTY; }
+        });
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, LifeContent.DYNAMO_ENTITY.get(), (d, side) -> d.energy);
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, LifeContent.MOTOR_ENTITY.get(), (d, side) -> d.energy);
         for (var t : dev.spacecraft.life.suit.SuitTier.values()) {
             var chest = (SuitItem) LifeContent.item(t.id + "_" + ArmorItem.Type.CHESTPLATE.getName());
             e.registerItem(Capabilities.EnergyStorage.ITEM, (st, c) -> new ComponentEnergyStorage(st, LifeContent.ENERGY.get(), t.energy, 20_000, 0), chest);

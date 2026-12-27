@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:quantum_circuit",
      "count": 1
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 4
     }
    ]
   }

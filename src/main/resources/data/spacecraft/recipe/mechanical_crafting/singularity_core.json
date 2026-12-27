@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "NNWNN",
+  "NGGGN",
+  "NGSGN",
+  "NGGGN",
+  "NNWNN"
+ ],
+ "key": {
+  "N": {
+   "item": "spacecraft:raw_niobium"
+  },
+  "W": {
+   "item": "spacecraft:warp_coil"
+  },
+  "G": {
+   "item": "spacecraft:exotic_glass"
+  },
+  "S": {
+   "item": "spacecraft:star_carbon"
+  }
+ },
+ "result": {
+  "id": "spacecraft:singularity_core",
+  "count": 1
+ }
+}

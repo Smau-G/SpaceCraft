@@ -31,8 +31,8 @@
      "count": 8
     },
     {
-     "item": "spacecraft:gold_plate",
-     "count": 2
+     "count": 2,
+     "tag": "c:plates/gold"
     }
    ]
   },

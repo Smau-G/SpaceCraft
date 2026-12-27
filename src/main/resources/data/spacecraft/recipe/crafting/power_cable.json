@@ -2,16 +2,16 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "pattern": [
+  "LLL",
   "WWW",
-  "CCC",
-  "WWW"
+  "LLL"
  ],
  "key": {
-  "W": {
+  "L": {
    "tag": "minecraft:wool"
   },
-  "C": {
-   "item": "minecraft:copper_ingot"
+  "W": {
+   "item": "spacecraft:copper_wire"
   }
  },
  "result": {

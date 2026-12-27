@@ -1,0 +1,43 @@
+{
+ "id": "trappist_1e",
+ "name": {
+  "pt": "TRAPPIST-1e",
+  "en": "TRAPPIST-1e"
+ },
+ "gravity": 0.82,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.8,
+  "wind": 0.8,
+  "sound": "Vento contínuo que canta nos furos da rocha em notas longas.",
+  "gases": {
+   "N2": 80,
+   "CO2": 14,
+   "O2": 5
+  }
+ },
+ "temperature": {
+  "day": 28,
+  "night": -60,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0.4,
+  "sea": false,
+  "formations": [
+   "arches",
+   "yardangs",
+   "mesas"
+  ],
+  "minerals": [
+   "minecraft:raw_gold",
+   "raw_neodymium"
+  ],
+  "life": [
+   "mild",
+   "windy",
+   "dim_star"
+  ]
+ }
+}

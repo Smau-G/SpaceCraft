@@ -1,0 +1,43 @@
+{
+ "id": "io",
+ "name": {
+  "pt": "Io",
+  "en": "Io"
+ },
+ "gravity": 0.18,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0.1,
+  "sound": "Tremor constante nas botas; estouros abafados vindos do chão.",
+  "gases": {
+   "SO2": 90
+  }
+ },
+ "temperature": {
+  "day": -130,
+  "night": -180,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "caldera",
+   "shield_volcano",
+   "spires"
+  ],
+  "minerals": [
+   "ionite",
+   "minecraft:raw_gold",
+   "sulfur"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "radiation"
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "enceladus",
+ "name": {
+  "pt": "Encélado",
+  "en": "Enceladus"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Ronco subindo pelas botas, sopro enorme e depois neve batendo de leve no capacete.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -190,
+  "night": -220,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "cryovolcano"
+  ],
+  "minerals": [
+   "minecraft:quartz",
+   "silica_pearl",
+   "sodium_salt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

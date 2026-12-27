@@ -1,0 +1,48 @@
+{
+ "id": "mars",
+ "name": {
+  "pt": "Marte",
+  "en": "Mars"
+ },
+ "gravity": 0.38,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.01,
+  "wind": 0.6,
+  "sound": "Vento fino e agudo, passos secos.",
+  "gases": {
+   "CO2": 95,
+   "N2": 2.8,
+   "Ar": 2
+  }
+ },
+ "temperature": {
+  "day": 15,
+  "night": -90,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "mesas",
+   "canyons",
+   "dune_field",
+   "shield_volcano",
+   "caldera"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:ice",
+   "minecraft:raw_iron",
+   "perchlorate",
+   "raw_cobalt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "windy"
+  ]
+ }
+}

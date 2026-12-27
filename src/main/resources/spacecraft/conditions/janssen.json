@@ -1,0 +1,45 @@
+{
+ "id": "janssen",
+ "name": {
+  "pt": "Janssen (55 Cancri e)",
+  "en": "Janssen (55 Cancri e)"
+ },
+ "gravity": 2.0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 20,
+  "wind": 0.5,
+  "sound": "Ronco de fornalha, estalo de vidro, cristais batendo no capacete.",
+  "gases": {
+   "CO2": 60,
+   "CO": 38
+  }
+ },
+ "temperature": {
+  "day": 1540,
+  "night": 1100,
+  "swing_s": 600
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "ice_spikes",
+   "spires"
+  ],
+  "minerals": [
+   "minecraft:diamond",
+   "pure_graphite",
+   "raw_rhenium"
+  ],
+  "life": [
+   "heavy",
+   "thick",
+   "crushing",
+   "scorched",
+   "swing",
+   "radiation"
+  ]
+ }
+}

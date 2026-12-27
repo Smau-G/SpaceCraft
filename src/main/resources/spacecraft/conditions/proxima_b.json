@@ -1,0 +1,43 @@
+{
+ "id": "proxima_b",
+ "name": {
+  "pt": "Próxima b",
+  "en": "Proxima b"
+ },
+ "gravity": 1.05,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.7,
+  "wind": 0.35,
+  "sound": "Folhas grossas batendo como couro; antes da erupção, silêncio completo.",
+  "gases": {
+   "N2": 78,
+   "CO2": 12,
+   "O2": 8
+  }
+ },
+ "temperature": {
+  "day": 18,
+  "night": -75,
+  "swing_s": 240
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 0.5,
+  "sea": false,
+  "formations": [
+   "glacier_tongues",
+   "canyons"
+  ],
+  "minerals": [
+   "flare_resin",
+   "minecraft:raw_copper",
+   "raw_niobium"
+  ],
+  "life": [
+   "mild",
+   "radiation",
+   "dim_star"
+  ]
+ }
+}

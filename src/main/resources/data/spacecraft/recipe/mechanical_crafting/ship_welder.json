@@ -1,0 +1,35 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "  WN",
+  "SBCW",
+  "SR  "
+ ],
+ "key": {
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "N": {
+   "tag": "c:plates/brass"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "B": {
+   "item": "spacecraft:battery_cell"
+  },
+  "C": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "R": {
+   "item": "create:brass_casing"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_welder",
+  "count": 1
+ }
+}

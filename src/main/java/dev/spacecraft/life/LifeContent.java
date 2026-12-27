@@ -38,6 +38,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundEvents;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateRegistries;
+import dev.spacecraft.life.probe.*;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ArmorItem;
@@ -76,7 +79,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public final class LifeContent {
     private static final String ID = SpaceCraft.ID;
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     private static final DeferredRegister<RecipeType<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_TYPE, ID);
@@ -91,6 +94,8 @@ public final class LifeContent {
     // ------------------------------------------------ dados
 
     public static final Supplier<DataComponentType<Integer>> OXYGEN = number("oxygen"), ENERGY = number("energy");
+    /** Mundo descrito em um relatorio. */
+    public static final Supplier<DataComponentType<String>> REPORT = COMPONENTS.registerComponentType("report", b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
     public static final Supplier<DataComponentType<List<String>>> MODULES = COMPONENTS.registerComponentType("modules",
             b -> b.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
     public static final Supplier<AttachmentType<Vitals>> VITALS = ATTACHMENTS.register("vitals",
@@ -132,15 +137,20 @@ public final class LifeContent {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(hard, 6).requiresCorrectToolForDrops().sound(SoundType.METAL);
     }
 
+    /** Material das maquinas do Create: pedra, cor de podzol no mapa, sem tapar os vizinhos (o furo do eixo precisa de luz). */
+    private static BlockBehaviour.Properties create() {
+        return BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.STONE).mapColor(MapColor.PODZOL).noOcclusion();
+    }
+
     /** Estas nao sao cubo cheio. */
     private static BlockBehaviour.Properties open(MachineKind k, BlockBehaviour.Properties p) {
-        return k == MachineKind.PRESS || k == MachineKind.ASSEMBLER || k == MachineKind.SOLAR || k == MachineKind.ROUTE ? p.noOcclusion() : p;
+        return k == MachineKind.CRUSHER || k == MachineKind.PRESS ? p : p.noOcclusion();
     }
 
     static {
         for (MachineKind k : MachineKind.values()) {
             DeferredBlock<MachineBlock> b = BLOCKS.registerBlock(k.id, p -> new MachineBlock(k, p),
-                    open(k, metal(3.5f)).lightLevel(s -> s.getValue(MachineBlock.LIT) && k != MachineKind.SOLAR ? 7 : 0));
+                    (k.shaft ? create() : open(k, metal(3.5f))).lightLevel(s -> s.getValue(MachineBlock.LIT) && k != MachineKind.SOLAR ? 7 : 0));
             ITEMS.registerSimpleBlockItem(b);
             MACHINES.put(k, b);
             MACHINE_ENTITIES.put(k, ENTITIES.register(k.id, () -> BlockEntityType.Builder.<MachineEntity>of((p, s) -> create(k, p, s), b.get()).build(null)));
@@ -174,6 +184,26 @@ public final class LifeContent {
             metal(4).noOcclusion().pushReaction(PushReaction.DESTROY));
     static { ITEMS.register("airlock_door", () -> new DoubleHighBlockItem(AIRLOCK.get(), new Item.Properties())); }
 
+    /** Instrumentos: quatro mostradores de ponteiro e o analisador que escreve o relatorio do mundo. */
+    public static final Map<Dial, DeferredBlock<DialBlock>> DIALS = new EnumMap<>(Dial.class);
+    static { for (Dial d : Dial.values()) DIALS.put(d, block(d.id, p -> new DialBlock(d, p), create())); }
+    public static final Supplier<BlockEntityType<DialEntity>> DIAL_ENTITY = ENTITIES.register("dial",
+            () -> BlockEntityType.Builder.of(DialEntity::new, DIALS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
+    public static final DeferredBlock<ScannerBlock> SCANNER = block("planetary_analyzer", ScannerBlock::new, create());
+    public static final Supplier<BlockEntityType<ScannerEntity>> SCANNER_ENTITY = ENTITIES.register("planetary_analyzer",
+            () -> BlockEntityType.Builder.of(ScannerEntity::new, SCANNER.get()).build(null));
+    private static final DeferredRegister<DisplaySource> DISPLAYS = DeferredRegister.create(CreateRegistries.DISPLAY_SOURCE, ID);
+    public static final Supplier<DisplaySource> DIAL_SOURCE = DISPLAYS.register("dial", DialSource::new);
+
+    /** A ponte com o Create. */
+    public static final DeferredBlock<dev.spacecraft.life.kinetic.RotorBlock>
+            DYNAMO = block("dynamo", p -> new dev.spacecraft.life.kinetic.RotorBlock(false, p), create()),
+            MOTOR = block("traction_motor", p -> new dev.spacecraft.life.kinetic.RotorBlock(true, p), create().forceSolidOn());
+    public static final Supplier<BlockEntityType<dev.spacecraft.life.kinetic.DynamoEntity>> DYNAMO_ENTITY = ENTITIES.register("dynamo",
+            () -> BlockEntityType.Builder.of(dev.spacecraft.life.kinetic.DynamoEntity::new, LifeContent.DYNAMO.get()).build(null));
+    public static final Supplier<BlockEntityType<dev.spacecraft.life.kinetic.MotorEntity>> MOTOR_ENTITY = ENTITIES.register("traction_motor",
+            () -> BlockEntityType.Builder.of(dev.spacecraft.life.kinetic.MotorEntity::new, LifeContent.MOTOR.get()).build(null));
+
     private static <B extends Block> DeferredBlock<B> block(String n, Function<BlockBehaviour.Properties, B> f, BlockBehaviour.Properties p) {
         DeferredBlock<B> b = BLOCKS.registerBlock(n, f, p);
         ITEMS.registerSimpleBlockItem(b);
@@ -193,7 +223,15 @@ public final class LifeContent {
             "quantum_circuit", "fusion_core", "life_support_core", "antimatter_cell", "warp_coil", "singularity_core"};
     private static final String[] MODULE_ITEMS = {"exo_legs", "thermal_module", "radiation_module", "jet_module", "solar_module", "recycler_module", "magnetic_module"};
 
+    /** Pecas a meio caminho na montagem em sequencia do Create. O gerador de dados usa a mesma lista. */
+    private static final String[] SEQUENCED = {"electric_motor", "pressure_valve", "pump", "gyroscope", "battery_cell", "solar_cell", "oxygen_filter",
+            "flight_computer", "combustion_chamber", "heat_shield_tile", "aerospace_frame", "ion_thruster", "radiation_shielding", "navigation_core"};
+    /** O Create ja faz: ficam so para quem as tinha no mundo. */
+    private static final java.util.Set<MachineKind> RETIRED = java.util.EnumSet.of(MachineKind.CRUSHER, MachineKind.PRESS);
+    private static final java.util.Set<String> HIDDEN = java.util.Set.of("iron_plate", "copper_plate", "gold_plate", "copper_dust", "gold_dust");
+
     static {
+        for (String p : SEQUENCED) ITEMS.registerItem("incomplete_" + p, com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem::new);
         for (String m : METALS) for (String f : new String[]{"_ingot", "_plate", "_dust"}) if (!(m + f).equals("steel_dust")) plain(m + f);
         for (String m : new String[]{"iron", "copper", "gold"}) { plain(m + "_plate"); plain(m + "_dust"); }
         for (String m : ALLOYS) { plain(m + "_ingot"); plain(m + "_plate"); }
@@ -206,6 +244,8 @@ public final class LifeContent {
         ITEMS.registerItem("oxygen_candle", p -> new CandleItem(p.stacksTo(16)));
         ITEMS.registerItem("ship_welder", p -> new WelderItem(p.durability(256)));
         ITEMS.registerItem("repair_plate", Item::new);
+        ITEMS.registerItem("condition_scanner", p -> new PocketReaderItem(p.stacksTo(1)));
+        ITEMS.registerItem("planet_report", p -> new ReportItem(p.stacksTo(1)));
         ITEMS.registerItem("seal_patch", SealPatchItem::new);
         ITEMS.registerItem("leak_detector", p -> new LeakDetectorItem(p.stacksTo(1)));
         ITEMS.registerItem("anti_radiation_pills", p -> new PillsItem(p.stacksTo(16).food(new FoodProperties.Builder().alwaysEdible().fast().build())));
@@ -256,6 +296,8 @@ public final class LifeContent {
         TABS.register("survival", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.spacecraft.survival"))
                 .icon(() -> new ItemStack(item("space_suit_helmet"))).displayItems((p, out) -> {
                     for (var i : ITEMS.getEntries()) {
+                        String id = i.getId().getPath();
+                        if (id.startsWith("incomplete_") || id.equals("planet_report") || HIDDEN.contains(id) || RETIRED.stream().anyMatch(k -> k.id.equals(id))) continue;
                         out.accept(i.get());
                         if (i.get() instanceof SuitItem s && s.getType() == ArmorItem.Type.CHESTPLATE) out.accept(charged(s));
                     }
@@ -286,6 +328,6 @@ public final class LifeContent {
 
     static void register(IEventBus bus) {
         bus.addListener(EventPriority.LOWEST, LifeContent::registerWorldItems);
-        for (DeferredRegister<?> r : new DeferredRegister<?>[]{COMPONENTS, FLUID_TYPES, FLUIDS, MATERIALS, BLOCKS, ITEMS, ENTITIES, MENUS, RECIPES, SERIALIZERS, ATTACHMENTS, TABS}) r.register(bus);
+        for (DeferredRegister<?> r : new DeferredRegister<?>[]{COMPONENTS, FLUID_TYPES, FLUIDS, MATERIALS, BLOCKS, ITEMS, ENTITIES, MENUS, RECIPES, SERIALIZERS, ATTACHMENTS, TABS, DISPLAYS}) r.register(bus);
     }
 }

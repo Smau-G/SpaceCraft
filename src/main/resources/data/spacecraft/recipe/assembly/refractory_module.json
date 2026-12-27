@@ -22,6 +22,10 @@
     {
      "item": "spacecraft:double_dawn_gem",
      "count": 1
+    },
+    {
+     "item": "create:brass_sheet",
+     "count": 4
     }
    ]
   }

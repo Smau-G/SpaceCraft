@@ -1,0 +1,41 @@
+{
+ "id": "venus",
+ "name": {
+  "pt": "Vênus",
+  "en": "Venus"
+ },
+ "gravity": 0.9,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 90,
+  "wind": 0.3,
+  "sound": "Tudo grave e abafado, como debaixo d'água; trovões longos.",
+  "gases": {
+   "CO2": 96.5,
+   "N2": 3.5
+  }
+ },
+ "temperature": {
+  "day": 464,
+  "night": 460,
+  "swing_s": 600
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "lava_tubes",
+   "shield_volcano"
+  ],
+  "minerals": [
+   "raw_tungsten",
+   "sulfur"
+  ],
+  "life": [
+   "crushing",
+   "scorched"
+  ]
+ }
+}

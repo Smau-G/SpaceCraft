@@ -1,0 +1,39 @@
+{
+ "id": "callisto",
+ "name": {
+  "pt": "Calisto",
+  "en": "Callisto"
+ },
+ "gravity": 0.13,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Nada. O jogo corta música e ambiente; você ouve o próprio coração. Todo som seu volta como eco pelo chão, segundos depois.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -110,
+  "night": -190,
+  "swing_s": 20
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "crater_chain",
+   "ice_spikes"
+  ],
+  "minerals": [
+   "ancient_ice",
+   "raw_iridium",
+   "raw_nickel"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

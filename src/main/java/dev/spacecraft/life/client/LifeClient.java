@@ -37,6 +37,10 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import com.simibubi.create.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipModifier;
+import net.createmod.catnip.lang.FontHelper;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class LifeClient {
@@ -53,6 +57,14 @@ public final class LifeClient {
 
     @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
+        @SubscribeEvent static void tutorials(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) { e.enqueueWork(() -> {
+            net.createmod.ponder.foundation.PonderIndex.addPlugin(new dev.spacecraft.life.ponder.LifePonder());
+            Spin.register();
+            // Descricao com Shift e leitura de forca, pelo mesmo caminho dos itens do Create.
+            for (var i : LifeContent.ITEMS.getEntries())
+                TooltipModifier.REGISTRY.register(i.get(), new ItemDescription.Modifier(i.get(), FontHelper.Palette.STANDARD_CREATE).andThen(TooltipModifier.mapNull(KineticStats.create(i.get()))));
+        }); }
+        static { Spin.load(); }
         @SubscribeEvent static void screens(RegisterMenuScreensEvent e) { e.register(LifeContent.MACHINE_MENU.get(), MachineScreen::new); }
         @SubscribeEvent static void layers(RegisterGuiLayersEvent e) {
             e.registerBelow(VanillaGuiLayers.HOTBAR, SpaceCraft.id("body_overlay"), SuitHud::overlay);
@@ -61,6 +73,11 @@ public final class LifeClient {
         @SuppressWarnings("unchecked")
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerBlockEntityRenderer((BlockEntityType<AssemblerEntity>) (BlockEntityType<?>) LifeContent.MACHINE_ENTITIES.get(MachineKind.ASSEMBLER).get(), AssemblerRenderer::new);
+            e.registerBlockEntityRenderer(LifeContent.DIAL_ENTITY.get(), DialRenderer::new);
+            e.registerBlockEntityRenderer(LifeContent.SCANNER_ENTITY.get(), Spin.Renderer::new);
+            e.registerBlockEntityRenderer(LifeContent.DYNAMO_ENTITY.get(), Spin.Renderer::new);
+            e.registerBlockEntityRenderer(LifeContent.MOTOR_ENTITY.get(), Spin.Renderer::new);
+            for (MachineKind k : MachineKind.values()) if (Spin.turns(k) && k != MachineKind.ASSEMBLER) e.registerBlockEntityRenderer(LifeContent.MACHINE_ENTITIES.get(k).get(), Spin.Renderer::new);
         }
         @SubscribeEvent static void fluids(RegisterClientExtensionsEvent e) {
             LifeContent.FLUID_TYPE.forEach((n, t) -> e.registerFluidType(new IClientFluidTypeExtensions() {
@@ -74,6 +91,14 @@ public final class LifeClient {
     @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT)
     static final class Game {
         private static HumanoidModel<LocalPlayer> sleeve;
+
+        /** Com Shift, os blocos de casco dizem quanto valem como parede de nave. */
+        @SubscribeEvent static void wall(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) {
+            if (!net.minecraft.client.gui.screens.Screen.hasShiftDown() || !(e.getItemStack().getItem() instanceof net.minecraft.world.item.BlockItem b)) return;
+            var w = dev.spacecraft.life.ship.Walls.listed(b.getBlock().defaultBlockState());
+            if (w != null) e.getToolTip().add(net.minecraft.network.chat.Component.translatable("spacecraft.tooltip.wall", number(w.insulation()), number(w.strength())).withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+        private static String number(float f) { return java.text.NumberFormat.getInstance(java.util.Locale.forLanguageTag(Minecraft.getInstance().getLanguageManager().getSelected().replace('_', '-'))).format(f); }
 
         /** Em primeira pessoa a mao aparece com a manga e a luva do traje. */
         @SubscribeEvent static void arm(RenderArmEvent e) {

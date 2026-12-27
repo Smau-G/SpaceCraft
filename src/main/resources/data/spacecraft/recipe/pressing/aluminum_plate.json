@@ -1,0 +1,14 @@
+{
+ "type": "create:pressing",
+ "ingredients": [
+  {
+   "item": "spacecraft:aluminum_ingot"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:aluminum_plate",
+   "count": 1
+  }
+ ]
+}

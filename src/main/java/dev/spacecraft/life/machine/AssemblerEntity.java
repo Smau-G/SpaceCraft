@@ -178,21 +178,16 @@ public class AssemblerEntity extends MachineEntity {
         return t;
     }
 
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider r) {
-        CompoundTag t = new CompoundTag();
-        AssemblyRecipe a = recipe();
-        if (a != null) {
-            t.put("shown", a.result().save(r));
-            float in = started ? (stage + (progressMax > 0 ? progress / (float) progressMax : 0)) / a.stages().size() : 0;
-            t.putFloat("built", in);
+    @Override protected void write(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.write(t, r, client);
+        if (client) {
+            AssemblyRecipe a = recipe();
+            if (a != null) {
+                t.put("shown", a.result().save(r));
+                t.putFloat("built", started ? (stage + (progressMax > 0 ? progress / (float) progressMax : 0)) / a.stages().size() : 0);
+            }
+            return;
         }
-        return t;
-    }
-
-    @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-
-    @Override protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.saveAdditional(t, r);
         if (project != null) t.putString("project", project.toString());
         t.putInt("stage", stage);
         t.putBoolean("started", started);
@@ -202,13 +197,13 @@ public class AssemblerEntity extends MachineEntity {
         t.put("spent", l);
     }
 
-    @Override protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) {
-        if (t.contains("built")) {
+    @Override protected void read(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.read(t, r, client);
+        if (client) {
             built = t.getFloat("built");
             shown = ItemStack.parseOptional(r, t.getCompound("shown"));
             return;
         }
-        super.loadAdditional(t, r);
         project = t.contains("project") ? ResourceLocation.tryParse(t.getString("project")) : null;
         stage = t.getInt("stage");
         started = t.getBoolean("started");

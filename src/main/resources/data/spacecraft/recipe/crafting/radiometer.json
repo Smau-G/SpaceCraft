@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CGC",
+  "TPT",
+  " A "
+ ],
+ "key": {
+  "C": {
+   "tag": "c:plates/gold"
+  },
+  "P": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "T": {
+   "item": "create:electron_tube"
+  },
+  "A": {
+   "item": "create:andesite_casing"
+  }
+ },
+ "result": {
+  "id": "spacecraft:radiometer",
+  "count": 1
+ }
+}

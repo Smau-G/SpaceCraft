@@ -1,1 +1,34 @@
-{"values":["spacecraft:gen_balloon_skin","spacecraft:gen_broad_cap","spacecraft:gen_cap_gills","spacecraft:gen_cap_stem","spacecraft:gen_coral_block","spacecraft:gen_coral_fan","spacecraft:gen_ember_flower","spacecraft:gen_flower","spacecraft:gen_glow_bulb","spacecraft:gen_grass_tuft","spacecraft:gen_kelp","spacecraft:gen_tall_frond","spacecraft:gen_trunk_side","spacecraft:gen_trunk_top","spacecraft:gen_vine"]}
+{
+  "values": [
+    "spacecraft:gen_balloon_skin",
+    "spacecraft:gen_broad_cap",
+    "spacecraft:gen_cap_gills",
+    "spacecraft:gen_cap_stem",
+    "spacecraft:gen_coral_block",
+    "spacecraft:gen_coral_fan",
+    "spacecraft:gen_ember_flower",
+    "spacecraft:gen_flower",
+    "spacecraft:gen_glow_bulb",
+    "spacecraft:gen_grass_tuft",
+    "spacecraft:gen_kelp",
+    "spacecraft:gen_tall_frond",
+    "spacecraft:gen_trunk_side",
+    "spacecraft:gen_trunk_top",
+    "spacecraft:gen_vine",
+    "spacecraft:circuit_fabricator",
+    "spacecraft:refinery",
+    "spacecraft:ice_melter",
+    "spacecraft:atmosphere_collector",
+    "spacecraft:hydroponic_bay",
+    "spacecraft:oxygen_distributor",
+    "spacecraft:thermal_regulator",
+    "spacecraft:vehicle_assembler",
+    "spacecraft:dynamo",
+    "spacecraft:traction_motor",
+    "spacecraft:barometer",
+    "spacecraft:thermometer",
+    "spacecraft:gravimeter",
+    "spacecraft:radiometer",
+    "spacecraft:planetary_analyzer"
+  ]
+}

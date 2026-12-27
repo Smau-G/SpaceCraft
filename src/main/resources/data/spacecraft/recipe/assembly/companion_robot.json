@@ -30,6 +30,10 @@
     {
      "item": "spacecraft:pallasite_gem",
      "count": 1
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 2
     }
    ]
   }

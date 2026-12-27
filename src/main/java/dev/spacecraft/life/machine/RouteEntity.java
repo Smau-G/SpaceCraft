@@ -30,6 +30,7 @@ public class RouteEntity extends MachineEntity {
     private int need = -1, tank, have = -1;
     private ItemStack ship = ItemStack.EMPTY;
     private String loaded = "";
+    private double mass = 1;
 
     public RouteEntity(MachineKind k, BlockPos p, BlockState s) { super(k, p, s); }
 
@@ -62,7 +63,7 @@ public class RouteEntity extends MachineEntity {
             status = "route_plotting";
             if (++progress < TIME) return;
             plotting = false;
-            need = Fuel.advise(sheet, from, from.system.body(to), back);
+            need = Fuel.advise(sheet, from, from.system.body(to), back, mass);
             level.playSound(null, worldPosition, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.5f, 0.8f);
             setChanged();
         }
@@ -76,11 +77,12 @@ public class RouteEntity extends MachineEntity {
         have = -1;
         loaded = "";
         ship = items.getStackInSlot(0);
+        mass = ship.isEmpty() ? 1 : Fuel.mass.applyAsDouble(ship);
         if (ship.isEmpty()) {
             double best = Double.MAX_VALUE;
             for (Entity e : level.getEntities((Entity) null, new AABB(worldPosition).inflate(24), e -> e instanceof Vessel)) {
                 double d = e.distanceToSqr(worldPosition.getCenter());
-                if (d < best) { best = d; ship = ((Vessel) e).asItem(); have = ((Vessel) e).fuel(); loaded = ((Vessel) e).fuelId(); }
+                if (d < best) { best = d; ship = ((Vessel) e).asItem(); have = ((Vessel) e).fuel(); loaded = ((Vessel) e).fuelId(); mass = ((Vessel) e).mass(); }
             }
         }
         if (!ItemStack.isSameItemSameComponents(was, ship) || !fuel.equals(loaded)) clear();
@@ -123,14 +125,14 @@ public class RouteEntity extends MachineEntity {
         return t;
     }
 
-    @Override protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.saveAdditional(t, r);
+    @Override protected void write(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.write(t, r, client); if (client) return;
         t.putString("to", to);
         t.putBoolean("back", back);
     }
 
-    @Override protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.loadAdditional(t, r);
+    @Override protected void read(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.read(t, r, client); if (client) return;
         to = t.getString("to");
         back = !t.contains("back") || t.getBoolean("back");
     }

@@ -1,0 +1,97 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:aluminum_plate"
+ },
+ "loops": 2,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_battery_cell"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_battery_cell"
+    },
+    {
+     "tag": "c:plates/copper"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_battery_cell"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_battery_cell"
+    },
+    {
+     "item": "minecraft:redstone"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_battery_cell"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_battery_cell"
+    },
+    {
+     "item": "spacecraft:polymer"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_battery_cell"
+    }
+   ]
+  },
+  {
+   "type": "create:filling",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_battery_cell"
+    },
+    {
+     "type": "neoforge:single",
+     "fluid": "minecraft:water",
+     "amount": 250
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_battery_cell"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_battery_cell"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_battery_cell"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:battery_cell",
+   "count": 1
+  }
+ ]
+}
