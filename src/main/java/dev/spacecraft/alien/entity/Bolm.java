@@ -71,7 +71,6 @@ public class Bolm extends Folk {
         return super.mobInteract(p, hand);
     }
 
-    @Override public boolean canBreatheUnderwater() { return true; }
     @Override public boolean isPushedByFluid() { return false; }
     @Override public void travel(Vec3 in) {   // pesados: andam no fundo em vez de boiar
         if (isInWater() && !is("fry")) { setDeltaMovement(getDeltaMovement().add(0, -0.025, 0)); super.travel(in.scale(2.2)); } else super.travel(in);
