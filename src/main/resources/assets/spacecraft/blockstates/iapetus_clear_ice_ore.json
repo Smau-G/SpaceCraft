@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/iapetus_clear_ice_ore"
-   },
-   {
-    "model": "spacecraft:block/iapetus_clear_ice_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/iapetus_clear_ice_ore"}, {"model": "spacecraft:block/iapetus_clear_ice_ore_1"}]}}

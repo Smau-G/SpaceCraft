@@ -330,7 +330,7 @@ public final class SkyRenderer {
         s.clear();
     }
 
-    private static void cube(ShaderInstance s, Matrix4f mat) {
+    static void cube(ShaderInstance s, Matrix4f mat) {
         s.safeGetUniform("SkyMat").set(mat);
         s.apply();
         StarField.cube().bind();

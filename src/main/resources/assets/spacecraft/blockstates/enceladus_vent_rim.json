@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/enceladus_vent_rim"
-   },
-   {
-    "model": "spacecraft:block/enceladus_vent_rim_1"
-   },
-   {
-    "model": "spacecraft:block/enceladus_vent_rim_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/enceladus_vent_rim"}, {"model": "spacecraft:block/enceladus_vent_rim_1"}, {"model": "spacecraft:block/enceladus_vent_rim_2"}, {"model": "spacecraft:block/enceladus_vent_rim_3"}]}}

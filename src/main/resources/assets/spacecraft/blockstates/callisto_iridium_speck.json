@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/callisto_iridium_speck"
-   },
-   {
-    "model": "spacecraft:block/callisto_iridium_speck_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/callisto_iridium_speck"}, {"model": "spacecraft:block/callisto_iridium_speck_1"}]}}

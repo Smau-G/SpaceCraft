@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/neptune_storm_glass"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/neptune_storm_glass"}}

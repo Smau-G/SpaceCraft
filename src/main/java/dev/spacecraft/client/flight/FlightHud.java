@@ -25,7 +25,7 @@ final class FlightHud {
         Font font = mc.font;
         boolean space = f.space();
         Body body = f.ground();
-        if (space) markers(g, font, f, w, h);
+        if (space && !WarpClient.holds()) markers(g, font, f, w, h);
 
         int x = 8, y = h - 58;
         g.fill(x, y, x + 104, y + 50, BACK);
@@ -38,7 +38,7 @@ final class FlightHud {
             boolean on = i < Math.round(f.throttle * 12);
             g.fill(x + 32 + i * 5, y + 29, x + 36 + i * 5, y + 35, on ? i > 9 ? HOT : TEXT : 0xFF2A303A);
         }
-        Component state = f.waitingGround ? Component.translatable("spacecraft.hud.waiting") : switch (f.phase) {
+        Component state = WarpClient.busy() ? Component.translatable("spacecraft.hud.warp") : f.waitingGround ? Component.translatable("spacecraft.hud.waiting") : switch (f.phase) {
             case PARKED -> body == null ? Component.empty() : name(body);
             case IGNITION -> Component.translatable("spacecraft.hud.ignition");
             case LIFTOFF -> Component.translatable("spacecraft.hud.liftoff");

@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/iapetus_clear_ice_ore"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/iapetus_clear_ice_ore"}}

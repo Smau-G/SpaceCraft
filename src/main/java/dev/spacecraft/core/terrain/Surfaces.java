@@ -19,6 +19,14 @@ public final class Surfaces {
         return switch (b.id) {
             case "moon" -> new MoonTerrain(b);
             case "mars" -> new MarsTerrain(b);
+            case "venus" -> new VenusTerrain(b);
+            case "europa" -> new EuropaTerrain(b);
+            case "mercury" -> new MercuryTerrain(b);
+            case "io" -> new IoTerrain(b);
+            case "titan" -> new TitanTerrain(b);
+            case "pluto" -> new PlutoTerrain(b);
+            case "ceres" -> new CeresTerrain(b);
+            case "phobos" -> new PhobosTerrain(b);
             default -> new GenericTerrain(b);
         };
     }

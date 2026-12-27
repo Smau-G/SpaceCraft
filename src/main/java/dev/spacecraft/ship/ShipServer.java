@@ -41,6 +41,7 @@ public final class ShipServer {
         Vec3 from = s.at();
         double step = from.distanceTo(m.pos());
         if (step > Math.max(MAX_STEP, s.spec().highSpeed() * 0.15) && !(m.jumped() && plausibleJump(s, m.pos()))) {
+            if (Warp.settling(s)) return;
             LOG.warn("Movimento de nave recusado para {}: {} blocos num tick", p.getScoreboardName(), (int) step);
             PacketDistributor.sendToPlayer(p, new Net.Correct(from));
             return;
@@ -89,14 +90,17 @@ public final class ShipServer {
     }
 
     /** Leva a nave para outro ponto do cosmos sem tela. Falso enquanto os chunks de la nao estao prontos: chame de novo no tick seguinte. */
-    public static boolean jump(ShipEntity s, Vec3 dest) {
+    public static boolean jump(ShipEntity s, Vec3 dest) { return jump(s, dest, true); }
+
+    /** stop: a nave chega parada; sem isso quem avisa o piloto e quem chamou. */
+    static boolean jump(ShipEntity s, Vec3 dest, boolean stop) {
         ServerLevel l = (ServerLevel) s.level();
         if (l.dimension() != ModWorld.COSMOS) return false;
         if (!l.isPositionEntityTicking(BlockPos.containing(dest))) { hold(l, dest.x, dest.z, 3); return false; }
         s.setPos(dest);
         for (var e : s.getPassengers()) {
             s.positionRider(e);
-            if (e instanceof ServerPlayer p) { l.getChunkSource().move(p); PacketDistributor.sendToPlayer(p, new Net.Correct(dest)); }
+            if (e instanceof ServerPlayer p) { l.getChunkSource().move(p); if (stop) PacketDistributor.sendToPlayer(p, new Net.Correct(dest)); }
         }
         return true;
     }
@@ -160,7 +164,7 @@ public final class ShipServer {
         }
     }
 
-    private static void hold(ServerLevel l, double x, double z, int radius) {
+    static void hold(ServerLevel l, double x, double z, int radius) {
         if (l == null) return;
         ChunkPos c = new ChunkPos(BlockPos.containing(x, 0, z));
         l.getChunkSource().addRegionTicket(ARRIVAL, c, radius, c);

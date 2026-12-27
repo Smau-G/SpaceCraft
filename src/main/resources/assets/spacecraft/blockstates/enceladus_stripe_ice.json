@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/enceladus_stripe_ice"
-   },
-   {
-    "model": "spacecraft:block/enceladus_stripe_ice_1"
-   },
-   {
-    "model": "spacecraft:block/enceladus_stripe_ice_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/enceladus_stripe_ice"}, {"model": "spacecraft:block/enceladus_stripe_ice_1"}, {"model": "spacecraft:block/enceladus_stripe_ice_2"}, {"model": "spacecraft:block/enceladus_stripe_ice_3"}]}}

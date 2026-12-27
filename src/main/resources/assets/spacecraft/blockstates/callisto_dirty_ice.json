@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/callisto_dirty_ice"
-   },
-   {
-    "model": "spacecraft:block/callisto_dirty_ice_1"
-   },
-   {
-    "model": "spacecraft:block/callisto_dirty_ice_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/callisto_dirty_ice"}, {"model": "spacecraft:block/callisto_dirty_ice_1"}, {"model": "spacecraft:block/callisto_dirty_ice_2"}, {"model": "spacecraft:block/callisto_dirty_ice_3"}]}}

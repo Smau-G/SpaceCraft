@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/deimos_carbon_ore"
-   },
-   {
-    "model": "spacecraft:block/deimos_carbon_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/deimos_carbon_ore"}, {"model": "spacecraft:block/deimos_carbon_ore_1"}]}}

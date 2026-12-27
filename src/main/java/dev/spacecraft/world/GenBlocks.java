@@ -48,7 +48,7 @@ public final class GenBlocks {
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, SpaceCraft.ID);
 
     public record Sea(String id, String texture, DeferredHolder<FluidType, FluidType> type, DeferredHolder<Fluid, BaseFlowingFluid.Source> still, DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flowing,
-                      DeferredBlock<LiquidBlock> block) {}
+                      DeferredBlock<LiquidBlock> block, int color) {}
 
     static void init(IEventBus bus) {
         for (Generated.Tint t : Generated.TINTS.values()) if (!t.shape().equals("fluid") && !t.shape().equals("overlay")) ALL.put(t.id(), add(t.id(), () -> make(t)));
@@ -56,7 +56,9 @@ public final class GenBlocks {
             ORES.put(o.id(), add(o.id(), () -> new DropExperienceBlock(UniformInt.of(0, 3), BlockBehaviour.Properties.of().strength(2.6F, 3).requiresCorrectToolForDrops().sound(SoundType.STONE))));
             ModBlocks.material(o.drops(), Rarity.COMMON);
         }
-        for (var f : Generated.seas()) sea(f.id(), f.texture(), f.swim());
+        for (var f : Generated.seas()) sea("gen_sea_" + f.id(), f.id(), f.texture(), f.swim(), -1);
+        sea("liquid_methane", "", "gen_fluid_still", true, 0xFF6A4A2A);
+        sea("ceres_brine", "", "gen_fluid_still", true, 0xFFB8C4B0);
         TYPES.register(bus);
         FLUIDS.register(bus);
     }
@@ -100,8 +102,8 @@ public final class GenBlocks {
         @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { var o = s.getOffset(l, p); return SHAPE.move(o.x, o.y, o.z); }
     }
 
-    private static void sea(String id, String texture, boolean swim) {
-        String name = "gen_sea_" + id;
+    /** color: cor fixa, ou -1 para a do planeta em volta. */
+    private static void sea(String name, String id, String texture, boolean swim, int color) {
         boolean hot = id.equals("molten_rock"), thick = texture.equals("gen_fluid_thick") || hot;
         var type = TYPES.register(name, () -> new FluidType(FluidType.Properties.create().canSwim(swim).canDrown(true).fallDistanceModifier(thick ? 0.5F : 0).motionScale(thick ? 0.005 : 0.014)
                 .density(thick ? 3000 : 1100).viscosity(thick ? 5000 : 1000).temperature(hot ? 1400 : 290).lightLevel(hot ? 15 : id.equals("glow_water") ? 9 : 0)));
@@ -111,7 +113,7 @@ public final class GenBlocks {
         DeferredBlock<LiquidBlock> block = ModBlocks.BLOCKS.register(name, () -> new Pool((FlowingFluid) still.get(), BlockBehaviour.Properties.of().replaceable().noCollission().strength(100).pushReaction(PushReaction.DESTROY)
                 .noLootTable().liquid().sound(SoundType.EMPTY).lightLevel(s -> hot ? 15 : id.equals("glow_water") ? 9 : 0), hot));
         holder.props = new BaseFlowingFluid.Properties(type, still, flow).block(block).slopeFindDistance(thick ? 2 : 4).levelDecreasePerBlock(thick ? 2 : 1).tickRate(thick ? 25 : 5).explosionResistance(100);
-        SEAS.put(name, new Sea(name, texture, type, still, flow, block));
+        SEAS.put(name, new Sea(name, texture, type, still, flow, block, color));
     }
 
     private static final class Pool extends LiquidBlock {

@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/saturn_ring_ice_block"
-   },
-   {
-    "model": "spacecraft:block/saturn_ring_ice_block_1"
-   },
-   {
-    "model": "spacecraft:block/saturn_ring_ice_block_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/saturn_ring_ice_block"}, {"model": "spacecraft:block/saturn_ring_ice_block_1"}, {"model": "spacecraft:block/saturn_ring_ice_block_2"}, {"model": "spacecraft:block/saturn_ring_ice_block_3"}]}}

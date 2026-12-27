@@ -77,6 +77,14 @@ public final class Generated {
         return new ArrayList<>(out.values()).subList(0, Math.min(most, out.size()));
     }
 
+    /** Sistema sorteado pelo id, ou null se ele nao existir neste universo. */
+    public static Model.StarSystem find(String id) {
+        try {
+            var b = dev.spacecraft.universe.BodyId.parse(id);
+            return b.planet() != 0 || b.belt() != 0 || b.system() < 0 || b.system() >= generator().systemCount(b.x(), b.y(), b.z()) ? null : generator().system(b.x(), b.y(), b.z(), b.system());
+        } catch (IllegalArgumentException e) { return null; }
+    }
+
     static StarSystem build(String id, int slot, Vector3d center) {
         String[] p = id.split("/"), q = p[1].split("_");
         Model.StarSystem m = generator().system(Integer.parseInt(q[0]), Integer.parseInt(q[1]), Integer.parseInt(q[2]), Integer.parseInt(p[2]));

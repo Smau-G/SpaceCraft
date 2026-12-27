@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/iapetus_ridge_quartz_ore"
-   },
-   {
-    "model": "spacecraft:block/iapetus_ridge_quartz_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/iapetus_ridge_quartz_ore"}, {"model": "spacecraft:block/iapetus_ridge_quartz_ore_1"}]}}

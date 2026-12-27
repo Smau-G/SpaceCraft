@@ -63,7 +63,7 @@ final class FlightEvents {
 
     @SubscribeEvent static void fov(ViewportEvent.ComputeFov e) {
         FlightClient f = FlightClient.get();
-        if (f != null && e.usedConfiguredFov()) e.setFOV(Math.min(120, e.getFOV() + f.fov * Minecraft.getInstance().options.fovEffectScale().get()));
+        if (f != null && e.usedConfiguredFov()) e.setFOV(Math.min(120, e.getFOV() + (f.fov + WarpClient.fov()) * Minecraft.getInstance().options.fovEffectScale().get()));
         if (e.usedConfiguredFov()) FlightHud.fov = e.getFOV();
     }
 
@@ -118,9 +118,10 @@ final class FlightEvents {
             Net.onEarth = m -> dev.spacecraft.client.sky.EarthMap.set(m.rgb());
             Net.onArm = FlightClient::arm;
             Net.onCorrect = FlightClient::correct;
+            WarpClient.register();
         }
         @SubscribeEvent static void particles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent e) { e.registerSpriteSet(ModShips.JET_DUST.get(), dev.spacecraft.client.ship.JetDust.Provider::new); }
-        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { e.register(Keys.FREE_LOOK); }
+        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { e.register(Keys.FREE_LOOK); e.register(Keys.STAR_CHART); }
         @SubscribeEvent static void layers(RegisterGuiLayersEvent e) { e.registerAboveAll(SpaceCraft.id("flight"), FlightHud::draw); }
     }
 }

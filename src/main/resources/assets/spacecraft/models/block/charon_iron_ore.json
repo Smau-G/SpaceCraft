@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/charon_iron_ore"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/charon_iron_ore"}}

@@ -1,16 +1,1 @@
-{
- "variants": {
-  "layer=0": {
-   "model": "spacecraft:block/mars_layered_rock"
-  },
-  "layer=1": {
-   "model": "spacecraft:block/mars_layered_rock_1"
-  },
-  "layer=2": {
-   "model": "spacecraft:block/mars_layered_rock_2"
-  },
-  "layer=3": {
-   "model": "spacecraft:block/mars_layered_rock_3"
-  }
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/mars_layered_rock"}, {"model": "spacecraft:block/mars_layered_rock_1"}, {"model": "spacecraft:block/mars_layered_rock_2"}, {"model": "spacecraft:block/mars_layered_rock_3"}]}}

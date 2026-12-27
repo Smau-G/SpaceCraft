@@ -85,6 +85,20 @@ public final class Net {
         }
     }
 
+    /** O piloto pede o salto ate um sistema. */
+    public record WarpAsk(String system) implements CustomPacketPayload {
+        public static final Type<WarpAsk> TYPE = new Type<>(SpaceCraft.id("warp_ask"));
+        static final StreamCodec<RegistryFriendlyByteBuf, WarpAsk> CODEC = StreamCodec.of((b, c) -> b.writeUtf(c.system, 64), b -> new WarpAsk(b.readUtf(64)));
+        @Override public Type<WarpAsk> type() { return TYPE; }
+    }
+
+    /** stage: 0 carregando, 1 no tunel, 2 chegou em pos, 3 cancelado. */
+    public record Warp(int ship, int stage, String system, Vec3 pos) implements CustomPacketPayload {
+        public static final Type<Warp> TYPE = new Type<>(SpaceCraft.id("warp"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Warp> CODEC = StreamCodec.of((b, c) -> { b.writeVarInt(c.ship); b.writeByte(c.stage); b.writeUtf(c.system); b.writeVec3(c.pos); }, b -> new Warp(b.readVarInt(), b.readByte(), b.readUtf(), b.readVec3()));
+        @Override public Type<Warp> type() { return TYPE; }
+    }
+
     /** Corpos fora do lugar e corpos destruidos. */
     public record Cosmos(java.util.Map<String, org.joml.Vector3d> shifts, java.util.Set<String> destroyed, long seed, java.util.List<String> visited) implements CustomPacketPayload {
         public static final Type<Cosmos> TYPE = new Type<>(SpaceCraft.id("cosmos_state"));
@@ -102,6 +116,7 @@ public final class Net {
 
     /** Preenchidos so no cliente. */
     public static java.util.function.Consumer<Earth> onEarth = m -> {};
+    public static java.util.function.Consumer<Warp> onWarp = m -> {};
     public static java.util.function.Consumer<Arm> onArm = a -> {};
     public static java.util.function.Consumer<Correct> onCorrect = c -> {};
 
@@ -111,6 +126,8 @@ public final class Net {
         r.playToServer(Impact.TYPE, Impact.CODEC, ShipServer::impact);
         r.playToServer(Leave.TYPE, Leave.CODEC, ShipServer::leave);
         r.playToServer(SwapRequest.TYPE, SwapRequest.CODEC, ShipServer::swap);
+        r.playToServer(WarpAsk.TYPE, WarpAsk.CODEC, dev.spacecraft.ship.Warp::request);
+        r.playToClient(Warp.TYPE, Warp.CODEC, (p, c) -> onWarp.accept(p));
         r.playToClient(Earth.TYPE, Earth.CODEC, (p, c) -> onEarth.accept(p));
         r.playToClient(Cosmos.TYPE, Cosmos.CODEC, (p, c) -> { destroyed = p.destroyed(); dev.spacecraft.core.Universe.generate(p.seed(), p.visited()); dev.spacecraft.core.Universe.arrange(p.shifts()); });
         r.playToClient(Arm.TYPE, Arm.CODEC, (p, c) -> onArm.accept(p));

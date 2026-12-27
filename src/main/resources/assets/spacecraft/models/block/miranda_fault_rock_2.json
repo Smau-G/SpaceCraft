@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/miranda_fault_rock_2"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/miranda_fault_rock_2"}}

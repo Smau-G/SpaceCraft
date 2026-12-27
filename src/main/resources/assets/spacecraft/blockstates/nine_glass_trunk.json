@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/nine_glass_trunk"
-  }
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/nine_glass_trunk"}, {"model": "spacecraft:block/nine_glass_trunk_1"}]}}

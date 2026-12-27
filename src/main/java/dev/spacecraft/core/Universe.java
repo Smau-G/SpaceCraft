@@ -212,6 +212,10 @@ public final class Universe {
                 String id = o.get("id").getAsString();
                 StarSystem t = id.equals("sol") ? s : new StarSystem(SYSTEMS.size(), id, center(SYSTEMS.size()));
                 fill(t, o);
+                JsonObject n = o.getAsJsonObject("name");
+                t.name = n.get("pt").getAsString();
+                t.nameEn = n.get("en").getAsString();
+                if (o.has("map_xyz")) for (int i = 0; i < 3; i++) t.positionLy[i] = o.getAsJsonArray("map_xyz").get(i).getAsDouble();
                 SYSTEMS.add(t);
             }
         } catch (java.io.IOException x) { throw new java.io.UncheckedIOException(x); }

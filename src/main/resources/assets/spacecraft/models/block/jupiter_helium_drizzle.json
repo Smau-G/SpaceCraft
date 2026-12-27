@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/jupiter_helium_drizzle"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/jupiter_helium_drizzle"}}
