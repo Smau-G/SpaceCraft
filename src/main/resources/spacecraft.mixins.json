@@ -1,4 +1,4 @@
 { "required": true, "minVersion": "0.8", "package": "dev.spacecraft.mixin", "compatibilityLevel": "JAVA_21",
-  "mixins": ["TrackedEntityMixin", "EntityGravityMixin"],
+  "mixins": ["TrackedEntityMixin", "EntityGravityMixin", "WorldDimensionsMixin"],
   "client": ["MinecraftMixin", "ClientPacketListenerMixin", "CameraMixin", "MouseHandlerMixin", "LevelRendererSkyMixin"],
   "injectors": { "defaultRequire": 1 } }

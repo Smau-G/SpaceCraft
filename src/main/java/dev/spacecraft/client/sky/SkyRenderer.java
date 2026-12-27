@@ -41,6 +41,7 @@ public final class SkyRenderer {
 
     public static void render(SkyView view, Matrix4f modelView, Matrix4f projection, Camera camera) {
         if (!SkyShaders.ready()) return;
+        if (warmed != SkyShaders.paste) warm(view, new Matrix4f(projection).mul(modelView));
         double w = SkyViews.strength(view);
         if (w <= 0) return;
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
@@ -59,6 +60,35 @@ public final class SkyRenderer {
             s.safeGetUniform("Alpha").set((float) w);
             cube(s, new Matrix4f(projection).mul(modelView));
         }
+        end();
+    }
+
+    private static ShaderInstance warmed;
+
+    /** O primeiro uso de cada shader trava o quadro enquanto o driver o prepara; aqui isso acontece ao entrar no mundo, e nao no meio da subida. */
+    private static void warm(SkyView view, Matrix4f mat) {
+        warmed = SkyShaders.paste;
+        RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
+        layer = fit(layer, main);
+        layer.bindWrite(true);
+        begin();
+        paint(view, new Matrix4f(mat).rotate(new Quaternionf(view.toLocal())));
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        for (ShaderInstance s : new ShaderInstance[]{SkyShaders.sun, SkyShaders.ring, SkyShaders.blackHole, SkyShaders.body}) cube(s, mat);
+        copy = fit(copy, main);
+        RenderSystem.disableBlend();
+        SkyShaders.heat.setSampler("Scene", copy);
+        SkyShaders.heat.setSampler("Depth", main.getDepthTextureId());
+        SkyShaders.dissolve.setSampler("Sky", copy);
+        cube(SkyShaders.heat, mat);
+        cube(SkyShaders.dissolve, mat);
+        main.bindWrite(true);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        SkyShaders.paste.setSampler("Sky", layer);
+        SkyShaders.paste.safeGetUniform("Alpha").set(0F);
+        cube(SkyShaders.paste, mat);
         end();
     }
 

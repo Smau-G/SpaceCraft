@@ -68,7 +68,10 @@ public final class FlightClient {
             var o = mc.options;
             throttle = open ? 0 : (o.keyUp.isDown() ? 1 : 0) - (o.keyDown.isDown() ? 1 : 0);
             roll = open ? 0 : (o.keyRight.isDown() ? 1 : 0) - (o.keyLeft.isDown() ? 1 : 0);
-            up = !open && o.keyJump.isDown();
+            // um toque mais curto que um quadro nao aparece em isDown, so na fila de cliques
+            boolean tap = false;
+            while (o.keyJump.consumeClick()) tap = true;
+            up = !open && (tap || o.keyJump.isDown());
             down = !open && o.keySprint.isDown();
         }
     }
@@ -125,6 +128,7 @@ public final class FlightClient {
         enterRot.set(c.rotation());
         cameraBefore = mc.options.getCameraType();
         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        while (mc.options.keyJump.consumeClick()) { } // pulos de antes de embarcar
         if (overworld()) { earthDx = 0; earthDz = 0; }
     }
 

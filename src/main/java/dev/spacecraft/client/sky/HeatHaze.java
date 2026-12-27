@@ -31,7 +31,7 @@ import org.joml.Vector3d;
 /** O horizonte que treme de calor. O mundo diz a forca em heat_haze; lava, fogo e motores ligados fazem o deles por perto. */
 @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT)
 public final class HeatHaze {
-    private static final int REACH = 14, MOST = 3;
+    private static final int REACH = 18, MOST = 3;
 
     private static final class Source {
         final BlockPos at;
@@ -65,7 +65,7 @@ public final class HeatHaze {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int i = 0; i < 120 && SOURCES.size() < MOST; i++) {
             p.set(c.getX() + RANDOM.nextInt(REACH * 2) - REACH, c.getY() + RANDOM.nextInt(16) - 11, c.getZ() + RANDOM.nextInt(REACH * 2) - REACH);
-            if (hot(p) && SOURCES.stream().noneMatch(s -> s.at.closerThan(p, 4))) SOURCES.add(new Source(p.immutable()));
+            if (hot(p) && SOURCES.stream().noneMatch(s -> s.at.closerThan(p, 6))) SOURCES.add(new Source(p.immutable()));
         }
     }
 

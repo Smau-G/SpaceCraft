@@ -32,6 +32,8 @@ public final class FlightScenes {
             Scenes.ALL.put("voo", () -> new Trip("earth", "moon"));
             Scenes.ALL.put("volta", () -> new Trip("moon", "earth"));
             Scenes.ALL.put("nave", Parked::new);
+            Scenes.ALL.put("seco:ar", () -> new Dry(false));
+            Scenes.ALL.put("seco:espaco", () -> new Dry(true));
             Scenes.ALL.put("filme:decolagem", () -> new Trip("earth", "moon").film("decolagem"));
             Scenes.ALL.put("filme:lua", () -> new Trip("mars", "moon").near().film("lua"));
             Scenes.ALL.put("filme:marte", () -> new Trip("moon", "mars").near().film("marte"));
@@ -86,6 +88,36 @@ public final class FlightScenes {
     }
 
     static void mount() { Scene.command("ride @s mount @e[type=spacecraft:sparrow,limit=1,sort=nearest]"); }
+
+    /** Tanque quase vazio no modo sobrevivencia: no ar a nave cai, no espaco segue no embalo. */
+    static final class Dry implements Scene {
+        final boolean space;
+        final Script in = new Script();
+        double before = -1, speed;
+        int dryAt = -1;
+        Dry(boolean space) { this.space = space; }
+
+        @Override public boolean tick(int t, Minecraft mc) {
+            Body moon = Universe.SOL.body("moon");
+            Vector3d p = new Vector3d(moon.pos).add(0, 0, -moon.radius - 900);
+            String at = String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", p.x, p.y, p.z);
+            if (t == 3) { Scene.command("gamemode creative"); Scene.command(space ? "execute in spacecraft:cosmos run tp @s " + at : "execute in minecraft:overworld run tp @s 0 120 0"); }
+            if (t == 40 && !space) Scene.command("execute positioned over motion_blocking run tp @s ~ ~ ~");
+            if (t == 60) { if (!space) place(mc, 0); Scene.command("kill @e[type=spacecraft:sparrow]"); }
+            if (t == 65) Scene.command(space ? "summon spacecraft:sparrow " + at + " {Phase:3b,Main:1f,Fuel:6d}" : "summon spacecraft:sparrow ~ ~ ~ {Fuel:160d}");
+            if (t == 80) { mount(); Scene.command("gamemode survival"); }
+            FlightClient f = FlightClient.get();
+            if (t < 100) return false;
+            if (f == null) { System.out.println("CENA: sem controle em t=" + t); return true; }
+            f.controls = in;
+            boolean dry = f.fuel <= 0;
+            if (space) { if (!dry) f.throttle = 1; } else in.up = true;
+            if (dry && dryAt < 0) { dryAt = t; speed = f.vel.length(); System.out.printf("CENA: secou em t=%d alt=%.0f vel=%.1f%n", t, f.altitude(), speed); Scene.shot("seco_" + (space ? "espaco" : "ar")); }
+            if (t % 20 == 0) System.out.printf("CENA: t=%d %s comb=%.0f motor=%.2f alt=%.0f agl=%.0f vel=%.1f vy=%.1f vida=%.0f%n", t, f.phase, f.fuel, f.main, f.altitude(), f.agl(), f.vel.length(), f.vel.y, mc.player.getHealth());
+            if (dryAt > 0 && t == dryAt + 60) Scene.shot("seco_depois");
+            return dryAt > 0 && t > dryAt + 400 || t > 3000;
+        }
+    }
 
     static final class Trip implements Scene {
         final Body from, to;

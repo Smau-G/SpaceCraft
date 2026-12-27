@@ -25,7 +25,7 @@ float heat(vec3 d, float t) {
         float len = length(s.xyz);
         if (t < len - 0.8) continue;
         vec3 q = d * len - s.xyz;
-        k += s.w * exp(-dot(q.xz, q.xz) / 2.2) * smoothstep(-0.8, 0.4, q.y) * exp(-max(q.y, 0.0) / 1.6);
+        k += s.w * exp(-dot(q.xz, q.xz) / 9.0) * smoothstep(-0.8, 0.4, q.y) * exp(-max(q.y, 0.0) / 2.2);
     }
     return min(k, 1.3);
 }

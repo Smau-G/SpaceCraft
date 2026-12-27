@@ -12,6 +12,7 @@ import java.util.Set;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
@@ -78,7 +79,8 @@ final class FlightEvents {
         Vec3 cam = e.getCamera().getPosition();
         PoseStack ps = new PoseStack();
         ps.translate(f.pos.x - cam.x, f.pos.y + f.spec.pivot() - cam.y, f.pos.z - cam.z);
-        int light = LevelRenderer.getLightColor(mc.level, BlockPos.containing(f.pos.x, f.pos.y + 2, f.pos.z));
+        // no alto e no espaco nada faz sombra: nao espera a luz dos chunks novos, que chega alguns quadros depois da troca
+        int light = f.altitude() > 400 ? LightTexture.pack(0, 15) : LevelRenderer.getLightColor(mc.level, BlockPos.containing(f.pos.x, f.pos.y + 2, f.pos.z));
         var buf = mc.renderBuffers().bufferSource();
         ShipDraw.draw(f.spec, f.parts, ps, buf, f.rot, f.pose(), light, f.cockpit() || !f.seated() ? null : mc.player);
         buf.endBatch();
