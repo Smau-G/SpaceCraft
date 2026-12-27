@@ -91,6 +91,8 @@ public final class FlightClient {
     private double phaseTime, holdUp;
     private boolean upReleased = true;
     public double heat, gear = 1, squash, squashVel, main, vertical, shake, lookYaw, lookPitch, camDist = 11, bank, fov;
+    /** Combate levanta a camera para a propria nave nao tapar o alvo. */
+    public double lift;
     public boolean waitingGround;
     private double clock = Double.NaN, clockHold;
     public double seconds;
@@ -329,13 +331,16 @@ public final class FlightClient {
         double grip = body == null ? 0 : 1 - smooth(500, 1050, alt);
 
         // tanque seco: os motores calam, no espaco a nave segue no embalo e no ar ela cai
-        boolean dry = fuel <= 0 && !mc.player.getAbilities().instabuild;
+        ShipEntity me = shipEntity();
+        boolean dry = fuel <= 0 && !mc.player.getAbilities().instabuild || me != null && dev.spacecraft.ship.ShipHooks.broken.test(me);
         holdUp = controls.up && !dry ? holdUp + dt : 0;
         if (!controls.up) upReleased = true;
         switch (phase) {
             case PARKED -> {
                 // largada no espaco nao tem do que decolar: basta sentar
                 if (space) { go(Phase.FLIGHT); break; }
+                // parada sem chao embaixo: com motor ela paira, apagada ela cai
+                if (agl > 3 && phaseTime > 0.5 && chunksReady(pos.x, pos.z)) { go(Phase.FLIGHT); break; }
                 throttle = 0;
                 vel.zero();
                 if (leave(mc.screen == null && mc.options.keyShift.isDown())) break;
@@ -674,7 +679,7 @@ public final class FlightClient {
             Vector3d lag = new Vector3d(slowVel).sub(vel).mul(unit * 0.07);
             if (lag.length() > 7) lag.normalize(7);
             double want = spec.camera() * (phase == Phase.PARKED ? 0.86 : 1) + boost * 2.5;
-            cameraRot.transform(new Vector3d(sx, spec.camera() * 0.245 + sy, want), camOffset).add(lag);
+            cameraRot.transform(new Vector3d(sx, spec.camera() * (0.245 + lift) + sy, want), camOffset).add(lag);
             double len = camOffset.length();
             Vec3 a = new Vec3(pivot.x, pivot.y + 0.6, pivot.z);
             HitResult hit = mc.level.clip(new ClipContext(a, new Vec3(pivot.x + camOffset.x, pivot.y + camOffset.y, pivot.z + camOffset.z),

@@ -12,4 +12,8 @@ public final class ShipHooks {
     /** A nave bateu em bloco; speed em blocos por segundo, normal para fora do bloco. */
     public static Impact impact = (s, v, n) -> {};
     public static Hurt hurt = (s, d, a) -> false;
+    /** Nave apagada: motores calados como de tanque seco, mesmo no criativo. */
+    public static java.util.function.Predicate<ShipEntity> broken = s -> false;
+    /** A cabine ainda segura o ar. */
+    public static java.util.function.Predicate<ShipEntity> airtight = s -> true;
 }

@@ -36,7 +36,7 @@ public final class ModShips {
     static {
         for (ShipSpec s : ShipSpec.ALL.values()) {
             TYPES.put(s.id(), ENTITIES.register(s.id(), () -> EntityType.Builder.<ShipEntity>of(ShipEntity::new, MobCategory.MISC)
-                    .sized((float) s.width(), (float) s.height()).clientTrackingRange(16).updateInterval(1).fireImmune().build(s.id())));
+                    .sized((float) s.width(), (float) s.height()).clientTrackingRange(32).updateInterval(1).fireImmune().build(s.id())));
             SHIPS.put(s.id(), ITEMS.register(s.id(), () -> new ShipItem(s.id(), new Item.Properties().stacksTo(1))));
         }
     }
