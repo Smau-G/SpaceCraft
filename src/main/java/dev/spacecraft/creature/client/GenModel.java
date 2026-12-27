@@ -78,6 +78,7 @@ public final class GenModel extends CreatureModel<GenCreature> {
             case "tripod" -> tripod();
             case "burrower" -> burrower();
             case "sessile" -> sessile();
+            case "clam" -> clam();
             case "roller" -> roller();
             case "wisp" -> wisp();
             case "swarm_mite" -> mite();
@@ -397,6 +398,16 @@ public final class GenModel extends CreatureModel<GenCreature> {
         p("gore_1").xRot += open; p("gore_2").xRot -= open;
         p("gore_right").zRot -= open; p("gore_left").zRot += open;
         for (int s = 0; s < 2; s++) for (int i = 1; i < 3; i++) p("root_" + (s == 0 ? "right_" : "left_") + i).zRot += (s == 0 ? 1 : -1) * act * 0.12F;
+    }
+
+    /** Uma tampa so, pesada: abre devagar, para e a lingua levanta a perola. */
+    private void clam() {
+        float open = Mth.clamp(show, 0, 1), breath = slow(0.03F, 0) * 0.5F + 0.5F;
+        p("valve").xRot -= open * 0.95F + breath * 0.02F;
+        p("tongue").y -= open * 3 * px;
+        p("pearl").visible = !e.getMainHandItem().isEmpty() && open > 0.02F;
+        p("pearl").y -= open * (1.5F + breath) * px;
+        p("pearl").yRot += age * 0.02F;
     }
 
     private void roller() {

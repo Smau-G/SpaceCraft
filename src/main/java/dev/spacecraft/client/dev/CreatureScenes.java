@@ -117,6 +117,40 @@ public final class CreatureScenes implements Scene {
         });
     }
 
+    /** real-canto: no mar de Europa, responde ao Cantor com cinco blocos musicais e segue ate a concha da Perola. */
+    private Take choir() {
+        int[] song = {8, 15, 22, 18, 13};
+        return new Take("real-canto", "europa", 0.25, 60, 3200, () -> {
+            var g = (dev.spacecraft.core.terrain.Terrain) dev.spacecraft.core.Surface.of(body("europa"));
+            Y = g.height(0, 0) - 62;
+            c("gamemode survival");
+            c("effect give @s night_vision 1000 0 true");
+            c("effect give @s water_breathing 1000 0 true");
+            c("effect give @s resistance 1000 4 true");
+            c("fill " + b(-3, -1, -3) + " " + b(3, -1, 3) + " glass");
+            for (int i = 0; i < 5; i++) c("setblock " + b(i - 2, 0, -2) + " note_block[note=" + song[i] + "]");
+            c("tp @s " + at(0.5, 0, 0.5) + " 180 30");
+            cam = new Vec3(ox + 4, Y + 4, oz + 9);
+            look = new Vec3(ox, Y + 2, oz - 6);
+            c("gamerule doMobSpawning true");
+        }, i -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (i == 5) { mob("gen_leviathan", 0, 4, -9, "{Kind:\"choir_ray\",PersistenceRequired:1b}"); follow = "gen_leviathan"; }
+            if (i >= 300 && i < 400 && i % 20 < 2) {
+                var at = net.minecraft.core.BlockPos.containing(ox + (i - 300) / 20 - 2, Y, oz - 2);
+                if (i % 20 == 0) mc.gameMode.startDestroyBlock(at, net.minecraft.core.Direction.UP); else mc.gameMode.stopDestroyBlock();
+            }
+            Entity ray = first(mc, "gen_leviathan"), shell = first(mc, "gen_sessile");
+            boolean open = shell instanceof dev.spacecraft.creature.entity.GenCreature g && g.state() == dev.spacecraft.creature.entity.GenCreature.SHOW;
+            if (i == 480) c("gamemode creative");
+            if (i > 480 && i % 25 == 0 && !open && ray != null) c(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f", ray.getX() + 4, ray.getY() + 2, ray.getZ() + 4));
+            if (open && !follow.equals("gen_sessile")) { follow = "gen_sessile"; c(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f", shell.getX() + 2, shell.getY() + 2, shell.getZ() + 2)); shots = Math.min(shots, 200); opened = i; }
+            if (open && i == opened + 160) mc.gameMode.interact(mc.player, shell, net.minecraft.world.InteractionHand.MAIN_HAND);
+            if (opened > 0 && i == opened + 260) { System.out.println("BICHO perola na mao: " + mc.player.getInventory().items.stream().filter(x -> !x.isEmpty()).toList()); shots = 300; }
+        });
+    }
+    private int opened;
+
     private void gen(GenKind k, double x, double y, double z, String more) { mob("gen_" + k.body(), x, y, z, "{Kind:\"" + k.id() + "\"" + more + "}"); }
 
     /** Palco com cara de mundo: chao dele quando ja existe, senao basalto; tanque quando o bicho nada. */
@@ -177,6 +211,7 @@ public final class CreatureScenes implements Scene {
     }
 
     private Take take(String n) {
+        if (n.equals("real-canto")) return choir();
         if (n.startsWith("real-")) return real(n);
         if (n.startsWith("g.")) return parade(n);
         if (n.startsWith("v.")) return alone(n);
@@ -510,7 +545,7 @@ public final class CreatureScenes implements Scene {
         }
         if (t >= 0) {
             now.act.accept(t);
-            if (cam != null && ++shots <= 330) Scene.shot(String.format("%s_%04d", now.name, t));
+            if (cam != null && (!now.name.equals("real-canto") || t % 6 == 0) && ++shots <= 330) Scene.shot(String.format("%s_%04d", now.name, t));
             if (t % 5 == 0) log(mc);
             if (t >= now.film || now.name.startsWith("real") && shots >= 300) now = null;
         }

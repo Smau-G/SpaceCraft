@@ -3,6 +3,7 @@ package dev.spacecraft.creature;
 import dev.spacecraft.core.Body;
 import dev.spacecraft.creature.entity.CloudWhale;
 import dev.spacecraft.creature.entity.GenCreature;
+import dev.spacecraft.creature.entity.LodeBack;
 import dev.spacecraft.creature.entity.TubeStalker;
 import dev.spacecraft.creature.gen.GenKind;
 import dev.spacecraft.creature.gen.GenKinds;
@@ -159,6 +160,9 @@ public final class CreatureSpawner {
             if (top <= level.getMinBuildHeight() + 1) continue;
             // quem esta numa caverna ou debaixo do gelo encontra os bichos de la, e nao os de cima
             int from = p.getY() < top - 8 ? floor(level, c.atY(p.getBlockY() + 8), 44) : top;
+            // mar fundo demais para ver o leito: so quem nada nasce, na altura do mergulhador
+            boolean midwater = from == Integer.MIN_VALUE && !level.getFluidState(c.atY(p.getBlockY())).isEmpty();
+            if (midwater) from = p.getBlockY();
             if (from == Integer.MIN_VALUE) continue;
             BlockPos at = c.atY(from);
             boolean under = from != top, wet = under ? !level.getFluidState(at).isEmpty() : !level.getFluidState(at.below()).isEmpty(), night = WorldSense.sun(level, x, z) < -0.05;
@@ -166,8 +170,8 @@ public final class CreatureSpawner {
             double sum = 0;
             for (GenKind k : all) {
                 boolean swims = k.medium().equals("water"), deep = !swims && k.biomes().stream().anyMatch(o -> o.endsWith("_ocean"));
-                if (swims && !wet || !swims && wet && !(deep && under) || deep && !wet || under && (k.medium().equals("air") || k.giant()) || k.night() && !night || k.hunts() && level.getDifficulty() == Difficulty.PEACEFUL
-                        || alive.getOrDefault(k, 0) >= cap(k) || !k.biomes().isEmpty() && !WorldSense.inBiome(level, at, k.biomes().toArray(String[]::new))) continue;
+                if (midwater && !swims || swims && !wet || !swims && wet && !(deep && under) || deep && !wet || under && !swims && (k.medium().equals("air") || k.giant()) || k.night() && !night || k.hunts() && level.getDifficulty() == Difficulty.PEACEFUL
+                        || k.id().equals("lode_whale") && LodeBack.grieves(p) || alive.getOrDefault(k, 0) >= cap(k) || !k.biomes().isEmpty() && !WorldSense.inBiome(level, at, k.biomes().toArray(String[]::new))) continue;
                 fit.add(k);
                 sum += weight(k);
             }
@@ -177,7 +181,7 @@ public final class CreatureSpawner {
             for (GenKind f : fit) if ((pick -= weight(f)) < 0) { k = f; break; }
             int n = Math.min(Math.min(cap(k) - alive.getOrDefault(k, 0), CROWD - total), k.min() + rnd.nextInt(Math.max(1, k.max() - k.min() + 1))), born = 0;
             double spread = 1.5 + k.width() * 1.2;
-            for (int i = 0; i < n; i++) if (place(level, k, under ? p.getBlockY() + 8 : Integer.MAX_VALUE, i == 0 ? x : x + rnd.nextGaussian() * spread, i == 0 ? z : z + rnd.nextGaussian() * spread, rnd)) born++;
+            for (int i = 0; i < n; i++) if (place(level, k, midwater ? p.getBlockY() : under ? p.getBlockY() + 8 : Integer.MAX_VALUE, midwater, i == 0 ? x : x + rnd.nextGaussian() * spread, i == 0 ? z : z + rnd.nextGaussian() * spread, rnd)) born++;
             if (born > 0) return;
         }
     }
@@ -200,11 +204,11 @@ public final class CreatureSpawner {
     }
 
     /** ceiling: acima disso nao interessa (caverna, mar debaixo do gelo); MAX_VALUE e a ceu aberto. */
-    private static boolean place(ServerLevel level, GenKind k, int ceiling, double x, double z, RandomSource rnd) {
+    private static boolean place(ServerLevel level, GenKind k, int ceiling, boolean midwater, double x, double z, RandomSource rnd) {
         BlockPos c = BlockPos.containing(x, 0, z);
         if (!level.isPositionEntityTicking(c)) return false;
         boolean under = ceiling != Integer.MAX_VALUE;
-        double y = under ? floor(level, c.atY(ceiling), 44) : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
+        double y = midwater ? ceiling - 10 : under ? floor(level, c.atY(ceiling), 44) : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ());
         if (y < level.getMinBuildHeight()) return false;
         if (k.medium().equals("water")) {
             // conta a agua livre: do fundo para cima quando ha teto, da tona para baixo a ceu aberto
