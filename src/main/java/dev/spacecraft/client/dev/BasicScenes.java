@@ -104,7 +104,13 @@ public final class BasicScenes {
                 if ((now = stops.poll()) == null) return true;
                 since = t;
                 System.out.println("CENA: " + now.b.id + " " + now.name);
-                Scene.command("time set " + (long) (now.b.dayTicks() * 0.17));
+                // manha alta naquele lugar: a hora local muda com a longitude
+                double best = 9, hour = 0;
+                for (double h = 0; h < 1; h += 0.01) {
+                    double sun = dev.spacecraft.core.Frames.celestial(h, 1) + now.at[0] / now.b.circumference() + 0.1, off = Math.abs(sun - Math.rint(sun));
+                    if (off < best) { best = off; hour = h; }
+                }
+                Scene.command("time set " + (long) (now.b.dayTicks() * hour));
                 place(now.b, (int) now.at[0] + 30, (int) now.at[1] + 30, 16, 135, 14);
             }
             if (t - since == 210) Scene.shot("mundo_" + now.b.id + "_" + now.name);
