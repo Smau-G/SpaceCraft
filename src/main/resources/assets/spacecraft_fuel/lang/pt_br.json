@@ -112,6 +112,7 @@
  "spacecraft.fuel.air.carbon_dioxide": "gás carbônico",
  "spacecraft.fuel.air.methane": "nitrogênio e metano",
  "spacecraft.fuel.air.hydrogen": "hidrogênio",
+ "spacecraft.fuel.air.nitrogen": "nitrogênio",
  "spacecraft.ponder.pumpjack.header": "Bombeando petróleo",
  "spacecraft.ponder.pumpjack.text_1": "O petróleo fica em campos debaixo da terra. O Sismógrafo diz a que distância está o mais próximo e para que lado",
  "spacecraft.ponder.pumpjack.text_2": "A Bomba de Petróleo só funciona com o poço em cima de um campo. Perto do meio ela rende mais",

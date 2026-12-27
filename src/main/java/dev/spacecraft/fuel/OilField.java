@@ -63,9 +63,21 @@ public final class OilField {
 
     /** O ar que a usina criogenica encontra em cada mundo. */
     public enum Air {
-        NONE, BREATHABLE, CARBON_DIOXIDE, METHANE, HYDROGEN;
+        NONE, BREATHABLE, CARBON_DIOXIDE, METHANE, HYDROGEN, NITROGEN;
 
         public final String id = name().toLowerCase(java.util.Locale.ROOT);
+
+        /** Quanto do ar deste mundo e este gas, de 0 a 1. Mundos da ficha guardam em atmosphere, os gerados em conditions. */
+        private static double share(Body b, String gas) {
+            if (b.def == null) return 0;
+            for (String k : new String[]{"atmosphere", "conditions"}) {
+                if (!(b.def.json.get(k) instanceof com.google.gson.JsonObject o) || !(o.get("gases") instanceof com.google.gson.JsonObject g) || g.isEmpty()) continue;
+                double all = 0;
+                for (var e : g.entrySet()) all += e.getValue().getAsDouble();
+                return all > 0 && g.has(gas) ? g.get(gas).getAsDouble() / all : 0;
+            }
+            return 0;
+        }
 
         public static Air at(Level l, BlockPos p) {
             Climate c = Climate.at(l, p);
@@ -74,7 +86,12 @@ public final class OilField {
             Body b = l.dimension() == ModWorld.COSMOS ? Universe.surfaceAt(p.getX(), p.getZ()) : null;
             if (b == null) return l.dimension() == Level.OVERWORLD ? BREATHABLE : NONE;
             if (b.kind == Body.Kind.GAS_GIANT) return HYDROGEN;
-            // mundos frios com ar grosso guardam metano, como Tita
+            double h2 = share(b, "H2"), ch4 = share(b, "CH4"), co2 = share(b, "CO2"), n2 = share(b, "N2");
+            if (h2 >= 0.4) return HYDROGEN;
+            if (ch4 >= 0.03) return METHANE;
+            if (co2 >= 0.03) return CARBON_DIOXIDE;
+            if (n2 >= 0.1) return NITROGEN;
+            // ficha sem lista de gases: mundos frios com ar grosso guardam metano, como Tita
             return c.temperature() < -120 && c.pressure() > 0.5 ? METHANE : CARBON_DIOXIDE;
         }
     }
