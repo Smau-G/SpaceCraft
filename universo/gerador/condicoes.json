@@ -1,0 +1,1705 @@
+{
+ "note": "Condições de um mundo e o que elas fazem com a vida. Quem mostra isso ao jogador é a máquina `condition_scanner`. `life_rules`: todas as que valem no mundo entram; `fauna` e `flora` multiplicam a chance de cada corpo ou forma. `twists`: uma mudança geral por mundo gerado.",
+ "gas_names": {
+  "N2": "nitrogênio",
+  "O2": "oxigênio",
+  "CO2": "gás carbônico",
+  "Ar": "argônio",
+  "CH4": "metano",
+  "NH3": "amônia",
+  "SO2": "dióxido de enxofre",
+  "H2": "hidrogênio",
+  "He": "hélio",
+  "Na": "vapor de sódio",
+  "O": "oxigênio atômico",
+  "SiO": "vapor de rocha",
+  "Fe": "vapor de ferro",
+  "H2O": "vapor de água",
+  "CO": "monóxido de carbono"
+ },
+ "gases": {
+  "vacuum": {},
+  "trace": {
+   "Na": [
+    30,
+    60
+   ],
+   "O": [
+    10,
+    30
+   ],
+   "He": [
+    10,
+    30
+   ]
+  },
+  "thin_co2": {
+   "CO2": [
+    88,
+    97
+   ],
+   "N2": [
+    2,
+    8
+   ],
+   "Ar": [
+    1,
+    3
+   ]
+  },
+  "nitrogen_thin": {
+   "N2": [
+    90,
+    98
+   ],
+   "CH4": [
+    1,
+    6
+   ],
+   "Ar": [
+    0,
+    2
+   ]
+  },
+  "nitrogen_haze": {
+   "N2": [
+    82,
+    94
+   ],
+   "CH4": [
+    3,
+    10
+   ],
+   "CO2": [
+    1,
+    6
+   ]
+  },
+  "breathable_mild": {
+   "N2": [
+    66,
+    80
+   ],
+   "O2": [
+    18,
+    31
+   ],
+   "CO2": [
+    0.1,
+    2
+   ],
+   "Ar": [
+    0.5,
+    2
+   ]
+  },
+  "spore_air": {
+   "N2": [
+    60,
+    75
+   ],
+   "O2": [
+    16,
+    28
+   ],
+   "CO2": [
+    2,
+    8
+   ]
+  },
+  "ammonia_air": {
+   "N2": [
+    50,
+    70
+   ],
+   "NH3": [
+    15,
+    35
+   ],
+   "CH4": [
+    3,
+    10
+   ]
+  },
+  "argon_calm": {
+   "Ar": [
+    70,
+    90
+   ],
+   "N2": [
+    8,
+    25
+   ]
+  },
+  "sulfur_air": {
+   "CO2": [
+    45,
+    70
+   ],
+   "SO2": [
+    20,
+    45
+   ],
+   "N2": [
+    3,
+    10
+   ]
+  },
+  "dense_co2": {
+   "CO2": [
+    90,
+    97
+   ],
+   "N2": [
+    2,
+    8
+   ]
+  },
+  "metal_vapor": {
+   "Na": [
+    30,
+    50
+   ],
+   "SiO": [
+    25,
+    45
+   ],
+   "Fe": [
+    5,
+    20
+   ]
+  },
+  "crushing": {
+   "CO2": [
+    80,
+    96
+   ],
+   "SO2": [
+    1,
+    8
+   ],
+   "N2": [
+    2,
+    8
+   ]
+  },
+  "hydrogen_veil": {
+   "H2": [
+    75,
+    90
+   ],
+   "He": [
+    8,
+    22
+   ]
+  }
+ },
+ "life_rules": [
+  {
+   "id": "heavy",
+   "when": {
+    "gravity": [
+     1.15,
+     9
+    ]
+   },
+   "life": "Gravidade alta: os bichos são baixos, largos e muito fortes. Pouca coisa voa, e as plantas crescem para os lados.",
+   "fauna": {
+    "plated_crawler": 3,
+    "roller": 2.5,
+    "crab": 2.5,
+    "quadruped": 2,
+    "snail": 2,
+    "burrower": 1.5,
+    "bird": 0.4,
+    "strider": 0.2,
+    "glider": 0.5
+   },
+   "flora": {
+    "cushion": 3,
+    "barrel_tree": 3,
+    "mat": 2,
+    "tall_tree": 0.2,
+    "balloon_plant": 0.4
+   }
+  },
+  {
+   "id": "light",
+   "when": {
+    "gravity": [
+     0,
+     0.4
+    ]
+   },
+   "life": "Gravidade baixa: pernas longas, saltos enormes, corpos altos e frágeis. As plantas sobem sem precisar de tronco grosso.",
+   "fauna": {
+    "hopper": 3,
+    "strider": 3,
+    "tripod": 2.5,
+    "floater": 1.5
+   },
+   "flora": {
+    "tall_tree": 3,
+    "frond": 2.5,
+    "crystal_tree": 2,
+    "barrel_tree": 0.3,
+    "drum_root": 2
+   }
+  },
+  {
+   "id": "vacuum",
+   "when": {
+    "pressure": [
+     0,
+     0.03
+    ]
+   },
+   "life": "Sem ar: nada voa e nada canta. Pele de casca, pedra ou cristal, e tudo se fala por tremor no chão.",
+   "fauna": {
+    "swarm_mite": 2,
+    "golem": 2,
+    "snail": 2,
+    "crab": 1.5,
+    "wisp": 2
+   },
+   "flora": {
+    "crystal_tree": 3,
+    "crust": 3,
+    "stone_bloom": 2,
+    "iron_moss": 1.5
+   }
+  },
+  {
+   "id": "thin",
+   "when": {
+    "pressure": [
+     0.03,
+     0.5
+    ]
+   },
+   "life": "Ar fino: asas muito largas ou nenhuma, e papos grandes para guardar ar.",
+   "fauna": {
+    "glider": 2,
+    "hopper": 1.5,
+    "bird": 0.6
+   },
+   "flora": {
+    "mat": 2,
+    "cushion": 2
+   }
+  },
+  {
+   "id": "thick",
+   "when": {
+    "pressure": [
+     2,
+     20
+    ]
+   },
+   "life": "Ar pesado: voar é quase nadar. Bichos grandes flutuam sem esforço.",
+   "fauna": {
+    "floater": 3,
+    "glider": 2.5,
+    "leviathan": 3,
+    "bird": 1.5
+   },
+   "flora": {
+    "balloon_plant": 3,
+    "fan": 2
+   }
+  },
+  {
+   "id": "crushing",
+   "when": {
+    "pressure": [
+     20,
+     999
+    ]
+   },
+   "life": "Ar esmagador: só corpo chato, sem espaço vazio por dentro, aguenta.",
+   "fauna": {
+    "plated_crawler": 3,
+    "snail": 2,
+    "burrower": 2,
+    "crab": 2,
+    "floater": 0.3
+   },
+   "flora": {
+    "crust": 3,
+    "crystal_tree": 1.5
+   }
+  },
+  {
+   "id": "oxygen_rich",
+   "when": {
+    "o2": [
+     24,
+     100
+    ]
+   },
+   "life": "Muito oxigênio: insetos e caranguejos crescem muito, e o fogo se espalha depressa.",
+   "fauna": {
+    "swarm_mite": 2.5,
+    "stalker": 2,
+    "crab": 2
+   },
+   "flora": {
+    "tall_tree": 1.5
+   }
+  },
+  {
+   "id": "scorched",
+   "when": {
+    "day": [
+     100,
+     2000
+    ]
+   },
+   "life": "Calor de derreter: vida mineral, que se mexe devagar e bebe calor.",
+   "fauna": {
+    "golem": 2,
+    "snail": 1.5,
+    "burrower": 2,
+    "roller": 1.5
+   },
+   "flora": {
+    "crust": 3,
+    "crystal_tree": 2,
+    "needle_glass": 3
+   }
+  },
+  {
+   "id": "frozen",
+   "when": {
+    "day": [
+     -300,
+     -60
+    ]
+   },
+   "life": "Frio sem fim: corpos redondos, gelo na pele, movimento só quando vale a pena.",
+   "fauna": {
+    "golem": 2,
+    "wisp": 1.5,
+    "crab": 1.5
+   },
+   "flora": {
+    "crystal_tree": 2.5,
+    "crust": 2,
+    "frost_fern": 3
+   }
+  },
+  {
+   "id": "cold",
+   "when": {
+    "day": [
+     -60,
+     8
+    ]
+   },
+   "life": "Frio: pelo grosso, orelhas pequenas, bandos apertados.",
+   "fauna": {
+    "quadruped": 2.5,
+    "hopper": 1.5
+   },
+   "flora": {
+    "needle_tree": 3,
+    "cushion": 2,
+    "mat": 1.5
+   }
+  },
+  {
+   "id": "mild",
+   "when": {
+    "day": [
+     8,
+     45
+    ],
+    "pressure": [
+     0.5,
+     3
+    ]
+   },
+   "life": "Clima manso: há lugar para tudo, e a disputa é entre os bichos, não com o tempo.",
+   "fauna": {
+    "quadruped": 2,
+    "bird": 2,
+    "squat": 2,
+    "long_fish": 1.5
+   },
+   "flora": {
+    "broad_tree": 3,
+    "grass": 3,
+    "vine": 2,
+    "flower": 2
+   }
+  },
+  {
+   "id": "swing",
+   "when": {
+    "swing": [
+     150,
+     999
+    ]
+   },
+   "life": "Dia e noite extremos: quase tudo se enterra, se fecha ou anda junto com a sombra.",
+   "fauna": {
+    "burrower": 3,
+    "roller": 2,
+    "snail": 2,
+    "stalker": 1.5
+   },
+   "flora": {
+    "crust": 1.5,
+    "closing_flower": 3,
+    "star_pod": 2
+   }
+  },
+  {
+   "id": "radiation",
+   "when": {
+    "radiation": [
+     2,
+     3
+    ]
+   },
+   "life": "Radiação forte: cascas grossas e escuras, e feridas que fecham rápido.",
+   "fauna": {
+    "plated_crawler": 2,
+    "crab": 2,
+    "roller": 1.5
+   },
+   "flora": {
+    "crust": 2
+   }
+  },
+  {
+   "id": "windy",
+   "when": {
+    "wind": [
+     0.6,
+     1
+    ]
+   },
+   "life": "Vento forte: tudo é baixo, fincado, ou deixa o vento levar de propósito.",
+   "fauna": {
+    "roller": 2.5,
+    "glider": 2,
+    "crab": 2
+   },
+   "flora": {
+    "cushion": 2,
+    "mat": 2,
+    "frond": 1.5,
+    "tall_tree": 0.4
+   }
+  },
+  {
+   "id": "dim_star",
+   "when": {
+    "star": [
+     "red_dwarf",
+     "brown",
+     "pulsar",
+     "neutron",
+     "black_hole",
+     "red_giant"
+    ]
+   },
+   "life": "Luz fraca e vermelha: folhas escuras para beber cada raio, olhos grandes, muita luz própria.",
+   "fauna": {
+    "stalker": 1.5,
+    "wisp": 1.5
+   },
+   "flora": {
+    "glow_fungus": 3,
+    "lantern": 3,
+    "star_pod": 2
+   }
+  },
+  {
+   "id": "blue_star",
+   "when": {
+    "star": [
+     "blue_star",
+     "white_star"
+    ]
+   },
+   "life": "Luz azul forte: folhas claras que refletem, bichos que evitam o meio-dia.",
+   "fauna": {
+    "burrower": 1.5
+   },
+   "flora": {
+    "pale_tree": 3
+   }
+  },
+  {
+   "id": "sea",
+   "when": {
+    "sea": true
+   },
+   "life": "Tem mar: metade da vida está embaixo dele.",
+   "fauna": {
+    "shoal_fish": 3,
+    "long_fish": 3,
+    "leviathan": 1.5,
+    "squat": 1.5
+   },
+   "flora": {
+    "kelp": 4,
+    "coral": 3
+   }
+  },
+  {
+   "id": "still",
+   "when": {
+    "wind": [
+     0,
+     0.06
+    ],
+    "pressure": [
+     0.3,
+     999
+    ]
+   },
+   "life": "Ar parado: teias, fios e esporos ficam onde caem; som viaja longe.",
+   "fauna": {
+    "floater": 2,
+    "stalker": 2
+   },
+   "flora": {
+    "glow_fungus": 2,
+    "fan": 1.5
+   }
+  }
+ ],
+ "formations": [
+  {
+   "id": "arches",
+   "name": "Arcos",
+   "look": "Arcos de pedra finos, em fila.",
+   "height": [
+    8,
+    30
+   ],
+   "weight": 1,
+   "pressure": [
+    0.03,
+    100
+   ]
+  },
+  {
+   "id": "spires",
+   "name": "Agulhas",
+   "look": "Torres finas e pontudas em grupo.",
+   "height": [
+    12,
+    45
+   ],
+   "weight": 1,
+   "gravity": [
+    0,
+    1.1
+   ]
+  },
+  {
+   "id": "mesas",
+   "name": "Mesas",
+   "look": "Topos chatos de parede reta.",
+   "height": [
+    10,
+    40
+   ],
+   "weight": 1,
+   "pressure": [
+    0.03,
+    100
+   ]
+  },
+  {
+   "id": "hoodoos",
+   "name": "Chaminés de Fada",
+   "look": "Colunas com chapéu de pedra dura.",
+   "height": [
+    6,
+    22
+   ],
+   "weight": 1,
+   "pressure": [
+    0.05,
+    100
+   ]
+  },
+  {
+   "id": "karst_towers",
+   "name": "Torres de Calcário",
+   "look": "Morros em pé, verdes no topo.",
+   "height": [
+    25,
+    60
+   ],
+   "weight": 1,
+   "sea": true
+  },
+  {
+   "id": "sinkholes",
+   "name": "Dolinas",
+   "look": "Poços redondos de parede reta.",
+   "height": [
+    10,
+    40
+   ],
+   "weight": 1
+  },
+  {
+   "id": "lava_tubes",
+   "name": "Tubos de Lava",
+   "look": "Túneis compridos com claraboias.",
+   "height": [
+    5,
+    12
+   ],
+   "weight": 1
+  },
+  {
+   "id": "basalt_columns",
+   "name": "Colunas de Basalto",
+   "look": "Hexágonos em degraus.",
+   "height": [
+    6,
+    28
+   ],
+   "weight": 1
+  },
+  {
+   "id": "caldera",
+   "name": "Caldeira",
+   "look": "Bacia de borda reta com lago no fundo.",
+   "height": [
+    15,
+    40
+   ],
+   "weight": 1,
+   "temperature": [
+    0,
+    1000
+   ]
+  },
+  {
+   "id": "shield_volcano",
+   "name": "Vulcão-Escudo",
+   "look": "Montanha larga de encosta mansa.",
+   "height": [
+    40,
+    110
+   ],
+   "weight": 1
+  },
+  {
+   "id": "cryovolcano",
+   "name": "Vulcão de Gelo",
+   "look": "Cone claro com boca de água gelada.",
+   "height": [
+    25,
+    80
+   ],
+   "weight": 1,
+   "temperature": [
+    -300,
+    -30
+   ]
+  },
+  {
+   "id": "ice_spikes",
+   "name": "Espinhos de Gelo",
+   "look": "Lâminas de gelo viradas para o sol.",
+   "height": [
+    4,
+    30
+   ],
+   "weight": 1,
+   "temperature": [
+    -300,
+    -10
+   ]
+  },
+  {
+   "id": "glacier_tongues",
+   "name": "Línguas de Gelo",
+   "look": "Gelo descendo vale abaixo, com fendas.",
+   "height": [
+    10,
+    30
+   ],
+   "weight": 1,
+   "temperature": [
+    -150,
+    0
+   ],
+   "pressure": [
+    0.05,
+    100
+   ]
+  },
+  {
+   "id": "dune_field",
+   "name": "Campo de Dunas",
+   "look": "Ondas de areia alinhadas ao vento.",
+   "height": [
+    5,
+    24
+   ],
+   "weight": 1,
+   "pressure": [
+    0.01,
+    100
+   ],
+   "wind": [
+    0.15,
+    1
+   ]
+  },
+  {
+   "id": "yardangs",
+   "name": "Quilhas de Vento",
+   "look": "Cristas compridas talhadas pelo vento.",
+   "height": [
+    5,
+    20
+   ],
+   "weight": 1,
+   "wind": [
+    0.4,
+    1
+   ],
+   "pressure": [
+    0.03,
+    100
+   ]
+  },
+  {
+   "id": "salt_polygons",
+   "name": "Placas de Sal",
+   "look": "Chão rachado em gomos.",
+   "height": [
+    1,
+    2
+   ],
+   "weight": 1
+  },
+  {
+   "id": "travertine_terraces",
+   "name": "Terraços Minerais",
+   "look": "Piscinas em degraus.",
+   "height": [
+    4,
+    18
+   ],
+   "weight": 1,
+   "temperature": [
+    -20,
+    140
+   ],
+   "pressure": [
+    0.3,
+    100
+   ]
+  },
+  {
+   "id": "rift_valley",
+   "name": "Vale de Falha",
+   "look": "Rasgo comprido com paredes em degrau.",
+   "height": [
+    30,
+    80
+   ],
+   "weight": 1
+  },
+  {
+   "id": "fold_ridges",
+   "name": "Cristas Cruzadas",
+   "look": "Rugas em grade.",
+   "height": [
+    8,
+    30
+   ],
+   "weight": 1
+  },
+  {
+   "id": "crater_chain",
+   "name": "Rosário de Crateras",
+   "look": "Crateras em linha reta.",
+   "height": [
+    5,
+    25
+   ],
+   "weight": 1,
+   "pressure": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "boulder_field",
+   "name": "Campo de Matacões",
+   "look": "Pedras do tamanho de casas.",
+   "height": [
+    3,
+    12
+   ],
+   "weight": 1
+  },
+  {
+   "id": "geodes",
+   "name": "Geodos",
+   "look": "Bolhas de cristal no subsolo.",
+   "height": [
+    10,
+    26
+   ],
+   "weight": 1
+  },
+  {
+   "id": "canyons",
+   "name": "Cânions",
+   "look": "Rios secos ou cheios entre paredões.",
+   "height": [
+    20,
+    70
+   ],
+   "weight": 1
+  },
+  {
+   "id": "natural_bridge",
+   "name": "Pontes Naturais",
+   "look": "Laje sobre o vazio, larga para andar.",
+   "height": [
+    10,
+    30
+   ],
+   "weight": 1
+  },
+  {
+   "id": "floating_rocks",
+   "name": "Pedras no Ar",
+   "look": "Blocos que não descem.",
+   "height": [
+    6,
+    18
+   ],
+   "weight": 0.35,
+   "gravity": [
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "reef_wall",
+   "name": "Muralha de Recife",
+   "look": "Parede viva no meio do mar.",
+   "height": [
+    8,
+    24
+   ],
+   "weight": 1,
+   "sea": true
+  }
+ ],
+ "formation_count": [
+  3,
+  6
+ ],
+ "flora": [
+  {
+   "id": "broad_tree",
+   "name": "Árvore de Copa",
+   "look": "Tronco e copa redonda.",
+   "height": [
+    5,
+    14
+   ],
+   "textures": [
+    "gen_trunk_side",
+    "gen_trunk_top",
+    "gen_leaves"
+   ],
+   "use": "Madeira.",
+   "weight": 1,
+   "pressure": [
+    0.3,
+    100
+   ],
+   "temperature": [
+    -15,
+    70
+   ]
+  },
+  {
+   "id": "tall_tree",
+   "name": "Árvore-Mastro",
+   "look": "Tronco fino e altíssimo, copa só na ponta.",
+   "height": [
+    14,
+    34
+   ],
+   "textures": [
+    "gen_trunk_side",
+    "gen_trunk_top",
+    "gen_leaves"
+   ],
+   "use": "Madeira comprida.",
+   "weight": 1,
+   "pressure": [
+    0.3,
+    100
+   ],
+   "gravity": [
+    0,
+    1
+   ],
+   "temperature": [
+    -30,
+    80
+   ]
+  },
+  {
+   "id": "barrel_tree",
+   "name": "Árvore-Barril",
+   "look": "Tronco largo e baixo, copa em mesa.",
+   "height": [
+    4,
+    8
+   ],
+   "textures": [
+    "gen_trunk_side",
+    "gen_trunk_top",
+    "gen_leaves"
+   ],
+   "use": "Muita madeira por árvore.",
+   "weight": 1,
+   "pressure": [
+    0.3,
+    100
+   ],
+   "gravity": [
+    0.9,
+    2
+   ],
+   "temperature": [
+    -20,
+    80
+   ]
+  },
+  {
+   "id": "needle_tree",
+   "name": "Árvore-Agulha",
+   "look": "Cone fechado de agulhas.",
+   "height": [
+    6,
+    18
+   ],
+   "textures": [
+    "gen_trunk_side",
+    "gen_trunk_top",
+    "gen_leaves"
+   ],
+   "use": "Madeira e resina.",
+   "weight": 1,
+   "pressure": [
+    0.2,
+    100
+   ],
+   "temperature": [
+    -90,
+    20
+   ]
+  },
+  {
+   "id": "pale_tree",
+   "name": "Árvore Clara",
+   "look": "Folhas quase brancas que devolvem luz.",
+   "height": [
+    6,
+    16
+   ],
+   "textures": [
+    "gen_trunk_side",
+    "gen_trunk_top",
+    "gen_leaves"
+   ],
+   "use": "Madeira clara.",
+   "weight": 1,
+   "pressure": [
+    0.3,
+    100
+   ],
+   "temperature": [
+    -10,
+    90
+   ]
+  },
+  {
+   "id": "crystal_tree",
+   "name": "Árvore de Cristal",
+   "look": "Galhos em ângulos retos, sem folha.",
+   "height": [
+    4,
+    20
+   ],
+   "textures": [
+    "gen_crystal_trunk",
+    "gen_crystal_cluster"
+   ],
+   "use": "Cristal que zumbe.",
+   "weight": 1
+  },
+  {
+   "id": "giant_cap",
+   "name": "Cogumelo-Casa",
+   "look": "Chapéu largo, haste oca.",
+   "height": [
+    5,
+    16
+   ],
+   "textures": [
+    "gen_cap_stem",
+    "gen_broad_cap",
+    "gen_cap_gills"
+   ],
+   "use": "Comida e abrigo.",
+   "weight": 1,
+   "pressure": [
+    0.4,
+    100
+   ],
+   "temperature": [
+    -30,
+    70
+   ]
+  },
+  {
+   "id": "glow_fungus",
+   "name": "Fungo-Lampião",
+   "look": "Sino com luz dentro.",
+   "height": [
+    1,
+    4
+   ],
+   "textures": [
+    "gen_cap_stem",
+    "gen_glow_bulb"
+   ],
+   "use": "Lâmpada que cresce.",
+   "weight": 1,
+   "pressure": [
+    0.2,
+    100
+   ],
+   "temperature": [
+    -80,
+    90
+   ]
+  },
+  {
+   "id": "balloon_plant",
+   "name": "Planta-Balão",
+   "look": "Bolsa cheia de gás presa por um fio.",
+   "height": [
+    4,
+    16
+   ],
+   "textures": [
+    "gen_balloon_skin",
+    "gen_vine"
+   ],
+   "use": "Gás e membrana.",
+   "weight": 1,
+   "pressure": [
+    0.5,
+    100
+   ],
+   "temperature": [
+    -60,
+    130
+   ]
+  },
+  {
+   "id": "fan",
+   "name": "Leque",
+   "look": "Folha única em leque, de pé.",
+   "height": [
+    2,
+    7
+   ],
+   "textures": [
+    "gen_coral_fan"
+   ],
+   "use": "Fibra.",
+   "weight": 1,
+   "pressure": [
+    0.4,
+    100
+   ],
+   "temperature": [
+    -60,
+    120
+   ]
+  },
+  {
+   "id": "frond",
+   "name": "Fita",
+   "look": "Fita alta que ondula.",
+   "height": [
+    3,
+    12
+   ],
+   "textures": [
+    "gen_tall_frond"
+   ],
+   "use": "Fibra e corda.",
+   "weight": 1,
+   "pressure": [
+    0.05,
+    100
+   ],
+   "gravity": [
+    0,
+    1.2
+   ],
+   "temperature": [
+    -120,
+    100
+   ]
+  },
+  {
+   "id": "vine",
+   "name": "Cipó",
+   "look": "Cipó pendurado de tudo.",
+   "height": [
+    2,
+    14
+   ],
+   "textures": [
+    "gen_vine"
+   ],
+   "use": "Escalar; fibra.",
+   "weight": 1,
+   "pressure": [
+    0.3,
+    100
+   ],
+   "temperature": [
+    -10,
+    80
+   ]
+  },
+  {
+   "id": "grass",
+   "name": "Capim",
+   "look": "Tufos, do tornozelo ao joelho.",
+   "height": [
+    1,
+    2
+   ],
+   "textures": [
+    "gen_grass_tuft"
+   ],
+   "use": "Semente.",
+   "weight": 1,
+   "pressure": [
+    0.1,
+    100
+   ],
+   "temperature": [
+    -60,
+    70
+   ]
+  },
+  {
+   "id": "flower",
+   "name": "Flor",
+   "look": "Uma flor por mundo, nunca igual.",
+   "height": [
+    1,
+    1
+   ],
+   "textures": [
+    "gen_flower"
+   ],
+   "use": "Tinta.",
+   "weight": 1,
+   "pressure": [
+    0.2,
+    100
+   ],
+   "temperature": [
+    -40,
+    70
+   ]
+  },
+  {
+   "id": "closing_flower",
+   "name": "Flor que Fecha",
+   "look": "Abre só na hora mansa do dia.",
+   "height": [
+    1,
+    2
+   ],
+   "textures": [
+    "gen_flower",
+    "gen_ember_flower"
+   ],
+   "use": "Diz se é seguro sair.",
+   "weight": 1,
+   "temperature": [
+    -120,
+    220
+   ]
+  },
+  {
+   "id": "ember_flower",
+   "name": "Flor-Brasa",
+   "look": "Pétalas de cinza com centro aceso.",
+   "height": [
+    1,
+    2
+   ],
+   "textures": [
+    "gen_ember_flower"
+   ],
+   "use": "Acende fogo sem isqueiro.",
+   "weight": 1,
+   "temperature": [
+    70,
+    1000
+   ]
+  },
+  {
+   "id": "cushion",
+   "name": "Almofada",
+   "look": "Meia-bola dura colada no chão.",
+   "height": [
+    1,
+    2
+   ],
+   "textures": [
+    "gen_moss_ground",
+    "gen_flower"
+   ],
+   "use": "Amortece queda; semente.",
+   "weight": 1,
+   "pressure": [
+    0.02,
+    100
+   ],
+   "temperature": [
+    -110,
+    80
+   ]
+  },
+  {
+   "id": "mat",
+   "name": "Tapete",
+   "look": "Tapete vivo que cobre pedra.",
+   "height": [
+    1,
+    1
+   ],
+   "textures": [
+    "gen_spore_carpet"
+   ],
+   "use": "Adubo e tinta.",
+   "weight": 1,
+   "pressure": [
+    0.01,
+    100
+   ],
+   "temperature": [
+    -130,
+    110
+   ]
+  },
+  {
+   "id": "crust",
+   "name": "Crosta Viva",
+   "look": "Mancha colorida que cresce 1 pixel por ano.",
+   "height": [
+    1,
+    1
+   ],
+   "textures": [
+    "gen_coral_ground"
+   ],
+   "use": "Pó mineral.",
+   "weight": 1
+  },
+  {
+   "id": "lantern",
+   "name": "Lanterna",
+   "look": "Fio com um fruto aceso.",
+   "height": [
+    2,
+    6
+   ],
+   "textures": [
+    "gen_vine",
+    "gen_glow_bulb"
+   ],
+   "use": "Luz fria.",
+   "weight": 1,
+   "pressure": [
+    0.02,
+    100
+   ],
+   "temperature": [
+    -150,
+    110
+   ]
+  },
+  {
+   "id": "kelp",
+   "name": "Alga-Torre",
+   "look": "Alga do fundo até a superfície.",
+   "height": [
+    6,
+    28
+   ],
+   "textures": [
+    "gen_kelp"
+   ],
+   "use": "Comida e oxigênio.",
+   "weight": 1,
+   "sea": true
+  },
+  {
+   "id": "coral",
+   "name": "Coral",
+   "look": "Moita colorida no fundo.",
+   "height": [
+    1,
+    6
+   ],
+   "textures": [
+    "gen_coral_block",
+    "gen_coral_fan"
+   ],
+   "use": "Tinta.",
+   "weight": 1,
+   "sea": true
+  },
+  {
+   "id": "stone_bloom",
+   "name": "Flor de Pedra",
+   "look": "Pétalas minerais que abrem um milímetro por dia.",
+   "height": [
+    1,
+    3
+   ],
+   "textures": [
+    "gen_crystal_cluster"
+   ],
+   "use": "Pó mineral; dá para lapidar.",
+   "weight": 1
+  },
+  {
+   "id": "frost_fern",
+   "name": "Samambaia de Gelo",
+   "look": "Folha de gelo que cresce sozinha sobre pedra fria.",
+   "height": [
+    1,
+    4
+   ],
+   "textures": [
+    "gen_coral_fan"
+   ],
+   "use": "Gelo puro para água.",
+   "weight": 1,
+   "temperature": [
+    -300,
+    -25
+   ]
+  },
+  {
+   "id": "needle_glass",
+   "name": "Junco de Vidro",
+   "look": "Varas de vidro finas que tilintam quando você passa.",
+   "height": [
+    2,
+    9
+   ],
+   "textures": [
+    "gen_tall_frond"
+   ],
+   "use": "Vidro resistente.",
+   "weight": 1,
+   "temperature": [
+    -80,
+    1000
+   ]
+  },
+  {
+   "id": "iron_moss",
+   "name": "Musgo de Ferro",
+   "look": "Tufo metálico que aponta para o polo.",
+   "height": [
+    1,
+    1
+   ],
+   "textures": [
+    "gen_grass_tuft"
+   ],
+   "use": "Pitada de metal; serve de bússola.",
+   "weight": 1
+  },
+  {
+   "id": "star_pod",
+   "name": "Vagem-Estrela",
+   "look": "Vagem fechada que guarda luz do dia e solta à noite.",
+   "height": [
+    1,
+    3
+   ],
+   "textures": [
+    "gen_glow_bulb"
+   ],
+   "use": "Luz.",
+   "weight": 1
+  },
+  {
+   "id": "drum_root",
+   "name": "Raiz-Tambor",
+   "look": "Raiz oca que sai do chão em arco e bate com tremor.",
+   "height": [
+    2,
+    8
+   ],
+   "textures": [
+    "gen_vine",
+    "gen_trunk_side"
+   ],
+   "use": "Avisa tremor e bicho grande.",
+   "weight": 1
+  }
+ ],
+ "flora_count": [
+  6,
+  10
+ ],
+ "twists": [
+  {
+   "id": "none",
+   "name": "Comum",
+   "life": "",
+   "relief": 1,
+   "fauna_scale": 1,
+   "flora_scale": 1,
+   "flora_density": 1,
+   "glow": 0
+  },
+  {
+   "id": "giants",
+   "name": "Terra de Gigantes",
+   "life": "Tudo aqui cresceu demais.",
+   "relief": 1.1,
+   "fauna_scale": 1.45,
+   "flora_scale": 1.6,
+   "flora_density": 1,
+   "glow": 0
+  },
+  {
+   "id": "miniature",
+   "name": "Miniatura",
+   "life": "Tudo aqui é pequeno, e você se sente enorme.",
+   "relief": 0.7,
+   "fauna_scale": 0.6,
+   "flora_scale": 0.5,
+   "flora_density": 1,
+   "glow": 0
+  },
+  {
+   "id": "lit_nights",
+   "name": "Noites Acesas",
+   "life": "À noite quase tudo tem luz própria.",
+   "relief": 1,
+   "fauna_scale": 1,
+   "flora_scale": 1,
+   "flora_density": 1.1,
+   "glow": 1
+  },
+  {
+   "id": "bare",
+   "name": "Quase Vazio",
+   "life": "Pouca planta, muito horizonte.",
+   "relief": 1.15,
+   "fauna_scale": 1,
+   "flora_scale": 1,
+   "flora_density": 0.25,
+   "glow": 0
+  },
+  {
+   "id": "overgrown",
+   "name": "Tomado",
+   "life": "As plantas engoliram o resto.",
+   "relief": 1,
+   "fauna_scale": 1,
+   "flora_scale": 1.2,
+   "flora_density": 2.2,
+   "glow": 0
+  },
+  {
+   "id": "steep",
+   "name": "Tudo em Pé",
+   "life": "O relevo é quase todo vertical.",
+   "relief": 1.6,
+   "fauna_scale": 1,
+   "flora_scale": 1,
+   "flora_density": 1,
+   "glow": 0
+  },
+  {
+   "id": "flat",
+   "name": "Mesa Posta",
+   "life": "Plano até onde a vista alcança.",
+   "relief": 0.35,
+   "fauna_scale": 1,
+   "flora_scale": 1,
+   "flora_density": 1.2,
+   "glow": 0
+  },
+  {
+   "id": "twins",
+   "name": "Em Pares",
+   "life": "Quase tudo nasce em dupla: bicho, árvore e pedra.",
+   "relief": 1,
+   "fauna_scale": 1,
+   "flora_scale": 1,
+   "flora_density": 1,
+   "glow": 0
+  },
+  {
+   "id": "silent",
+   "name": "Sem Som",
+   "life": "Os bichos daqui não fazem barulho nenhum.",
+   "relief": 1,
+   "fauna_scale": 1.1,
+   "flora_scale": 1,
+   "flora_density": 1,
+   "glow": 0
+  }
+ ],
+ "twist_chance": 0.6,
+ "leaf_by_star": {
+  "yellow_star": [
+   "#5C8C34",
+   "#7CA040"
+  ],
+  "orange_star": [
+   "#8C7C30",
+   "#A8642C"
+  ],
+  "red_dwarf": [
+   "#241828",
+   "#4A1C2C"
+  ],
+  "red_giant": [
+   "#5C2418",
+   "#7C3018"
+  ],
+  "white_star": [
+   "#8CC0A0",
+   "#A8D0B8"
+  ],
+  "blue_star": [
+   "#B8D4E0",
+   "#D0E4EC"
+  ],
+  "pale_star": [
+   "#9CA878",
+   "#B4BC90"
+  ],
+  "white_dwarf": [
+   "#B0B8C8",
+   "#C8CCD8"
+  ],
+  "neutron": [
+   "#30304C",
+   "#48307C"
+  ],
+  "pulsar": [
+   "#304858",
+   "#285C7C"
+  ],
+  "black_hole": [
+   "#3C2814",
+   "#5C3C18"
+  ]
+ },
+ "arcane_chance": 0.4,
+ "arcane_wild": [
+  {
+   "id": "arcane_wild_heat",
+   "weight": 1,
+   "temperature": [
+    90,
+    1000
+   ],
+   "theme": "calor"
+  },
+  {
+   "id": "arcane_wild_cold",
+   "weight": 1,
+   "temperature": [
+    -300,
+    -80
+   ],
+   "theme": "frio"
+  },
+  {
+   "id": "arcane_wild_life",
+   "weight": 1.5,
+   "temperature": [
+    -15,
+    50
+   ],
+   "pressure": [
+    0.5,
+    3
+   ],
+   "theme": "vida"
+  },
+  {
+   "id": "arcane_wild_weight",
+   "weight": 1,
+   "gravity": [
+    1.2,
+    2
+   ],
+   "theme": "peso"
+  },
+  {
+   "id": "arcane_wild_void",
+   "weight": 0.7,
+   "pressure": [
+    0,
+    0.03
+   ],
+   "theme": "vazio"
+  },
+  {
+   "id": "arcane_wild_storm",
+   "weight": 0.8,
+   "wind": [
+    0.6,
+    1
+   ],
+   "pressure": [
+    0.3,
+    100
+   ],
+   "theme": "tempestade"
+  }
+ ],
+ "trace_richness": [
+  0.4,
+  2.5
+ ]
+}

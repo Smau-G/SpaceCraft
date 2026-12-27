@@ -1,0 +1,627 @@
+{
+ "id": "asteroid_belt",
+ "name": {
+  "pt": "Cinturão de Asteroides",
+  "en": "Asteroid Belt"
+ },
+ "system": "sol",
+ "kind": "asteroid_field",
+ "parent": "sun",
+ "tier": 3,
+ "theme": "Mina a céu nenhum: rochas girando, sem chão, sem cima nem baixo.",
+ "wow": "Você desliga o motor no meio de cem rochas girando devagar e vê uma delas, partida ao meio, cheia de cristal verde.",
+ "orbit": {
+  "radius_u": 20000,
+  "period_days": 230,
+  "body_radius_u": 0,
+  "tilt_deg": 0
+ },
+ "gravity": 0.03,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Respiração, estalos do traje, batidas pelo casco.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -60,
+  "night": -110,
+  "swing_s": 20
+ },
+ "radiation": 2,
+ "sky": {
+  "top": "#030408",
+  "horizon": "#030408",
+  "fog": "#030408",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 0.4,
+  "bodies": [
+   {
+    "id": "jupiter",
+    "scale": 0.5,
+    "note": "Bolinha creme bem visível."
+   }
+  ]
+ },
+ "descent": "A nave freia girando; pedrinhas batem no casco, rochas grandes passam em três camadas de distância.",
+ "palette": [
+  "#1E1B1A",
+  "#3A3432",
+  "#5C524C",
+  "#857767",
+  "#B0A088",
+  "#9ED14B"
+ ],
+ "terrain": {
+  "y": [
+   0,
+   320
+  ],
+  "base_y": 192,
+  "amplitude": 160,
+  "recipe": "Vazio com asteroides soltos: raio 4 a 12 (muitos), 18 a 40 (alguns), 70 a 110 (1 a cada 25x25 chunks, com cavernas). Forma = elipsoide deformado por ruído + 2 a 5 crateras. Distância média de 30 a 60 blocos. Tipo definido por asteroide, não por bloco.",
+  "caves": "Só nos grandes: bolsões ligados por fendas."
+ },
+ "biomes": [
+  {
+   "id": "belt_carbon",
+   "name": "Rochas de Carvão",
+   "share": 0.55,
+   "surface": "asteroid_carbon_rock",
+   "under": "asteroid_carbon_rock",
+   "features": [
+    "gelo preso",
+    "carvão espacial"
+   ],
+   "mood": "negro fosco"
+  },
+  {
+   "id": "belt_silicate",
+   "name": "Rochas Claras",
+   "share": 0.3,
+   "surface": "asteroid_rock",
+   "under": "asteroid_rock",
+   "features": [
+    "olivina"
+   ],
+   "mood": "bege"
+  },
+  {
+   "id": "belt_metal",
+   "name": "Núcleos de Metal",
+   "share": 0.15,
+   "surface": "asteroid_metal",
+   "under": "asteroid_metal",
+   "features": [
+    "platina e irídio",
+    "brilho de longe"
+   ],
+   "mood": "prateado, cicatrizes lisas"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "asteroid_rock",
+   "name": "Rocha de Asteroide",
+   "kind": "stone",
+   "colors": [
+    "#857767",
+    "#786B5C",
+    "#948672",
+    "#695D50"
+   ],
+   "look": "Granulada, com pontos claros redondos.",
+   "hardness": 2.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "asteroid_carbon_rock",
+   "name": "Rocha Carbonácea",
+   "kind": "stone",
+   "colors": [
+    "#1E1B1A",
+    "#2A2624",
+    "#3A3432",
+    "#151312"
+   ],
+   "look": "Preta fosca com pontinhos brancos.",
+   "hardness": 1.6
+  },
+  {
+   "id": "asteroid_metal",
+   "name": "Metal de Asteroide",
+   "kind": "metal",
+   "colors": [
+    "#8C8880",
+    "#A8A49A",
+    "#6E6A64",
+    "#C4C0B4"
+   ],
+   "look": "Linhas cruzadas em ângulo, como meteorito de ferro polido.",
+   "hardness": 4.0,
+   "family": [
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "asteroid_nickel_ore",
+   "drops": "raw_nickel",
+   "host": "asteroid_metal",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 10,
+   "per_chunk": 10,
+   "tool": "iron",
+   "look": "Manchas amarelo-prata."
+  },
+  {
+   "block": "asteroid_platinum_ore",
+   "drops": "raw_platinum",
+   "host": "asteroid_metal",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 4,
+   "per_chunk": 3,
+   "tool": "diamond",
+   "look": "Gotas brancas muito brilhantes."
+  },
+  {
+   "block": "asteroid_iridium_ore",
+   "drops": "raw_iridium",
+   "host": "asteroid_metal",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 2,
+   "per_chunk": 1,
+   "tool": "netherite_or_drill",
+   "look": "Escamas arco-íris bem discretas, só no centro da rocha."
+  },
+  {
+   "block": "asteroid_ice_ore",
+   "drops": "minecraft:ice",
+   "host": "asteroid_carbon_rock",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 8,
+   "per_chunk": 6,
+   "tool": "stone",
+   "look": "Gelo sujo."
+  },
+  {
+   "block": "asteroid_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "asteroid_metal",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 8,
+   "per_chunk": 6,
+   "tool": "stone",
+   "look": "Pintas verde-água em pedra clara."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "ore_tick",
+   "name": "Carrapato de Minério",
+   "look": "Bicho oval de casca metálica, 8 patinhas-gancho, barriga que mostra a cor do minério que comeu.",
+   "size": [
+    0.7,
+    0.5
+   ],
+   "hp": 12,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Anda em qualquer face da rocha. Solta o minério da barriga; matar um azulado leva a irídio. Gruda no casco da nave e rói.",
+   "spawn": "Rochas metálicas, 2 a 5",
+   "drops": [
+    {
+     "item": "minecraft:iron_nugget",
+     "count": [
+      2,
+      6
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "raw_platinum",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.15
+    }
+   ],
+   "anim": "Patinhas em tremor rápido, corpo firme."
+  },
+  {
+   "id": "void_jelly",
+   "name": "Medusa do Vazio",
+   "look": "Sino translúcido azul-violeta de 3 blocos, tentáculos de luz.",
+   "size": [
+    2.6,
+    3.5
+   ],
+   "hp": 26,
+   "damage": 4,
+   "temper": "pacífico",
+   "behavior": "Deriva com o vento solar em cardumes. Encostar dá choque e carrega bateria.",
+   "spawn": "Espaço aberto, 3 a 9",
+   "drops": [
+    {
+     "item": "ion_filament",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Pulso de 3 s, tentáculos atrasados em cadeia."
+  },
+  {
+   "id": "rock_mimic",
+   "name": "Falsa Rocha",
+   "look": "Asteroide de 5 blocos que abre em bocarra com cristais verdes.",
+   "size": [
+    5.0,
+    5.0
+   ],
+   "hp": 110,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Espera imóvel; gira ao contrário das outras rochas, que é a dica. Investe em linha reta.",
+   "spawn": "Campo denso, 1",
+   "drops": [
+    {
+     "item": "pallasite_gem",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.1
+    },
+    {
+     "item": "raw_nickel",
+     "count": [
+      3,
+      8
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Racha ao meio em 12 ticks, luz verde vaza antes da mordida."
+  },
+  {
+   "id": "tumble_crab",
+   "name": "Caranguejo-Cambalhota",
+   "look": "Caranguejo de seis patas iguais para todos os lados, sem frente nem costas, cor de rocha clara.",
+   "size": [
+    0.9,
+    0.9
+   ],
+   "hp": 16,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Pula de asteroide em asteroide girando. Leva pedacinhos de uma rocha para outra: em rocha pobre, ele é o minério.",
+   "spawn": "Rochas Claras, 2 a 5",
+   "drops": [
+    {
+     "item": "raw_nickel",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Gira como dado e para sempre em pé."
+  },
+  {
+   "id": "hull_barnacle",
+   "name": "Craca de Casco",
+   "look": "Cone cinza que abre em cinco línguas vermelhas.",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "hp": 10,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Cola em nave parada e bebe um pouco de combustível. O ponteiro cai devagar e o painel não explica: tem que sair e olhar o casco.",
+   "spawn": "Cresce em nave parada há mais de 10 minutos",
+   "drops": [
+    {
+     "item": "ion_filament",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Línguas saem em leque e recolhem no susto."
+  },
+  {
+   "id": "lode_whale",
+   "name": "Baleia-Filão",
+   "look": "Bicho comprido de 12 blocos, dorso de asteroide com crateras e cristais, ventre liso azul-escuro.",
+   "size": [
+    9.0,
+    4.0
+   ],
+   "hp": 220,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Raríssima. Atravessa o cinturão uma vez por dia; dá para andar e minerar no dorso, mas a cada bloco tirado ela canta mais triste e um dia não volta.",
+   "spawn": "Campo aberto, 1, muito rara",
+   "drops": [
+    {
+     "item": "pallasite_gem",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.5
+    },
+    {
+     "item": "raw_platinum",
+     "count": [
+      2,
+      5
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Curva de 20 s; poeira escorre do dorso."
+  },
+  {
+   "id": "nickel_shell",
+   "name": "Casa-Níquel",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, rachaduras; coroa de chifres, cristais.",
+   "size": [
+    1.7,
+    3.2
+   ],
+   "hp": 6,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Come minério; quebre a concha vazia e ache o que sobrou.",
+   "spawn": "Rochas de metal, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "crystal_growth",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "impact_wisp",
+   "name": "Lasca de Colisão",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de pedra, rachaduras; sem cabeça.",
+   "size": [
+    1.5,
+    3.8
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Sobra de uma batida que ainda gira.",
+   "spawn": "Rochas claras, 6 a 14",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "swarm",
+    "medium": "hover",
+    "head": "bare",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "file_march",
+    "attack": "shard_shot",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "prospector_sidler",
+   "name": "Lateral de Garimpo",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, borda de placa; anel de olhos.",
+   "size": [
+    1.1,
+    1.2
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Troca uma pepita por um parafuso.",
+   "spawn": "Rochas escuras, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "collision_cascade",
+   "name": "Cascata de rochas",
+   "trigger": "A cada 20 a 40 minutos",
+   "effect": "Rochas pequenas viram projéteis por 60 s.",
+   "warning": "Radar da nave apita; as rochas ao longe começam a brilhar com faíscas.",
+   "counter": "Atrás de um asteroide grande ou com o escudo ligado."
+  },
+  {
+   "id": "drift_away",
+   "name": "Ficar à deriva",
+   "trigger": "Pular sem corda",
+   "effect": "Sem propulsor, você nunca mais volta.",
+   "warning": "O traje avisa quando passa de 60 blocos de qualquer rocha.",
+   "counter": "Corda, mochila a jato, gancho."
+  }
+ ],
+ "structures": [
+  {
+   "id": "miner_wreck",
+   "name": "Cargueiro Partido",
+   "look": "Nave de mineração cortada ao meio, carga flutuando, luz de emergência piscando.",
+   "rarity": "1 a cada 350 chunks",
+   "loot": [
+    "raw_platinum",
+    "battery_cell",
+    "star_chart_fragment"
+   ]
+  },
+  {
+   "id": "hollow_asteroid",
+   "name": "Asteroide Oco",
+   "look": "Rocha grande habitada: corredores, horta morta, janela para o vazio.",
+   "rarity": "1 a cada 900 chunks",
+   "loot": [
+    "mission_log_belt",
+    "raw_iridium",
+    "oxygen_canister"
+   ]
+  },
+  {
+   "id": "tchip_scrap_nest",
+   "name": "Ninho de Sucata Tchip",
+   "look": "Bola de pedaços de nave amarrados com cabo, cheia de portinholas de tamanho errado.",
+   "rarity": "1 a cada 200 chunks",
+   "loot": [
+    "basic_circuit",
+    "minecraft:iron_nugget"
+   ],
+   "biome": "belt_metal"
+  }
+ ],
+ "rare": {
+  "item": "pallasite_gem",
+  "where": "No miolo de asteroides partidos ao meio, 1 a cada 300 chunks; brilho verde visível a 80 blocos.",
+  "use": "Cristal do reator de fusão da nave de nível 4.",
+  "look": "Metal prateado com janelas verdes de olivina."
+ },
+ "music": "Quase nada: pulsos graves e metal ao longe.",
+ "disc": {
+  "item": "music_disc_asteroid_belt",
+  "structure": "hollow_asteroid",
+  "where": "Na janela que dá para o vazio, no asteroide habitado."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:ice",
+   "raw_iridium",
+   "raw_nickel",
+   "raw_platinum"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "cold",
+   "radiation"
+  ]
+ }
+}

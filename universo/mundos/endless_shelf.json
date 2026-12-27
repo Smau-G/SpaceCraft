@@ -1,0 +1,341 @@
+{
+ "id": "endless_shelf",
+ "name": {
+  "pt": "Estante Sem Fim",
+  "en": "The Endless Shelf"
+ },
+ "system": "gargantua",
+ "kind": "black_hole_interior",
+ "parent": "gargantua_hole",
+ "tier": 6,
+ "theme": "Biblioteca feita de luz onde cada prateleira guarda um lugar em que você já esteve.",
+ "wow": "Você cai entre fios de luz sem fim, para diante de um nicho e reconhece: é a sua primeira casa, do jeito que ela era na primeira noite.",
+ "orbit": {
+  "radius_u": 0,
+  "period_days": 0,
+  "body_radius_u": 0,
+  "tilt_deg": 0
+ },
+ "gravity": 0.06,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1,
+  "wind": 0,
+  "sound": "Páginas, poeira, e bem baixo os sons dos lugares guardados.",
+  "gases": {
+   "N2": 78,
+   "O2": 21
+  }
+ },
+ "temperature": {
+  "day": 20,
+  "night": 20,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#0A0806",
+  "horizon": "#3A2814",
+  "fog": "#1A120A",
+  "fog_end_chunks": 10,
+  "stars_by_day": false,
+  "sun_scale": 0,
+  "bodies": [],
+  "note": "Sem céu: a treliça se repete em todas as direções. Bordas ligadas: andar 512 blocos volta ao começo."
+ },
+ "descent": "Os riscos de luz viram linhas, as linhas viram prateleiras; a queda perde velocidade até parar com os pés no ar.",
+ "palette": [
+  "#0A0806",
+  "#3A2814",
+  "#8A5C2A",
+  "#E0A858",
+  "#FFE4AC",
+  "#A8C8F0"
+ ],
+ "terrain": {
+  "y": [
+   0,
+   256
+  ],
+  "base_y": 128,
+  "amplitude": 0,
+  "recipe": "Treliça: a cada 32 blocos, em x, y e z, vigas de luz de 2x2. Em cada cruzamento, nicho de 18x18x18 com moldura; os nichos com memória ficam em espiral a partir do ponto de chegada, do mais novo para o mais antigo. O resto recebe livros de luz lisos.",
+  "caves": "Nenhuma."
+ },
+ "biomes": [
+  {
+   "id": "shelf_recent",
+   "name": "Prateleiras de Ontem",
+   "share": 0.4,
+   "surface": "light_beam_block",
+   "under": "light_beam_block",
+   "features": [
+    "memórias novas",
+    "luz âmbar"
+   ],
+   "mood": "familiar"
+  },
+  {
+   "id": "shelf_first_days",
+   "name": "Primeiros Dias",
+   "share": 0.35,
+   "surface": "memory_glass",
+   "under": "light_beam_block",
+   "features": [
+    "memórias antigas",
+    "som abafado"
+   ],
+   "mood": "saudade"
+  },
+  {
+   "id": "shelf_blank",
+   "name": "Prateleiras em Branco",
+   "share": 0.25,
+   "surface": "blank_page_block",
+   "under": "light_beam_block",
+   "features": [
+    "nichos vazios",
+    "lugares por visitar"
+   ],
+   "mood": "calmo e enorme"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "light_beam_block",
+   "name": "Viga de Luz",
+   "kind": "crystal",
+   "colors": [
+    "#E0A858",
+    "#FFE4AC",
+    "#8A5C2A",
+    "#FFF8E4"
+   ],
+   "look": "Fios paralelos claros sobre fundo marrom; o brilho corre no sentido do nicho mais antigo.",
+   "hardness": -1,
+   "light": 10
+  },
+  {
+   "id": "memory_glass",
+   "name": "Vidro da Memória",
+   "kind": "glass",
+   "colors": [
+    "#A8C8F0",
+    "#C8DEF8",
+    "#88A8D4",
+    "#FFE4AC"
+   ],
+   "look": "Quase invisível, com lombadas de livro gravadas.",
+   "hardness": -1,
+   "light": 4
+  },
+  {
+   "id": "blank_page_block",
+   "name": "Página em Branco",
+   "kind": "soft",
+   "colors": [
+    "#F4E8CC",
+    "#E8D8B4",
+    "#FFF6E0",
+    "#D4C098"
+   ],
+   "look": "Folhas empilhadas vistas de lado.",
+   "hardness": 0.4,
+   "family": [
+    "slab",
+    "stairs"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "loose_thread_knot",
+   "drops": "light_thread",
+   "host": "blank_page_block",
+   "y": [
+    0,
+    256
+   ],
+   "vein": 3,
+   "per_chunk": 2,
+   "tool": "hand",
+   "look": "Nó dourado solto entre páginas."
+  },
+  {
+   "block": "faded_page_stack",
+   "drops": "minecraft:paper",
+   "host": "blank_page_block",
+   "y": [
+    0,
+    256
+   ],
+   "vein": 6,
+   "per_chunk": 4,
+   "tool": "hand",
+   "look": "Folhas azuladas com letras que não se deixam ler."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "past_self",
+   "name": "Você, Antes",
+   "look": "Contorno âmbar com a skin do próprio jogador, visto só dentro dos nichos.",
+   "size": [
+    0.6,
+    1.8
+   ],
+   "hp": 0,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Repete um trajeto curto guardado com a memória (até 200 posições em 10 s). Não vê o jogador, mas para e olha quando a mensagem é enviada.",
+   "spawn": "Um por nicho",
+   "drops": [],
+   "anim": "Animação normal do jogador com 3 quadros de rastro."
+  },
+  {
+   "id": "page_moth",
+   "name": "Traça de Página",
+   "look": "Borboleta de papel com letras nas asas.",
+   "size": [
+    0.4,
+    0.4
+   ],
+   "hp": 3,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "As letras são palavras de placas e livros que você escreveu. Segui-las leva ao nicho mais antigo.",
+   "spawn": "Prateleiras de Ontem, 2 a 6",
+   "drops": [
+    {
+     "item": "light_thread",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    }
+   ],
+   "anim": "Dobra-se ao meio para virar a página."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "thread_pull",
+   "name": "Linha que puxa",
+   "trigger": "Encostar numa viga por mais de 3 s",
+   "effect": "Leva o jogador deslizando até outro nicho; não machuca.",
+   "warning": "A linha acende na ponta e vibra.",
+   "counter": "Soltar com pulo; ou usar de propósito para andar depressa."
+  },
+  {
+   "id": "shelf_closing",
+   "name": "A estante se fecha",
+   "trigger": "Mensagem enviada, ou 20 minutos dentro",
+   "effect": "As prateleiras apagam de fora para dentro em 60 s e o jogador é devolvido. Não mata.",
+   "warning": "Luzes distantes somem fileira por fileira, com som de livro fechando.",
+   "counter": "Nada a fazer: é a saída. Pegar o que falta antes."
+  }
+ ],
+ "memory_mechanics": {
+  "capture": [
+   "O servidor guarda até 48 memórias por jogador.",
+   "Momentos: primeira cama, primeira chegada a cada mundo, cada lançamento de nave nova, cada morte, cada base com `chrono_anchor`, e o que o jogador marcar com uma câmera (até 8).",
+   "Cada memória: 16x16x16 blocos só com estado de bloco, sem conteúdo de baú, placa, livro ou quadro; bioma, hora, data do servidor e 10 s de trajeto do jogador.",
+   "Formato: paleta compactada em `data/spacecraft/memories/<uuid>.dat`, por volta de 2 a 6 KB cada. Gravação fora do tick principal a partir de cópia dos estados.",
+   "Passou de 48: sai a mais repetida do mesmo mundo; primeira cama e primeira viagem nunca saem."
+  ],
+  "show": [
+   "Dimensão com uma região de 1024x1024 por jogador; ninguém vê a memória de outro, a não ser que os dois caiam juntos e aceitem.",
+   "Nicho é desenho: o servidor manda a paleta, o cliente monta a malha. Os blocos não existem de verdade, não se colhem.",
+   "Só monta os 6 nichos mais próximos."
+  ],
+  "privacy": "Memória feita em terreno marcado por outra equipe guarda só blocos naturais. Config: `memories.enabled`, `memories.max_per_player`."
+ },
+ "message_to_the_past": {
+  "setup": "No primeiro dia de cada jogador, o mod sorteia 6 símbolos entre 8 e os mostra uma vez de forma estranha: poeira que cai em linhas ao lado da primeira cama, ou estalos no primeiro rádio. O diário guarda como Sinal Desconhecido.",
+  "clue": "Os 6 símbolos são a direção do buraco de minhoca de Saturno no mapa. Assim o sinal foi útil muito antes de fazer sentido.",
+  "send": [
+   "Na estante, o nicho da primeira cama brilha. Encostar nele abre a mesa de 8 fios.",
+   "O jogador toca os 6 símbolos. Errou: tenta de novo. Acertou: a cena da poeira daquele primeiro dia passa no nicho, vista de trás, com Você Antes olhando.",
+   "Depois escreve uma frase de até 60 letras. Uma por jogador para sempre."
+  ],
+  "delivery": [
+   "A frase aparece num livro com a data do primeiro dia, num baú pequeno enterrado 2 blocos sob a primeira cama; se o lugar mudou ou é de outro, vai para o diário.",
+   "Em servidor: o próximo jogador novo recebe a frase como o seu próprio Sinal Desconhecido, sem o nome do autor. Passa por filtro do servidor; `message.share_with_newcomers` pode desligar.",
+   "Nada do passado é alterado: a mensagem sempre esteve lá. Por isso não há paradoxo nem mundo desfeito."
+  ],
+  "reward": "`closed_loop` e a devolução na boca do buraco de minhoca, em Saturno, com salto de 90 dias nas âncoras do jogador."
+ },
+ "time_dilation": {
+  "factor": 60,
+  "cap_days": 90,
+  "rules_in": "gargantua_hole.json, campo time_dilation.rules"
+ },
+ "structures": [
+  {
+   "id": "thread_table",
+   "name": "Mesa dos Oito Fios",
+   "look": "Oito cordas de luz sobre moldura de madeira escura, no centro do nicho da primeira cama.",
+   "rarity": "1 por jogador",
+   "loot": [
+    "light_thread",
+    "mission_log_endless_shelf"
+   ]
+  },
+  {
+   "id": "unwritten_book",
+   "name": "Livro por Escrever",
+   "look": "Livro de 5 blocos aberto em branco; mostra o mapa dos mundos que o jogador ainda não pisou.",
+   "rarity": "1 por visita, na ala em branco",
+   "loot": [
+    "star_chart_fragment",
+    "light_thread",
+    "minecraft:writable_book"
+   ]
+  },
+  {
+   "id": "tessar_index_room",
+   "name": "Sala do Índice",
+   "look": "Um Arquivista anota tudo o que você já quebrou. Pergunte, e ele lê em voz alta.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "light_thread"
+   ],
+   "biome": "shelf_recent"
+  },
+  {
+   "id": "hael_goodbye_bench",
+   "name": "Banco da Despedida",
+   "look": "Banco de luz onde um Hael se despede de você na primeira vez que se veem.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "light_thread"
+   ],
+   "biome": "shelf_first_days"
+  }
+ ],
+ "rare": {
+  "item": "closed_loop",
+  "where": "Entregue ao mandar a mensagem. Um por jogador.",
+  "use": "Bússola que sempre aponta para a primeira cama, de qualquer sistema, mesmo com o mapa desligado.",
+  "look": "Anel de fio dourado sem começo nem ponta, girando sobre si."
+ },
+ "facts": "Ficção. Ninguém sabe o que há dentro de um buraco negro.",
+ "music": "O tema de Alvorada, tocado devagar em órgão e caixinha de música, sobre os sons dos lugares do jogador.",
+ "disc": {
+  "item": "music_disc_endless_shelf",
+  "structure": "unwritten_book",
+  "where": "No meio do livro em branco: é a música do primeiro dia, tocada por você."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "light_thread",
+   "minecraft:paper"
+  ],
+  "life": []
+ }
+}

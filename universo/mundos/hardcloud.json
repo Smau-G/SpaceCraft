@@ -1,0 +1,572 @@
+{
+ "id": "hardcloud",
+ "name": {
+  "pt": "Nuvem Dura",
+  "en": "Hardcloud"
+ },
+ "system": "gargantua",
+ "kind": "planet",
+ "parent": "gargantua_hole",
+ "tier": 5,
+ "theme": "Nuvens congeladas em que se anda, uma camada sobre a outra, sem nunca ver o chão.",
+ "wow": "Você anda numa nuvem, a neblina abre um buraco e, 80 blocos abaixo, há outra nuvem igual, com a sua própria sombra enorme desenhada nela dentro de um arco de luz.",
+ "orbit": {
+  "radius_u": 16000,
+  "period_days": 40,
+  "body_radius_u": 270,
+  "tilt_deg": 26,
+  "parking_u": 351
+ },
+ "gravity": 0.8,
+ "day_ticks": 96000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.5,
+  "wind": 0.45,
+  "sound": "Gelo oco sob os pés, neve seca, estalo longo que corre pela nuvem.",
+  "gases": {
+   "N2": 70,
+   "NH3": 22,
+   "CH4": 7
+  }
+ },
+ "temperature": {
+  "day": -35,
+  "night": -115,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#8CA0B4",
+  "horizon": "#E8ECEE",
+  "fog": "#DCE2E6",
+  "fog_end_chunks": 14,
+  "stars_by_day": false,
+  "sun_scale": 0,
+  "bodies": [
+   {
+    "id": "gargantua_hole",
+    "scale": 2.4,
+    "note": "Moeda preta de borda dourada, vista por rasgos na nuvem."
+   }
+  ]
+ },
+ "descent": "A nave espera macio e bate em duro: a primeira nuvem range e racha em estrela; a segunda aguenta.",
+ "palette": [
+  "#3C4C5C",
+  "#7890A4",
+  "#B0C0CC",
+  "#DCE4E8",
+  "#FAFCFC",
+  "#D88A4A"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 150,
+  "amplitude": 90,
+  "recipe": "Três camadas de nuvem sólida (y 40, 150 e 260), 12 a 35 de espessura, bordas em almofada (soma de esferas de raio 6 a 18), ligadas por colunas e cascatas congeladas. Vãos de 30 a 80. Abaixo do y -20, gás escuro sem fundo.",
+  "caves": "Túneis brancos sem sombra dentro da nuvem; luz difusa vem de todo lado."
+ },
+ "biomes": [
+  {
+   "id": "cloud_shelf",
+   "name": "Prateleira de Nuvem",
+   "share": 0.5,
+   "surface": "packed_cloud",
+   "under": "cloud_ice",
+   "features": [
+    "almofadas de gelo",
+    "rasgos para a camada de baixo"
+   ],
+   "mood": "branco sem direção"
+  },
+  {
+   "id": "frozen_falls",
+   "name": "Cascatas Paradas",
+   "share": 0.3,
+   "surface": "cloud_ice",
+   "under": "cloud_ice",
+   "features": [
+    "colunas de 80",
+    "gotas presas no ar"
+   ],
+   "mood": "tempo parado"
+  },
+  {
+   "id": "bitter_hollows",
+   "name": "Ocos Amargos",
+   "share": 0.2,
+   "surface": "ammonia_frost",
+   "under": "cloud_ice",
+   "features": [
+    "túneis",
+    "névoa de amônia"
+   ],
+   "mood": "fechado, laranja sujo"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "packed_cloud",
+   "name": "Nuvem Compacta",
+   "kind": "soft",
+   "colors": [
+    "#FAFCFC",
+    "#ECF0F2",
+    "#DCE4E8",
+    "#CCD8DE"
+   ],
+   "look": "Tufos redondos com sombra azulada embaixo; bloco vizinho emenda o desenho.",
+   "hardness": 0.6,
+   "family": [
+    "slab"
+   ]
+  },
+  {
+   "id": "cloud_ice",
+   "name": "Gelo de Nuvem",
+   "kind": "ice",
+   "colors": [
+    "#B0C0CC",
+    "#A0B2C0",
+    "#C2D0DA",
+    "#7890A4"
+   ],
+   "look": "Gelo leitoso com camadas em arco.",
+   "hardness": 1.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "thin_cloud",
+   "name": "Nuvem Fina",
+   "kind": "soft",
+   "colors": [
+    "#F4F6F6",
+    "#E8E8E6",
+    "#FFFFFF",
+    "#E0D4C8"
+   ],
+   "look": "Parecida com a compacta, mas com furinhos e fundo creme. Racha 2 s depois de pisar.",
+   "hardness": 0.2
+  },
+  {
+   "id": "ammonia_frost",
+   "name": "Geada de Amônia",
+   "kind": "soft",
+   "colors": [
+    "#D8B89A",
+    "#C8A482",
+    "#E6CCB2",
+    "#D88A4A"
+   ],
+   "look": "Cristais laranja-claros em pena.",
+   "hardness": 0.5
+  }
+ ],
+ "ores": [
+  {
+   "block": "ammonia_ice_ore",
+   "drops": "ammonia_ice",
+   "host": "cloud_ice",
+   "y": [
+    20,
+    280
+   ],
+   "vein": 9,
+   "per_chunk": 9,
+   "tool": "iron",
+   "look": "Manchas laranja no gelo leitoso."
+  },
+  {
+   "block": "cloud_quartz_ore",
+   "drops": "minecraft:quartz",
+   "host": "cloud_ice",
+   "y": [
+    20,
+    280
+   ],
+   "vein": 7,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Pontas brancas em estrela."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "cloud_burrower",
+   "name": "Toupeira-Nuvem",
+   "look": "Bola de pelo branco com nariz de estrela azul e mãos de pá.",
+   "size": [
+    0.9,
+    0.7
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Só cava em nuvem firme. Seguir o rastro dela evita nuvem fina.",
+   "spawn": "Prateleiras, 2 a 4",
+   "drops": [
+    {
+     "item": "cloud_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Mergulha girando, deixa monte redondo, espirra ao sair."
+  },
+  {
+   "id": "echo_caller",
+   "name": "Chamador",
+   "look": "Figura alta coberta de geada, sem rosto, com um peito oco que brilha em laranja.",
+   "size": [
+    0.9,
+    2.4
+   ],
+   "hp": 56,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Imita rádio de resgate ou o nome de quem está no servidor (só texto, opção desligável) para atrair até nuvem fina. A luz laranja denuncia: resgate de verdade é azul.",
+   "spawn": "Ocos e neblina, 1",
+   "drops": [
+    {
+     "item": "echo_horn",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Parado, inclina a cabeça; ao ser descoberto, corre dobrado para trás."
+  },
+  {
+   "id": "hail_ram",
+   "name": "Carneiro de Granizo",
+   "look": "Carneiro branco com chifres de gelo em espiral.",
+   "size": [
+    1.4,
+    1.4
+   ],
+   "hp": 30,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "A cabeçada derruba pedaços de nuvem. Só passa por onde a nuvem aguenta.",
+   "spawn": "Prateleira de Nuvem, 2 a 5",
+   "drops": [
+    {
+     "item": "cloud_fur",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Recua três passos, abaixa, dispara."
+  },
+  {
+   "id": "fall_weaver",
+   "name": "Aranha de Cascata",
+   "look": "Aranha azul de pernas de gelo presa na queda congelada.",
+   "size": [
+    1.4,
+    1.0
+   ],
+   "hp": 32,
+   "damage": 7,
+   "temper": "hostil",
+   "behavior": "Quebra o degelo atrás de você, nunca à frente. Tem sempre saída por cima.",
+   "spawn": "Cascatas Paradas, 1 a 3",
+   "drops": [
+    {
+     "item": "ammonia_ice",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Desce de cabeça por um fio de água que congela."
+  },
+  {
+   "id": "hail_ray",
+   "name": "Raia de Granizo",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, barriga clara; coroa de chifres, jardim nas costas.",
+   "size": [
+    7.8,
+    1.9
+   ],
+   "hp": 40,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Plana entre as camadas e traz gelo novo nas costas.",
+   "spawn": "Prateleira de Nuvem, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "horn_crown",
+    "back": "back_garden",
+    "skin": "skin",
+    "pattern": "belly_fade",
+    "behavior": "startle_wave",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "rime_squat",
+   "name": "Sapo de Geada",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, faixas; fenda sem olhos, antenas.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 9,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Da cor da nuvem; a língua alcança 6 blocos.",
+   "spawn": "Quedas Congeladas, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "ambusher",
+    "medium": "ground",
+    "head": "blind_slit",
+    "back": "long_antennae",
+    "skin": "skin",
+    "pattern": "bands",
+    "behavior": "false_calm",
+    "attack": "claw",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "cloud_ram",
+   "name": "Coice-Branco",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, faixas; fenda sem olhos, vela.",
+   "size": [
+    1.6,
+    1.9
+   ],
+   "hp": 35,
+   "damage": 5,
+   "temper": "territorial",
+   "behavior": "Defende a ponte de nuvem mais estreita.",
+   "spawn": "Prateleira de Nuvem, 1 a 2",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "blind_slit",
+    "back": "sail",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "hold_ground",
+    "attack": "echo_cry",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "crystal_midge",
+   "name": "Moscardo de Cristal",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de cristal, linhas acesas; luz no peito, cristais.",
+   "size": [
+    0.7,
+    0.5
+   ],
+   "hp": 8,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Mora nos ocos e tilinta quando há chão fino.",
+   "spawn": "Ocos Amargos, 6 a 14",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "thin_cloud_break",
+   "name": "Nuvem que cede",
+   "trigger": "Pisar em nuvem fina",
+   "effect": "Queda de 30 a 80 blocos até a camada de baixo; da última, para o gás.",
+   "warning": "Fundo creme no bloco, rachadura em estrela e estalo por 2 s.",
+   "counter": "Seguir Toupeira-Nuvem, usar vara de sondagem ou corda."
+  },
+  {
+   "id": "whiteout",
+   "name": "Branco total",
+   "trigger": "A cada 20 a 35 minutos, por 3 minutos",
+   "effect": "Visão de 4 blocos, bússola some, -20 °C; o chão e o céu ficam iguais.",
+   "warning": "Horizonte some de um lado 40 s antes e a sombra do jogador apaga.",
+   "counter": "Parar, marcar com tocha elétrica, seguir cabo-guia."
+  }
+ ],
+ "structures": [
+  {
+   "id": "liar_outpost",
+   "name": "Posto do Relatório Bonito",
+   "look": "Cabana laranja com mapas de um chão verde que não existe. O farol diz mundo perfeito; os dados do robô desmontado dizem o contrário. Religá-lo revela a verdade e uma emboscada de Chamadores.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "mission_log_hardcloud",
+    "basic_circuit",
+    "oxygen_canister"
+   ]
+  },
+  {
+   "id": "docking_ring_wreck",
+   "name": "Anel que Ainda Gira",
+   "look": "Estação partida presa entre duas nuvens, girando. Acoplar exige igualar o giro em um minijogo de 20 s.",
+   "rarity": "1 a cada 500 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "battery_cell",
+    "signal_recorder"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "frozen_breath",
+  "where": "Dentro das cascatas paradas, na camada de baixo, em bolha que só trinca com som: tocar o `echo_horn` perto; 1 a cada 250 chunks.",
+  "use": "Cápsula de hibernação: pular uma viagem longa ou esperar uma noite inteira em segurança.",
+  "look": "Baforada branca presa numa bolha de vidro, ainda se mexendo."
+ },
+ "facts": "Ficção. Nenhum mundo conhecido tem nuvem sólida; aqui a graça é o estranho, não a física.",
+ "music": "Piano preparado com feltro, notas soltas, um eco que responde errado.",
+ "disc": {
+  "item": "music_disc_hardcloud",
+  "structure": "liar_outpost",
+  "where": "No Posto do Relatório Bonito, atrás do relatório."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "glacier_tongues",
+   "natural_bridge"
+  ],
+  "minerals": [
+   "ammonia_ice",
+   "minecraft:quartz"
+  ],
+  "life": [
+   "thin",
+   "cold"
+  ]
+ }
+}

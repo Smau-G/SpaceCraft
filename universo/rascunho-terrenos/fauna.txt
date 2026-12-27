@@ -1,0 +1,188 @@
+@callisto
+Rodelo de Cratera|crater_roller|roller|grazer|stone|Desce a parede da cratera rolando e sobe devagar, o dia inteiro.|Mar de crateras
+Andarilho de Cacos|shard_walker|golem|guardian|ice|Se remonta com o gelo que você quebra perto dele.|Agulhas
+Casa-Velha|old_shell|snail|giant|stone|Anda 1 bloco por minuto há mil anos; o rastro dele é uma estrada lisa.|Valhalla
+Miúdo de Geada|frost_mite|swarm_mite|swarm|crystal|Marcha em fila até qualquer calor e rói o isolamento.|Agulhas
+@ceres
+Placudo de Barro|clay_plate|plated_crawler|grazer|shell|Lambe sal das encostas e deixa trilha branca.|Barro Negro
+Pinça de Sal|salt_pincer|crab|scavenger|crystal|Troca um caco de sal por qualquer coisa de metal.|Luzes de Sal
+Lasca Errante|harbor_wisp|wisp|guardian|stone|Ronda o guindaste e apaga lâmpadas esquecidas.|Cais Velho
+Escavado|brine_borer|squat|ambusher|skin|Finge ser poça; pula quando alguém pisa na beira.|Luzes de Sal
+@charon
+Casca-Rubra|red_shellback|snail|grazer|shell|Raspa a tolina do polo e fica cada vez mais vermelho.|Polo Vermelho
+Guarda do Fosso|moat_golem|golem|guardian|ice|Só se mexe quando você dá as costas para o fosso.|Norte Quebrado
+Fila de Luto|mourning_line|swarm_mite|swarm|shell|Andam em fila atrás do último jogador que morreu ali.|Serenidade
+Espreita-Calma|calm_stalker|stalker|ambusher|ice|Mora no teto das fendas e desce por um fio.|Norte Quebrado^
+@daybreak
+Lebre de Poeira|dust_hare|hopper|grazer|fur|Cava uma toca por noite; a toca velha vira sua adega.|Planície do Recomeço
+Pardal-Clarim|bugle_sparrow|bird|grazer|fur|Canta 10 s antes da parede de pó chegar.|Nascentes Escondidas
+Caracol de Mesa|mesa_snail|snail|grazer|shell|Deixa trilha úmida em que planta pega.|Mesas Claras
+Bagre de Fonte|spring_catfish|long_fish|grazer|skin|Peixe manso; dá pesca de verdade.|Nascentes Escondidas~
+Tatu-Bola Claro|pale_roller|roller|scavenger|shell|Desenterra sementes e às vezes ferro.|Planície do Recomeço
+@deimos
+Pedrisco|pebble_mite|swarm_mite|swarm|shell|Um susto e o bando inteiro flutua por um minuto.|Dunas Macias
+Rolha|dust_plug|snail|grazer|stone|Tapa buracos; tapa também a sua porta.|Baixada
+Redemoinho Frio|cold_wisp|wisp|guardian|stone|Gira em volta da pedra mais clara da lua.|Crista Clara
+@draugr
+Coveiro|grave_borer|burrower|scavenger|stone|Enterra tudo o que cai no chão, com cuidado.|Montes
+Casco de Farol|beam_crab|crab|guardian|metal|Vira o casco para o pulsar e brilha; só ataca no escuro.|Cicatriz do Feixe
+Pó que Anda|walking_ash|swarm_mite|swarm|metal|Corre para baixo de você na hora do feixe, pela sombra.|Campo de Menires
+Lousa|slate_golem|golem|guardian|stone|Tem nomes riscados; o último é sempre o seu.|Montes
+@enceladus
+Pulga de Vapor|steam_flea|swarm_mite|swarm|crystal|Sobe no jato e cai como neve.|Listras de Tigre
+Concha-Gêiser|geyser_shell|snail|grazer|ice|Se tampa antes do jato: o melhor aviso que existe.|Listras de Tigre
+Lateral de Neve|snow_sidler|crab|scavenger|crystal|Constrói montinhos em fila apontando para o gêiser mais novo.|Campos de Neve
+Peixe-Agulha Branco|white_needlefish|long_fish|predator|translucent|Vive no mar de baixo; segue lanterna.|Fendas~
+@europa
+Lesma de Tubo|tube_slug|snail|grazer|shell|Come a crosta das chaminés e as mantém abertas.|Oceano Escondido
+Dardo Cego|blind_dart|long_fish|predator|skin|Caça pelo tremor; pare e ele passa.|Oceano Escondido~
+Placa Viva|chaos_golem|golem|guardian|ice|Uma placa do Caos que se levanta se você minerar nela.|Terreno do Caos
+@farewell
+Cervo Dourado|gold_stag|quadruped|grazer|fur|Troca de galhada quando as folhas caem.|Bosques de Ouro
+Varredor|leaf_sweeper|plated_crawler|scavenger|shell|Junta folhas em montes; há coisas perdidas dentro.|Avenidas Vazias
+Andorinha do Fim|last_swallow|bird|grazer|fur|Todo entardecer voa em direção à estrela e volta.|Bosques de Ouro
+Sapo de Leito|riverbed_squat|squat|grazer|skin|Dorme na lama seca; acorda com um balde de água.|Rios Secos
+@ganymede
+Boi de Ferro|iron_ox|plated_crawler|grazer|metal|Pasta limalha; o rebanho sempre aponta para o norte.|Sulcos
+Carrapicho Magnético|burr_wisp|wisp|swarm|metal|Gruda em quem usa armadura de ferro.|Planalto Escuro
+Enguia de Fenda|rift_eel|serpent|predator|shell|Só ataca quando a aurora apaga.|Sulcos
+Tartaruga-Bússola|compass_snail|snail|giant|stone|A concha gira devagar; a ponta mostra a base mais perto.|Planalto Escuro
+@gargantua_hole
+Craca do Disco|disk_barnacle|swarm_mite|swarm|metal|Vive agarrada no lado frio das rochas.|Bancos de Fora
+Pedra Lenta|slow_stone|golem|guardian|crystal|Para você ela não se mexe; para quem está longe, corre.|Última Beirada
+@hardcloud
+Raia de Granizo|hail_ray|glider|grazer|skin|Plana entre as camadas e traz gelo novo nas costas.|Prateleira de Nuvem
+Sapo de Geada|rime_squat|squat|ambusher|skin|Da cor da nuvem; a língua alcança 6 blocos.|Quedas Congeladas
+Coice-Branco|cloud_ram|quadruped|guardian|fur|Defende a ponte de nuvem mais estreita.|Prateleira de Nuvem
+Moscardo de Cristal|crystal_midge|swarm_mite|swarm|crystal|Mora nos ocos e tilinta quando há chão fino.|Ocos Amargos
+@hd_189733_b
+Craca de Vitral|vitral_barnacle|snail|grazer|glass|Cola no recife e fica mais bonita a cada chuva.|Recifes de Vidro
+Verme-Prisma|prism_worm|burrower|predator|metal|Atravessa o recife e deixa túnel seguro do vento.|Recifes de Vidro
+Lateral de Cobalto|cobalt_sidler|crab|scavenger|metal|Anda contra o vento, de lado, sem nunca voar.|Azul Profundo
+@iapetus
+Meio a Meio|half_tripod|tripod|grazer|stone|Uma perna branca, duas pretas; pisa só na cor certa.|Retalhos
+Bola de Giz|chalk_roller|roller|grazer|stone|Risca o chão escuro com linhas compridas.|Lado Branco
+Fenda da Muralha|wall_stalker|stalker|ambusher|shell|Mora na sombra da muralha e persegue por cima.|Muralha^
+Miúdo de Fuligem|soot_mite|swarm_mite|swarm|shell|Cobre qualquer coisa branca que você construir.|Lado Preto
+@io
+Casca-Brasa|ember_shellback|snail|grazer|stone|Atravessa lava devagar; dá para ir em cima dele.|Caldeira Loki
+Verme do Enxofre|sulfur_worm|burrower|predator|stone|O chão estufa amarelo 2 s antes.|Planície Amarela_
+Pinça Rubra|red_pincer|crab|guardian|stone|Protege os jatos do anel vermelho.|Anel Vermelho
+Mosca de Cinza|ash_mite|swarm_mite|swarm|glass|Nuvem de vidro fino depois da erupção.|Anel Vermelho
+@janssen
+Lateral de Diamante|diamond_sidler|crab|guardian|crystal|Senta em cima do veio; cede por outro diamante.|Costa Facetada
+Placa de Grafite|graphite_plate|plated_crawler|grazer|stone|Raspa icebergs e deixa um rastro que escreve.|Icebergs de Grafite
+Verme de Lava Densa|deep_lava_worm|burrower|predator|metal|Cruza o iceberg por dentro.|Icebergs de Grafite
+Fagulha Presa|caged_spark|wisp|swarm|metal|Mora na sombra; some no calor do dia.|Serra de Sombra
+@jupiter
+Plâncton de Nuvem|cloud_krill|swarm_mite|swarm|glass|Chove de baixo para cima quando vem tempestade.|Zona Creme
+Craca-Plataforma|platform_snail|snail|grazer|shell|Cola na sua plataforma e tapa os furos.|Zona Creme
+Verme da Mancha|spot_worm|burrower|giant|skin|Nada em círculo no olho da Mancha, nunca sai.|Grande Mancha
+Lateral de Lastro|ballast_sidler|crab|scavenger|metal|Vive pendurado; seu peso baixa a plataforma um bloco.|Cinturão Ferrugem
+@kuiper_belt
+Bola de Gelo Sujo|dirty_iceball|roller|grazer|ice|Vira cometa pequeno se ganhar velocidade.|Berçário de Cometas
+Casa Fria|cold_house|snail|giant|ice|A concha é oca e cabe uma pessoa: abrigo natural.|Corpos Vermelhos
+Lasca Antiga|old_sliver|wisp|guardian|crystal|Guarda a pedra mais velha do Sistema Solar.|Beirada
+Miúdo do Contato|contact_mite|swarm_mite|swarm|crystal|Faz ponte viva entre dois corpos colados.|Pares de Contato
+@mercury
+Placudo de Grafite|graphite_crawler|plated_crawler|grazer|metal|Anda sempre na faixa morna; siga e você vive.|Planície Tostada
+Verme da Escarpa|scarp_worm|burrower|predator|stone|Sai quando a sombra cobre a escarpa.|Escarpas
+Lateral-Espelho|mirror_sidler|crab|guardian|metal|O casco polido devolve luz e cega por 2 s.|Poços Azuis
+Fila do Polo|polar_mite|swarm_mite|swarm|shell|Trazem gelo em grãos para um só monte.|Cratera do Polo
+@miranda
+Rolha de Penhasco|cliff_plug|snail|grazer|ice|Sobe Verona inteira em um mês.|Penhasco Verona
+Costura Viva|seam_serpent|stalker|predator|ice|Passa de um retalho a outro por baixo.|Emendas
+Miúdo de Coroa|corona_mite|swarm_mite|swarm|crystal|Desenham as linhas da coroa; mude uma e eles consertam.|Coroa
+Tombo|tumble_golem|golem|scavenger|ice|Cai do penhasco, se junta, sobe de novo.|Penhasco Verona
+@neptune
+Craca de Rajada|gust_barnacle|snail|grazer|shell|Só sai da concha entre duas rajadas.|Ilhas de Vento
+Lateral de Diamante Frio|cold_sidler|crab|scavenger|crystal|Cata diamante de chuva e enfeita a toca.|Ilhas de Vento
+Raia Supersônica|sonic_ray|glider|predator|skin|Ouve-se depois que ela já passou.|Nuvens Velozes
+Dardo do Fundo|deep_dart|long_fish|predator|shell|Sobe da parte quente atrás de luz.|Fundo Quente~
+@phobos
+Miúdo de Sulco|groove_mite|swarm_mite|swarm|shell|Corre pelo sulco como trem.|Sulcos
+Bola Azul|blue_roller|roller|grazer|stone|Desce a Stickney e leva 4 minutos.|Cratera Stickney
+Casco da Laje|slab_sidler|crab|guardian|stone|Tira toda pedrinha de perto da laje.|Campo da Laje
+Casa de Pó|dust_house|snail|grazer|stone|Marca do pé dela dura anos.|Sulcos
+@planet_nine
+Lateral de Brasa|ember_sidler|crab|scavenger|stone|Carrega um carvão aceso na pinça grande.|Fenda Morna
+Placa-Noite|night_plate|plated_crawler|grazer|stone|Só se vê porque tampa as estrelas.|Planície Negra
+Vidro que Espia|peeking_glass|sessile|ambusher|crystal|Uma árvore de vidro a mais no bosque.|Bosque de Vidro
+Verme Surdo|deaf_worm|burrower|predator|shell|Mora onde não há som e sente só peso.|Campo Mudo
+@pluto
+Rolador do Coração|heart_roller|roller|grazer|ice|Desliza de célula em célula, sempre para o centro.|Geleira do Coração
+Lateral de Lâmina|blade_sidler|crab|guardian|crystal|Fica nas passagens estreitas, com as pinças abertas.|Lâminas
+Montanha Pequena|small_mountain|golem|guardian|ice|Boia na geleira como as grandes, e abre os olhos.|Montanhas que Boiam
+Miúdo de Piche|tar_mite|swarm_mite|swarm|shell|Gruda na bota e atrasa o passo.|Faixa Escura
+@poltergeist
+Boi Virado|upside_ox|quadruped|grazer|shell|Pasta de cabeça para baixo no chão que subiu.|Colinas Erguidas
+Lateral de Garfo|fork_sidler|crab|scavenger|metal|Usa talher como pinça.|Vila Mudada
+Agulha Viva|living_spike|sessile|ambusher|crystal|Aponta para quem tem mais ferro.|Espinhos de Ferro
+Poeira que Conta|counting_dust|wisp|swarm|metal|Forma números; o número é quantas coisas mudaram de lugar.|Vila Mudada
+@proxima_b
+Veado de Sombra|shade_deer|quadruped|grazer|fur|Pelo preto que esquenta com pouca luz.|Mata Negra
+Pio-Vermelho|red_piper|bird|grazer|fur|Cala 20 s antes do ataque da estrela.|Mata Negra
+Lateral de Resina|resin_sidler|crab|scavenger|shell|Cobre a toca de resina à prova de radiação.|Planalto em Brasa
+Lobo da Geleira|glacier_wolf|quadruped|predator|fur|Caça em trio no lado da noite.|Geleira da Noite
+@saturn
+Lateral de Anel|ring_sidler|crab|scavenger|crystal|Salta de lasca em lasca, de lado.|Anel Denso
+Casa-Gelo Girante|spinning_shell|snail|grazer|ice|Gira junto com o anel; boa plataforma.|Anel Denso
+Água-Viva Caramelo|caramel_jelly|floater|grazer|translucent|Cheira a açúcar; solta lastro quando assusta.|Nuvens Caramelo
+Falcão do Hexágono|hexagon_hawk|glider|predator|skin|Voa só em linha reta e vira a 60 graus.|Hexágono
+@shallows
+Peixe-Rasante|skim_fish|shoal_fish|swarm|skin|Passa entre suas pernas e foge antes da onda.|Mar pelo Joelho~
+Casa-Âncora|anchor_shell|snail|grazer|shell|Gruda na pedra; segure nela durante a onda.|Pedras-Pente
+Dardo de Poço|well_dart|long_fish|predator|skin|Mora nos poços fundos e sobe em arco.|Poços~
+Placudo de Maré|tide_plate|plated_crawler|grazer|shell|Baixo e pesado: a água passa por cima.|Mar pelo Joelho
+Sapo-Corrente|current_squat|squat|ambusher|skin|Fica de boca aberta contra a corrente.|Pedras-Pente
+@sirius_mirror
+Lateral Polida|polished_sidler|crab|scavenger|metal|Quase invisível: só a sombra anda.|Planícies de Espelho
+Serpente de Sombra|shadow_serpent|serpent|predator|glass|Passa de sombra em sombra.|Campo de Agulhas
+Casa-Reflexo|mirror_shellback|snail|grazer|glass|Mostra na concha o que vem por trás de você.|Planícies de Espelho
+Miúdo de Fenda|seam_mite|swarm_mite|swarm|metal|Enche a fenda fria quando a luz chega.|Fendas Frias
+@sun
+Miúdo da Vela|sail_mite|swarm_mite|swarm|metal|Remenda a vela com fio de luz.|Sombra da Vela
+Lateral-Escória|slag_sidler|crab|scavenger|metal|Só anda na sombra das placas.|Convés em Brasa
+@tarval
+Pássaro Mudo|mute_bird|squat|grazer|skin|Abre a boca e nada sai; se sair som, corra.|Mata Muda
+Placudo de Cobre|copper_plateback|plated_crawler|grazer|metal|Suas placas batem como pratos quando corre.|Estepe de Cobre
+Raiz-Ouvido|ear_root|sessile|ambusher|skin|Abre na direção do seu passo e fecha.|Vale em Concha
+Miúdo de Eco|echo_mite|swarm_mite|swarm|metal|Repete o último barulho que ouviu, longe de você.|Vale em Concha
+@titan
+Peixe de Metano|methane_fish|long_fish|grazer|skin|Pesca boa; frio que queima a mão.|Mar do Kraken~
+Lateral de Seixo|pebble_sidler|crab|scavenger|stone|Um seixo que anda, no meio de mil que não.|Terra dos Rios
+Balão de Fuligem|soot_floater|floater|giant|skin|Cobre o céu de um vale inteiro.|Dunas de Fuligem
+Casa-Tolina|tholin_shell|snail|grazer|shell|Sobe a duna de um lado, desce do outro, sempre reta.|Dunas de Fuligem
+@trappist_1e
+Boi de Vento|wind_ox|quadruped|grazer|fur|Deita de costas para o vento; o rebanho aponta o caminho.|Terraços de Vento
+Miúdo de Arco|arch_mite|swarm_mite|swarm|shell|Cola pedrinhas e aumenta o arco.|Bosque de Arcos
+Lateral-Vela|sail_sidler|crab|scavenger|shell|Abre a vela e deixa o vento levar.|Terraços de Vento
+Andorinha dos Sete|seven_swallow|bird|grazer|fur|Aparecem mais quando os planetas se alinham.|Bosque de Arcos
+@trappist_1f
+Peixe-Verde|green_shoal|shoal_fish|swarm|skin|O cardume copia a forma do que nada perto.|Raiz Funda~
+Dardo-Maré|tide_dart|long_fish|predator|skin|Só chega às ilhas na maré alta.|Arquipélago~
+Sapo de Tapete|mat_squat|squat|grazer|skin|Todo o bando afunda junto quando a maré vira.|Arquipélago
+Casa-Limo|slime_shell|snail|grazer|shell|Leva um jardim nas costas.|Grandes Troncos
+@triton
+Lateral Rosado|pink_sidler|crab|scavenger|crystal|Empilha gelo rosa em torres.|Capa Rosa
+Casa de Nitrogênio|nitrogen_shell|snail|grazer|ice|Evapora um pouco cada dia e se refaz à noite.|Lagos Congelados
+Miúdo de Jato|plume_mite|swarm_mite|swarm|glass|Pega carona no gêiser preto.|Capa Rosa
+Bloco Errado|retro_golem|golem|guardian|ice|Anda de costas, como a lua.|Casca de Melão
+@twinshade
+Lebre de Sal|salt_hare|hopper|grazer|fur|Tem duas sombras e se esconde na mais escura.|Planícies de Sal
+Lateral de Duna|dune_sidler|crab|scavenger|shell|Escreve duas trilhas, uma por sol.|Dunas de Estrela
+Raia-Barbatana|fin_ray|glider|grazer|skin|Contorna a serra na hora fresca.|Serra das Barbatanas
+Verme do Poente|dusk_worm|burrower|predator|shell|Sobe quando o primeiro sol some.|Dunas de Estrela_
+@uranus
+Balão de Menta|mint_floater|floater|grazer|translucent|Cheio de metano: não leve fogo.|Balsas de Menta
+Raia Deitada|sideways_ray|glider|grazer|skin|Voa de lado, como tudo aqui.|Floresta Deitada
+Lateral-Joia|gem_sidler|crab|guardian|crystal|O casco é diamante de chuva.|Chuva de Diamante
+Miúdo Amarelo|yellow_mite|swarm_mite|swarm|shell|Cheira mal e avisa onde a bruma pega.|Bruma de Enxofre
+@venus
+Placudo de Chumbo|lead_plate|plated_crawler|grazer|metal|Lambe a neve metálica dos picos.|Picos de Neve Metálica
+Verme da Tessela|tessera_worm|burrower|predator|stone|Percorre a grade por baixo; ouça as cristas estalarem.|Tesselas
+Lateral de Ferro Mole|soft_iron_sidler|crab|scavenger|metal|Anda deformando; bata e ele muda de forma.|Domos-Panqueca
+@asteroid_belt
+Casa-Níquel|nickel_shell|snail|grazer|stone|Come minério; quebre a concha vazia e ache o que sobrou.|Rochas de metal
+Lasca de Colisão|impact_wisp|wisp|swarm|stone|Sobra de uma batida que ainda gira.|Rochas claras
+Lateral de Garimpo|prospector_sidler|crab|scavenger|metal|Troca uma pepita por um parafuso.|Rochas escuras

@@ -1,0 +1,913 @@
+{
+ "id": "kepler_62f",
+ "name": {
+  "pt": "Kepler-62 f",
+  "en": "Kepler-62 f"
+ },
+ "system": "kepler_62",
+ "kind": "planet",
+ "parent": "kepler_62_star",
+ "tier": 6,
+ "theme": "Um oceano gelado com fumaça no horizonte: ilhas de vulcão, icebergs e baleias.",
+ "wow": "Tudo é mar e névoa. Então a névoa sobe, e o que parecia uma serra solta um jato de água e mergulha.",
+ "orbit": {
+  "radius_u": 8800,
+  "period_days": 267,
+  "body_radius_u": 312,
+  "tilt_deg": 17,
+  "parking_u": 406
+ },
+ "gravity": 1.1,
+ "day_ticks": 30000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 3.0,
+  "wind": 0.5,
+  "sound": "Mar batendo em gelo, buzina funda de baleia, vapor.",
+  "gases": {
+   "N2": 52,
+   "CO2": 41,
+   "O2": 6,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 4,
+  "night": -16,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#5C7C94",
+  "horizon": "#D0D4CC",
+  "fog": "#B8C4C4",
+  "fog_end_chunks": 14,
+  "sunset": [
+   "#E0A070",
+   "#7C6C84"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 0.75,
+  "bodies": [],
+  "note": "Estrela pequena, pálida, alaranjada."
+ },
+ "descent": "Azul-chumbo com manchas brancas à deriva e três colunas de fumaça.",
+ "palette": [
+  "#1C2830",
+  "#2E4654",
+  "#54707C",
+  "#A8BCC0",
+  "#E4ECEA",
+  "#D86030"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 48,
+  "amplitude": 60,
+  "recipe": "Mar no y 66 cobrindo três quartos do mundo, fundo de 20 a 60. Ilhas de vulcão em cone, em arco, com praia de areia preta. Icebergs grandes de topo chato. Fundo com chaminés e floresta de algas gigantes.",
+  "caves": "Tubos de lava alagados que ligam ilhas por baixo."
+ },
+ "biomes": [
+  {
+   "id": "k62_iceberg_sea",
+   "name": "Mar de Icebergs",
+   "share": 0.5,
+   "surface": "k62_sea_floor",
+   "under": "k62_pillow_basalt",
+   "features": [
+    "mar frio",
+    "icebergs",
+    "baleias"
+   ],
+   "mood": "imenso",
+   "water_y": 66
+  },
+  {
+   "id": "k62_kelp_forest",
+   "name": "Mata de Alga",
+   "share": 0.2,
+   "surface": "k62_sea_floor",
+   "under": "k62_pillow_basalt",
+   "features": [
+    "algas de 40 blocos",
+    "luz verde"
+   ],
+   "mood": "submerso e calmo",
+   "water_y": 66
+  },
+  {
+   "id": "k62_volcano_arc",
+   "name": "Arco de Fogo",
+   "share": 0.2,
+   "surface": "k62_black_sand",
+   "under": "k62_pillow_basalt",
+   "features": [
+    "cones",
+    "fontes quentes",
+    "praia preta"
+   ],
+   "mood": "quente no meio do frio",
+   "temperature": {
+    "day": 18,
+    "night": 6
+   }
+  },
+  {
+   "id": "k62_moss_isles",
+   "name": "Ilhas de Musgo",
+   "share": 0.1,
+   "surface": "k62_sea_moss",
+   "under": "k62_pillow_basalt",
+   "features": [
+    "musgo alto",
+    "ninhos",
+    "neblina"
+   ],
+   "mood": "verde inesperado"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "k62_black_sand",
+   "name": "Areia Preta",
+   "kind": "falling",
+   "colors": [
+    "#2C2C30",
+    "#242428",
+    "#38383C",
+    "#4A4A4E"
+   ],
+   "look": "Areia de basalto com brilho.",
+   "hardness": 0.5
+  },
+  {
+   "id": "k62_sea_floor",
+   "name": "Fundo de Mar",
+   "kind": "soft",
+   "colors": [
+    "#4C5C5C",
+    "#405050",
+    "#5A6A68",
+    "#344242"
+   ],
+   "look": "Lodo cinza com conchinhas.",
+   "hardness": 0.5
+  },
+  {
+   "id": "k62_pillow_basalt",
+   "name": "Basalto-Almofada",
+   "kind": "stone",
+   "colors": [
+    "#3C4448",
+    "#323A3E",
+    "#4A5256",
+    "#282E32"
+   ],
+   "look": "Bolhas de lava esfriada, uma em cima da outra.",
+   "hardness": 2.0,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "k62_sea_moss",
+   "name": "Musgo de Mar",
+   "kind": "grass",
+   "colors": [
+    "#6C8450",
+    "#5E7644",
+    "#7E9660",
+    "#4E6238"
+   ],
+   "look": "Musgo fofo e molhado.",
+   "hardness": 0.5
+  },
+  {
+   "id": "k62_berg_ice",
+   "name": "Gelo de Iceberg",
+   "kind": "ice",
+   "colors": [
+    "#CCE0E8",
+    "#BCD2DC",
+    "#DCECF2",
+    "#A4BECA"
+   ],
+   "look": "Gelo branco-azulado com faixas.",
+   "hardness": 0.6
+  }
+ ],
+ "plants": [
+  {
+   "id": "k62_giant_kelp",
+   "name": "Alga-Torre",
+   "look": "Alga de 40 blocos com bolsas de ar.",
+   "use": "Comida, corda e oxigênio."
+  },
+  {
+   "id": "k62_island_moss",
+   "name": "Musgo Alto",
+   "look": "Musgo que chega à cintura.",
+   "use": "Cama macia; adubo."
+  },
+  {
+   "id": "k62_vent_coral",
+   "name": "Coral de Chaminé",
+   "look": "Coral laranja em volta da água quente.",
+   "use": "Tinta; indica calor."
+  }
+ ],
+ "ores": [
+  {
+   "block": "gen_coal_ore",
+   "drops": "minecraft:coal",
+   "host": "k62_pillow_basalt",
+   "y": [
+    0,
+    140
+   ],
+   "vein": 14,
+   "per_chunk": 4,
+   "tool": "wood",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é raro."
+  },
+  {
+   "block": "gen_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -64,
+    100
+   ],
+   "vein": 9,
+   "per_chunk": 14,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_copper_ore",
+   "drops": "minecraft:raw_copper",
+   "host": "k62_pillow_basalt",
+   "y": [
+    0,
+    110
+   ],
+   "vein": 10,
+   "per_chunk": 10,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -40,
+    80
+   ],
+   "vein": 10,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -64,
+    30
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_redstone_ore",
+   "drops": "minecraft:redstone",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -64,
+    15
+   ],
+   "vein": 7,
+   "per_chunk": 12,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_lapis_ore",
+   "drops": "minecraft:lapis_lazuli",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -64,
+    14
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_bauxite_ore",
+   "drops": "raw_bauxite",
+   "host": "k62_pillow_basalt",
+   "y": [
+    -20,
+    120
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "k62_ridge_whale",
+   "name": "Baleia-Serra",
+   "look": "Baleia de cabeça larga, quatro nadadeiras, barriga com pregas. Pele de couro, olhos falsos; pente de filtro, jardim nas costas.",
+   "size": [
+    9.0,
+    6.0
+   ],
+   "hp": 418,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "As costas parecem ilha; há musgo nelas.",
+   "spawn": "Mar de Icebergs, 1",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Nado de 6 s por ciclo, corpo todo em onda; sombra no chão avisa a chegada.",
+   "build": {
+    "body": "leviathan",
+    "niche": "giant",
+    "medium": "water",
+    "head": "filter_comb",
+    "back": "back_garden",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "answer_song",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k62_whisker_seal",
+   "name": "Foca-Bigode",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, barriga clara; focinho macio.",
+   "size": [
+    1.3,
+    0.9
+   ],
+   "hp": 36,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Toma sol na praia preta e avisa da erupção.",
+   "spawn": "Arco de Fogo, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "belly_fade",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k62_ice_puffin",
+   "name": "Papagaio de Gelo",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, olhos falsos; bico longo.",
+   "size": [
+    0.5,
+    0.6
+   ],
+   "hp": 7,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Faz ninho no musgo e traz peixe.",
+   "spawn": "Ilhas de Musgo, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k62_spark_herring",
+   "name": "Arenque-Faísca",
+   "look": "Folha fina com nadadeira em volta toda; sempre em cardume. Pele de couro, faixas; sem cabeça.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 5,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Cardume que acende junto.",
+   "spawn": "Mar de Icebergs, 6 a 14",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Cardume vira junto com 2 a 5 ticks de atraso entre vizinhos.",
+   "build": {
+    "body": "shoal_fish",
+    "niche": "swarm",
+    "medium": "water",
+    "head": "bare",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "bands",
+    "behavior": "follow_light",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k62_keel_shark",
+   "name": "Tubarão-Quilha",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de couro, mármore; mandíbula partida, fileira de espinhos.",
+   "size": [
+    2.0,
+    1.2
+   ],
+   "hp": 29,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Corta o gelo por baixo com a nadadeira.",
+   "spawn": "Mar de Icebergs, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "predator",
+    "medium": "water",
+    "head": "split_jaw",
+    "back": "spine_row",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "circle_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k62_vent_crab",
+   "name": "Caranguejo de Chaminé Velha",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de casca, linhas acesas; luz no peito, antenas.",
+   "size": [
+    0.9,
+    0.5
+   ],
+   "hp": 36,
+   "damage": 8,
+   "temper": "territorial",
+   "behavior": "Defende a chaminé mais quente.",
+   "spawn": "Mata de Alga, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "long_antennae",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k62_kelp_drifter",
+   "name": "Polvo-Alga",
+   "look": "Bolsa de gás com gomos, oito fios pendurados, sem ossos. Pele de pele transparente, barriga clara; pente de filtro, chaminés.",
+   "size": [
+    2.3,
+    3.2
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Imita uma alga; a única que nada contra a corrente.",
+   "spawn": "Mata de Alga, 2 a 6",
+   "drops": [
+    {
+     "item": "clear_membrane",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Pulso de 3 s; os fios seguem com atraso em cadeia. Inclina na direção do vento.",
+   "build": {
+    "body": "floater",
+    "niche": "grazer",
+    "medium": "water",
+    "head": "filter_comb",
+    "back": "heat_vents",
+    "skin": "translucent",
+    "pattern": "belly_fade",
+    "behavior": "startle_wave",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k62_volcano_snail",
+   "name": "Lesma-Vulcão",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, mármore; coroa de chifres, fileira de espinhos.",
+   "size": [
+    0.8,
+    0.8
+   ],
+   "hp": 21,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Concha de basalto; sobe o cone para dormir.",
+   "spawn": "Arco de Fogo, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "spine_row",
+    "skin": "stone",
+    "pattern": "marble",
+    "behavior": "carry_seeds",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k62_tube_serpent",
+   "name": "Serpente de Tubo",
+   "look": "Dez a catorze segmentos que diminuem, sem pernas, barriga lisa. Pele de casca, líquen; mandíbula partida.",
+   "size": [
+    1.4,
+    0.9
+   ],
+   "hp": 53,
+   "damage": 13,
+   "temper": "hostil",
+   "behavior": "Mora nos tubos alagados entre as ilhas.",
+   "spawn": "Mata de Alga, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Cada segmento repete o anterior com 2 ticks de atraso; bote em S de 8 ticks.",
+   "build": {
+    "body": "serpent",
+    "niche": "predator",
+    "medium": "water",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "lichen",
+    "behavior": "sound_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k62_moss_frog",
+   "name": "Rã de Musgo",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, olhos falsos; pente de filtro.",
+   "size": [
+    0.4,
+    0.3
+   ],
+   "hp": 14,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Do tamanho de uma unha; aos milhares, o musgo pula.",
+   "spawn": "Ilhas de Musgo, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "carry_seeds",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k62_beach_mite",
+   "name": "Pulga de Praia",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, olhos falsos; sem cabeça, vela.",
+   "size": [
+    0.6,
+    0.4
+   ],
+   "hp": 11,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Limpa o que o mar traz.",
+   "spawn": "Arco de Fogo, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "sail",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "follow_light",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "k62_berg_roll",
+   "name": "Iceberg que Vira",
+   "trigger": "Construir ou minerar demais de um lado",
+   "effect": "O iceberg gira e joga tudo no mar.",
+   "warning": "Range e inclina 1 bloco por 20 s antes.",
+   "counter": "Minerar dos dois lados; ficar perto do centro."
+  },
+  {
+   "id": "k62_eruption",
+   "name": "Erupção de Ilha",
+   "trigger": "A cada 6 a 12 dias, uma ilha por vez",
+   "effect": "Cinza e pedra quente num raio de 60 blocos.",
+   "warning": "As focas entram todas na água 90 s antes.",
+   "counter": "Ir para a água ou para outra ilha."
+  }
+ ],
+ "structures": [
+  {
+   "id": "k62_whaler_pier",
+   "name": "Cais Virado",
+   "look": "Cais de madeira de cabeça para baixo sob um iceberg que virou.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "minecraft:heart_of_the_sea",
+    "minecraft:lantern",
+    "star_chart_fragment"
+   ],
+   "biome": "k62_iceberg_sea"
+  },
+  {
+   "id": "k62_volcano_forge",
+   "name": "Forja da Ilha",
+   "look": "Bigorna, fole e canal de lava dentro de um cone apagado.",
+   "rarity": "1 a cada 350 chunks",
+   "loot": [
+    "minecraft:iron_ingot",
+    "minecraft:gold_ingot",
+    "star_chart_fragment"
+   ],
+   "biome": "k62_volcano_arc"
+  }
+ ],
+ "rare": {
+  "item": "whale_song_shell",
+  "where": "Nas costas da Baleia-Serra mais velha, crescida no musgo; 1 a cada 300 chunks de mar.",
+  "use": "Tocada debaixo d'água, chama uma baleia que carrega você e a carga para onde olhar.",
+  "look": "Concha comprida, cinza por fora e laranja por dentro."
+ },
+ "facts": "Real: 1,41 vez o raio da Terra, ano de 267 dias, a uns 980 anos-luz; precisaria de muito gás carbônico para não congelar. Pode ser um mundo de oceano. Vida inventada.",
+ "music": "Baleias em duas vozes sobre harmônio e ondas.",
+ "disc": {
+  "item": "music_disc_kepler_62f",
+  "structure": "k62_whaler_pier",
+  "where": "Pregado na tábua mais funda do Cais Virado."
+ },
+ "home": false,
+ "conditions": {
+  "magnetic_field": 1.5,
+  "sea": true,
+  "formations": [
+   "shield_volcano",
+   "caldera",
+   "lava_tubes"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "thick",
+   "cold",
+   "sea"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_12"
+ ]
+}
