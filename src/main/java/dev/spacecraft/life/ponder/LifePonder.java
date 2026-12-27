@@ -31,6 +31,8 @@ public final class LifePonder implements PonderPlugin {
     private static final ResourceLocation TAG = SpaceCraft.id("space_life");
     private static final MachineKind[] SHAFTED = java.util.Arrays.stream(MachineKind.values()).filter(k -> k.shaft).toArray(MachineKind[]::new);
 
+    private static final String[] DIALS = {"barometer", "thermometer", "gravimeter", "radiometer"};
+
     @Override public String getModId() { return SpaceCraft.ID; }
 
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> h) {
@@ -42,17 +44,21 @@ public final class LifePonder implements PonderPlugin {
         for (String s : new String[]{"ice_melter", "electrolyzer", "gas_pipe"}) h.addStoryBoard(SpaceCraft.id(s), "oxygen_from_ice", LifePonder::oxygenFromIce, TAG);
         h.addStoryBoard(SpaceCraft.id("trajectory_table"), "trajectory_table", LifePonder::table, TAG);
         h.addStoryBoard(SpaceCraft.id("vehicle_assembler"), "vehicle_assembler", LifePonder::hangar, TAG);
+        for (String d : DIALS) h.addStoryBoard(SpaceCraft.id(d), "instruments", LifePonder::instruments, TAG);
+        h.addStoryBoard(SpaceCraft.id("planetary_analyzer"), "planetary_analyzer", LifePonder::analyzer, TAG);
         for (MachineKind k : SHAFTED) h.addStoryBoard(SpaceCraft.id(k.id), "shaft_socket", LifePonder::shaftSocket);
     }
 
     @Override public void registerTags(PonderTagRegistrationHelper<ResourceLocation> h) {
         h.registerTag(TAG).addToIndex().item(LifeContent.item("space_suit_helmet"), true, false).title("Living in Space").description("Air, power and ships far from home").register();
         var t = h.addToTag(TAG);
-        for (String s : new String[]{"dynamo", "traction_motor", "oxygen_distributor", "ice_melter", "electrolyzer", "trajectory_table", "vehicle_assembler"}) t.add(SpaceCraft.id(s));
+        for (String s : new String[]{"dynamo", "traction_motor", "oxygen_distributor", "ice_melter", "electrolyzer", "trajectory_table", "vehicle_assembler", "planetary_analyzer"}) t.add(SpaceCraft.id(s));
+        for (String d : DIALS) t.add(SpaceCraft.id(d));
         // Aparecem tambem nas listas do proprio Create, junto das maquinas dele.
         h.addToTag(AllCreatePonderTags.KINETIC_SOURCES).add(SpaceCraft.id("traction_motor"));
         var k = h.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES).add(SpaceCraft.id("dynamo"));
         for (MachineKind m : SHAFTED) k.add(SpaceCraft.id(m.id));
+        k.add(SpaceCraft.id("planetary_analyzer"));
     }
 
     // ------------------------------------------------ ajudas
@@ -122,6 +128,60 @@ public final class LifePonder implements PonderPlugin {
         s.world().setKineticSpeed(spin, 96);
         s.effects().rotationSpeedIndicator(motor);
         say(s, 70, u.vector().topOf(motor), "It uses more power than a Dynamo gives back for the same speed");
+        s.markAsFinished();
+    }
+
+    /** Os quatro mostradores em x=3,1 e z=1,3, olhando para o norte. */
+    private static void instruments(SceneBuilder b, SceneBuildingUtil u) {
+        CreateSceneBuilder s = new CreateSceneBuilder(b);
+        s.title("instruments", "Reading the conditions of a world");
+        s.configureBasePlate(0, 0, 5);
+        s.world().showSection(u.select().layer(0), Direction.UP);
+        BlockPos bar = u.grid().at(3, 1, 1), hot = u.grid().at(1, 1, 1), g = u.grid().at(3, 1, 3), rad = u.grid().at(1, 1, 3);
+        s.idle(10);
+        s.world().showSection(u.select().position(bar), Direction.DOWN);
+        s.idle(10);
+        turn(s, u, bar, 1);
+        say(s, 70, u.vector().topOf(bar), "The Barometer shows the pressure. With no air, the needle stays down");
+        s.world().showSection(u.select().position(hot), Direction.DOWN);
+        s.idle(10);
+        turn(s, u, hot, 120);
+        say(s, 70, u.vector().topOf(hot), "The Thermometer follows day and night");
+        s.world().showSection(u.select().position(g), Direction.DOWN);
+        s.idle(5);
+        s.world().showSection(u.select().position(rad), Direction.DOWN);
+        s.idle(10);
+        turn(s, u, g, 2);
+        turn(s, u, rad, 2);
+        say(s, 70, u.vector().topOf(g), "The Gravimeter and the Radiometer tell what your body will have to bear");
+        s.overlay().showControls(u.vector().topOf(bar), Pointing.DOWN, 60).withItem(AllItems.GOGGLES.asStack());
+        say(s, 70, u.vector().topOf(bar), "Engineer's Goggles show the exact value, and a Comparator reads the needle");
+        s.markAsFinished();
+    }
+
+    private static void turn(CreateSceneBuilder s, SceneBuildingUtil u, BlockPos p, double to) { s.world().modifyBlockEntityNBT(u.select().position(p), dev.spacecraft.life.probe.DialEntity.class, t -> t.putDouble("Value", to)); }
+
+    /** Analisador em 2,1,2 olhando para o norte; eixo 2,1,3 e motor criativo 2,1,4. */
+    private static void analyzer(SceneBuilder b, SceneBuildingUtil u) {
+        CreateSceneBuilder s = new CreateSceneBuilder(b);
+        s.title("planetary_analyzer", "Studying a whole world");
+        s.configureBasePlate(0, 0, 5);
+        s.world().showSection(u.select().layer(0), Direction.UP);
+        BlockPos at = u.grid().at(2, 1, 2);
+        Selection spin = u.select().fromTo(2, 1, 2, 2, 1, 4);
+        s.idle(10);
+        s.world().showSection(u.select().position(at), Direction.DOWN);
+        s.idle(15);
+        say(s, 70, u.vector().topOf(at), "The Planetary Analyzer studies the world it stands on");
+        s.world().showSection(u.select().fromTo(2, 1, 3, 2, 1, 4), Direction.DOWN);
+        s.idle(10);
+        s.world().setKineticSpeed(spin, 32);
+        s.effects().rotationSpeedIndicator(at);
+        say(s, 70, u.vector().blockSurface(at, Direction.SOUTH), "It runs on Rotational Force. The faster it spins, the sooner it is done");
+        s.overlay().showControls(u.vector().topOf(at), Pointing.DOWN, 60).withItem(AllItems.GOGGLES.asStack());
+        say(s, 80, u.vector().topOf(at), "First it finds the gases, then the minerals, and at last what life there is like");
+        s.overlay().showControls(u.vector().topOf(at), Pointing.DOWN, 50).rightClick().withItem(new ItemStack(net.minecraft.world.item.Items.PAPER));
+        say(s, 70, u.vector().topOf(at), "Give it Paper to get a report you can read anywhere");
         s.markAsFinished();
     }
 

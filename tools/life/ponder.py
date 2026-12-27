@@ -32,7 +32,20 @@ stage('oxygen_from_ice', {(4, 1, 2): mc('ice_melter'), (3, 1, 2): cable('gas_pip
 stage('trajectory_table', {(2, 1, 2): mc('trajectory_table')})
 stage('vehicle_assembler', {(2, 1, 2): mc('vehicle_assembler'), (1, 1, 2): cable('power_cable', east=1, west=1), (0, 1, 2): 'battery_bank[charge=4,facing=north,lit=false]', (2, 1, 3): SH % 'z', (2, 1, 4): CM % 'north'}, high=4)
 
+stage('instruments', {(3, 1, 1): 'barometer[facing=north]', (1, 1, 1): 'thermometer[facing=north]', (3, 1, 3): 'gravimeter[facing=north]', (1, 1, 3): 'radiometer[facing=north]'})
+stage('planetary_analyzer', {(2, 1, 2): 'planetary_analyzer[facing=north]', (2, 1, 3): SH % 'z', (2, 1, 4): CM % 'north'}, high=4)
+
 PONDER = {
+ 'Reading the conditions of a world': 'Lendo as condições de um mundo',
+ 'The Barometer shows the pressure. With no air, the needle stays down': 'O Barômetro mostra a pressão. Sem ar, o ponteiro fica parado embaixo',
+ 'The Thermometer follows day and night': 'O Termômetro acompanha o dia e a noite',
+ 'The Gravimeter and the Radiometer tell what your body will have to bear': 'O Gravímetro e o Radiômetro dizem o que o seu corpo vai ter que aguentar',
+ "Engineer's Goggles show the exact value, and a Comparator reads the needle": 'Os Óculos de Engenheiro mostram o valor exato, e um Comparador lê o ponteiro',
+ 'Studying a whole world': 'Estudando um mundo inteiro',
+ 'The Planetary Analyzer studies the world it stands on': 'O Analisador Planetário estuda o mundo em que está',
+ 'It runs on Rotational Force. The faster it spins, the sooner it is done': 'Ele funciona com Força Rotacional. Quanto mais rápido gira, mais cedo termina',
+ 'First it finds the gases, then the minerals, and at last what life there is like': 'Primeiro ele acha os gases, depois os minerais e, por fim, como é a vida ali',
+ 'Give it Paper to get a report you can read anywhere': 'Dê Papel a ele para receber um relatório que dá para ler em qualquer lugar',
  'Turning rotation into power': 'Transformando rotação em energia',
  'The Dynamo turns Rotational Force into electric power': 'O Dínamo transforma Força Rotacional em energia elétrica',
  'Cables carry it to batteries and machines': 'Os cabos levam a energia até baterias e máquinas',
@@ -68,7 +81,7 @@ PONDER = {
  'Each stage asks for its own parts. The ship takes shape above as they go in': 'Cada etapa pede as próprias peças. A nave vai tomando forma em cima',
  'It needs a lot of power, from cables, from a shaft on the back, or both': 'Gasta muita energia, dos cabos, de um eixo atrás ou dos dois'}
 _dir = os.path.dirname(os.path.abspath(__file__))
-_java = next(p for p in (_dir + '/../sc/src/main/java/dev/spacecraft/life/ponder/LifePonder.java', _dir + '/../java/dev/spacecraft/life/ponder/LifePonder.java') if os.path.exists(p))
+_java = _dir + '/../../src/main/java/dev/spacecraft/life/ponder/LifePonder.java'
 _txt = open(_java, encoding='utf-8').read()
 for sc in re.split(r'(?=s\.title\()', _txt)[1:]:
     i, head = re.match(r's\.title\("(\w+)", "([^"]+)"\)', sc).groups()

@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.spacecraft.core.Body;
 import dev.spacecraft.core.Universe;
+import dev.spacecraft.core.Universe;
 import dev.spacecraft.core.WorldDef;
 import dev.spacecraft.life.env.Climate;
 import java.io.IOException;
@@ -37,6 +38,8 @@ public record Conditions(String id, JsonObject json) {
     }
 
     public static Conditions of(String id) {
+        // Mundo gerado depende da semente do mapa: a ficha vem do proprio corpo, e nao fica guardada aqui.
+        if (id.startsWith("gen/")) { Body b = Universe.body(id); return b == null || b.def == null ? null : new Conditions(id, b.def.json); }
         JsonObject o = SHEETS.computeIfAbsent(id, i -> {
             try (var in = Conditions.class.getResourceAsStream("/spacecraft/conditions/" + i + ".json")) {
                 if (in != null) return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
@@ -51,8 +54,13 @@ public record Conditions(String id, JsonObject json) {
 
     private JsonObject part(String k) { return json.has(k) && json.get(k).isJsonObject() ? json.getAsJsonObject(k) : new JsonObject(); }
     private List<String> list(String k) {
+        JsonElement at = part("conditions").has(k) ? part("conditions").get(k) : json.get(k.equals("minerals") ? "ores" : k);
+        if (!(at instanceof JsonArray a)) return List.of();
         List<String> out = new ArrayList<>();
-        if (part("conditions").get(k) instanceof JsonArray a) for (JsonElement e : a) out.add(e.getAsString());
+        for (JsonElement e : a) {
+            JsonElement v = e instanceof JsonObject o ? o.get(o.has("drops") ? "drops" : "id") : e;
+            if (v != null && v.isJsonPrimitive() && !out.contains(v.getAsString())) out.add(v.getAsString());
+        }
         return out;
     }
 
@@ -70,7 +78,7 @@ public record Conditions(String id, JsonObject json) {
     /** Gas e porcentagem, do maior para o menor. */
     public List<Component> gases() {
         List<Component> out = new ArrayList<>();
-        part("atmosphere").entrySet().stream().filter(e -> e.getKey().equals("gases")).flatMap(e -> e.getValue().getAsJsonObject().entrySet().stream())
+        part(part("atmosphere").has("gases") ? "atmosphere" : "conditions").entrySet().stream().filter(e -> e.getKey().equals("gases")).flatMap(e -> e.getValue().getAsJsonObject().entrySet().stream())
                 .sorted((a, b) -> Double.compare(b.getValue().getAsDouble(), a.getValue().getAsDouble()))
                 .forEach(e -> out.add(name("gas", e.getKey()).append(" " + Dial.number(e.getValue().getAsDouble()).getString() + "%")));
         return out;

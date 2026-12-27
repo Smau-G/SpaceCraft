@@ -45,4 +45,27 @@ public final class ServerChecks {
         t.setBlock(at.south(), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:creative_motor")).defaultBlockState().setValue(BlockStateProperties.FACING, Direction.NORTH));
         t.succeedWhen(() -> t.assertTrue(((ScannerEntity) t.getBlockEntity(at)).work > 0, "analisador parado"));
     }
+
+    /** O analisador le tambem os planetas gerados. */
+    @GameTest(template = "vazio") public static void generated(GameTestHelper t) {
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (int i = 1; i <= 12; i++) ids.add("gen/" + i + "_0_" + (i % 3) + "/0");
+        dev.spacecraft.core.Universe.generate(t.getLevel().getSeed(), ids);
+        int worlds = 0, withAir = 0, minerals = 0, shapes = 0, life = 0;
+        String sample = "";
+        for (String id : ids) for (var b : dev.spacecraft.core.Universe.system(id).bodies) {
+            if (b.def == null) continue;
+            var c = dev.spacecraft.life.probe.Conditions.of(b.id);
+            worlds++;
+            if (!c.gases().isEmpty()) withAir++;
+            if (!c.minerals().isEmpty()) minerals++;
+            if (!c.formations().isEmpty()) shapes++;
+            if (!c.life().isEmpty()) life++;
+            if (sample.isEmpty() && c.gases().size() > 1) sample = b.id + " " + c.gases() + c.minerals() + c.formations() + c.life() + c.number(null, "gravity") + " " + c.number("temperature", "day") + " " + c.number(null, "radiation");
+        }
+        org.slf4j.LoggerFactory.getLogger("VIDA").info("[VIDA] gerados: {} mundos, ar {}, minerais {}, formacoes {}, vida {}; {}", worlds, withAir, minerals, shapes, life, sample);
+        dev.spacecraft.core.Universe.generate(t.getLevel().getSeed(), java.util.List.of());
+        t.assertTrue(worlds > 10 && minerals == worlds && life == worlds && withAir > 0 && shapes > 0, worlds + " mundos, minerais " + minerals + ", vida " + life);
+        t.succeed();
+    }
 }
