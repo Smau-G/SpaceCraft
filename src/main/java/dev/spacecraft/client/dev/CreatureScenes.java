@@ -76,7 +76,7 @@ public final class CreatureScenes implements Scene {
                 if (g.biome(x, z) == want && g.biome(x + 45, z) == want && g.biome(x - 45, z) == want && g.biome(x, z + 45) == want && g.biome(x, z - 45) == want) { l = new double[] {x, z}; break search; }
             ox += Math.floor(l[0]) + 0.5; oz += Math.floor(l[1]) + 0.5;
             c("gamemode creative");
-            c("effect give @s night_vision 1000 0 true");
+            if (!n.endsWith("-fundo")) c("effect give @s night_vision 1000 0 true"); else c("effect clear @s");
             c("tp @s " + at(0, g.height(l[0], l[1]) + 2 - Y - (n.endsWith("-fundo") ? 60 : 0), 0));
             System.out.println("BICHO lugar " + n + " bioma " + g.biomes.get(g.biome(l[0], l[1])) + " y " + g.height(l[0], l[1]) + " lugares " + g.landmarks().keySet());
         }, i -> {
@@ -124,7 +124,6 @@ public final class CreatureScenes implements Scene {
             var g = (dev.spacecraft.core.terrain.Terrain) dev.spacecraft.core.Surface.of(body("europa"));
             Y = g.height(0, 0) - 62;
             c("gamemode survival");
-            c("effect give @s night_vision 1000 0 true");
             c("effect give @s water_breathing 1000 0 true");
             c("effect give @s resistance 1000 4 true");
             c("fill " + b(-3, -1, -3) + " " + b(3, -1, 3) + " glass");

@@ -141,6 +141,8 @@ public final class SkyHooks {
         @Override
         public boolean renderSky(ClientLevel level, int ticks, float partial, Matrix4f modelView, Camera camera, Matrix4f projection, boolean foggy, Runnable setupFog) {
             SkyView v = SkyViews.current(camera, partial);
+            // mergulhado debaixo de gelo ou pedra nao ha ceu: so a cor da agua
+            if (camera.getFluidInCamera() == FogType.WATER && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, camera.getBlockPosition()) == 0) return true;
             if (v != null && !blind(camera)) SkyRenderer.render(v, modelView, projection, camera);
             return true;
         }
