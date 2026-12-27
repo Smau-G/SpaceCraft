@@ -21,6 +21,123 @@ No vácuo, por fora, não toque som de motor nem de explosão: só o que chega p
 ## Eventos
 | id | arquivos | s | tipo | uso |
 |---|---|---|---|---|
+| `entity.ember_crab.ambient` | 3 | 2.67 | mono |  |
+| `entity.ember_crab.hurt` | 2 | 2.14 | mono |  |
+| `entity.ember_crab.death` | 1 | 3.15 | mono |  |
+| `entity.ember_crab.pinch` | 3 | 1.62 | mono |  |
+| `entity.ember_crab.sizzle` | 2 | 2.79 | mono |  |
+| `entity.ember_crab.shell` | 1 | 2.0 | mono |  |
+| `entity.pressure_golem.ambient` | 3 | 4.57 | mono |  |
+| `entity.pressure_golem.hurt` | 2 | 2.74 | mono |  |
+| `entity.pressure_golem.death` | 1 | 5.09 | mono |  |
+| `entity.pressure_golem.slam` | 2 | 2.01 | mono |  |
+| `entity.pressure_golem.charge` | 1 | 2.87 | mono |  |
+| `entity.pressure_golem.crack` | 2 | 1.99 | mono |  |
+| `entity.cloud_whale.ambient` | 4 | 12.15 | mono | Canto em Lá bemol lídio, como a parte de cima da sinfonia de Vênus. Alcance de 128 blocos. |
+| `entity.cloud_whale.hurt` | 2 | 7.35 | mono |  |
+| `entity.cloud_whale.death` | 1 | 12.82 | mono |  |
+| `entity.glass_lark.ambient` | 3 | 0.68 | mono |  |
+| `entity.glass_lark.hurt` | 2 | 0.54 | mono |  |
+| `entity.glass_lark.death` | 1 | 1.03 | mono |  |
+| `entity.glass_lark.dart` | 2 | 0.63 | mono |  |
+| `entity.glass_lark.land` | 3 | 0.38 | mono |  |
+| `entity.crater_grazer.ambient` | 3 | 2.3 | mono |  |
+| `entity.crater_grazer.hurt` | 2 | 1.02 | mono |  |
+| `entity.crater_grazer.death` | 1 | 2.52 | mono |  |
+| `entity.crater_grazer.shell` | 1 | 0.98 | mono |  |
+| `entity.regolith_mole.ambient` | 3 | 1.06 | mono |  |
+| `entity.regolith_mole.hurt` | 2 | 0.46 | mono |  |
+| `entity.regolith_mole.death` | 1 | 1.13 | mono |  |
+| `entity.regolith_mole.bite` | 2 | 0.41 | mono |  |
+| `entity.regolith_mole.dig` | 2 | 0.99 | mono |  |
+| `entity.tide_mimic.ambient` | 3 | 2.21 | mono |  |
+| `entity.tide_mimic.hurt` | 2 | 0.85 | mono |  |
+| `entity.tide_mimic.death` | 1 | 3.45 | mono |  |
+| `entity.tide_mimic.lock` | 2 | 0.47 | mono |  |
+| `entity.tide_mimic.jump` | 1 | 0.84 | mono |  |
+| `entity.tide_mimic.stomp` | 3 | 0.94 | mono |  |
+| `entity.tide_mimic.wake` | 1 | 2.34 | mono |  |
+| `entity.vault_crawler.ambient` | 3 | 1.91 | mono |  |
+| `entity.vault_crawler.hurt` | 2 | 0.95 | mono |  |
+| `entity.vault_crawler.death` | 1 | 2.36 | mono |  |
+| `entity.vault_crawler.dim` | 1 | 1.83 | mono | Aviso de que o Espreitador está perto. |
+| `entity.ice_scarab.ambient` | 3 | 1.22 | mono |  |
+| `entity.ice_scarab.hurt` | 2 | 0.54 | mono |  |
+| `entity.ice_scarab.death` | 1 | 1.38 | mono |  |
+| `entity.ice_scarab.push` | 3 | 1.01 | mono |  |
+| `entity.ice_scarab.warn` | 2 | 0.84 | mono |  |
+| `entity.earthshine_moth.ambient` | 3 | 1.4 | mono |  |
+| `entity.earthshine_moth.hurt` | 2 | 0.59 | mono |  |
+| `entity.earthshine_moth.death` | 1 | 1.23 | mono |  |
+| `entity.earthshine_moth.flutter` | 3 | 0.88 | mono |  |
+| `entity.sail_crab.ambient` | 3 | 1.6 | mono |  |
+| `entity.sail_crab.hurt` | 2 | 1.2 | mono |  |
+| `entity.sail_crab.death` | 1 | 1.56 | mono |  |
+| `entity.sail_crab.roll` | 2 | 1.77 | mono |  |
+| `entity.sail_crab.bury` | 1 | 1.62 | mono | Dois minutos antes da tempestade. |
+| `entity.dust_fox.ambient` | 3 | 1.43 | mono |  |
+| `entity.dust_fox.hurt` | 2 | 0.9 | mono |  |
+| `entity.dust_fox.death` | 1 | 1.47 | mono |  |
+| `entity.dust_fox.pounce` | 2 | 1.42 | mono |  |
+| `entity.dust_fox.yip` | 3 | 1.15 | mono |  |
+| `entity.cliff_goat.ambient` | 3 | 3.1 | mono |  |
+| `entity.cliff_goat.hurt` | 2 | 2.23 | mono |  |
+| `entity.cliff_goat.death` | 1 | 3.66 | mono |  |
+| `entity.cliff_goat.charge` | 2 | 2.55 | mono |  |
+| `entity.cliff_goat.ram` | 3 | 1.97 | mono |  |
+| `entity.frost_shrimp.ambient` | 3 | 1.17 | mono |  |
+| `entity.frost_shrimp.hurt` | 2 | 0.91 | mono |  |
+| `entity.frost_shrimp.death` | 1 | 1.35 | mono |  |
+| `entity.frost_shrimp.pop` | 2 | 1.31 | mono |  |
+| `entity.olympus_tusker.ambient` | 3 | 3.85 | mono |  |
+| `entity.olympus_tusker.hurt` | 2 | 2.14 | mono |  |
+| `entity.olympus_tusker.death` | 1 | 4.79 | mono |  |
+| `entity.olympus_tusker.charge` | 1 | 2.12 | mono |  |
+| `entity.olympus_tusker.crash` | 1 | 3.02 | mono |  |
+| `entity.olympus_tusker.stomp` | 4 | 1.4 | mono |  |
+| `entity.lake_ghost.ambient` | 3 | 5.57 | mono |  |
+| `entity.lake_ghost.hurt` | 2 | 4.86 | mono |  |
+| `entity.lake_ghost.death` | 1 | 5.22 | mono |  |
+| `entity.lake_ghost.vanish` | 1 | 6.22 | mono |  |
+| `entity.opal_viper.ambient` | 3 | 1.66 | mono |  |
+| `entity.opal_viper.hurt` | 2 | 1.24 | mono |  |
+| `entity.opal_viper.death` | 1 | 1.87 | mono |  |
+| `entity.opal_viper.warn` | 2 | 2.11 | mono | Aviso antes do bote. |
+| `entity.opal_viper.spit` | 2 | 1.11 | mono |  |
+| `entity.storm_crow.ambient` | 3 | 1.64 | mono |  |
+| `entity.storm_crow.hurt` | 2 | 1.13 | mono |  |
+| `entity.storm_crow.death` | 1 | 2.46 | mono |  |
+| `entity.storm_crow.zap` | 3 | 1.05 | mono |  |
+| `entity.ore_tick.ambient` | 3 | 0.78 | mono |  |
+| `entity.ore_tick.hurt` | 2 | 0.49 | mono |  |
+| `entity.ore_tick.death` | 1 | 0.78 | mono |  |
+| `entity.ore_tick.gnaw` | 3 | 1.19 | mono |  |
+| `entity.void_jelly.ambient` | 3 | 2.04 | mono |  |
+| `entity.void_jelly.hurt` | 2 | 0.72 | mono |  |
+| `entity.void_jelly.death` | 1 | 2.55 | mono |  |
+| `entity.void_jelly.shock` | 3 | 0.5 | mono |  |
+| `entity.rock_mimic.ambient` | 3 | 2.33 | mono |  |
+| `entity.rock_mimic.hurt` | 2 | 1.21 | mono |  |
+| `entity.rock_mimic.death` | 1 | 3.39 | mono |  |
+| `entity.rock_mimic.open` | 1 | 2.5 | mono |  |
+| `entity.rock_mimic.charge` | 1 | 1.5 | mono |  |
+| `entity.rock_mimic.bite` | 3 | 0.83 | mono |  |
+| `entity.lantern_shoal.ambient` | 3 | 3.4 | mono |  |
+| `entity.lantern_shoal.hurt` | 2 | 2.34 | mono |  |
+| `entity.lantern_shoal.death` | 1 | 2.85 | mono |  |
+| `entity.choir_ray.ambient` | 3 | 12.81 | mono | O primeiro arquivo é o canto inteiro. |
+| `entity.choir_ray.hurt` | 2 | 7.19 | mono |  |
+| `entity.choir_ray.death` | 1 | 10.54 | mono |  |
+| `entity.choir_ray.note_1` | 1 | 6.8 | mono | Nota 1 do canto: D4, 8 cliques no bloco musical. Voz uma oitava abaixo. |
+| `entity.choir_ray.note_2` | 1 | 6.36 | mono | Nota 2 do canto: A4, 15 cliques no bloco musical. Voz uma oitava abaixo. |
+| `entity.choir_ray.note_3` | 1 | 7.17 | mono | Nota 3 do canto: E5, 22 cliques no bloco musical. Voz uma oitava abaixo. |
+| `entity.choir_ray.note_4` | 1 | 6.81 | mono | Nota 4 do canto: C5, 18 cliques no bloco musical. Voz uma oitava abaixo. |
+| `entity.choir_ray.note_5` | 1 | 6.94 | mono | Nota 5 do canto: G4, 13 cliques no bloco musical. Voz uma oitava abaixo. |
+| `entity.under_ice_hunter.ambient` | 3 | 4.54 | mono |  |
+| `entity.under_ice_hunter.hurt` | 2 | 3.4 | mono |  |
+| `entity.under_ice_hunter.death` | 1 | 5.04 | mono |  |
+| `entity.under_ice_hunter.tap` | 4 | 2.67 | mono | Escuta: bate uma vez, para e ouve. |
+| `entity.under_ice_hunter.lunge` | 2 | 3.58 | mono |  |
 | `entity.dust_hopper.ambient` | 4 | 1.54 | mono |  |
 | `entity.dust_hopper.hurt` | 3 | 0.82 | mono |  |
 | `entity.dust_hopper.death` | 1 | 2.02 | mono |  |
@@ -218,4 +335,4 @@ Desenhos dos discos: em `entregas/texturas` (Lua, Marte e o dos gerados). O rót
 
 ## O que foi testado no jogo
 
-NeoForge 21.1.268, com `-Pcena=sons`, gravando a saída de áudio: os 436 .ogg abrem no leitor do jogo; os discos da Lua, de Vênus, de Europa e um gerado tocam na jukebox, e o gerado para ao tirar; o rótulo do gerado sai na cor do chão; o som gravado do disco gerado bate com o calculado fora do jogo. Não testado: servidor dedicado, dois jogadores, `calling` e `background`, e os sons ligados à nave e aos bichos.
+NeoForge 21.1.268, com `-Pcena=sons`, gravando a saída de áudio: os primeiros 436 .ogg abrem no leitor do jogo; os discos da Lua, de Vênus, de Europa e um gerado tocam na jukebox, e o gerado para ao tirar; o rótulo do gerado sai na cor do chão; o som gravado do disco gerado bate com o calculado fora do jogo. Não testado: servidor dedicado, dois jogadores, `calling` e `background`, e os sons ligados à nave e aos bichos.
