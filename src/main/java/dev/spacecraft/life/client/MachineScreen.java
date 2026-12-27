@@ -1,7 +1,9 @@
 package dev.spacecraft.life.client;
 
 import dev.spacecraft.life.LifeContent;
+import dev.spacecraft.core.Body;
 import dev.spacecraft.life.machine.AssemblerEntity;
+import dev.spacecraft.life.machine.RouteEntity;
 import dev.spacecraft.life.machine.MachineEntity;
 import dev.spacecraft.life.machine.MachineKind;
 import dev.spacecraft.life.machine.MachineMenu;
@@ -9,6 +11,7 @@ import dev.spacecraft.life.recipe.AssemblyRecipe;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
@@ -78,6 +81,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         for (Slot s : menu.slots) well(g, x + s.x - 1, y + s.y - 1, 18, 18, 0xFF8B8B8B);
 
         if (k == MachineKind.ASSEMBLER) { assembler(g, x, y, mx, my); return; }
+        if (k == MachineKind.ROUTE) { route(g, x, y, mx, my); return; }
         if (k.energy > 0) energy(g, x + 8, y + 18, 58, mx, my);
         for (int i = 0; i < k.tanks(); i++) tank(g, i, k.tankX(i), 18, mx, my);
         int max = v().getInt("m"), p = v().getInt("p");
@@ -241,6 +245,57 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         button(g, 119, 121, 49, 12, Component.translatable(started ? "gui.spacecraft.cancel" : "gui.spacecraft.start").getString(), mx, my);
     }
 
+    // ------------------------------------------------ mesa de trajetoria
+
+    private Body body(String key) {
+        Body from = RouteEntity.origin(m.getLevel(), m.getBlockPos());
+        return from == null || v().getString(key).isEmpty() ? null : from.system.body(v().getString(key));
+    }
+
+    private void route(GuiGraphics g, int x, int y, int mx, int my) {
+        well(g, x + 8, y + 17, 149, 62, 0xFF070B14);
+        energy(g, x + 158, y + 17, 62, mx, my);
+        Body from = body("from"), to = body("to");
+        int need = v().getInt("need");
+        if (from != null && to != null) {
+            boolean busy = v().getString("s").equals("route_plotting");
+            double done = need >= 0 ? 1 : busy ? v().getInt("p") / (double) RouteEntity.TIME : 0;
+            g.enableScissor(x + 9, y + 18, x + 156, y + 78);
+            g.drawManaged(() -> RouteMap.draw(g, x + 9, y + 18, 147, 60, from, to, v().getBoolean("back"), done, need >= 0));
+            g.disableScissor();
+        }
+        button(g, 8, 82, 12, 14, "<", mx, my);
+        button(g, 91, 82, 12, 14, ">", mx, my);
+        well(g, x + 21, y + 82, 69, 14, 0xFF10181C);
+        if (to != null) {
+            Component n = Component.translatable("spacecraft.body." + to.id);
+            slide(g, n, x + Math.max(24, 55 - font.width(n) / 2), y + 85, 63, LCD);
+        }
+        button(g, 105, 82, 63, 14, Component.translatable(v().getBoolean("back") ? "gui.spacecraft.route_back" : "gui.spacecraft.route_go").getString(), mx, my);
+        ResourceLocation ship = ResourceLocation.tryParse(v().getString("ship"));
+        if (!v().getString("ship").isEmpty() && ship != null) {
+            Component n = BuiltInRegistries.ITEM.get(ship).getDescription();
+            slide(g, n, x + 30, y + 101, 72, TEXT);
+            int have = v().getInt("have"), tank = v().getInt("tank");
+            line(g, x + 30, y + 110, have < 0 ? "gui.spacecraft.route_tank" : "gui.spacecraft.route_have", have < 0 ? fmt(tank) : fmt(have), fmt(tank));
+            if (over(30, 100, 72, 20, mx, my)) tip = List.of(n, Component.translatable("fluid_type.spacecraft." + v().getString("fuel")));
+        }
+        button(g, 105, 102, 63, 14, Component.translatable("gui.spacecraft.route_plot").getString(), mx, my);
+        well(g, x + 8, y + 121, 160, 22, 0xFF10181C);
+        String st = v().getString("s");
+        if (need >= 0) {
+            boolean fits = need <= v().getInt("tank");
+            slide(g, Component.translatable("gui.spacecraft.route_need", String.format(net.minecraft.client.Minecraft.getInstance().getLocale(), "%,d", need)), x + 12, y + 124, 152, LCD);
+            slide(g, fits ? Component.translatable("fluid_type.spacecraft." + v().getString("fuel")) : Component.translatable("gui.spacecraft.route_too_far"), x + 12, y + 133, 152, fits ? LCD_DIM : LCD_BAD);
+        } else {
+            boolean bad = st.equals("no_power") || st.equals("route_no_ship") || st.equals("route_unknown");
+            Component low = Component.translatableWithFallback("hint.spacecraft." + st, "");
+            boolean one = low.getString().isEmpty();
+            slide(g, Component.translatable("status.spacecraft." + (st.isEmpty() ? "idle" : st)), x + 12, y + (one ? 128 : 124), 152, bad ? LCD_BAD : LCD);
+            if (!one) slide(g, low, x + 12, y + 133, 152, LCD_DIM);
+        }
+    }
+
     private void button(GuiGraphics g, int x, int y, int w, int h, String s, int mx, int my) {
         raised(g, leftPos + x, topPos + y, w, h, over(x, y, w, h, mx, my));
         g.drawString(font, s, leftPos + x + (w - font.width(s)) / 2 + (w < 20 ? 1 : 0), topPos + y + (h - 8) / 2, 0xFFFFFFFF, true);
@@ -259,6 +314,12 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             if (!started && over(8, 18, 12, 14, mx, my)) return press(AssemblerEntity.PREV);
             if (!started && over(142, 18, 12, 14, mx, my)) return press(AssemblerEntity.NEXT);
             if (over(119, 121, 49, 12, mx, my)) return press(started ? AssemblerEntity.CANCEL : AssemblerEntity.START);
+        }
+        if (k == MachineKind.ROUTE) {
+            if (over(8, 82, 12, 14, mx, my)) return press(RouteEntity.PREV);
+            if (over(91, 82, 12, 14, mx, my)) return press(RouteEntity.NEXT);
+            if (over(105, 82, 63, 14, mx, my)) return press(RouteEntity.BACK);
+            if (over(105, 102, 63, 14, mx, my)) return press(RouteEntity.PLOT);
         }
         if (k == MachineKind.STATION) for (int n = 0; n < installed().size(); n++)
             if (over(108 + n % 2 * 28, 20 + n / 2 * 18, 18, 18, mx, my)) return press(n);

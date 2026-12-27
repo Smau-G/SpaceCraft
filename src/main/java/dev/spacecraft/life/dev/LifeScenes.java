@@ -1,5 +1,9 @@
 package dev.spacecraft.life.dev;
 
+import dev.spacecraft.life.ship.Fuel;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.Vec3;
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.client.dev.Scene;
 import dev.spacecraft.client.dev.Scenes;
@@ -46,7 +50,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 /** ./gradlew runClient -Pcena=vida : monta uma base na Lua, confere cada sistema e fotografa. O resultado sai no log como [VIDA]. */
 @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class LifeScenes {
-    @SubscribeEvent static void setup(FMLClientSetupEvent e) { Scenes.ALL.put("vida", LifeScenes.Run::new); }
+    @SubscribeEvent static void setup(FMLClientSetupEvent e) { Scenes.ALL.put("vida", () -> new Run(false)); Scenes.ALL.put("morte", () -> new Run(true)); }
 
     record Step(int delay, Consumer<Run> act) {}
 
@@ -87,7 +91,110 @@ public final class LifeScenes {
         Vitals body() { return p.getData(LifeContent.VITALS); }
         void open(int dx, int dy, int dz) { p.openMenu(m(dx, dy, dz), at(dx, dy, dz)); }
 
-        Run() {
+        void click(int id) { Minecraft.getInstance().gameMode.handleInventoryButtonClick(Minecraft.getInstance().player.containerMenu.containerId, id); }
+        ServerPlayer now() { return Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0); }
+        void die() {
+            p.setGameMode(GameType.SURVIVAL);
+            p.getInventory().clearContent();
+            p.getInventory().add(new ItemStack(Items.DIAMOND, 7));
+            p.hurt(p.damageSources().genericKill(), 9999);
+        }
+        long diamonds() { return l.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(12), e -> e.getItem().is(Items.DIAMOND)).size(); }
+
+        /** Voa a rota nos numeros: metade do caminho em mB, com o acelerador dado. */
+        double fly(Fuel.Ship s, Body a, Body b, double throttle) {
+            double way = a.pos.distance(b.pos) - a.radius - b.radius, step = s.cruise() * throttle / 20, sum = 0;
+            for (double d = 0; d < way; d += step) sum += Fuel.burn(s, l, new Vec3(0, 160, -400000), new Vec3(step, 160, -400000), throttle, 0);
+            for (Body c : new Body[]{a, b}) sum += (c == a ? 1 : 0) * (900 * c.gravity() + 300 * Math.min(1, c.pressure())) * s.tank() / 6000.0;
+            return sum;
+        }
+
+        /** Mesa de trajetoria, morte no planeta e morte no espaco. */
+        void route() {
+            srv(1, () -> {
+                Fuel.Ship s = Fuel.SHIPS.get("spacecraft:sparrow");
+                Body e = Universe.SOL.body("earth"), m = Universe.SOL.body("moon");
+                double calm = fly(s, e, m, 0.5) + fly(s, m, e, 0.5), wild = fly(s, e, m, 1) + fly(s, m, e, 1);
+                int tip = Fuel.advise(s, e, m, true);
+                check("voo calmo cabe no recomendado", calm < tip, (int) calm + " de " + tip);
+                check("pisar fundo passa do recomendado e do tanque", wild > tip && wild > s.tank(), (int) wild + " de " + s.tank());
+                tp(-1.5, 0, -1.5, 0, 25);
+                put(-1, 0, 0, MachineKind.ROUTE, Direction.NORTH).energy.set(20000);
+            });
+            shot(20, "30_mesa");
+            srv(5, () -> open(-1, 0, 0));
+            then(10, s -> check("mesa sem nave avisa", Minecraft.getInstance().player.containerMenu instanceof dev.spacecraft.life.machine.MachineMenu q && q.machine.view.getString("s").equals("route_no_ship"), ""));
+            srv(2, () -> m(-1, 0, 0).items.setStackInSlot(0, st("sparrow", 1)));
+            then(20, s -> {});
+            for (int k = 0; k < 5; k++) then(8, s -> { if (!view().getString("to").equals("earth")) click(1); });
+            then(10, s -> click(3));
+            shot(35, "31_mesa_calculando");
+            then(50, s -> check("mesa recomenda da Lua ate a Terra", view().getInt("need") > 2000 && view().getInt("need") < 6000, view()));
+            shot(20, "32_mesa_pronta");
+            for (int k = 0; k < 8; k++) then(6, s -> { if (!view().getString("to").equals("jupiter")) click(1); });
+            then(10, s -> click(3));
+            shot(80, "33_mesa_longe");
+            then(3, s -> Minecraft.getInstance().player.closeContainer());
+            // morte no planeta
+            srv(5, () -> { tp(0.5, 0, -12, 0, 0); die(); });
+            srv(10, () -> check("no planeta os itens ficam", diamonds() > 0, diamonds()));
+            then(30, s -> Minecraft.getInstance().player.respawn());
+            srv(60, () -> {
+                p = now();
+                check("renasce no mesmo planeta", p.level() == l && Universe.surfaceAt(p.getX(), p.getZ()) == Universe.SOL.body("moon"), p.blockPosition());
+                check("cai perto de onde morreu", p.blockPosition().distManhattan(at(0, 0, -12)) < 140, p.blockPosition().distManhattan(at(0, 0, -12)));
+                check("tem traje para sair", !p.getItemBySlot(EquipmentSlot.CHEST).isEmpty(), p.getItemBySlot(EquipmentSlot.CHEST));
+                pod = p.blockPosition();
+            });
+            shot(5, "34_capsula_dentro");
+            srv(260, () -> {
+                check("capsula tem ar depois do abrigo inicial", Air.breathable(l, p.blockPosition().above()) && p.getHealth() >= 20, p.getHealth());
+                AirZone z = Air.zoneAt(l, p.blockPosition().above());
+                check("capsula aquecida", z != null && Math.abs(z.temperature - 21) < 6, z == null ? "sem sala" : z.temperature);
+                p.setGameMode(GameType.CREATIVE);
+                p.getAbilities().flying = true; p.onUpdateAbilities();
+                int far = 7, up = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, pod.getX() + far, pod.getZ() - far);
+                p.teleportTo(l, pod.getX() + far + 0.5, Math.max(up, pod.getY()) + 2, pod.getZ() - far + 0.5, 42, 22);
+            });
+            shot(30, "35_capsula_fora");
+            // dia e noite: a hora da Lua anda, a temperatura acompanha
+            srv(5, () -> {
+                Body b = Universe.SOL.body("moon");
+                BlockPos q = p.blockPosition().above(20);
+                double lo = 999, hi = -999, start = p.server.overworld().getDayTime();
+                long dusk = -1;
+                for (int k = 0; k < 192; k++) {
+                    p.server.overworld().setDayTime((long) start + k * 1000L);
+                    double c = dev.spacecraft.life.env.Climate.at(l, q).temperature();
+                    lo = Math.min(lo, c); hi = Math.max(hi, c);
+                    double a = dev.spacecraft.life.env.Climate.sunHeight(l, q, b), n = dev.spacecraft.life.env.Climate.sunHeight(l, q, b, 1000);
+                    if (dusk < 0 && a > 0.205 && n < 0.2) dusk = (long) start + k * 1000L;
+                }
+                check("a Lua vai de quase 120 a quase -150", lo < -140 && hi > 100, (int) lo + " a " + (int) hi);
+                while (dev.spacecraft.life.env.Climate.sunHeight(l, q, b, 0) >= 0.2015 || dev.spacecraft.life.env.Climate.sunHeight(l, q, b, 200) >= 0.2015) { p.server.overworld().setDayTime(dusk); dusk += 20; if (dusk > start + 400000) break; }
+                p.server.overworld().setDayTime(dusk - 100);
+            });
+            shot(150, "36_anoitecer");
+            srv(5, () -> { p.server.overworld().setDayTime(p.server.overworld().getDayTime() + 60000); p.setGameMode(GameType.SURVIVAL); wear(true); });
+            srv(80, () -> check("noite da Lua esfria quem esta de traje simples", body().heat < 0 && body().heat > -40, body().heat + " a " + body().felt + " graus"));
+            srv(5, () -> l.setBlockAndUpdate(p.blockPosition().south(2), Blocks.LAVA.defaultBlockState()));
+            srv(90, () -> check("lava por perto aquece", body().felt > -120, body().felt));
+            // segunda morte por perto usa a mesma
+            srv(5, () -> { p.teleportTo(l, pod.getX() + 20, pod.getY() + 5, pod.getZ(), 0, 0); for (var e : EquipmentSlot.values()) p.setItemSlot(e, ItemStack.EMPTY); die(); });
+            then(30, s -> Minecraft.getInstance().player.respawn());
+            srv(40, () -> { p = now(); check("segunda morte volta para a mesma capsula", p.blockPosition().distManhattan(pod) <= 1, p.blockPosition() + " " + pod); });
+            // morte no espaco
+            srv(5, () -> { Body b = Universe.SOL.body("moon"); p.teleportTo(l, b.pos.x + 400, 200, b.pos.z, 0, 0); });
+            srv(20, this::die);
+            srv(10, () -> check("no espaco os itens somem", diamonds() == 0, diamonds()));
+            then(30, s -> Minecraft.getInstance().player.respawn());
+            srv(80, () -> { p = now(); check("do espaco volta para a Terra", p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD && p.getInventory().countItem(Items.DIAMOND) == 0, p.level().dimension().location()); });
+            then(5, s -> org.slf4j.LoggerFactory.getLogger("VIDA").info("[VIDA] FIM ok={} falhas={}", ok, bad));
+        }
+        BlockPos pod;
+        net.minecraft.nbt.CompoundTag view() { return ((dev.spacecraft.life.machine.MachineMenu) Minecraft.getInstance().player.containerMenu).machine.view; }
+
+        Run(boolean death) {
             srv(1, () -> {
                 p = Minecraft.getInstance().getSingleplayerServer().getPlayerList().getPlayers().get(0);
                 l = p.server.getLevel(ModWorld.COSMOS);
@@ -102,6 +209,7 @@ public final class LifeScenes {
                 tp(0.5, 0, -2.5, 0, 8);
                 for (int a = 0; a < 2; a++) m(-3, 0, 2).tanks[0].fill(new FluidStack(LifeContent.OXYGEN_FLUID.get(), 8000), FluidAction.EXECUTE);
             });
+            if (death) { route(); return; }
             srv(200, () -> {
                 AirZone a = zone();
                 check("sala vedada", a.state() == AirZone.State.SEALED, a.state() + " volume " + a.volume());

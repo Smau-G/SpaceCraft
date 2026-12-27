@@ -1,7 +1,7 @@
 {
- "values": [
-  "spacecraft:space_suit_helmet",
-  "spacecraft:explorer_suit_helmet",
-  "spacecraft:deep_suit_helmet"
- ]
+  "values": [
+    "spacecraft:space_suit_helmet",
+    "spacecraft:explorer_suit_helmet",
+    "spacecraft:deep_suit_helmet"
+  ]
 }

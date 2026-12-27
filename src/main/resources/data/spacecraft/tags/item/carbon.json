@@ -1,9 +1,9 @@
 {
- "values": [
-  "#minecraft:coals",
-  {
-   "id": "spacecraft:carbon_dust",
-   "required": false
-  }
- ]
+  "values": [
+    "#minecraft:coals",
+    {
+      "id": "spacecraft:carbon_dust",
+      "required": false
+    }
+  ]
 }

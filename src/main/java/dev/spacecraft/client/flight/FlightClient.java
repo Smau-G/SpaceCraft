@@ -296,7 +296,9 @@ public final class FlightClient {
         // 1 perto do chao, 0 no alto: quanto o horizonte puxa a nave para nivelar
         double grip = body == null ? 0 : 1 - smooth(500, 1050, alt);
 
-        holdUp = controls.up ? holdUp + dt : 0;
+        // tanque seco: os motores calam, no espaco a nave segue no embalo e no ar ela cai
+        boolean dry = fuel <= 0 && !mc.player.getAbilities().instabuild;
+        holdUp = controls.up && !dry ? holdUp + dt : 0;
         if (!controls.up) upReleased = true;
         switch (phase) {
             case PARKED -> {
@@ -305,7 +307,7 @@ public final class FlightClient {
                 throttle = 0;
                 vel.zero();
                 if (leave(mc.screen == null && mc.options.keyShift.isDown())) break;
-                if (controls.up && upReleased && mc.player.getVehicle() instanceof ShipEntity) {
+                if (controls.up && !dry && upReleased && mc.player.getVehicle() instanceof ShipEntity) {
                     go(Phase.IGNITION);
                     upReleased = false;
                     sound.play(spec.sound() + ".canopy_close", 0.7);
@@ -330,6 +332,8 @@ public final class FlightClient {
             double want = Math.toRadians(68), pitch = Math.asin(Math.clamp(f.y, -1, 1));
             aim.rotateX(Math.clamp(want - pitch, -1, 1) * Math.min(1, dt * 1.1 * boost));
         } else if (phase == Phase.FLIGHT) throttle = Math.clamp(throttle + controls.throttle * dt * 0.55, 0, 1);
+
+        if (dry) throttle = 0;
 
         // ---- mira: nivela perto do chao, A e D giram
         if (space) aim.rotateZ(-controls.roll * dt * 1.4);
@@ -382,7 +386,16 @@ public final class FlightClient {
             if (controls.down) target.y -= settle || agl < 70 ? Math.clamp(agl * 0.42, 1.6, 22) : Math.min(70, 22 + (agl - 70) * 0.12);
             if (grip > 0.5 && agl < 1.5 && !controls.down) target.y = Math.max(target.y, 1.5);
         }
-        if (phase == Phase.FLIGHT || phase == Phase.LIFTOFF) {
+        if (dry && (phase == Phase.FLIGHT || phase == Phase.LIFTOFF)) {
+            if (space) avoidBodies(dt);
+            else {
+                vel.y -= 9.8 * body.gravity() * dt;
+                double drag = Math.exp(-dt * 0.08 * air());
+                vel.x *= drag; vel.z *= drag; vel.y = Math.max(vel.y, -90);
+                if (!chunksReady(pos.x, pos.z)) guardGround(dt, agl);
+            }
+            move(dt);
+        } else if (phase == Phase.FLIGHT || phase == Phase.LIFTOFF) {
             if (spec.aircraft() && !space) target.y = Math.min(target.y, (spec.ceiling() - alt) * 0.5);
             // frear nao depende de empuxo: os motores verticais e o ar ajudam
             vel.lerp(target, 1 - Math.exp(-dt * rate * (target.lengthSquared() > vel.lengthSquared() ? spec.agility() : Math.max(1, spec.agility()))));
@@ -394,9 +407,9 @@ public final class FlightClient {
         // ---- aparencia
         double air = air();
         double speed = vel.length(), want;
-        want = phase == Phase.FLIGHT ? throttle + boost * 0.35 : 0;
+        want = phase == Phase.FLIGHT && !dry ? throttle + boost * 0.35 : 0;
         main += (want - main) * Math.min(1, dt * 2.5);
-        want = switch (phase) {
+        want = dry ? 0 : switch (phase) {
             case PARKED -> 0;
             case IGNITION -> 0.12 * smooth(2.5, 4.5, phaseTime) + 0.88 * smooth(spec.ignite() - 0.1, spec.ignite() + 1, phaseTime);
             case LIFTOFF -> 1.1;

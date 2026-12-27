@@ -1,162 +1,182 @@
 {
- "values": [
-  "#minecraft:wool",
-  "minecraft:string",
-  {
-   "id": "spacecraft:dust_fur",
-   "required": false
-  },
-  {
-   "id": "spacecraft:glide_membrane",
-   "required": false
-  },
-  {
-   "id": "spacecraft:buoyant_membrane",
-   "required": false
-  },
-  {
-   "id": "spacecraft:ion_filament",
-   "required": false
-  },
-  {
-   "id": "spacecraft:kitling_fluff",
-   "required": false
-  },
-  {
-   "id": "spacecraft:gale_wing",
-   "required": false
-  },
-  {
-   "id": "spacecraft:charged_down",
-   "required": false
-  },
-  {
-   "id": "spacecraft:lift_bladder",
-   "required": false
-  },
-  {
-   "id": "spacecraft:ribbon_feather",
-   "required": false
-  },
-  {
-   "id": "spacecraft:steam_pouch",
-   "required": false
-  },
-  {
-   "id": "spacecraft:two_tone_pelt",
-   "required": false
-  },
-  {
-   "id": "spacecraft:haze_silk",
-   "required": false
-  },
-  {
-   "id": "spacecraft:strider_pad",
-   "required": false
-  },
-  {
-   "id": "spacecraft:frost_thread",
-   "required": false
-  },
-  {
-   "id": "spacecraft:chime_thread",
-   "required": false
-  },
-  {
-   "id": "spacecraft:jet_feather",
-   "required": false
-  },
-  {
-   "id": "spacecraft:soot_silk",
-   "required": false
-  },
-  {
-   "id": "spacecraft:cream_fur",
-   "required": false
-  },
-  {
-   "id": "spacecraft:gulper_bladder",
-   "required": false
-  },
-  {
-   "id": "spacecraft:sleeper_wool",
-   "required": false
-  },
-  {
-   "id": "spacecraft:comet_veil",
-   "required": false
-  },
-  {
-   "id": "spacecraft:starless_hide",
-   "required": false
-  },
-  {
-   "id": "spacecraft:warm_leather",
-   "required": false
-  },
-  {
-   "id": "spacecraft:dust_wool",
-   "required": false
-  },
-  {
-   "id": "spacecraft:cloud_fur",
-   "required": false
-  },
-  {
-   "id": "spacecraft:mantle_film",
-   "required": false
-  },
-  {
-   "id": "spacecraft:parasol_leather",
-   "required": false
-  },
-  {
-   "id": "spacecraft:matte_hide",
-   "required": false
-  },
-  {
-   "id": "spacecraft:salt_hide",
-   "required": false
-  },
-  {
-   "id": "spacecraft:shadow_cloth",
-   "required": false
-  },
-  {
-   "id": "spacecraft:plume_tail",
-   "required": false
-  },
-  {
-   "id": "spacecraft:snare_silk",
-   "required": false
-  },
-  {
-   "id": "spacecraft:wind_ribbon",
-   "required": false
-  },
-  {
-   "id": "spacecraft:heron_quill",
-   "required": false
-  },
-  {
-   "id": "spacecraft:restless_thread",
-   "required": false
-  },
-  {
-   "id": "spacecraft:golden_leaf",
-   "required": false
-  },
-  {
-   "id": "spacecraft:woven_fur",
-   "required": false
-  },
-  {
-   "id": "spacecraft:elastic_hide",
-   "required": false
-  },
-  {
-   "id": "spacecraft:clear_membrane",
-   "required": false
-  }
- ]
+  "values": [
+    "#minecraft:wool",
+    "minecraft:string",
+    {
+      "id": "spacecraft:dust_fur",
+      "required": false
+    },
+    {
+      "id": "spacecraft:glide_membrane",
+      "required": false
+    },
+    {
+      "id": "spacecraft:buoyant_membrane",
+      "required": false
+    },
+    {
+      "id": "spacecraft:ion_filament",
+      "required": false
+    },
+    {
+      "id": "spacecraft:kitling_fluff",
+      "required": false
+    },
+    {
+      "id": "spacecraft:gale_wing",
+      "required": false
+    },
+    {
+      "id": "spacecraft:charged_down",
+      "required": false
+    },
+    {
+      "id": "spacecraft:lift_bladder",
+      "required": false
+    },
+    {
+      "id": "spacecraft:ribbon_feather",
+      "required": false
+    },
+    {
+      "id": "spacecraft:steam_pouch",
+      "required": false
+    },
+    {
+      "id": "spacecraft:two_tone_pelt",
+      "required": false
+    },
+    {
+      "id": "spacecraft:haze_silk",
+      "required": false
+    },
+    {
+      "id": "spacecraft:strider_pad",
+      "required": false
+    },
+    {
+      "id": "spacecraft:frost_thread",
+      "required": false
+    },
+    {
+      "id": "spacecraft:chime_thread",
+      "required": false
+    },
+    {
+      "id": "spacecraft:jet_feather",
+      "required": false
+    },
+    {
+      "id": "spacecraft:soot_silk",
+      "required": false
+    },
+    {
+      "id": "spacecraft:cream_fur",
+      "required": false
+    },
+    {
+      "id": "spacecraft:gulper_bladder",
+      "required": false
+    },
+    {
+      "id": "spacecraft:sleeper_wool",
+      "required": false
+    },
+    {
+      "id": "spacecraft:comet_veil",
+      "required": false
+    },
+    {
+      "id": "spacecraft:starless_hide",
+      "required": false
+    },
+    {
+      "id": "spacecraft:warm_leather",
+      "required": false
+    },
+    {
+      "id": "spacecraft:dust_wool",
+      "required": false
+    },
+    {
+      "id": "spacecraft:cloud_fur",
+      "required": false
+    },
+    {
+      "id": "spacecraft:mantle_film",
+      "required": false
+    },
+    {
+      "id": "spacecraft:parasol_leather",
+      "required": false
+    },
+    {
+      "id": "spacecraft:matte_hide",
+      "required": false
+    },
+    {
+      "id": "spacecraft:salt_hide",
+      "required": false
+    },
+    {
+      "id": "spacecraft:shadow_cloth",
+      "required": false
+    },
+    {
+      "id": "spacecraft:plume_tail",
+      "required": false
+    },
+    {
+      "id": "spacecraft:snare_silk",
+      "required": false
+    },
+    {
+      "id": "spacecraft:wind_ribbon",
+      "required": false
+    },
+    {
+      "id": "spacecraft:heron_quill",
+      "required": false
+    },
+    {
+      "id": "spacecraft:restless_thread",
+      "required": false
+    },
+    {
+      "id": "spacecraft:golden_leaf",
+      "required": false
+    },
+    {
+      "id": "spacecraft:woven_fur",
+      "required": false
+    },
+    {
+      "id": "spacecraft:elastic_hide",
+      "required": false
+    },
+    {
+      "id": "spacecraft:clear_membrane",
+      "required": false
+    },
+    {
+      "id": "spacecraft:desert_fur",
+      "required": false
+    },
+    {
+      "id": "spacecraft:canyon_hide",
+      "required": false
+    },
+    {
+      "id": "spacecraft:storm_feather",
+      "required": false
+    },
+    {
+      "id": "spacecraft:galena_wool",
+      "required": false
+    },
+    {
+      "id": "spacecraft:felt_dust",
+      "required": false
+    }
+  ]
 }

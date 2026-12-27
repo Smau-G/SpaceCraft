@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.spacecraft.core.Body;
 import dev.spacecraft.core.Frames;
 import dev.spacecraft.core.Universe;
+import dev.spacecraft.life.ship.Fuel;
 import dev.spacecraft.net.Net;
 import dev.spacecraft.world.ModWorld;
 import java.util.Comparator;
@@ -45,6 +46,10 @@ public final class ShipServer {
             return;
         }
         if (s.phase() == ShipEntity.Phase.PARKED && m.phase() == ShipEntity.Phase.IGNITION.ordinal() && s.level().dimension() == Level.OVERWORLD) EarthPainter.send(p);
+        if (!m.jumped() && !p.getAbilities().instabuild) {
+            Fuel.Ship sheet = s.sheet();
+            if (sheet != null) s.burn(Fuel.burn(sheet, s.level(), from, m.pos(), Math.clamp(m.main(), 0, 1), Math.clamp(m.vertical(), 0, 1)) * s.spec().mass());
+        }
         s.setPos(m.pos());
         s.setRot(m.rot());
         s.setDeltaMovement(m.vel().scale(0.05));

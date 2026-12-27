@@ -14,6 +14,7 @@
  "low_speed": 42,
  "camera": 11,
  "ignite": 5,
- "fuel": 8000,
+ "fuel": 6000,
+ "hull": 100,
  "sound": "ship.sparrow"
 }

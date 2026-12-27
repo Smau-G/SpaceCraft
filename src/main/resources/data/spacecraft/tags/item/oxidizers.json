@@ -1,9 +1,9 @@
 {
- "values": [
-  "minecraft:gunpowder",
-  {
-   "id": "spacecraft:perchlorate",
-   "required": false
-  }
- ]
+  "values": [
+    "minecraft:gunpowder",
+    {
+      "id": "spacecraft:perchlorate",
+      "required": false
+    }
+  ]
 }

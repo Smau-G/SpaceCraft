@@ -1,80 +1,80 @@
 {
- "values": [
-  {
-   "id": "spacecraft:sounding_rocket",
-   "required": false
-  },
-  {
-   "id": "spacecraft:relay_satellite",
-   "required": false
-  },
-  {
-   "id": "spacecraft:sparrow",
-   "required": false
-  },
-  {
-   "id": "spacecraft:armadillo_rover",
-   "required": false
-  },
-  {
-   "id": "spacecraft:firefly_probe",
-   "required": false
-  },
-  {
-   "id": "spacecraft:survey_satellite",
-   "required": false
-  },
-  {
-   "id": "spacecraft:weather_satellite",
-   "required": false
-  },
-  {
-   "id": "spacecraft:swallow",
-   "required": false
-  },
-  {
-   "id": "spacecraft:nav_beacon",
-   "required": false
-  },
-  {
-   "id": "spacecraft:mole_drone",
-   "required": false
-  },
-  {
-   "id": "spacecraft:hawk",
-   "required": false
-  },
-  {
-   "id": "spacecraft:wanderer_probe",
-   "required": false
-  },
-  {
-   "id": "spacecraft:station_core",
-   "required": false
-  },
-  {
-   "id": "spacecraft:long_eye",
-   "required": false
-  },
-  {
-   "id": "spacecraft:power_satellite",
-   "required": false
-  },
-  {
-   "id": "spacecraft:macaw",
-   "required": false
-  },
-  {
-   "id": "spacecraft:dandelion_probe",
-   "required": false
-  },
-  {
-   "id": "spacecraft:harpy",
-   "required": false
-  },
-  {
-   "id": "spacecraft:ciranda",
-   "required": false
-  }
- ]
+  "values": [
+    {
+      "id": "spacecraft:sounding_rocket",
+      "required": false
+    },
+    {
+      "id": "spacecraft:relay_satellite",
+      "required": false
+    },
+    {
+      "id": "spacecraft:sparrow",
+      "required": false
+    },
+    {
+      "id": "spacecraft:armadillo_rover",
+      "required": false
+    },
+    {
+      "id": "spacecraft:firefly_probe",
+      "required": false
+    },
+    {
+      "id": "spacecraft:survey_satellite",
+      "required": false
+    },
+    {
+      "id": "spacecraft:weather_satellite",
+      "required": false
+    },
+    {
+      "id": "spacecraft:swallow",
+      "required": false
+    },
+    {
+      "id": "spacecraft:nav_beacon",
+      "required": false
+    },
+    {
+      "id": "spacecraft:mole_drone",
+      "required": false
+    },
+    {
+      "id": "spacecraft:hawk",
+      "required": false
+    },
+    {
+      "id": "spacecraft:wanderer_probe",
+      "required": false
+    },
+    {
+      "id": "spacecraft:station_core",
+      "required": false
+    },
+    {
+      "id": "spacecraft:long_eye",
+      "required": false
+    },
+    {
+      "id": "spacecraft:power_satellite",
+      "required": false
+    },
+    {
+      "id": "spacecraft:macaw",
+      "required": false
+    },
+    {
+      "id": "spacecraft:dandelion_probe",
+      "required": false
+    },
+    {
+      "id": "spacecraft:harpy",
+      "required": false
+    },
+    {
+      "id": "spacecraft:ciranda",
+      "required": false
+    }
+  ]
 }

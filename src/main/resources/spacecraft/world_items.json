@@ -95,6 +95,11 @@
   "rarity": "common"
  },
  {
+  "id": "canyon_hide",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
   "id": "carbon_dust",
   "stack": 64,
   "rarity": "common"
@@ -220,6 +225,11 @@
   "rarity": "epic"
  },
  {
+  "id": "desert_fur",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
   "id": "deuterium_canister",
   "stack": 64,
   "rarity": "common"
@@ -251,6 +261,11 @@
  },
  {
   "id": "dust_wool",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "earthshine_scale",
   "stack": 64,
   "rarity": "common"
  },
@@ -300,6 +315,11 @@
   "rarity": "epic"
  },
  {
+  "id": "felt_dust",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
   "id": "ferry_scute",
   "stack": 64,
   "rarity": "common"
@@ -313,6 +333,11 @@
   "id": "firefly_probe",
   "stack": 1,
   "rarity": "uncommon"
+ },
+ {
+  "id": "first_answer",
+  "stack": 16,
+  "rarity": "epic"
  },
  {
   "id": "first_seed",
@@ -361,6 +386,11 @@
  },
  {
   "id": "gale_wing",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "galena_wool",
   "stack": 64,
   "rarity": "common"
  },
@@ -481,6 +511,11 @@
  },
  {
   "id": "hunter_chitin",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
+  "id": "hush_silver",
   "stack": 64,
   "rarity": "common"
  },
@@ -1040,6 +1075,11 @@
   "rarity": "common"
  },
  {
+  "id": "music_disc_tarval",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
   "id": "music_disc_titan",
   "stack": 1,
   "rarity": "common"
@@ -1330,6 +1370,11 @@
   "rarity": "uncommon"
  },
  {
+  "id": "resonant_copper",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
   "id": "restless_core",
   "stack": 16,
   "rarity": "epic"
@@ -1520,6 +1565,11 @@
   "rarity": "epic"
  },
  {
+  "id": "storm_feather",
+  "stack": 64,
+  "rarity": "common"
+ },
+ {
   "id": "storm_sapphire",
   "stack": 16,
   "rarity": "epic"
@@ -1593,6 +1643,11 @@
   "id": "titan_marrow",
   "stack": 16,
   "rarity": "epic"
+ },
+ {
+  "id": "tube_glow",
+  "stack": 64,
+  "rarity": "common"
  },
  {
   "id": "twin_salt",

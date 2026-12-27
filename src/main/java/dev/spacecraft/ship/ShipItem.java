@@ -29,7 +29,7 @@ public class ShipItem extends Item {
             s.moveTo(at.x, at.y, at.z, s.getYRot(), 0);
             var data = c.getItemInHand().get(DataComponents.CUSTOM_DATA);
             if (data != null && data.contains(DATA)) s.loadCargo(data.copyTag().getCompound(DATA));
-            else s.setFuel(s.spec().fuel());
+            else s.setFuel((int) s.spec().fuel());
             l.addFreshEntity(s);
             c.getItemInHand().consume(1, c.getPlayer());
         }

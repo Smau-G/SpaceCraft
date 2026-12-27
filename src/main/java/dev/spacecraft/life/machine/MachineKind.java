@@ -19,7 +19,8 @@ public enum MachineKind {
     DISTRIBUTOR("oxygen_distributor", 1, 0, 1, 0, 20_000),
     THERMAL("thermal_regulator", 0, 0, 0, 0, 20_000),
     STATION("suit_station", 2, 1, 1, 0, 100_000),
-    ASSEMBLER("vehicle_assembler", 12, 1, 0, 0, 200_000);
+    ASSEMBLER("vehicle_assembler", 12, 1, 0, 0, 200_000),
+    ROUTE("trajectory_table", 1, 0, 0, 0, 20_000);
 
     public final String id;
     public final int in, out, tanksIn, tanksOut, energy;
@@ -41,6 +42,7 @@ public enum MachineKind {
     /** Posicao de cada espaco na tela. */
     public int slotX(int i) {
         if (this == ASSEMBLER) return i < 12 ? 8 + i % 6 * 18 : 146;
+        if (this == ROUTE) return 9;
         if (this == STATION) return i == 0 ? 62 : i == 1 ? 44 : 80;
         if (i >= in) return 116;
         if (in == 1) return processor() ? 62 : 80;
@@ -49,6 +51,7 @@ public enum MachineKind {
 
     public int slotY(int i) {
         if (this == ASSEMBLER) return i < 12 ? 84 + i / 6 * 18 : 93;
+        if (this == ROUTE) return 101;
         if (this == STATION) return i == 0 ? 24 : 48;
         if (i >= in) return out == 1 ? 36 : 27 + (i - in) * 18;
         if (in <= 2) return 36;
@@ -56,6 +59,6 @@ public enum MachineKind {
     }
 
     /** Onde comeca o inventario do jogador na tela. */
-    public int playerY() { return this == ASSEMBLER ? 136 : 104; }
+    public int playerY() { return this == ASSEMBLER ? 136 : this == ROUTE ? 148 : 104; }
     public int tankX(int i) { return i < tanksIn ? 24 : 152 - (tanks() - 1 - i) * 18; }
 }

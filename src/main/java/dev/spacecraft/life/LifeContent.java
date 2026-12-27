@@ -12,6 +12,7 @@ import dev.spacecraft.life.item.CanisterItem;
 import dev.spacecraft.life.item.LeakDetectorItem;
 import dev.spacecraft.life.item.PillsItem;
 import dev.spacecraft.life.item.SealPatchItem;
+import dev.spacecraft.life.item.WelderItem;
 import dev.spacecraft.life.machine.*;
 import dev.spacecraft.life.recipe.AssemblyRecipe;
 import dev.spacecraft.life.recipe.MachineRecipe;
@@ -94,6 +95,8 @@ public final class LifeContent {
             b -> b.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
     public static final Supplier<AttachmentType<Vitals>> VITALS = ATTACHMENTS.register("vitals",
             () -> AttachmentType.builder(Vitals::new).serialize(Vitals.CODEC).build());
+    public static final Supplier<AttachmentType<Map<String, BlockPos>>> PODS = ATTACHMENTS.register("pods",
+            () -> AttachmentType.<Map<String, BlockPos>>builder(() -> new java.util.HashMap<>()).serialize(dev.spacecraft.life.env.Rescue.CODEC).copyOnDeath().build());
     public static final Supplier<AttachmentType<Long>> SHELTER = ATTACHMENTS.register("shelter", () -> AttachmentType.builder(() -> 0L).build());
 
     private static Supplier<DataComponentType<Integer>> number(String n) {
@@ -129,9 +132,9 @@ public final class LifeContent {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(hard, 6).requiresCorrectToolForDrops().sound(SoundType.METAL);
     }
 
-    /** Estas tres nao sao cubo cheio. */
+    /** Estas nao sao cubo cheio. */
     private static BlockBehaviour.Properties open(MachineKind k, BlockBehaviour.Properties p) {
-        return k == MachineKind.PRESS || k == MachineKind.ASSEMBLER || k == MachineKind.SOLAR ? p.noOcclusion() : p;
+        return k == MachineKind.PRESS || k == MachineKind.ASSEMBLER || k == MachineKind.SOLAR || k == MachineKind.ROUTE ? p.noOcclusion() : p;
     }
 
     static {
@@ -150,6 +153,7 @@ public final class LifeContent {
             case THERMAL -> new ThermalEntity(k, p, s);
             case STATION -> new StationEntity(k, p, s);
             case ASSEMBLER -> new AssemblerEntity(k, p, s);
+            case ROUTE -> new RouteEntity(k, p, s);
             default -> k.processor() ? new ProcessorEntity(k, p, s) : new PowerEntity(k, p, s);
         };
     }
@@ -200,6 +204,8 @@ public final class LifeContent {
         food("space_ration", 9, 0.9f);
         ITEMS.registerItem("oxygen_canister", p -> new CanisterItem(p.stacksTo(16)));
         ITEMS.registerItem("oxygen_candle", p -> new CandleItem(p.stacksTo(16)));
+        ITEMS.registerItem("ship_welder", p -> new WelderItem(p.durability(256)));
+        ITEMS.registerItem("repair_plate", Item::new);
         ITEMS.registerItem("seal_patch", SealPatchItem::new);
         ITEMS.registerItem("leak_detector", p -> new LeakDetectorItem(p.stacksTo(1)));
         ITEMS.registerItem("anti_radiation_pills", p -> new PillsItem(p.stacksTo(16).food(new FoodProperties.Builder().alwaysEdible().fast().build())));

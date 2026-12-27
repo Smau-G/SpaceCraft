@@ -19,11 +19,14 @@ public final class BasicScenes {
         });
         // -Pcena=calor  deserto ao meio-dia, lava de perto e o Nether
         Scenes.ALL.put("calor", () -> (t, mc) -> {
-            if (t == 5) { Scene.command("gamemode creative"); Scene.command("time set 6000"); Scene.command("gamerule doDaylightCycle false"); Scene.command("execute positioned 0 80 0 run fill ~-20 ~ ~-20 ~20 ~ ~20 sand"); Scene.command("tp @s 0 81 -12 0 0"); Scene.command("fill -20 80 -20 20 85 20 air"); Scene.command("fill -20 80 -20 20 80 20 sand"); Scene.command("fill -4 80 -4 4 80 4 lava"); Scene.command("fill -4 81 9 4 85 9 oak_planks"); Scene.command("fill -4 83 9 4 83 9 blue_wool"); Scene.command("fillbiome -40 60 -40 40 120 40 desert"); }
-            if (t == 140) Scene.command("tp @s 0 81 -9 0 5");
+            if (t == 5) {
+                for (String c : new String[] {"gamemode spectator", "time set 6000", "gamerule doDaylightCycle false", "tp @s 0 151.5 -7 0 8"}) Scene.command(c);
+            }
+            if (t == 60) for (String c : new String[] {"fill -20 150 -20 20 150 20 sand", "fill -3 150 -3 3 150 3 lava", "fill -3 149 -3 3 149 3 stone", "fill -6 151 9 6 156 9 oak_planks",
+                    "fill -6 153 9 6 153 9 blue_wool", "fillbiome -30 130 -30 30 170 30 desert"}) Scene.command(c);
             if (t == 260) Scene.shot("calor_lava_a");
             if (t == 268) Scene.shot("calor_lava_b");
-            if (t == 270) Scene.command("tp @s 0 90 -9 180 -1");
+            if (t == 270) Scene.command("tp @s 0 151.5 -19 180 0");
             if (t == 400) Scene.shot("calor_deserto");
             return t > 405;
         });

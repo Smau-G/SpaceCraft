@@ -15,7 +15,7 @@ final class SuitHud {
     private static final String[] BOLT = {"...##..", "..##...", ".#####.", "...##..", "..##...", ".##...."};
     private static final String[] TEMP = {"..#....", ".#.#...", ".#.#...", ".#.#...", "#..#...", ".##...."};
     private static final String[] ATOM = {"##...##", "##...##", "...#...", "..###..", ".##.##.", "......."};
-    private static final int W = 80;
+    private static final int W = 86;
 
     private static void icon(GuiGraphics g, String[] px, int x, int y, int color) {
         for (int r = 0; r < px.length; r++) for (int c = 0; c < px[r].length(); c++)
@@ -76,7 +76,13 @@ final class SuitHud {
         int mx = x + 14 + Math.round((v.heat() + 100) / 200 * 38);
         g.fill(mx - 1, ry, mx + 2, ry + 5, 0xFF0B1218);
         g.fill(mx, ry, mx + 1, ry + 5, 0xFFFFFFFF);
-        small(g, mc, Math.round(v.outside()) + "\u00b0", x + 56, ry, tc);
+        String deg = Math.round(v.outside()) + "\u00b0";
+        small(g, mc, deg, x + 56, ry, tc);
+        // Seta: o dia esta esquentando ou esfriando este mundo.
+        if (v.trend() != 0) {
+            int ax = x + 57 + mc.font.width(deg), ac = v.trend() > 0 ? 0xFFFF8040 : 0xFF70B0FF;
+            for (int i = 0; i < 3; i++) g.fill(ax + 2 - i, ry + (v.trend() > 0 ? 1 + i : 4 - i), ax + 3 + i, ry + (v.trend() > 0 ? 2 + i : 5 - i), ac);
+        }
         ry += 10;
         if (v.radiation() > 0 || v.dose() > 1) {
             int rc = v.danger() > 0 ? blink ? 0xFFB8F040 : 0xFF6A9020 : 0xFF90A860;

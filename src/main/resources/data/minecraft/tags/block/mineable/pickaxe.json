@@ -102,6 +102,7 @@
     "spacecraft:led_lamp",
     "spacecraft:airlock_door",
     "spacecraft:bauxite_ore",
-    "spacecraft:deepslate_bauxite_ore"
+    "spacecraft:deepslate_bauxite_ore",
+    "spacecraft:trajectory_table"
   ]
 }

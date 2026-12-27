@@ -25,4 +25,9 @@ public final class Vitals {
     public transient int vacuumTicks;
     public transient int lastWarn = 100;
     public transient int leakTicks;
+    /** Altura do sol na ultima conta; NaN antes da primeira. */
+    public transient double sun = Double.NaN;
+    public transient byte trend;
+    /** Graus que fogo e lava por perto somam. */
+    public transient float fire;
 }

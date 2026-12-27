@@ -1,7 +1,7 @@
 {
- "values": [
-  "spacecraft:nutrient_paste",
-  "spacecraft:space_ration",
-  "spacecraft:anti_radiation_pills"
- ]
+  "values": [
+    "spacecraft:nutrient_paste",
+    "spacecraft:space_ration",
+    "spacecraft:anti_radiation_pills"
+  ]
 }

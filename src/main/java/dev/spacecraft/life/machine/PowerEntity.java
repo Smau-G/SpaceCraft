@@ -3,6 +3,7 @@ package dev.spacecraft.life.machine;
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.life.LifeContent;
 import dev.spacecraft.life.env.Air;
+import dev.spacecraft.life.ship.Vessel;
 import dev.spacecraft.life.env.Climate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -53,7 +54,24 @@ public class PowerEntity extends MachineEntity {
             case FUSION -> fuse();
             case SOLAR -> solar(level);
             case BATTERY -> battery(level);
+            case TANK -> refuel(level);
             default -> {}
+        }
+    }
+
+    /** Tanque encostado numa nave pousada abastece ela sozinho. */
+    private void refuel(ServerLevel level) {
+        if (level.getGameTime() % 10 != 0 || tanks[0].isEmpty()) return;
+        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(worldPosition).inflate(3), x -> x instanceof Vessel)) {
+            Vessel v = (Vessel) e;
+            var sheet = v.sheet();
+            var fluid = BuiltInRegistries.FLUID.getKey(tanks[0].getFluid().getFluid());
+            if (sheet == null || !fluid.getNamespace().equals(SpaceCraft.ID) || !sheet.accepts(fluid.getPath())) continue;
+            // Combustiveis diferentes nao se misturam: so troca com o tanque vazio.
+            if (v.fuel() <= 0) v.setFuelId(fluid.getPath());
+            else if (!sheet.fluid().equals(fluid.getPath())) continue;
+            int n = Math.min(200, sheet.tank() - v.fuel());
+            if (n > 0) v.setFuel(v.fuel() + tanks[0].drain(n, FluidAction.EXECUTE).getAmount());
         }
     }
 

@@ -1,7 +1,7 @@
 {
- "values": [
-  "spacecraft:space_suit_leggings",
-  "spacecraft:explorer_suit_leggings",
-  "spacecraft:deep_suit_leggings"
- ]
+  "values": [
+    "spacecraft:space_suit_leggings",
+    "spacecraft:explorer_suit_leggings",
+    "spacecraft:deep_suit_leggings"
+  ]
 }

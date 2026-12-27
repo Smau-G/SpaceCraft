@@ -66,9 +66,11 @@ public record Climate(double pressure, double temperature, double radiation, boo
             day = WorldDef.num(t, "day", day);
             night = WorldDef.num(t, "night", night);
         }
-        double up = sunHeight(level, pos, b);
+        double up = sunHeight(level, pos, b, 0);
+        // Com ar, o calor do meio-dia so chega no comeco da tarde, e a noite esfria devagar.
+        double felt = pressure > 0.004 ? sunHeight(level, pos, b, -b.dayTicks() / 24) : up;
         boolean sky = level.canSeeSky(pos);
-        double t = night + (day - night) * smooth((up + 0.25) / 0.9);
+        double t = night + (day - night) * smooth((felt + 0.25) / 0.9);
         if (!sky) {
             // Sem ar, sombra esfria na hora. Fundo no chao a temperatura para no meio.
             if (pressure < 0.05) t = Math.min(t, night + (day - night) * 0.35);
@@ -87,9 +89,19 @@ public record Climate(double pressure, double temperature, double radiation, boo
     }
 
     /** Seno da altura da estrela neste ponto: 1 a pino, 0 no horizonte, negativo de noite. */
-    public static double sunHeight(Level level, BlockPos pos, Body b) {
+    public static double sunHeight(Level level, BlockPos pos, Body b) { return sunHeight(level, pos, b, 0); }
+
+    /** Quanto a temperatura muda entre o dia e a noite deste mundo; 0 onde o sol nao anda. */
+    public static double swing(Body b) {
+        if (b == null || b.def == null || b.dayTicks() <= 0 || !b.def.json.has("temperature")) return 0;
+        JsonObject t = b.def.json.getAsJsonObject("temperature");
+        return WorldDef.num(t, "day", 0) - WorldDef.num(t, "night", 0);
+    }
+
+    /** O mesmo, daqui a ahead ticks. */
+    public static double sunHeight(Level level, BlockPos pos, Body b, int ahead) {
         double r = b.surfaceRadius();
-        double hour = 2 * Math.PI * Frames.celestial(level.getDayTime(), b.dayTicks()) + (pos.getX() - b.originX()) / r;
+        double hour = 2 * Math.PI * Frames.celestial(level.getDayTime() + ahead, b.dayTicks()) + (pos.getX() - b.originX()) / r;
         return Math.cos(hour) * Math.cos((pos.getZ() - b.originZ()) / r);
     }
 

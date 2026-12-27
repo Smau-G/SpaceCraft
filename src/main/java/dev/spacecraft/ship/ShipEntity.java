@@ -1,6 +1,7 @@
 package dev.spacecraft.ship;
 
 import dev.spacecraft.core.Universe;
+import dev.spacecraft.life.ship.Vessel;
 import dev.spacecraft.world.ModWorld;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -37,7 +38,7 @@ import org.joml.Vector3f;
  * Uma nave qualquer; o que a distingue esta em {@link ShipSpec}. Quem pilota manda na fisica (FlightClient); o servidor confere e repassa aos outros.
  * position() e a sola do trem de pouso; o giro acontece em torno de {@link ShipSpec#pivot} acima dela.
  */
-public class ShipEntity extends Entity {
+public class ShipEntity extends Entity implements Vessel {
     public enum Phase { PARKED, IGNITION, LIFTOFF, FLIGHT }
 
     private static final EntityDataAccessor<Quaternionf> ROT = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.QUATERNION);
@@ -87,13 +88,22 @@ public class ShipEntity extends Entity {
         if (PARTS.equals(k)) { spec = null; refreshDimensions(); }
     }
     @Override public EntityDimensions getDimensions(Pose p) { return EntityDimensions.scalable((float) spec().width(), (float) spec().height()); }
-    public double fuel() { return level().isClientSide ? entityData.get(FUEL) : fuel; }
-    public void setFuel(double mb) {
-        fuel = Math.clamp(mb, 0, spec().fuel());
-        if (Math.abs(entityData.get(FUEL) - fuel) >= 1 || fuel == 0) entityData.set(FUEL, (float) fuel);
-    }
     /** O servidor guarda com casas: o gasto de um tick e menor que 1 mB. */
-    private double fuel;
+    private double tank;
+    private double tank() { return level().isClientSide ? entityData.get(FUEL) : tank; }
+    private void setTank(double mb) {
+        tank = Math.clamp(mb, 0, spec().fuel());
+        if (Math.abs(entityData.get(FUEL) - tank) >= 1 || tank == 0) entityData.set(FUEL, (float) tank);
+    }
+    public void burn(double mb) { if (mb > 0) setTank(tank - mb); }
+    @Override public int fuel() { return (int) Math.ceil(tank()); }
+    @Override public void setFuel(int mb) { setTank(mb); }
+    @Override public String fuelId() { return parts().getString("FuelId"); }
+    @Override public void setFuelId(String id) { CompoundTag t = parts().copy(); t.putString("FuelId", id); setParts(t); }
+    @Override public ItemStack asItem() { return getPickResult(); }
+    @Override public float maxHull() { return spec().json().has("hull") ? spec().json().get("hull").getAsFloat() : 100; }
+    @Override public float hull() { return parts().contains("Hull") ? parts().getFloat("Hull") : maxHull(); }
+    @Override public void setHull(float hull) { CompoundTag t = parts().copy(); t.putFloat("Hull", Math.clamp(hull, 0, maxHull())); setParts(t); }
 
     public Quaternionf rot() { return entityData.get(ROT); }
     public void setRot(Quaternionf q) {
@@ -232,10 +242,10 @@ public class ShipEntity extends Entity {
     CompoundTag saveCargo() {
         CompoundTag t = new CompoundTag();
         t.put("Parts", parts().copy());
-        t.putDouble("Fuel", fuel());
+        t.putDouble("Fuel", tank());
         return t;
     }
-    void loadCargo(CompoundTag t) { setParts(t.getCompound("Parts").copy()); setFuel(t.getDouble("Fuel")); }
+    void loadCargo(CompoundTag t) { setParts(t.getCompound("Parts").copy()); setTank(t.getDouble("Fuel")); }
     @Override public boolean isPickable() { return !isRemoved(); }
     @Override public boolean canBeCollidedWith() { return !isVehicle(); }
     @Override public boolean shouldRenderAtSqrDistance(double d) { return d < 512 * 512; }

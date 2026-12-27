@@ -1,5 +1,12 @@
 package dev.spacecraft.life.env;
 
+import dev.spacecraft.life.machine.MachineKind;
+import dev.spacecraft.life.Sfx;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.ChatFormatting;
 import dev.spacecraft.SpaceCraft;
 import dev.spacecraft.core.Universe;
 import dev.spacecraft.life.JetPayload;
@@ -133,6 +140,10 @@ public final class Survival {
         v.pressure = ship ? 1 : zone != null ? (float) Math.max(zone.pressure, Math.min(1, c.pressure())) : wild ? (float) c.pressure() : 1;
         v.air = !wild || ship || room || c.breathable();
         v.felt = ship ? 21 : room && !Double.isNaN(zone.temperature) ? (float) zone.temperature : v.outside;
+        if (p.tickCount % 40 == 0) v.fire = ship || !wild ? 0 : warmth(level, at, v.pressure);
+        // O fogo tira do frio, mas so queima quem ja esta quente ou chega perto demais.
+        if (v.fire > 0) v.felt = v.felt < 21 ? Math.min(Math.max(21, v.fire - 100), v.felt + v.fire) : v.felt + v.fire * 0.15f;
+        sun(p, v, c, wild);
         v.radiation = ship ? 0 : wild ? (float) c.radiation() : 0;
 
         double lo = -10, hi = 45, shield = 0;
@@ -166,13 +177,43 @@ public final class Survival {
         }
         if (zone != null) blowOut(p, zone);
         float danger = (float) Math.max(0, v.radiation - shield);
-        PacketDistributor.sendToPlayer(p, new VitalsPayload(v.air, v.pressure, v.felt, v.heat, v.dose, v.radiation, danger));
+        PacketDistributor.sendToPlayer(p, new VitalsPayload(v.air, v.pressure, v.felt, v.heat, v.dose, v.radiation, danger, v.trend));
+    }
+
+    /** Avisa quando o dia vira num mundo em que isso muda tudo, a tempo de voltar para a base. */
+    private static void sun(ServerPlayer p, Vitals v, Climate c, boolean wild) {
+        double swing = wild ? Climate.swing(c.body()) : 0;
+        if (swing < 20) { v.sun = Double.NaN; v.trend = 0; return; }
+        double was = v.sun, now = Climate.sunHeight(p.level(), p.blockPosition(), c.body());
+        v.sun = now;
+        v.trend = (byte) (Climate.sunHeight(p.level(), p.blockPosition(), c.body(), 100) > now ? 1 : -1);
+        // Um salto grande e teleporte ou mudanca de hora, nao por do sol.
+        if (Double.isNaN(was) || Math.abs(now - was) > 0.05 || swing < 60) return;
+        var t = c.body().def.json.getAsJsonObject("temperature");
+        String key = was >= 0.2 && now < 0.2 ? "dusk" : was < 0 && now >= 0 ? "dawn" : null;
+        if (key == null) return;
+        p.sendSystemMessage(Component.translatable("message.spacecraft." + key, t.get(key.equals("dusk") ? "night" : "day").getAsInt()).withStyle(key.equals("dusk") ? ChatFormatting.AQUA : ChatFormatting.GOLD));
+        p.playNotifySound(Sfx.of("suit.radio_click"), SoundSource.PLAYERS, 0.8f, 1);
+    }
+
+    /** Calor de lava, fogo e fornos a ate 3 blocos. Sem ar so chega a metade, por luz. */
+    private static float warmth(ServerLevel l, BlockPos at, float pressure) {
+        double sum = 0;
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-3, -3, -3), at.offset(3, 2, 3))) {
+            BlockState s = l.getBlockState(q);
+            if (s.isAir()) continue;
+            boolean lit = s.hasProperty(BlockStateProperties.LIT) && s.getValue(BlockStateProperties.LIT);
+            double heat = s.getFluidState().is(FluidTags.LAVA) ? 500 : s.is(BlockTags.FIRE) || lit && s.is(BlockTags.CAMPFIRES) ? 400
+                    : s.is(Blocks.MAGMA_BLOCK) ? 200 : lit && (s.is(Blocks.FURNACE) || s.is(Blocks.BLAST_FURNACE) || s.is(LifeContent.MACHINES.get(MachineKind.ARC_FURNACE).get())) ? 200 : 0;
+            if (heat > 0) sum += heat / Math.max(1, q.distSqr(at));
+        }
+        return (float) (Math.min(sum, 300) * (pressure < 0.05f ? 0.5 : 1));
     }
 
     /** Fora da faixa: cerca de 60 segundos de aviso antes do primeiro dano; quanto pior, mais rapido. */
     private static void heat(ServerPlayer p, Vitals v, double lo, double hi) {
-        if (v.felt < lo) v.heat = Math.max(-100, v.heat - (float) Math.clamp((lo - v.felt) / 60, 0.8, 4));
-        else if (v.felt > hi) v.heat = Math.min(100, v.heat + (float) Math.clamp((v.felt - hi) / 60, 0.8, 4));
+        if (v.felt < lo) v.heat = Math.max(-100, v.heat - (float) Math.clamp((lo - v.felt) / 60, 0.25, 4));
+        else if (v.felt > hi) v.heat = Math.min(100, v.heat + (float) Math.clamp((v.felt - hi) / 60, 0.25, 4));
         else v.heat = Math.abs(v.heat) <= 2.5f ? 0 : v.heat - Math.signum(v.heat) * 2.5f;
         if (v.heat < -35) p.setTicksFrozen(Math.max(p.getTicksFrozen(), (int) (p.getTicksRequiredToFreeze() * Math.min(1, (-v.heat - 35) / 60))));
         if (p.tickCount % 20 != 0) return;
