@@ -1,0 +1,39 @@
+{
+ "type": "create:mixing",
+ "heat_requirement": "superheated",
+ "ingredients": [
+  {
+   "item": "create:chromatic_compound"
+  },
+  {
+   "item": "spacecraft:event_dust"
+  },
+  {
+   "item": "spacecraft:event_dust"
+  },
+  {
+   "item": "spacecraft:dark_ice"
+  },
+  {
+   "item": "spacecraft:dark_ice"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  },
+  {
+   "item": "spacecraft:raw_osmium"
+  },
+  {
+   "item": "spacecraft:raw_osmium"
+  },
+  {
+   "item": "spacecraft:raw_osmium"
+  }
+ ],
+ "results": [
+  {
+   "id": "create:shadow_steel",
+   "count": 4
+  }
+ ]
+}

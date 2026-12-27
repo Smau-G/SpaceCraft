@@ -12,6 +12,12 @@
   "spacecraft:pumice_beryllium_ore",
   "spacecraft:superionic_ice_ore",
   "spacecraft:tarval_silver_ore",
-  "spacecraft:venus_tungsten_ore"
+  "spacecraft:venus_tungsten_ore",
+  "spacecraft:cataclysm_incursor",
+  "spacecraft:world_displacer",
+  "spacecraft:resonance_drive",
+  "spacecraft:resonance_coil",
+  "spacecraft:heart_pedestal",
+  "spacecraft:world_siphon"
  ]
 }

@@ -19,6 +19,7 @@ public final class SpaceCraft {
         dev.spacecraft.creature.ModCreatures.init(bus);
         dev.spacecraft.peril.Peril.init(bus);
         dev.spacecraft.life.Life.init(bus);
+        dev.spacecraft.rift.Rift.init(bus);
         dev.spacecraft.fuel.FuelContent.init(bus);
         dev.spacecraft.hangar.Hangar.init(bus);
         NeoForge.EVENT_BUS.addListener(dev.spacecraft.ship.ShipServer::loggedOut);

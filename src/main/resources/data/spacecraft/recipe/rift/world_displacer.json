@@ -1,0 +1,48 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "R": {
+   "item": "create:refined_radiance_casing"
+  },
+  "P": {
+   "item": "spacecraft:iridium_alloy_plate"
+  },
+  "T": {
+   "item": "spacecraft:light_thread"
+  },
+  "Q": {
+   "item": "spacecraft:quantum_circuit"
+  },
+  "X": {
+   "item": "spacecraft:exotic_glass"
+  },
+  "C": {
+   "item": "spacecraft:resonance_coil"
+  },
+  "V": {
+   "item": "spacecraft:aurora_shard"
+  },
+  "N": {
+   "item": "spacecraft:singularity_shard"
+  },
+  "H": {
+   "item": "spacecraft:world_heart"
+  }
+ },
+ "pattern": [
+  "RRPTPRR",
+  "RQXCXQR",
+  "PXVNVXP",
+  "TCNHNCT",
+  "PXVNVXP",
+  "RQXCXQR",
+  "RRPTPRR"
+ ],
+ "result": {
+  "id": "spacecraft:world_displacer",
+  "count": 1
+ },
+ "show_notification": true
+}

@@ -1,0 +1,34 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "S": {
+   "item": "create:shadow_steel_casing"
+  },
+  "P": {
+   "item": "spacecraft:superalloy_plate"
+  },
+  "M": {
+   "item": "create:precision_mechanism"
+  },
+  "G": {
+   "item": "spacecraft:gyroscope"
+  },
+  "F": {
+   "item": "spacecraft:fusion_core"
+  }
+ },
+ "pattern": [
+  " SPS ",
+  "SMGMS",
+  "PGFGP",
+  "SMGMS",
+  " SPS "
+ ],
+ "result": {
+  "id": "spacecraft:resonance_drive",
+  "count": 1
+ },
+ "show_notification": true
+}

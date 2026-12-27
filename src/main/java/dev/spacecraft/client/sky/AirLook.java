@@ -16,7 +16,7 @@ record AirLook(float scale, float density, float haze, Vector3f top, Vector3f ho
     static AirLook of(Body b) { return CACHE.computeIfAbsent(b, AirLook::make); }
 
     private static AirLook make(Body b) {
-        if (b.isEarth()) return new AirLook(26, 1.1F, 0.085F, rgb(0x78A7FF), rgb(0xC0D8FF), rgb(0xFFC45C), rgb(0xF0693F));
+        if (b.earthLike()) return new AirLook(26, 1.1F, 0.085F, rgb(0x78A7FF), rgb(0xC0D8FF), rgb(0xFFC45C), rgb(0xF0693F));
         if (b.kind == Body.Kind.GAS_GIANT) {
             int light = b.palette[b.palette.length - 1], mid = b.palette[b.palette.length / 2];
             return new AirLook(55, 0.5F, 0.05F, rgb(mid), rgb(light), rgb(light), rgb(mid));

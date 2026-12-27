@@ -642,6 +642,12 @@
   "spacecraft:wreck_vent",
   "spacecraft:dead_console",
   "spacecraft:failing_lamp",
-  "spacecraft:wreck_locker"
+  "spacecraft:wreck_locker",
+  "spacecraft:cataclysm_incursor",
+  "spacecraft:world_displacer",
+  "spacecraft:resonance_drive",
+  "spacecraft:resonance_coil",
+  "spacecraft:heart_pedestal",
+  "spacecraft:world_siphon"
  ]
 }

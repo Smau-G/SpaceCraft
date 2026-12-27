@@ -1,0 +1,30 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "P": {
+   "item": "spacecraft:iridium_alloy_plate"
+  },
+  "T": {
+   "item": "spacecraft:echo_glass"
+  },
+  "S": {
+   "item": "create:shadow_steel_casing"
+  },
+  "C": {
+   "item": "spacecraft:resonance_coil"
+  }
+ },
+ "pattern": [
+  "PTP",
+  "SCS",
+  "PCP",
+  "SSS"
+ ],
+ "result": {
+  "id": "spacecraft:heart_pedestal",
+  "count": 1
+ },
+ "show_notification": true
+}
