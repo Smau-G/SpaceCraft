@@ -85,7 +85,7 @@ T={ # chave: pt,en
  'spacecraft.fuel.dir.north':('norte','north'),'spacecraft.fuel.dir.south':('sul','south'),'spacecraft.fuel.dir.east':('leste','east'),'spacecraft.fuel.dir.west':('oeste','west'),
  'item.spacecraft.seismograph.tip':('Use no chão para procurar petróleo num raio de 400 blocos.','Use it on the ground to look for oil within 400 blocks.'),
  'jei.spacecraft.fuel_process':('Produção de combustível','Fuel Production'),'spacecraft.fuel.air':('Ar do planeta: %s','Planet air: %s'),
- 'spacecraft.fuel.air.breathable':('respirável','breathable'),'spacecraft.fuel.air.carbon_dioxide':('gás carbônico','carbon dioxide'),'spacecraft.fuel.air.methane':('nitrogênio e metano','nitrogen and methane'),'spacecraft.fuel.air.hydrogen':('hidrogênio','hydrogen'),
+ 'spacecraft.fuel.air.breathable':('respirável','breathable'),'spacecraft.fuel.air.carbon_dioxide':('gás carbônico','carbon dioxide'),'spacecraft.fuel.air.methane':('nitrogênio e metano','nitrogen and methane'),'spacecraft.fuel.air.hydrogen':('hidrogênio','hydrogen'),'spacecraft.fuel.air.nitrogen':('nitrogênio','nitrogen'),
 }
 sf=lambda n:'spacecraft:'+n if ':' not in n else n
 fl=lambda n,a:{'fluid':sf(n),'amount':a}
@@ -117,6 +117,7 @@ R={
  'cryogenic/air':rec('cryogenic_plant',20,fo_=[('liquid_oxygen',20),('liquid_nitrogen',60)],air='breathable'),
  'cryogenic/air_carbon_dioxide':rec('cryogenic_plant',20,fo_=[('carbon_dioxide',60)],air='carbon_dioxide'),
  'cryogenic/air_methane':rec('cryogenic_plant',20,fo_=[('liquid_methane',20),('liquid_nitrogen',60)],air='methane'),
+ 'cryogenic/air_nitrogen':rec('cryogenic_plant',20,fo_=[('liquid_nitrogen',60)],air='nitrogen'),
  'cryogenic/air_hydrogen':rec('cryogenic_plant',20,fo_=[('liquid_hydrogen',40)],air='hydrogen'),
  'cryogenic/hydrogen':rec('cryogenic_plant',20,[('hydrogen',160)],[('liquid_hydrogen',40)]),
  'cryogenic/oxygen':rec('cryogenic_plant',20,[('oxygen',160)],[('liquid_oxygen',80)]),

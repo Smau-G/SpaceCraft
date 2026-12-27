@@ -1,18 +1,18 @@
 # Combustíveis: o que falta (27/12/2026)
 
 ## Pronto
-7 máquinas, 21 fluidos, sismógrafo, 46 receitas e páginas do JEI. A cena `combustivel` passou em 15 de 15 conferências. Já está no main.
+7 máquinas, 21 fluidos, sismógrafo, 47 receitas e páginas do JEI. Já está no main.
 
-## Em andamento (branch `combustiveis`)
-- [ ] Ver no jogo os 6 tutoriais do Ponder (`fuel/ponder/FuelPonder.java`): já compilam, ninguém viu ainda.
-- [ ] Juntar a branch ao main.
+Na branch `combustiveis`, conferido no jogo:
+- 6 tutoriais do Ponder (cena `combustivel-tutoriais`).
+- Fabricador mecânico do Create faz as 7 máquinas; colocar, faltar espaço, quebrar e explodir (cena `combustivel-diagnostico`).
+- Usina criogênica lê os gases da ficha de cada mundo. Novo tipo de ar: nitrogênio.
+- Servidor separado abre sem erros.
 
-## Ainda sem teste
-- [ ] Usina criogênica puxando o ar de outros planetas (Marte, Titã, gigantes, lugares sem ar).
-- [ ] Colocar e quebrar as máquinas à mão em sobrevivência.
-- [ ] Receitas das máquinas em um fabricador mecânico do Create de verdade.
-- [ ] Servidor com mais de um jogador.
-- [ ] Explosão atingindo uma máquina.
+## Falta
+- [ ] Juntar a branch ao main ("Construir o mod espacial").
+- [ ] Jogar em servidor com mais de um jogador.
+- [ ] Usina em planetas gerados: a conta lê `conditions.gases`, mas só os mundos fixos foram vistos no jogo.
 
 ## Esperando Uelder
 - [ ] Opinião sobre as fotos e o vídeo.

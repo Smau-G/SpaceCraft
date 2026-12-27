@@ -112,6 +112,7 @@
  "spacecraft.fuel.air.carbon_dioxide": "carbon dioxide",
  "spacecraft.fuel.air.methane": "nitrogen and methane",
  "spacecraft.fuel.air.hydrogen": "hydrogen",
+ "spacecraft.fuel.air.nitrogen": "nitrogen",
  "spacecraft.ponder.pumpjack.header": "Pumping oil",
  "spacecraft.ponder.pumpjack.text_1": "Oil hides in fields underground. The Seismograph tells how far the nearest one is, and in which direction",
  "spacecraft.ponder.pumpjack.text_2": "The Pumpjack only works with its well over a field. Near the middle it yields more",
