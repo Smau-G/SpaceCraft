@@ -21,6 +21,10 @@ public final class Universe {
     public static final double PITCH = 500_000;
     private static final int ACROSS = 113, DEEP = 58;
 
+    // antes de SYSTEMS e SOL: a montagem do Sol ja usa estas cores
+    private static final int[][] SCENERY = {{0x2A2220, 0x5A4238, 0x8E6A54}, {0x5A2A1E, 0x9A4C34, 0xD08A62}, {0x7A6A50, 0xC0AC84, 0xF0E4C8}, {0x8AA8BC, 0xC8DCE8, 0xF6FAFC}, {0x6E8496, 0xB4C8D4, 0xEAF2F6}};
+    private static final int[][] GAS = {{0x8A6A44, 0xD0B080, 0xF2E2C0}, {0x6A4A34, 0xA87C58, 0xDCC0A0}, {0x4E5660, 0x8C96A0, 0xC8D0D6}};
+
     private static final java.util.List<StarSystem> SYSTEMS = new java.util.concurrent.CopyOnWriteArrayList<>();
     public static final StarSystem SOL = sol();
 
@@ -139,9 +143,6 @@ public final class Universe {
             b.pos.set(p);
         }
     }
-
-    private static final int[][] SCENERY = {{0x2A2220, 0x5A4238, 0x8E6A54}, {0x5A2A1E, 0x9A4C34, 0xD08A62}, {0x7A6A50, 0xC0AC84, 0xF0E4C8}, {0x8AA8BC, 0xC8DCE8, 0xF6FAFC}, {0x6E8496, 0xB4C8D4, 0xEAF2F6}};
-    private static final int[][] GAS = {{0x8A6A44, 0xD0B080, 0xF2E2C0}, {0x6A4A34, 0xA87C58, 0xDCC0A0}, {0x4E5660, 0x8C96A0, 0xC8D0D6}};
 
     /** Angulo dourado: corpos seguidos nunca ficam alinhados. */
     private static double angle(StarSystem s) { return (s.bodies.size() * 137.508 + s.index * 53) % 360; }
