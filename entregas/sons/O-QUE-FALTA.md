@@ -4,13 +4,13 @@ Atualizado em 27/12/2026. Quem continuar pode começar por aqui, sem ler a conve
 
 ## Pronto
 
-- 175 eventos de som, 337 arquivos, mais o banco de amostras do compositor automático.
+- 292 eventos de som, 570 arquivos, mais o banco de amostras do compositor automático.
 - Sinfonias da Lua, de Marte, de Vênus e de Europa, com disco. Músicas dos mundos gerados, compostas na hora.
 - Testado em um jogador: todos os arquivos abrem e os discos tocam.
 
 ## Falta fazer, nesta ordem
 
-1. **Bichos de Vênus e da Lua**, depois Marte, Cinturão e Europa. As receitas estão em `em-andamento/g_fauna.py` e ainda não rodaram até o fim. Avisar "Programar os bichos dos planetas".
+1. ~~Bichos de Vênus, Lua, Marte, Cinturão e Europa~~: prontos (24 bichos, 117 eventos, `ferramentas/g_fauna.py`). Falta ouvir no jogo.
 2. **Piratas e monstros do espaço.** Ids `entity.<bicho>.<nome>`. Vídeo e fotos em `entregas/perigos/`.
    - hull_ripper: ambient, leap, land, grind, hurt, death (couro e metal, serra de dentes roendo casco)
    - star_eater: ambient, roar, bite, hurt, death (enorme, grave, quase uma baleia, distante)
