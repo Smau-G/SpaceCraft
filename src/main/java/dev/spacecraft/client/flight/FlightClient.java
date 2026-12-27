@@ -107,7 +107,7 @@ public final class FlightClient {
     /** Ficha e pecas da ultima vez que a entidade existiu: na travessia ela some por alguns quadros. */
     ShipSpec spec;
     CompoundTag parts;
-    double fuel;
+    public double fuel;
 
     private FlightClient(ShipEntity s) {
         know(s);
