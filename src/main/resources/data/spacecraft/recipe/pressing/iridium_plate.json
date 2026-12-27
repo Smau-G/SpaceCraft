@@ -1,0 +1,14 @@
+{
+ "type": "create:pressing",
+ "ingredients": [
+  {
+   "item": "spacecraft:iridium_ingot"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:iridium_plate",
+   "count": 1
+  }
+ ]
+}

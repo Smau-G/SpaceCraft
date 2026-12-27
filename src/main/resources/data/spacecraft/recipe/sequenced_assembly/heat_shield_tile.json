@@ -1,0 +1,63 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:titanium_plate"
+ },
+ "loops": 2,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_heat_shield_tile"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_heat_shield_tile"
+    },
+    {
+     "tag": "spacecraft:space_shell"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_heat_shield_tile"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_heat_shield_tile"
+    },
+    {
+     "item": "spacecraft:silicon"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_heat_shield_tile"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_heat_shield_tile"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_heat_shield_tile"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:heat_shield_tile",
+   "count": 2
+  }
+ ]
+}

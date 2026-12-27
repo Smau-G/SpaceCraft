@@ -81,8 +81,8 @@
      "count": 16
     },
     {
-     "item": "spacecraft:copper_plate",
-     "count": 48
+     "count": 48,
+     "tag": "c:plates/copper"
     }
    ]
   },

@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/grave_dust"
-   },
-   {
-    "model": "spacecraft:block/grave_dust_1"
-   },
-   {
-    "model": "spacecraft:block/grave_dust_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/grave_dust"}, {"model": "spacecraft:block/grave_dust_1"}, {"model": "spacecraft:block/grave_dust_2"}, {"model": "spacecraft:block/grave_dust_3"}]}}

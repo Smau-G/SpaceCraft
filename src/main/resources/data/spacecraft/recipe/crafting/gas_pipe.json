@@ -2,20 +2,23 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "pattern": [
-  "CCC",
-  "GGG",
-  "CCC"
+  "CGC",
+  "PPP",
+  "CGC"
  ],
  "key": {
   "C": {
-   "item": "spacecraft:copper_plate"
+   "tag": "c:plates/copper"
   },
   "G": {
    "item": "minecraft:glass"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
   }
  },
  "result": {
   "id": "spacecraft:gas_pipe",
-  "count": 8
+  "count": 4
  }
 }

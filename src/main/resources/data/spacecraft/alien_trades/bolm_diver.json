@@ -1,0 +1,31 @@
+{
+ "show": 3,
+ "trades": [
+  {
+   "want": [
+    "minecraft:bread*4"
+   ],
+   "give": "minecraft:prismarine_crystals*6"
+  },
+  {
+   "want": [
+    "minecraft:cod*8"
+   ],
+   "give": "minecraft:nautilus_shell",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:glass*8"
+   ],
+   "give": "minecraft:prismarine*12"
+  },
+  {
+   "want": [
+    "minecraft:iron_ingot*3"
+   ],
+   "give": "minecraft:sponge",
+   "uses": 2
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  "pattern": [
   "SS",
   "GM",
-  "SS"
+  "KS"
  ],
  "key": {
   "S": {
@@ -15,6 +15,9 @@
   },
   "M": {
    "item": "spacecraft:electric_motor"
+  },
+  "K": {
+   "item": "create:cogwheel"
   }
  },
  "result": {

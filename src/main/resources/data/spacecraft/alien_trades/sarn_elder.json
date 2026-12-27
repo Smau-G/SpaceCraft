@@ -1,0 +1,33 @@
+{
+ "show": 3,
+ "trades": [
+  {
+   "want": [
+    "minecraft:diamond*12"
+   ],
+   "give": "minecraft:netherite_upgrade_smithing_template",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:echo_shard*4"
+   ],
+   "give": "minecraft:recovery_compass",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:netherite_scrap*2",
+    "minecraft:diamond*4"
+   ],
+   "give": "minecraft:netherite_ingot",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:amethyst_shard*16"
+   ],
+   "give": "minecraft:spectral_arrow*24"
+  }
+ ]
+}

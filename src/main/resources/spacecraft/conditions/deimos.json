@@ -1,0 +1,37 @@
+{
+ "id": "deimos",
+ "name": {
+  "pt": "Deimos",
+  "en": "Deimos"
+ },
+ "gravity": 0.03,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Poeira fofa abafa até a sua respiração.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -5,
+  "night": -110,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "dune_field"
+  ],
+  "minerals": [
+   "carbon_dust",
+   "minecraft:clay_ball"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold"
+  ]
+ }
+}

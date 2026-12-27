@@ -46,7 +46,8 @@ public final class Works {
     static final int BREATH = 4;
     /** Paredes com menos do que isto somado queimam na descida. */
     private static final float FIREPROOF = 6;
-    private static final TagKey<Block> INSULATES = TagKey.create(Registries.BLOCK, SpaceCraft.id("insulates")), LEAKS_HEAT = TagKey.create(Registries.BLOCK, SpaceCraft.id("leaks_heat"));
+    /** Uma parede de forca 1 vale como pedra, que tem 6 de resistencia. */
+    private static final float STONE = 6;
 
     private Works() {}
 
@@ -106,8 +107,9 @@ public final class Works {
                     if (h.inner.get(HullScan.index(h.size, a, b, c)) && !thick(l, p)) { wall = false; break; }
                     BlockState s = l.getBlockState(p);
                     wall = true;
-                    heat += s.is(INSULATES) ? 3 : s.is(LEAKS_HEAT) ? 0.2 : 0.8;
-                    hard += Math.min(60, s.getBlock().getExplosionResistance());
+                    dev.spacecraft.life.ship.Walls w = dev.spacecraft.life.ship.Walls.of(s);
+                    heat += w.insulation();
+                    hard += Math.min(60, w.strength() * STONE);
                 }
                 if (!wall) continue;
                 faces++;
@@ -248,7 +250,7 @@ public final class Works {
             BlockPos p = h.min.offset(x, y, z);
             BlockState s = l.getBlockState(p);
             // um por vez, sorteado entre todos os que estao na frente do fogo
-            if (!s.isAir() && s.getBlock().getExplosionResistance() < FIREPROOF && l.random.nextInt(++seen) == 0) burn = p;
+            if (!s.isAir() && dev.spacecraft.life.ship.Walls.of(s).strength() * STONE < FIREPROOF && l.random.nextInt(++seen) == 0) burn = p;
             break;
         }
         if (burn == null) return;

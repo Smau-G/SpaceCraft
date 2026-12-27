@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/living_soil"
-   },
-   {
-    "model": "spacecraft:block/living_soil_1"
-   },
-   {
-    "model": "spacecraft:block/living_soil_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/living_soil", "y": 0}, {"model": "spacecraft:block/living_soil", "y": 90}, {"model": "spacecraft:block/living_soil", "y": 180}, {"model": "spacecraft:block/living_soil", "y": 270}, {"model": "spacecraft:block/living_soil_1", "y": 0}, {"model": "spacecraft:block/living_soil_1", "y": 90}, {"model": "spacecraft:block/living_soil_1", "y": 180}, {"model": "spacecraft:block/living_soil_1", "y": 270}, {"model": "spacecraft:block/living_soil_2", "y": 0}, {"model": "spacecraft:block/living_soil_2", "y": 90}, {"model": "spacecraft:block/living_soil_2", "y": 180}, {"model": "spacecraft:block/living_soil_2", "y": 270}, {"model": "spacecraft:block/living_soil_3", "y": 0}, {"model": "spacecraft:block/living_soil_3", "y": 90}, {"model": "spacecraft:block/living_soil_3", "y": 180}, {"model": "spacecraft:block/living_soil_3", "y": 270}]}}

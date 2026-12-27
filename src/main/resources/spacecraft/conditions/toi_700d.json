@@ -1,0 +1,52 @@
+{
+ "id": "toi_700d",
+ "name": {
+  "pt": "TOI-700 d",
+  "en": "TOI-700 d"
+ },
+ "gravity": 1.15,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1.1,
+  "wind": 0.95,
+  "sound": "Vento. Sempre, em tudo, com notas que mudam com o relevo.",
+  "gases": {
+   "N2": 75,
+   "O2": 21,
+   "CO2": 3,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 31,
+  "night": -18,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0.6,
+  "sea": false,
+  "formations": [
+   "yardangs",
+   "dune_field",
+   "canyons"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "heavy",
+   "mild",
+   "windy",
+   "dim_star"
+  ]
+ }
+}

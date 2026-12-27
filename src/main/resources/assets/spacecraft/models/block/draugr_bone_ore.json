@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/draugr_bone_ore"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/draugr_bone_ore"}}

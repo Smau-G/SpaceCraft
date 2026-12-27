@@ -28,6 +28,9 @@ public final class Vitals {
     /** Altura do sol na ultima conta; NaN antes da primeira. */
     public transient double sun = Double.NaN;
     public transient byte trend;
+    /** Temperatura em volta, que muda aos poucos; NaN pega a do lugar na hora. */
+    public transient double around = Double.NaN;
+    public transient Object world;
     /** Graus que fogo e lava por perto somam. */
     public transient float fire;
 }

@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=east": {
+   "model": "spacecraft:block/barometer",
+   "y": 0
+  },
+  "facing=south": {
+   "model": "spacecraft:block/barometer",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "spacecraft:block/barometer",
+   "y": 180
+  },
+  "facing=north": {
+   "model": "spacecraft:block/barometer",
+   "y": 270
+  }
+ }
+}

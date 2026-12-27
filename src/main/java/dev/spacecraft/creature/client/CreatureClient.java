@@ -63,7 +63,22 @@ public final class CreatureClient {
     }
 
     @SubscribeEvent
+    static void shapes(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent e) {
+        e.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) GenLook::reload);
+    }
+
+    /** O ovo leva as cores da especie. */
+    @SubscribeEvent
+    static void eggs(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) {
+        e.register((stack, i) -> {
+            var k = dev.spacecraft.creature.GenEgg.kind(stack);
+            return 0xFF000000 | (k == null ? i == 0 ? 0x9A8E7A : 0x5A5048 : i == 0 ? k.colors().main() : k.colors().second());
+        }, ModCreatures.GEN_EGG.get());
+    }
+
+    @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+        ModCreatures.GEN.values().forEach(t -> e.registerEntityRenderer(t.get(), GenRenderer::new));
         e.registerEntityRenderer(ModCreatures.DUST_HOPPER.get(), c -> new CreatureRenderer<>(c, new DustHopperModel(c.bakeLayer(layer("dust_hopper"))), 0.35F, "dust_hopper", (m, p) -> 1) {
             @Override protected float getShadowRadius(DustHopper m) { return m.isHidden() ? 0 : super.getShadowRadius(m); }
         });

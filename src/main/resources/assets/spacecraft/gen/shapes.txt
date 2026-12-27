@@ -90,6 +90,31 @@ m tail tail_1 0 0 5 0.7
 m top body 0 -5 0 8 12
 m side_{} body -5 0 0 6 10
 
+@body wader 13 42 18
+b body - 0 1 0 -10 0 0
+c -3.5 -4 -6 7 8 11
+c -2.5 -3 5 5 5 4
+b neck body 0 -2 -5 -18 0 0
+c -1.5 -7 -2 3 8 3
+b neck_2 neck 0 -6.5 -0.5 34 0 0
+c -1 -8 -1.5 2 8 3
+m head neck_2 0 -7.5 0 0.62
+b wing_{}_1 body -3.5 -3.5 -4 0 0 -84
+c -8 -0.5 -1 8 1 8
+b wing_{}_2 wing_{}_1 -8 0 1
+c -4 -0.5 -0.5 4 1 6 2
+b leg_front_{} body -2 3.5 1 10 0 0
+c -0.5 0 -0.5 1 9 1 h
+c -1.5 -1 -1.5 3 4 3
+b leg_front_{}_lower leg_front_{} 0 8.5 0 0 0 0
+c -0.5 0 -0.5 1 11 1 h
+c -1.5 10 -3 3 1 4 h
+b tail_1 body 0 -1.5 8 -14 0 0
+c -2 -0.5 0 4 1 6 2
+m tail tail_1 0 0 5 0.7
+m top body 0 -4 0 5 11
+m side_{} body -3.5 0 0 5 8
+
 @body plated_crawler 20 13 26
 b body - 0 17 0
 c -8 -3 -11 16 6 22
@@ -168,6 +193,7 @@ b tendril_{}_4 rim -2 2 -2
 c -1.5 0 -1.5 3 7 3
 b tendril_{}_4_b tendril_{}_4 0 7 0
 c -1 0 -1 2 9 2 2
+m top body 0 -15 0 10 12
 m side_{} body -11 -4 0 10 12
 m bottom rim 0 3 0 12 12
 
@@ -197,9 +223,12 @@ m top body 0 -4 -1 8 14
 @body shoal_fish 8 8 14
 b body - 0 20 0
 c -1.5 -3 -5 3 6 7
+s R 5 1 2 2 k
+s R 6 1 1 1 w
+s L 0 1 2 2 k
+s L 0 1 1 1 w
 c -1 -2 -7 2 4 2
 c -1 -2 2 2 4 2
-s R 0 0 1 1 k
 b fin_top body 0 -3 0
 c 0 -3 -3 0 3 6 2
 b fin_bottom body 0 3 0
@@ -208,7 +237,6 @@ b fin_{} body -1.5 0.5 -2 0 34 0
 c -3 -1 0 3 2 0 2
 b tail_1 body 0 0 4
 c 0 -3 0 0 6 4 2
-m eyes body 0 -1 -5 1.5
 
 @body leviathan 46 40 96
 b body - 0 4 0
@@ -354,6 +382,62 @@ c -4 -9 -1 8 10 2 2
 b gore_{} cup -4 -3 0 0 0 -12
 c -1 -9 -4 2 10 8 2
 m side_{} stem_1 -2.5 -4 0 6 6
+
+# a concha do fundo do mar de Europa; so ela usa este corpo
+@body clam 48 28 36
+b base - 0 24 0
+c -16 -3 -10 32 3 24
+c -21 -7 -14 42 4 30
+c -24 -11 -17 48 4 34
+c -23 -13 -18 8 4 5 h
+c -9 -13 -19 8 4 5 h
+c 5 -13 -19 8 4 5 h
+c 18 -13 -18 5 4 5 h
+c -21 -11.5 -15 42 1 30 2
+b tongue base 0 -11 0
+c -12 -2 -10 24 2 18 2
+c -7 -4 -7 14 2 12 2
+b pearl tongue 0 -4 -1
+c -4 -9 -4 8 8 8 d
+s F 1 1 1 1 g
+s F 5 2 1 1 w
+s F 3 5 2 1 g
+s L 2 2 1 1 w
+s L 5 5 1 1 g
+s L 1 6 1 1 g
+s R 2 5 1 1 w
+s R 5 1 1 1 g
+s R 3 3 1 1 g
+s B 2 3 1 1 g
+s B 6 5 1 1 w
+s T 2 2 1 1 w
+s T 5 4 1 1 g
+c -3 -10 -3 6 10 6 d
+s T 1 1 1 1 g
+s T 4 3 1 1 w
+c -5 -8 -3 10 6 6 d
+s R 2 2 1 1 g
+s L 3 1 1 1 w
+s L 1 4 1 1 g
+c -3 -8 -5 6 6 10 d
+s F 1 2 1 1 w
+s F 4 4 1 1 g
+s F 4 1 1 1 g
+b valve base 0 -12 15
+c -24 -3 -33 48 3 34
+c -20 -7 -29 40 4 29
+c -14 -11 -23 28 4 22
+c -7 -14 -17 14 3 14
+c -20 -8 -32 3 6 31 2
+c -11 -12 -29 3 6 27 2
+c -1.5 -15 -26 3 5 23 2
+c 8 -12 -29 3 6 27 2
+c 17 -8 -32 3 6 31 2
+c -16 -2 -35 7 5 5 h
+c -2 -2 -36 7 5 5 h
+c 12 -2 -35 7 5 5 h
+c -21 -0.5 -30 42 1 29 2
+m top valve 0 -11 -12 20 16
 
 @body roller 16 14 20
 b body - 0 17 0
@@ -501,14 +585,14 @@ b leg_{}_4_lower leg_{}_4 -4.5 0 0 0 0 -84
 c -7 -0.5 -0.5 7 1 1 h
 b arm_right body -7 0 -4 0 -44 0
 c -5 -1.5 -1.5 5 3 3
-b claw_right arm_right -4.5 0 0 0 -56 0
+b claw_right arm_right -4.5 0 0 0 52 0
 c -3 -3 -7 6 6 8
 c -3 0.5 -12 3 2 5 h
 b pincer_right claw_right 1 -1 -6
 c -1 -2 -6 3 3 7 h
 b arm_left body 7 0 -4 0 44 0
 c 0 -1 -1 5 2 2
-b claw_left arm_left 4.5 0 0 0 56 0
+b claw_left arm_left 4.5 0 0 0 -52 0
 c -2 -2 -5 4 4 6
 c 0 0 -8 2 2 3 h
 b pincer_left claw_left -1 -1 -4
@@ -611,6 +695,10 @@ c -0.5 -0.5 -4 1 1 4 h
 @head split_jaw
 b head - 0 0 0
 c -4 -4 -5 8 8 6
+s R 3 1 2 2 k
+s R 4 1 1 1 g
+s L 1 1 2 2 k
+s L 1 1 1 1 g
 s F 1 1 1 1 g
 s F 3 1 1 1 g
 s F 6 1 1 1 g

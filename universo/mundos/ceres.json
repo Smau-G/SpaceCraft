@@ -1,0 +1,664 @@
+{
+ "id": "ceres",
+ "name": {
+  "pt": "Ceres",
+  "en": "Ceres"
+ },
+ "system": "sol",
+ "kind": "dwarf_planet",
+ "parent": "sun",
+ "tier": 3,
+ "theme": "O último porto antes do frio: um mundo de carvão com um farol de sal aceso no meio.",
+ "wow": "No fundo de uma cratera negra, lagoas de salmoura turquesa brotam entre domos de sal tão brancos que iluminam as paredes, e a névoa da manhã sobe delas em silêncio.",
+ "orbit": {
+  "radius_u": 20500,
+  "period_days": 234,
+  "body_radius_u": 45,
+  "tilt_deg": 4,
+  "parking_u": 105
+ },
+ "gravity": 0.03,
+ "day_ticks": 9070,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Sal rangendo sob a bota; bolhas pesadas subindo pelo chão.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -38,
+  "night": -140,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#040507",
+  "horizon": "#0B1114",
+  "fog": "#0C1417",
+  "fog_end_chunks": 30,
+  "stars_by_day": true,
+  "sun_scale": 0.36,
+  "bodies": [
+   {
+    "id": "jupiter",
+    "scale": 0.4,
+    "note": "Ponto creme forte."
+   }
+  ],
+  "note": "Riscos lentos no céu são asteroides vizinhos brilhando ao Sol."
+ },
+ "descent": "Um disco escuro com duas pintas brancas que parecem janelas acesas; as pintas crescem até virar uma cidade de sal vista de cima.",
+ "palette": [
+  "#1B2023",
+  "#30383B",
+  "#4C585A",
+  "#8FA6A4",
+  "#F4F7F2",
+  "#3FC9C0"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 90,
+  "amplitude": 34,
+  "recipe": "Terreno escuro de barro congelado com crateras de borda gasta. No centro das maiores, domos de sal rachados em gomos (raio 20 a 45, altura 15) cercados de lagoas de salmoura. Uma montanha solitária por região: cone liso de 110 blocos, lados íngremes e riscados, um vulcão que cuspiu gelo e barro.",
+  "caves": "Câmaras de salmoura sob os domos, ligadas por canos de sal estreitos; paredes que crescem de volta."
+ },
+ "biomes": [
+  {
+   "id": "ceres_dark_clay",
+   "name": "Barro Negro",
+   "share": 0.5,
+   "surface": "ceres_clay",
+   "under": "ceres_mudrock",
+   "features": [
+    "crateras gastas",
+    "sal em riscos nas encostas"
+   ],
+   "mood": "escuro, discreto"
+  },
+  {
+   "id": "ceres_salt_lights",
+   "name": "Luzes de Sal",
+   "share": 0.2,
+   "surface": "ceres_salt_crust",
+   "under": "ceres_mudrock",
+   "features": [
+    "domos rachados",
+    "lagoas turquesa",
+    "névoa rasteira"
+   ],
+   "mood": "aceso, acolhedor"
+  },
+  {
+   "id": "ceres_lonely_mountain",
+   "name": "Montanha Sozinha",
+   "share": 0.1,
+   "surface": "ceres_cryolava",
+   "under": "ceres_cryolava",
+   "features": [
+    "encosta de escorregar por 1 minuto",
+    "boca de gelo no topo"
+   ],
+   "mood": "solene"
+  },
+  {
+   "id": "ceres_old_harbor",
+   "name": "Cais Velho",
+   "share": 0.2,
+   "surface": "ceres_clay",
+   "under": "ceres_mudrock",
+   "features": [
+    "guindastes",
+    "trilhos",
+    "crateras usadas como docas"
+   ],
+   "mood": "porto vazio com luz acesa",
+   "temperature": {
+    "day": -60,
+    "night": -90
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "ceres_clay",
+   "name": "Barro de Ceres",
+   "kind": "soft",
+   "colors": [
+    "#30383B",
+    "#293134",
+    "#3A4346",
+    "#4C585A"
+   ],
+   "look": "Cinza-esverdeado escuro com escamas secas e pontinhos de sal.",
+   "hardness": 0.6
+  },
+  {
+   "id": "ceres_mudrock",
+   "name": "Pedra-Lama",
+   "kind": "stone",
+   "colors": [
+    "#1B2023",
+    "#242B2E",
+    "#14181A",
+    "#30383B"
+   ],
+   "look": "Lama congelada em camadas onduladas.",
+   "hardness": 1.6,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "ceres_salt_crust",
+   "name": "Crosta de Sal",
+   "kind": "stone",
+   "colors": [
+    "#F4F7F2",
+    "#DDE6E0",
+    "#FFFFFF",
+    "#B9CCC7"
+   ],
+   "look": "Branco com rachaduras em gomos e fundo turquesa nas frestas.",
+   "hardness": 0.8,
+   "light": 7,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "ceres_cryolava",
+   "name": "Criolava",
+   "kind": "ice",
+   "colors": [
+    "#8FA6A4",
+    "#7A9290",
+    "#A6BBB8",
+    "#5E7573"
+   ],
+   "look": "Gelo cinza-esverdeado com escorridos verticais. Escorrega.",
+   "hardness": 1.0
+  }
+ ],
+ "ores": [
+  {
+   "block": "ceres_salt_ore",
+   "drops": "sodium_salt",
+   "host": "ceres_mudrock",
+   "y": [
+    20,
+    110
+   ],
+   "vein": 12,
+   "per_chunk": 14,
+   "tool": "stone",
+   "look": "Cubos brancos salientes, com luz fraca."
+  },
+  {
+   "block": "ceres_ammonia_clay",
+   "drops": "minecraft:clay_ball",
+   "host": "ceres_clay",
+   "y": [
+    70,
+    120
+   ],
+   "vein": 9,
+   "per_chunk": 6,
+   "tool": "stone",
+   "look": "Mancha lisa verde-acinzentada."
+  },
+  {
+   "block": "ceres_frost_lens",
+   "drops": "minecraft:ice",
+   "host": "ceres_mudrock",
+   "y": [
+    0,
+    80
+   ],
+   "vein": 14,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Lente de gelo com bolhas compridas."
+  }
+ ],
+ "fluids": [
+  {
+   "id": "ceres_brine",
+   "name": "Salmoura de Ceres",
+   "colors": [
+    "#3FC9C0",
+    "#2A9C98",
+    "#9BF0E4"
+   ],
+   "where": "Lagoas nas Luzes de Sal e câmaras embaixo.",
+   "effect": "Morna: devolve calor ao traje. Mais densa que o corpo, então você boia e pode deslizar em cima; metal largado nela ganha crosta de sal."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "salt_snail",
+   "name": "Caracol-Salineiro",
+   "look": "Caracol gordo cinza com concha de cubos de sal empilhados que brilha por dentro.",
+   "size": [
+    0.9,
+    0.9
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Lambe rocha e deixa um rastro de sal brilhante. Em curral, vira fazenda de sal: dá um cubo por dia sem morrer.",
+   "spawn": "Luzes de Sal, 2 a 5",
+   "drops": [
+    {
+     "item": "sodium_salt",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Corpo em onda curta; concha tomba no fim de cada passo e volta."
+  },
+  {
+   "id": "dock_rat",
+   "name": "Rato de Doca",
+   "look": "Roedor sem pelo, cinza-claro, cauda de gancho, colete feito de fita isolante e etiqueta de carga.",
+   "size": [
+    0.5,
+    0.5
+   ],
+   "hp": 8,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Rouba um item do chão e troca por outra coisa se você oferecer comida. Esconde tudo num ninho dentro do Cais Velho.",
+   "spawn": "Cais Velho, 3 a 6",
+   "drops": [
+    {
+     "item": "minecraft:string",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Prende a cauda em qualquer borda e balança; levanta o item acima da cabeça ao fugir."
+  },
+  {
+   "id": "brine_leech",
+   "name": "Sanguessuga de Salmoura",
+   "look": "Fita larga turquesa translúcida de 3 blocos, boca redonda com dentes de cristal.",
+   "size": [
+    1.0,
+    0.6
+   ],
+   "hp": 30,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Mora no fundo das lagoas. Suga a bateria do traje, não sangue. Seca e vira cristal se for puxada para fora com vara de pesca.",
+   "spawn": "Lagoas e câmaras, 1 a 3",
+   "drops": [
+    {
+     "item": "brine_gland",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    },
+    {
+     "item": "sodium_salt",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Nada em hélice; estica o dobro do corpo no bote, em 10 ticks."
+  },
+  {
+   "id": "mud_toad",
+   "name": "Sapo de Salmoura",
+   "look": "Sapo largo cor de barro com cristais de sal nas costas.",
+   "size": [
+    1.0,
+    0.8
+   ],
+   "hp": 18,
+   "damage": 2,
+   "temper": "pacífico",
+   "behavior": "Infla antes de o vulcão de gelo cuspir. As costas crescem sal, que dá para quebrar sem ferir.",
+   "spawn": "Barro Negro, 2 a 4",
+   "drops": [
+    {
+     "item": "sodium_salt",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Papo cresce, cristais tremem, pulo lento de 7 blocos."
+  },
+  {
+   "id": "lamp_urchin",
+   "name": "Ouriço-Lampião",
+   "look": "Bola de espinhos de sal com luz branca no centro.",
+   "size": [
+    0.7,
+    0.7
+   ],
+   "hp": 14,
+   "damage": 3,
+   "temper": "territorial",
+   "behavior": "Anda em fila à noite até as Luzes de Sal e forma desenhos. Pisar espeta e apaga.",
+   "spawn": "Luzes de Sal, 4 a 9",
+   "drops": [
+    {
+     "item": "sodium_salt",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Espinhos andam em onda como pés."
+  },
+  {
+   "id": "clay_plate",
+   "name": "Placudo de Barro",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de casca, olhos falsos; pente de filtro, antenas.",
+   "size": [
+    3.0,
+    3.1
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Lambe sal das encostas e deixa trilha branca.",
+   "spawn": "Barro Negro, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "long_antennae",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "salt_pincer",
+   "name": "Pinça de Sal",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, linhas acesas; luz no peito, cristais.",
+   "size": [
+    2.9,
+    2.9
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Troca um caco de sal por qualquer coisa de metal.",
+   "spawn": "Luzes de Sal, 1 a 4",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "clean_wrecks",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "harbor_wisp",
+   "name": "Lasca Errante",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de pedra, rachaduras; luz no peito.",
+   "size": [
+    1.7,
+    4.4
+   ],
+   "hp": 13,
+   "damage": 2,
+   "temper": "territorial",
+   "behavior": "Ronda o guindaste e apaga lâmpadas esquecidas.",
+   "spawn": "Cais Velho, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "guardian",
+    "medium": "hover",
+    "head": "core_light",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "test_guest",
+    "attack": "shard_shot",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "brine_borer",
+   "name": "Escavado",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, mármore; anel de olhos, anel de pedrinhas.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 3,
+   "damage": 2,
+   "temper": "hostil",
+   "behavior": "Finge ser poça; pula quando alguém pisa na beira.",
+   "spawn": "Luzes de Sal, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "ambusher",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "pebble_ring",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "wait_still",
+    "attack": "claw",
+    "main_tint": "ground"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "dome_burst",
+   "name": "Domo estourando",
+   "trigger": "A cada 1 a 2 dias em um domo de sal",
+   "effect": "Tampa voa em gomos e jato de salmoura joga você 90 blocos para cima.",
+   "warning": "Gomos do domo se afastam e a luz das frestas fica mais forte por 20 s.",
+   "counter": "Sair do domo, ou prender uma corda e aproveitar a subida."
+  },
+  {
+   "id": "brine_crust",
+   "name": "Traje salgado",
+   "trigger": "Mais de 60 s molhado e depois exposto ao vácuo",
+   "effect": "O sal endurece nas juntas: movimento 40% mais lento.",
+   "warning": "Cristais crescem nos cantos do visor, com estalinhos.",
+   "counter": "Raspar com escova ou picareta, ou voltar para a salmoura e sair rápido."
+  }
+ ],
+ "structures": [
+  {
+   "id": "ceres_harbor",
+   "name": "Porto Ceres",
+   "look": "Doca de mineiros cavada numa cratera: guindaste, bar com copos de tampa, mural de avisos em cinco línguas e uma placa que promete água de graça.",
+   "rarity": "1 a cada 200 chunks",
+   "loot": [
+    "battery_cell",
+    "oxygen_canister",
+    "basic_circuit",
+    "mission_log_ceres"
+   ]
+  },
+  {
+   "id": "salt_lighthouse",
+   "name": "Farol de Sal",
+   "look": "Torre branca de 30 blocos sobre um domo, com espelho girando. Aceso de novo, aparece no radar da nave no sistema todo.",
+   "rarity": "1 a cada 400 chunks",
+   "loot": [
+    "solar_cell",
+    "signal_recorder",
+    "star_chart_fragment"
+   ]
+  },
+  {
+   "id": "tchip_dock_market",
+   "name": "Banca dos Tchip",
+   "look": "Barracas de sucata no porto velho. Metade do que vendem era de alguém ontem.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "battery_cell",
+    "minecraft:iron_nugget"
+   ],
+   "biome": "ceres_old_harbor"
+  }
+ ],
+ "rare": {
+  "item": "brine_heart",
+  "where": "Na câmara mais funda sob domos que acabaram de estourar, presa no teto de sal; o buraco fecha em 10 minutos. Cerca de 1 a cada 350 chunks.",
+  "use": "Aquecedor que nunca esfria: mantém base e traje quentes nos mundos gelados sem gastar energia.",
+  "look": "Bolha turquesa dentro de um cubo de sal, batendo devagar."
+ },
+ "music": "Acordeão distante e gotas.",
+ "disc": {
+  "item": "music_disc_ceres",
+  "structure": "salt_lighthouse",
+  "where": "No topo do farol de sal, no lugar da lâmpada queimada."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "cryovolcano",
+   "crater_chain",
+   "salt_polygons"
+  ],
+  "minerals": [
+   "minecraft:clay_ball",
+   "minecraft:ice",
+   "sodium_salt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold"
+  ]
+ }
+}

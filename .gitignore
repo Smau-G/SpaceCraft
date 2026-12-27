@@ -5,3 +5,4 @@ run-server/
 *.log
 run2/
 __pycache__/
+run-teste/

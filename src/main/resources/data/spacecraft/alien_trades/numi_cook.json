@@ -1,0 +1,42 @@
+{
+ "show": 5,
+ "trades": [
+  {
+   "want": [
+    "alien_meat*4"
+   ],
+   "give": "minecraft:rabbit_stew*2"
+  },
+  {
+   "want": [
+    "minecraft:potato*12"
+   ],
+   "give": "minecraft:golden_carrot*4"
+  },
+  {
+   "want": [
+    "minecraft:gold_nugget*6"
+   ],
+   "give": "minecraft:mushroom_stew*3"
+  },
+  {
+   "want": [
+    "minecraft:wheat*16"
+   ],
+   "give": "minecraft:pumpkin_pie*6"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*5"
+   ],
+   "give": "minecraft:golden_apple",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:sugar*8"
+   ],
+   "give": "minecraft:cookie*16"
+  }
+ ]
+}

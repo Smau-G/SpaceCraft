@@ -40,6 +40,8 @@ public final class Body {
     }
 
     public boolean isEarth() { return id.equals("earth"); }
+    /** A Terra ou a outra Terra de uma incursao: mesmo ar, mesmas nuvens. */
+    public boolean earthLike() { return isEarth() || id.equals("earth_twin"); }
     /** Raio no chao, em blocos. */
     public double surfaceRadius() { return radius * Frames.SCALE; }
     /** Volta completa no equador, em blocos. */

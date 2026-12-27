@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/charged_down"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/charged_down"}}

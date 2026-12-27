@@ -26,6 +26,10 @@
     {
      "item": "spacecraft:singularity_core",
      "count": 2
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 8
     }
    ]
   }

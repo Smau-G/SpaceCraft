@@ -111,8 +111,8 @@ public class DistributorEntity extends MachineEntity {
             if (zone.contains(it.blockPosition())) it.push(c.subtract(it.position()).normalize().scale(0.12));
     }
 
-    @Override public void setRemoved() {
-        super.setRemoved();
+    @Override public void invalidate() {
+        super.invalidate();
         if (joined && level != null) { Air.remove(level, zone); joined = false; }
     }
 
@@ -127,15 +127,15 @@ public class DistributorEntity extends MachineEntity {
         return t;
     }
 
-    @Override protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.saveAdditional(t, r);
+    @Override protected void write(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.write(t, r, client); if (client) return;
         t.putFloat("pressure", zone.pressure);
         t.putInt("filter", filter);
         if (!Double.isNaN(zone.temperature)) t.putDouble("temperature", zone.temperature);
     }
 
-    @Override protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.loadAdditional(t, r);
+    @Override protected void read(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.read(t, r, client); if (client) return;
         zone.pressure = t.getFloat("pressure");
         filter = t.getInt("filter");
         if (t.contains("temperature")) zone.temperature = t.getDouble("temperature");

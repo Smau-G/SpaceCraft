@@ -3,7 +3,7 @@
  "category": "misc",
  "pattern": [
   "AFA",
-  "FGF",
+  "FHF",
   " V "
  ],
  "key": {
@@ -13,8 +13,8 @@
   "F": {
    "item": "spacecraft:pressure_fabric"
   },
-  "G": {
-   "item": "minecraft:glass"
+  "H": {
+   "item": "create:copper_diving_helmet"
   },
   "V": {
    "item": "spacecraft:pressure_valve"

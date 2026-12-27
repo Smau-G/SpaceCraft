@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/mars_buried_ice_1"
- }
-}
+{"parent": "minecraft:block/cube_column", "textures": {"end": "spacecraft:block/mars_buried_ice_top", "side": "spacecraft:block/mars_buried_ice_side_1"}}

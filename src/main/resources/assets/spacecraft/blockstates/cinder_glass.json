@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/cinder_glass"
-  }
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/cinder_glass"}, {"model": "spacecraft:block/cinder_glass_1"}, {"model": "spacecraft:block/cinder_glass_2"}, {"model": "spacecraft:block/cinder_glass_3"}]}}

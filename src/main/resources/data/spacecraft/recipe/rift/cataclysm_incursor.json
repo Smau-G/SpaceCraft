@@ -1,0 +1,49 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "S": {
+   "item": "create:shadow_steel_casing"
+  },
+  "N": {
+   "item": "spacecraft:neutron_matter"
+  },
+  "T": {
+   "item": "spacecraft:antimatter_trace"
+  },
+  "R": {
+   "item": "create:refined_radiance_casing"
+  },
+  "X": {
+   "item": "spacecraft:singularity_shard"
+  },
+  "C": {
+   "item": "spacecraft:resonance_coil"
+  },
+  "V": {
+   "item": "spacecraft:verona_crystal"
+  },
+  "Z": {
+   "item": "spacecraft:restless_core"
+  },
+  "H": {
+   "item": "spacecraft:world_heart"
+  }
+ },
+ "pattern": [
+  " SSNTNSS ",
+  " SRXCXRS ",
+  " NXVCVXN ",
+  " TCCHCCT ",
+  " TCCZCCT ",
+  " NXVCVXN ",
+  " SRXCXRS ",
+  " SSNTNSS "
+ ],
+ "result": {
+  "id": "spacecraft:cataclysm_incursor",
+  "count": 1
+ },
+ "show_notification": true
+}

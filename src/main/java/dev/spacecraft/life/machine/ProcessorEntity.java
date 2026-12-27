@@ -35,7 +35,9 @@ public class ProcessorEntity extends MachineEntity {
         return l;
     }
 
-    @Override protected void work(ServerLevel level) {
+    @Override protected void work(ServerLevel level) { for (int i = pace(); i > 0; i--) step(level); }
+
+    private void step(ServerLevel level) {
         if (dirty || now == null && level.getGameTime() % 40 == 0) {
             dirty = false;
             MachineRecipe r = find(level);

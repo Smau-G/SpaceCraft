@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "spacecraft:block/mars_buried_ice"
-    }
-  }
-}
+{"variants": {"": [{"model": "spacecraft:block/mars_buried_ice"}, {"model": "spacecraft:block/mars_buried_ice_1"}, {"model": "spacecraft:block/mars_buried_ice_2"}, {"model": "spacecraft:block/mars_buried_ice_3"}]}}

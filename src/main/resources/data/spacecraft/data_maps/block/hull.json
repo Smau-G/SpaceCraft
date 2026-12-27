@@ -1,0 +1,168 @@
+{
+ "values": {
+  "spacecraft:hull_plating": {
+   "insulation": 1.2,
+   "strength": 3
+  },
+  "spacecraft:hull_window": {
+   "insulation": 0.6,
+   "strength": 1.5
+  },
+  "spacecraft:airlock_door": {
+   "insulation": 0.8,
+   "strength": 2
+  },
+  "spacecraft:ship_armor": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_armor"
+    }
+   ],
+   "value": {
+    "insulation": 0.8,
+    "strength": 4
+   }
+  },
+  "spacecraft:ship_armor_white": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_armor_white"
+    }
+   ],
+   "value": {
+    "insulation": 0.8,
+    "strength": 4
+   }
+  },
+  "spacecraft:ship_armor_slab": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_armor_slab"
+    }
+   ],
+   "value": {
+    "insulation": 0.6,
+    "strength": 2.5
+   }
+  },
+  "spacecraft:ship_armor_white_slab": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_armor_white_slab"
+    }
+   ],
+   "value": {
+    "insulation": 0.6,
+    "strength": 2.5
+   }
+  },
+  "spacecraft:ship_armor_slope": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_armor_slope"
+    }
+   ],
+   "value": {
+    "insulation": 0.7,
+    "strength": 3
+   }
+  },
+  "spacecraft:ship_armor_white_slope": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_armor_white_slope"
+    }
+   ],
+   "value": {
+    "insulation": 0.7,
+    "strength": 3
+   }
+  },
+  "spacecraft:ship_hazard": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_hazard"
+    }
+   ],
+   "value": {
+    "insulation": 0.8,
+    "strength": 4
+   }
+  },
+  "spacecraft:ship_ribs": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_ribs"
+    }
+   ],
+   "value": {
+    "insulation": 0.6,
+    "strength": 5
+   }
+  },
+  "spacecraft:ship_panel": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_panel"
+    }
+   ],
+   "value": {
+    "insulation": 3,
+    "strength": 1
+   }
+  },
+  "spacecraft:ship_floor": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_floor"
+    }
+   ],
+   "value": {
+    "insulation": 2,
+    "strength": 1.5
+   }
+  },
+  "spacecraft:ship_ramp": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:item_exists",
+     "item": "spacecraft:ship_ramp"
+    }
+   ],
+   "value": {
+    "insulation": 0.8,
+    "strength": 3
+   }
+  },
+  "create:andesite_casing": {
+   "insulation": 1,
+   "strength": 1.5
+  },
+  "create:brass_casing": {
+   "insulation": 0.8,
+   "strength": 2
+  },
+  "create:copper_casing": {
+   "insulation": 0.6,
+   "strength": 1.5
+  },
+  "create:railway_casing": {
+   "insulation": 1,
+   "strength": 3
+  },
+  "create:industrial_iron_block": {
+   "insulation": 0.2,
+   "strength": 3
+  }
+ }
+}

@@ -1,0 +1,500 @@
+{
+ "id": "sun",
+ "name": {
+  "pt": "Sol",
+  "en": "Sun"
+ },
+ "system": "sol",
+ "kind": "star",
+ "parent": null,
+ "tier": 3,
+ "theme": "Não se pousa no Sol: chega-se o mais perto que a coragem deixa.",
+ "wow": "O filtro do vidro escurece, a janela inteira vira um mar dourado em movimento e um arco de plasma maior que a Terra sobe devagar e fecha por cima da sua nave.",
+ "orbit": {
+  "radius_u": 0,
+  "period_days": 0,
+  "body_radius_u": 1200,
+  "tilt_deg": 7,
+  "region_radius_u": 320
+ },
+ "landable": false,
+ "gravity": 0.03,
+ "gravity_note": "Na superfície seriam 28 vezes a Terra. O valor aqui é o da Plataforma da Vela, que está em órbita, quase sem peso.",
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0.8,
+  "sound": "O casco canta: um zumbido grave de verdade, convertido das ondas do Sol pelo rádio. O vento é solar e empurra velas, não o traje.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": 900,
+  "night": -120,
+  "swing_s": 20
+ },
+ "temperature_note": "Dia é o lado iluminado da plataforma; noite é a sombra da vela. A superfície do Sol tem 5500 °C e a coroa passa de 1 milhão.",
+ "radiation": 3,
+ "sky": {
+  "top": "#120602",
+  "horizon": "#FF9A1F",
+  "fog": "#3A1204",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 30,
+  "bodies": [],
+  "note": "Sem filtro, a tela fica branca. Com filtro: grãos dourados fervendo, manchas escuras e arcos na borda."
+ },
+ "descent": "Não há descida, há aproximação: branco, amarelo, laranja. O vidro ganha filtros um a um, a sombra da nave some e o casco começa a estalar.",
+ "palette": [
+  "#3A1204",
+  "#9C2E06",
+  "#E8620C",
+  "#FF9A1F",
+  "#FFD45A",
+  "#FFF6D0"
+ ],
+ "terrain": {
+  "y": [
+   0,
+   320
+  ],
+  "base_y": 192,
+  "amplitude": 0,
+  "recipe": "Só a Plataforma da Vela tem blocos: disco de 60 de raio com a vela dourada de 180 de largura no lado do Sol, presa por 8 cabos. O resto é visual: esfera com textura de grãos animada (8 quadros por tipo de grão), manchas, arcos em malha 3D e a coroa em faixas finas.",
+  "caves": "Nenhuma."
+ },
+ "heat_rings": [
+  {
+   "id": "ring_warm",
+   "name": "Anel Morno",
+   "from_u": 4000,
+   "to_u": 2800,
+   "hull_heat_per_s": 0.2,
+   "needs": "Nada; o painel solar rende 300%.",
+   "sign": "Luz amarela forte, primeiro filtro do vidro."
+  },
+  {
+   "id": "ring_scorch",
+   "name": "Anel que Queima",
+   "from_u": 2800,
+   "to_u": 2000,
+   "hull_heat_per_s": 1.0,
+   "needs": "Casco de titânio ou melhor.",
+   "sign": "Estalos de metal, bordas da tela em laranja."
+  },
+  {
+   "id": "ring_corona",
+   "name": "Coroa",
+   "from_u": 2000,
+   "to_u": 1450,
+   "hull_heat_per_s": 3.0,
+   "needs": "Escudo térmico de `raw_tungsten` ligado e virado para o Sol.",
+   "sign": "Fios brancos passam pelo vidro, o rádio só chia."
+  },
+  {
+   "id": "ring_kiss",
+   "name": "Beijo do Sol",
+   "from_u": 1450,
+   "to_u": 1210,
+   "hull_heat_per_s": 10.0,
+   "needs": "Melhor escudo do jogo; 10 s no máximo.",
+   "sign": "Tudo dourado e silêncio súbito."
+  },
+  {
+   "id": "ring_end",
+   "name": "Fim",
+   "from_u": 1210,
+   "to_u": 0,
+   "hull_heat_per_s": 1000.0,
+   "needs": "Não há como.",
+   "sign": "A nave derrete em luz; os tripulantes acordam no último ponto salvo."
+  }
+ ],
+ "heat_rule": "O casco aguenta 100 de calor e perde 2 por segundo na sombra ou fora dos anéis. Aos 70 o alarme toca, aos 100 a nave perde 5% de vida por segundo.",
+ "collector_platform": {
+  "id": "sail_platform_spot",
+  "orbit_u": 2200,
+  "name": "Ponto da Vela",
+  "what": "Lugar fixo onde a luz do Sol segura uma vela. Chega-se a uma plataforma velha e quebrada; consertar a vela abre a coleta.",
+  "repair": [
+   "minecraft:gold_ingot x32",
+   "solar_cell x8",
+   "basic_circuit x8"
+  ],
+  "gives": "solar_plasma, energia sem fim por feixe para um receptor em qualquer mundo de Mercúrio a Marte e impulso de vela grátis na saída."
+ },
+ "flares": {
+  "every": "A cada 4 a 9 dias da Terra; no pico do ciclo (a cada 80 dias), todo dia",
+  "duration_s": 300,
+  "levels": [
+   {
+    "id": "flare_c",
+    "name": "Fraca",
+    "effect": "Chiado no rádio e aurora na Terra."
+   },
+   {
+    "id": "flare_m",
+    "name": "Média",
+    "effect": "Bússola gira e o mapa mostra posições erradas em até 5% por 3 minutos."
+   },
+   {
+    "id": "flare_x",
+    "name": "Forte",
+    "effect": "Mapa apaga, piloto automático solta, satélites sem blindagem queimam. Até acabar, só sextante e olho."
+   }
+  ],
+  "path": "A nuvem sai para um lado só, num cone de 60 graus, a 400 u/s. Mundos fora do cone não sentem nada."
+ },
+ "storms_seen_from": [
+  {
+   "world": "venus",
+   "look": "As nuvens douradas ganham faixas de claridade e raios mudos."
+  },
+  {
+   "world": "earth",
+   "look": "Aurora verde e rosa desce até o meio do mapa; bússolas tremem."
+  },
+  {
+   "world": "moon",
+   "look": "Sem aurora: a poeira levanta 1 bloco e fica brilhando no lado escuro. Radiação sobe para 3 na superfície."
+  },
+  {
+   "world": "mars",
+   "look": "Aurora fraca verde no céu inteiro, sem polo definido."
+  },
+  {
+   "world": "europa",
+   "look": "Júpiter acende um anel azul no polo e as linhas do gelo brilham por baixo."
+  },
+  {
+   "world": "uranus",
+   "look": "Aurora aparece de lado, longe dos polos, e o tombo magnético acontece duas vezes no dia."
+  },
+  {
+   "world": "pluto",
+   "look": "Só um pontinho que fica mais forte por 5 minutos e um estalo no rádio."
+  }
+ ],
+ "biomes": [
+  {
+   "id": "sun_sail_shadow",
+   "name": "Sombra da Vela",
+   "share": 0.6,
+   "surface": "sunworn_plate",
+   "under": "sunworn_plate",
+   "features": [
+    "cabos",
+    "oficina antiga"
+   ],
+   "mood": "frio e seguro, bordas acesas",
+   "temperature": {
+    "day": -60,
+    "night": -120
+   }
+  },
+  {
+   "id": "sun_burning_deck",
+   "name": "Convés Aceso",
+   "share": 0.4,
+   "surface": "golden_sail_foil",
+   "under": "sunworn_plate",
+   "features": [
+    "bocas de coleta",
+    "vista total do Sol"
+   ],
+   "mood": "ouro que machuca",
+   "temperature": {
+    "day": 900,
+    "night": 900
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "sunworn_plate",
+   "name": "Chapa Queimada de Sol",
+   "kind": "metal",
+   "colors": [
+    "#6B4A36",
+    "#8A6244",
+    "#4E3426",
+    "#B98A52"
+   ],
+   "look": "Chapa bronzeada, mais clara do lado do Sol, com marcas de rebite.",
+   "hardness": 3.0,
+   "family": [
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "golden_sail_foil",
+   "name": "Folha da Vela",
+   "kind": "metal",
+   "colors": [
+    "#FFD45A",
+    "#E8B038",
+    "#FFF0B0",
+    "#B97A1C"
+   ],
+   "look": "Folha dourada amassada em triângulos que piscam conforme o ângulo.",
+   "hardness": 0.4
+  },
+  {
+   "id": "plasma_lamp",
+   "name": "Lâmpada de Plasma",
+   "kind": "glass",
+   "colors": [
+    "#FF9A1F",
+    "#FFD45A",
+    "#FFF6D0",
+    "#C4560E"
+   ],
+   "look": "Vidro redondo com um arco vivo dentro, 6 quadros.",
+   "hardness": 0.5,
+   "light": 15
+  }
+ ],
+ "ores": [
+  {
+   "block": "solar_plasma_intake",
+   "drops": "solar_plasma",
+   "method": "plasma_collector",
+   "host": "golden_sail_foil",
+   "y": [
+    190,
+    194
+   ],
+   "vein": 1,
+   "per_chunk": 0,
+   "rate": "1 a cada 60 s por coletor na Plataforma da Vela; 1 a cada 15 s durante explosão",
+   "tool": "plasma_collector",
+   "look": "Funil magnético com um fio dourado sendo puxado para dentro de um frasco."
+  },
+  {
+   "block": "corona_loop_strand",
+   "drops": "corona_thread",
+   "method": "magnetic_trap",
+   "host": "coronal_loop",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 1,
+   "per_chunk": 0,
+   "rate": "1 por arco atravessado, só durante explosão forte",
+   "tool": "magnetic_trap",
+   "look": "Fio branco-dourado que se estica do arco até a armadilha e arrebenta com um clarão."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "arc_serpent",
+   "name": "Serpente do Arco",
+   "look": "Corrente de luz de 40 blocos com cabeça em forma de chama aberta, mais desenho do que carne.",
+   "size": [
+    4.0,
+    4.0
+   ],
+   "hp": 300,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Nada pelos arcos de plasma. Aparece minutos antes de uma explosão forte e mergulha do lado para onde ela vai: é o melhor aviso que existe.",
+   "spawn": "Coroa, 1, só antes de explosão forte",
+   "drops": [],
+   "anim": "Sobe por um pé do arco e desce pelo outro em 12 s, deixando brasas."
+  },
+  {
+   "id": "flare_dolphin",
+   "name": "Golfinho de Erupção",
+   "look": "Golfinho de luz dourada sem peso.",
+   "size": [
+    2.4,
+    1.0
+   ],
+   "hp": 30,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Salta de arco em arco. Quando o bando mergulha junto, a erupção vem em 1 minuto.",
+   "spawn": "Coroa, visto da Plataforma, 3 a 6",
+   "drops": [
+    {
+     "item": "solar_plasma",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Salto de 3 s deixando fio de luz."
+  },
+  {
+   "id": "sail_mite",
+   "name": "Miúdo da Vela",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de metal, rachaduras; sem cabeça, antenas.",
+   "size": [
+    0.8,
+    1.0
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Remenda a vela com fio de luz.",
+   "spawn": "Sombra da Vela, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "long_antennae",
+    "skin": "metal",
+    "pattern": "cracks",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "slag_sidler",
+   "name": "Lateral-Escória",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, rachaduras; focinho macio, bolsas de luz.",
+   "size": [
+    0.7,
+    0.9
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Só anda na sombra das placas.",
+   "spawn": "Convés em Brasa, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "light_sacs",
+    "skin": "metal",
+    "pattern": "cracks",
+    "behavior": "clean_wrecks",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "solar_flare",
+   "name": "Explosão solar",
+   "trigger": "Ver `flares`",
+   "effect": "Mapa, bússola e piloto automático falham em todo o cone; perto do Sol, 20 de calor de uma vez.",
+   "warning": "Mancha escura cresce por 2 minutos, clarão branco, e a nuvem ainda leva tempo para chegar: o rádio conta os segundos.",
+   "counter": "Ficar atrás de um planeta, desligar a eletrônica antes, ou navegar com sextante."
+  },
+  {
+   "id": "shadow_line",
+   "name": "Linha da sombra",
+   "trigger": "Sair da sombra da vela a pé",
+   "effect": "De -120 a 900 °C em um passo: 6 de dano por segundo sem traje térmico completo.",
+   "warning": "A borda da sombra é uma linha nítida no chão, com o ar do traje apitando a 3 blocos.",
+   "counter": "Escudo de mão de tungstênio, 20 s por vez."
+  }
+ ],
+ "structures": [
+  {
+   "id": "old_sail_platform",
+   "name": "Plataforma da Vela",
+   "look": "Disco bronzeado atrás de uma vela rasgada, com oficina, rede de dormir e uma parede de riscos contando dias.",
+   "rarity": "1 por sistema, no Ponto da Vela",
+   "loot": [
+    "solar_cell",
+    "basic_circuit",
+    "mission_log_sun"
+   ]
+  },
+  {
+   "id": "icarus_shell",
+   "name": "Casco do Atrevido",
+   "look": "Sonda pequena com escudo branco derretido só de um lado e penas pintadas na lateral. Ainda manda um sinal por hora.",
+   "rarity": "1 por sistema, em órbita na Coroa, a 1700 u",
+   "loot": [
+    "star_chart_fragment",
+    "signal_recorder",
+    "minecraft:feather"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "corona_thread",
+  "where": "Dentro dos arcos de plasma na Coroa, entre 1450 e 2000 u, só durante uma explosão forte. Entrar pelo meio do arco com a armadilha magnética aberta e sair antes que ele feche, 40 s.",
+  "use": "Fio da vela estelar e da bobina do motor de dobra: nunca derrete nem perde força.",
+  "look": "Fio branco-dourado enrolado em si, flutuando sem encostar em nada."
+ },
+ "music": "Acorde quente que cresce com a proximidade; no Beijo do Sol, silêncio.",
+ "disc": {
+  "item": "music_disc_sun",
+  "structure": "icarus_shell",
+  "where": "Na casca que chegou perto demais do Sol, em órbita na Coroa."
+ },
+ "heat_haze": {
+  "strength": 1,
+  "when": "de dia"
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "corona_thread",
+   "solar_plasma"
+  ],
+  "life": []
+ }
+}

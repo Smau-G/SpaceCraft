@@ -1,0 +1,74 @@
+{
+ "show": 6,
+ "trades": [
+  {
+   "want": [
+    "dust_fur*6"
+   ],
+   "give": "glide_membrane*2"
+  },
+  {
+   "want": [
+    "glide_membrane*3"
+   ],
+   "give": "glass_fang*2"
+  },
+  {
+   "want": [
+    "rust_plate*4"
+   ],
+   "give": "raw_titanium*3"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*4"
+   ],
+   "give": "maw_tooth"
+  },
+  {
+   "want": [
+    "maw_tooth*2"
+   ],
+   "give": "mars_opal",
+   "uses": 2
+  },
+  {
+   "want": [
+    "resonant_copper*8"
+   ],
+   "give": "raw_iridium*2"
+  },
+  {
+   "want": [
+    "minecraft:diamond*2",
+    "lunar_glass*4"
+   ],
+   "give": "lunar_tear",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:honeycomb*8"
+   ],
+   "give": "tholin*4"
+  },
+  {
+   "want": [
+    "minecraft:glowstone_dust*12"
+   ],
+   "give": "minecraft:amethyst_shard*8"
+  },
+  {
+   "want": [
+    "minecraft:iron_ingot*10"
+   ],
+   "give": "minecraft:quartz*12"
+  },
+  {
+   "want": [
+    "minecraft:book*3"
+   ],
+   "give": "minecraft:experience_bottle*5"
+  }
+ ]
+}

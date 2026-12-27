@@ -1,0 +1,39 @@
+{
+ "id": "neptune",
+ "name": {
+  "pt": "Netuno",
+  "en": "Neptune"
+ },
+ "gravity": 1.14,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 3,
+  "wind": 1.0,
+  "sound": "Rugido grave que nunca para, assobio nas quinas. Dentro do rio de vento, silêncio total.",
+  "gases": {
+   "H2": 80,
+   "He": 19,
+   "CH4": 1.5
+  }
+ },
+ "temperature": {
+  "day": -201,
+  "night": -218,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0.6,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "deuterium_ice",
+   "superionic_ice"
+  ],
+  "life": [
+   "thick",
+   "frozen",
+   "windy"
+  ]
+ }
+}

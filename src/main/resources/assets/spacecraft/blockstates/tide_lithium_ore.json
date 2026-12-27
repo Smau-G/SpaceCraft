@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/tide_lithium_ore"
-   },
-   {
-    "model": "spacecraft:block/tide_lithium_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/tide_lithium_ore"}]}}

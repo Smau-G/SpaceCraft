@@ -1,5 +1,6 @@
 package dev.spacecraft.life.machine;
 
+import dev.spacecraft.life.kinetic.DynamoEntity;
 import dev.spacecraft.life.LifeContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,11 +23,15 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import dev.spacecraft.life.MachineViewPayload;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Base de toda maquina: itens, energia, tanques, estado para a tela. */
-public abstract class MachineEntity extends BlockEntity implements MenuProvider {
+public abstract class MachineEntity extends com.simibubi.create.content.kinetics.base.KineticBlockEntity implements MenuProvider {
     public final MachineKind kind;
     public final ItemStackHandler items;
     public final Battery energy;
@@ -78,8 +83,23 @@ public abstract class MachineEntity extends BlockEntity implements MenuProvider 
     /** Botao da tela apertado. */
     public void button(ServerPlayer p, int id) {}
 
+    @Override public void tick() {
+        super.tick();
+        if (level instanceof ServerLevel) serverTick();
+    }
+
+    /** Rotacao do Create no eixo de tras: vale como energia, sem cabo. */
+    public double spin() { return kind.shaft ? Math.abs(getSpeed()) * DynamoEntity.YIELD : 0; }
+    /** A partir de 128 giros a maquina trabalha em dobro. */
+    protected int pace() { return kind.shaft && Math.abs(getSpeed()) >= 128 ? 2 : 1; }
+
+    private double rest;
+
     public void serverTick() {
+        rest += spin();
+        if (rest >= 1) { energy.add((int) rest); rest -= (int) rest; }
         work((ServerLevel) level);
+        if ((level.getGameTime() + worldPosition.hashCode()) % 10 == 0) for (Player w : Gauge.watchers(level, worldPosition)) if (w instanceof ServerPlayer sp) PacketDistributor.sendToPlayer(sp, new MachineViewPayload(worldPosition, gui()));
         if (kind.generator() || kind == MachineKind.BATTERY) power.pushEnergy(this, energy, 4_000, kind.storage);
         if (kind == MachineKind.TANK) pipes.pushFluid(this, tanks[0], 200, true);
         for (int i = kind.tanksIn; i < tanks.length; i++) pipes.pushFluid(this, tanks[i], 200, false);
@@ -101,10 +121,38 @@ public abstract class MachineEntity extends BlockEntity implements MenuProvider 
         t.putInt("p", progress);
         t.putInt("m", progressMax);
         t.putString("s", status);
+        if (kind.shaft) t.putInt("rpm", (int) Math.abs(getSpeed()));
         ListTag l = new ListTag();
         for (FluidTank k : tanks) l.add(k.getFluid().saveOptional(level.registryAccess()));
         t.put("f", l);
         return t;
+    }
+
+    /** Leitura dos oculos: o que esta fazendo, energia, tanques e, se tem eixo, a forca que pede. */
+    @Override public boolean addToGoggleTooltip(List<Component> out, boolean sneaking) {
+        if (view.isEmpty()) return super.addToGoggleTooltip(out, sneaking);
+        Gauge.title(out, "machine");
+        String s = view.getString("s");
+        boolean good = s.equals("working") || s.equals("storing") || s.equals("full") || s.equals("sealed") || s.equals("idle");
+        Gauge.line(out, Component.translatable("status.spacecraft." + s), good ? ChatFormatting.AQUA : ChatFormatting.GOLD);
+        if (view.getInt("m") > 1 && view.getInt("p") > 0 && kind.processor()) Gauge.line(out, Component.literal(view.getInt("p") * 100 / view.getInt("m") + "%"), ChatFormatting.DARK_GRAY);
+        if (view.contains("rate")) Gauge.rate(out, "producing", view.getInt("rate"), "now");
+        if (kind.energy > 0) Gauge.energy(out, view.getInt("e"), kind.energy);
+        if (tanks.length > 0) {
+            FluidTank[] seen = new FluidTank[tanks.length];
+            for (int i = 0; i < seen.length; i++) { seen[i] = new FluidTank(kind.tankSize()); seen[i].setFluid(viewFluid(i)); }
+            containedFluidTooltip(out, sneaking, new IFluidHandler() {
+                @Override public int getTanks() { return seen.length; }
+                @Override public FluidStack getFluidInTank(int i) { return seen[i].getFluid(); }
+                @Override public int getTankCapacity(int i) { return seen[i].getCapacity(); }
+                @Override public boolean isFluidValid(int i, FluidStack f) { return false; }
+                @Override public int fill(FluidStack f, FluidAction a) { return 0; }
+                @Override public FluidStack drain(FluidStack f, FluidAction a) { return FluidStack.EMPTY; }
+                @Override public FluidStack drain(int n, FluidAction a) { return FluidStack.EMPTY; }
+            });
+        }
+        super.addToGoggleTooltip(out, sneaking);
+        return true;
     }
 
     public FluidStack viewFluid(int i) { return FluidStack.parseOptional(level.registryAccess(), view.getList("f", 10).getCompound(i)); }
@@ -161,16 +209,18 @@ public abstract class MachineEntity extends BlockEntity implements MenuProvider 
 
     // ------------------------------------------------ guardar
 
-    @Override protected void saveAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.saveAdditional(t, r);
+    @Override protected void write(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.write(t, r, client);
+        if (client) return;
         t.put("items", items.serializeNBT(r));
         t.putInt("energy", energy.getEnergyStored());
         t.putInt("progress", progress);
         for (int i = 0; i < tanks.length; i++) t.put("tank" + i, tanks[i].writeToNBT(r, new CompoundTag()));
     }
 
-    @Override protected void loadAdditional(CompoundTag t, HolderLookup.Provider r) {
-        super.loadAdditional(t, r);
+    @Override protected void read(CompoundTag t, HolderLookup.Provider r, boolean client) {
+        super.read(t, r, client);
+        if (client) return;
         if (t.contains("items")) {
             CompoundTag c = t.getCompound("items").copy();
             c.putInt("Size", kind.slots());

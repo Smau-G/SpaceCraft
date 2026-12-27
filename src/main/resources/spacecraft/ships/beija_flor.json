@@ -1,0 +1,38 @@
+{
+ "kind": "aircraft",
+ "width": 3.0,
+ "height": 4.4,
+ "pivot": 2.6,
+ "seats": 1,
+ "cargo": 9,
+ "weight": 0.5,
+ "thrust": 0.9,
+ "cruise": 4,
+ "low_speed": 30,
+ "turn": 1.6,
+ "camera": 13,
+ "hull": 50,
+ "burn": 0.4,
+ "ceiling": 260,
+ "perks": [
+  "hover"
+ ],
+ "fluid": "rocket_fuel",
+ "fuel": 3000,
+ "mass": 1,
+ "length": 9,
+ "span": 13,
+ "draft": 0.88,
+ "sound": "ship.sparrow",
+ "eye": [
+  0.0,
+  1.525,
+  -0.75
+ ],
+ "board": {
+  "type": "ladder",
+  "x": -18,
+  "z": -18,
+  "y": 46
+ }
+}

@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/fused_bone_glass"
-  }
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/fused_bone_glass"}, {"model": "spacecraft:block/fused_bone_glass_1"}, {"model": "spacecraft:block/fused_bone_glass_2"}]}}

@@ -1,0 +1,36 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:bone_block*16"
+   ],
+   "give": "minecraft:totem_of_undying",
+   "uses": 1
+  },
+  {
+   "want": [
+    "minecraft:bone_block*4"
+   ],
+   "give": "minecraft:mycelium*4"
+  },
+  {
+   "want": [
+    "minecraft:bone_block*6"
+   ],
+   "give": "minecraft:spore_blossom*2"
+  },
+  {
+   "want": [
+    "minecraft:bone_block*3"
+   ],
+   "give": "minecraft:moss_block*16"
+  },
+  {
+   "want": [
+    "minecraft:glow_berries*16"
+   ],
+   "give": "minecraft:glow_lichen*12"
+  }
+ ]
+}

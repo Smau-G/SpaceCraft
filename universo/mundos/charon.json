@@ -1,0 +1,603 @@
+{
+ "id": "charon",
+ "name": {
+  "pt": "Caronte",
+  "en": "Charon"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "pluto",
+ "tier": 4,
+ "theme": "Porto dos que se foram: um polo vermelho que encara Plutão para sempre.",
+ "wow": "No polo vermelho, Plutão está meio afundado no horizonte e não se move nunca; um barco preto espera na areia e o barqueiro levanta a lanterna para você.",
+ "orbit": {
+  "radius_u": 400,
+  "period_days": 6,
+  "body_radius_u": 50,
+  "tilt_deg": 0,
+  "parking_u": 110
+ },
+ "gravity": 0.03,
+ "day_ticks": 153300,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Silêncio de quarto fechado. Um sino baixo, muito longe, quando o barco sai.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -213,
+  "night": -258,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#050407",
+  "horizon": "#0C080B",
+  "fog": "#120B0E",
+  "fog_end_chunks": 30,
+  "stars_by_day": true,
+  "sun_scale": 0.05,
+  "bodies": [
+   {
+    "id": "pluto",
+    "scale": 8,
+    "note": "Parado para sempre no mesmo ponto. No polo, metade fica abaixo do horizonte. Caronte vê sempre o mesmo lado dele, o lado sem o coração."
+   }
+  ]
+ },
+ "descent": "Bola cinza com uma mancha cor de ferrugem na cabeça e uma cicatriz funda na cintura. A nave vira de costas para Plutão e a luz dele entra pela janela de trás.",
+ "palette": [
+  "#1A1012",
+  "#4A1F1C",
+  "#8A3A2C",
+  "#B56A4E",
+  "#8C8A8E",
+  "#C9C6C6"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 170,
+  "amplitude": 35,
+  "recipe": "Norte: planalto quebrado cinza; no polo, bacia rasa de areia vermelha com borda suave de 200 blocos. Cintura: cânion Serenidade, 60 a 90 de largura e 140 de fundo, atravessa o mundo em linha. Sul: planície lisa com fossos. Montes isolados dentro de um fosso circular, como castelo com vala.",
+  "caves": "Portos: grutas largas na parede do cânion com chão de gelo escuro e liso, onde os barcos ficam.",
+  "movement": "Pulos altos e lentos entre as margens do cânion. O Fio, uma linha de luz que liga Caronte a Plutão, leva o barco em 90 s sem gastar combustível."
+ },
+ "biomes": [
+  {
+   "id": "charon_red_pole",
+   "name": "Polo Vermelho",
+   "share": 0.2,
+   "surface": "charon_red_sand",
+   "under": "charon_grey_ice",
+   "features": [
+    "dunas de borda macia",
+    "cais do barqueiro"
+   ],
+   "mood": "vermelho-escuro, solene"
+  },
+  {
+   "id": "charon_broken_north",
+   "name": "Terras Partidas",
+   "share": 0.35,
+   "surface": "charon_grey_ice",
+   "under": "charon_grey_ice",
+   "features": [
+    "degraus",
+    "crateras"
+   ],
+   "mood": "cinza e quieto"
+  },
+  {
+   "id": "charon_serenity",
+   "name": "Cânion Serenidade",
+   "share": 0.2,
+   "surface": "charon_dock_stone",
+   "under": "charon_dock_stone",
+   "features": [
+    "portos na parede",
+    "fundo escuro"
+   ],
+   "mood": "fundo, com ecos pela bota"
+  },
+  {
+   "id": "charon_smooth_south",
+   "name": "Planície do Sul",
+   "share": 0.25,
+   "surface": "charon_ammonia_glaze",
+   "under": "charon_grey_ice",
+   "features": [
+    "monte dentro do fosso",
+    "chão liso com ranhuras"
+   ],
+   "mood": "limpo e frio"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "charon_red_sand",
+   "name": "Areia do Polo",
+   "kind": "falling_soft",
+   "colors": [
+    "#8A3A2C",
+    "#762F24",
+    "#9E4A38",
+    "#4A1F1C"
+   ],
+   "look": "Pó fino cor de ferrugem que gruda: quem pisa deixa rastro vermelho por 30 blocos.",
+   "hardness": 0.4
+  },
+  {
+   "id": "charon_grey_ice",
+   "name": "Gelo de Caronte",
+   "kind": "ice",
+   "colors": [
+    "#8C8A8E",
+    "#7B797E",
+    "#9E9CA0",
+    "#C9C6C6"
+   ],
+   "look": "Cinza neutro com quadrados irregulares apagados.",
+   "hardness": 1.6,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "charon_dock_stone",
+   "name": "Pedra do Porto",
+   "kind": "stone",
+   "colors": [
+    "#2A2226",
+    "#3A3036",
+    "#1A1012",
+    "#4C4148"
+   ],
+   "look": "Lajes escuras gastas no meio, como degrau pisado por muito tempo.",
+   "hardness": 2.4,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "charon_ammonia_glaze",
+   "name": "Gelo Envernizado",
+   "kind": "ice",
+   "colors": [
+    "#C9C6C6",
+    "#DAD8DA",
+    "#B4B1B5",
+    "#EDECEE"
+   ],
+   "look": "Liso com ranhuras curvas finas, brilho no canto de cima.",
+   "hardness": 0.9
+  }
+ ],
+ "ores": [
+  {
+   "block": "red_tholin_ore",
+   "drops": "red_tholin",
+   "host": "charon_grey_ice",
+   "y": [
+    120,
+    185
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "iron",
+   "only_biome": "charon_red_pole",
+   "look": "Resina vermelha em gotas grossas dentro do gelo."
+  },
+  {
+   "block": "charon_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "charon_dock_stone",
+   "y": [
+    -64,
+    120
+   ],
+   "vein": 5,
+   "per_chunk": 5,
+   "tool": "stone",
+   "look": "Ferrugem em linhas de pregos velhos."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "red_pilgrim",
+   "name": "Romeiro",
+   "look": "Bichinho curvado sob uma capa de crosta vermelha, dois olhos claros, uma pedrinha acesa carregada na frente.",
+   "size": [
+    0.6,
+    0.9
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Anda em fila, sempre na direção de Plutão. Serve de bússola. Quem segue a fila inteira chega ao cais.",
+   "spawn": "Todo o norte, filas de 5 a 12",
+   "drops": [
+    {
+     "item": "pilgrim_light",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Passinho com balanço para os lados; a fila para junta e se curva a cada 60 s."
+  },
+  {
+   "id": "quiet_ferryman",
+   "name": "Barqueiro Calado",
+   "look": "Vulto alto de gelo escuro com manto de crosta vermelha, sem rosto, lanterna branca num remo comprido.",
+   "size": [
+    0.9,
+    2.8
+   ],
+   "hp": 400,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Não fala nem briga. Por 4 de resina vermelha leva você e uma carga até Plutão pelo Fio. Atacado, some e não volta por 3 dias. Quem morreu em Plutão ou Caronte encontra suas coisas no barco dele.",
+   "spawn": "Cais, 1",
+   "drops": [],
+   "anim": "Remada de 6 s no vazio; ergue a lanterna ao ver alguém e vira só a cabeça."
+  },
+  {
+   "id": "dock_wader",
+   "name": "Vigia do Porto",
+   "look": "Garça preta de 4 pernas finíssimas, bico em forma de remo quebrado, costelas à mostra com brilho vermelho.",
+   "size": [
+    1.4,
+    3.2
+   ],
+   "hp": 58,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Fica imóvel no fundo do cânion e só enxerga quem carrega algo brilhante. Guardar a lanterna deixa passar do lado. Rouba a pilha da mão e corre.",
+   "spawn": "Cânion Serenidade, 1 a 2",
+   "drops": [
+    {
+     "item": "oar_beak",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    },
+    {
+     "item": "red_tholin",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Passo de garça, para no meio com a perna no ar; bicada de 6 ticks."
+  },
+  {
+   "id": "toll_crab",
+   "name": "Cobrador",
+   "look": "Caranguejo roxo-escuro com uma moeda falsa colada em cada olho.",
+   "size": [
+    1.2,
+    0.9
+   ],
+   "hp": 30,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Fecha a passagem do cânion e estica a garra. Qualquer pepita serve; sem pagar, belisca.",
+   "spawn": "Cânion Serenidade, 1",
+   "drops": [
+    {
+     "item": "minecraft:gold_nugget",
+     "count": [
+      2,
+      6
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Garra estendida, batuca duas vezes."
+  },
+  {
+   "id": "ash_heron",
+   "name": "Garça do Rio Seco",
+   "look": "Garça vermelha e cinza parada numa perna.",
+   "size": [
+    0.9,
+    2.2
+   ],
+   "hp": 20,
+   "damage": 3,
+   "temper": "pacífico",
+   "behavior": "Pesca em rio que não existe. Onde ela acerta o bico há tolina.",
+   "spawn": "Polo Vermelho, 1 a 3",
+   "drops": [
+    {
+     "item": "red_tholin",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Imóvel 20 s, bicada de 3 ticks."
+  },
+  {
+   "id": "red_shellback",
+   "name": "Casca-Rubra",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, borda de placa; coroa de chifres, anel de pedrinhas.",
+   "size": [
+    3.5,
+    6.0
+   ],
+   "hp": 9,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Raspa a tolina do polo e fica cada vez mais vermelho.",
+   "spawn": "Polo Vermelho, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "pebble_ring",
+    "skin": "shell",
+    "pattern": "plate_edges",
+    "behavior": "startle_wave",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "moat_golem",
+   "name": "Guarda do Fosso",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, rachaduras; testa-escudo, fileira de espinhos.",
+   "size": [
+    3.2,
+    6.2
+   ],
+   "hp": 45,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "Só se mexe quando você dá as costas para o fosso.",
+   "spawn": "Norte Quebrado, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "spine_row",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "hold_ground",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "mourning_line",
+   "name": "Fila de Luto",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, linhas acesas; luz no peito, cristais.",
+   "size": [
+    0.4,
+    0.5
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Andam em fila atrás do último jogador que morreu ali.",
+   "spawn": "Serenidade, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "calm_stalker",
+   "name": "Espreita-Calma",
+   "look": "Corpo chato, seis patas finas dobradas acima do dorso. Pele de gelo, mármore; isca de luz, cristais.",
+   "size": [
+    2.5,
+    2.4
+   ],
+   "hp": 13,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Mora no teto das fendas e desce por um fio.",
+   "spawn": "Norte Quebrado, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Anda no teto em tremor curto e para de repente; antes de cair acende por 15 ticks.",
+   "build": {
+    "body": "stalker",
+    "niche": "ambusher",
+    "medium": "ceiling",
+    "head": "lure_lamp",
+    "back": "crystal_growth",
+    "skin": "ice",
+    "pattern": "marble",
+    "behavior": "wait_still",
+    "attack": "bite",
+    "main_tint": "ground"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "clinging_red",
+   "name": "Vermelho que gruda",
+   "trigger": "Andar no Polo Vermelho",
+   "effect": "O pó cobre visor e painel solar: a visão fecha pelas bordas e a energia cai 10% por minuto.",
+   "warning": "Manchas vermelhas aparecem nos cantos do visor.",
+   "counter": "Escova do traje, ou caminhar nas lajes do cais. Um banho de vapor da nave limpa tudo."
+  },
+  {
+   "id": "polar_winter",
+   "name": "Inverno do polo",
+   "trigger": "Metade do ano de Caronte, no polo sem Sol",
+   "effect": "-258 °C: baterias rendem metade e o traje básico congela em 4 minutos.",
+   "warning": "A geada branca avança sobre a areia vermelha e os Romeiros sentam em roda.",
+   "counter": "Sentar na roda dos Romeiros: as pedrinhas aquecem. Ou módulo térmico."
+  }
+ ],
+ "structures": [
+  {
+   "id": "ferryman_dock",
+   "name": "Cais do Barqueiro",
+   "look": "Píer de pedra escura que avança sobre a areia vermelha e termina no nada, de frente para Plutão.",
+   "rarity": "1 por mundo, no Polo Vermelho",
+   "loot": [
+    "mission_log_charon",
+    "red_tholin",
+    "star_chart_fragment"
+   ]
+  },
+  {
+   "id": "moat_house",
+   "name": "Casa do Fosso",
+   "look": "Casa pequena no alto do monte cercado por vala, luz acesa na janela, mesa posta para dois e ninguém dentro.",
+   "rarity": "1 a cada 500 chunks, na Planície do Sul",
+   "loot": [
+    "oxygen_canister",
+    "minecraft:lantern",
+    "minecraft:music_disc_13"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "ferryman_coin",
+  "where": "No escuro total do fundo do Cânion Serenidade, dentro de barcos afundados no gelo, sob a perna de um Vigia. Cerca de 1 a cada 450 chunks de cânion.",
+  "use": "Gasta sozinha na hora da morte: em vez de perder tudo, você acorda no barco, com seus itens, a caminho do último porto seguro. Uma vez por moeda.",
+  "look": "Moeda escura gasta, barco de um lado e um rosto apagado do outro, borda vermelha."
+ },
+ "music": "Remo na água que não existe, voz grave sem palavras, sino.",
+ "disc": {
+  "item": "music_disc_charon",
+  "structure": "ferryman_dock",
+  "where": "Na ponta do píer que termina no nada."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "canyons"
+  ],
+  "minerals": [
+   "minecraft:raw_iron",
+   "red_tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

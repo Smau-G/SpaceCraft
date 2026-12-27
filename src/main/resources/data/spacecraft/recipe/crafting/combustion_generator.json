@@ -4,20 +4,20 @@
  "pattern": [
   "III",
   "IFI",
-  "CRC"
+  "CDC"
  ],
  "key": {
   "I": {
-   "item": "minecraft:iron_ingot"
+   "tag": "c:plates/iron"
   },
   "F": {
-   "item": "minecraft:furnace"
+   "item": "minecraft:blast_furnace"
   },
   "C": {
-   "item": "minecraft:copper_ingot"
+   "item": "create:andesite_casing"
   },
-  "R": {
-   "item": "minecraft:redstone"
+  "D": {
+   "item": "spacecraft:dynamo"
   }
  },
  "result": {

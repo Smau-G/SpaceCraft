@@ -1,0 +1,42 @@
+{
+ "id": "shallows",
+ "name": {
+  "pt": "Mar Raso",
+  "en": "The Shallows"
+ },
+ "gravity": 1.3,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.9,
+  "wind": 0.2,
+  "sound": "Água rasa nos pés; de longe, um ronco que não para.",
+  "gases": {
+   "N2": 80,
+   "O2": 12,
+   "CO2": 7
+  }
+ },
+ "temperature": {
+  "day": 9,
+  "night": 2,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": true,
+  "formations": [
+   "spires",
+   "sinkholes"
+  ],
+  "minerals": [
+   "minecraft:prismarine_crystals",
+   "raw_hafnium"
+  ],
+  "life": [
+   "heavy",
+   "mild",
+   "sea"
+  ]
+ }
+}

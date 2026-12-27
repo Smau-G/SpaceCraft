@@ -1,0 +1,127 @@
+mundo flat maq
+hud nao
+espera 60
+cmd gamemode spectator
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd time set 5000
+cmd weather clear
+cmd fill -4 -61 -6 80 -61 8 stone_bricks
+fov 50
+cmd setblock 0 -60 0 spacecraft:airlock_door[facing=south]
+cmd setblock 0 -60 -3 create:andesite_casing
+cmd setblock 1 -60 0 air
+cmd setblock 3 -60 0 spacecraft:arc_furnace[facing=south]
+cmd setblock 3 -60 -3 create:mechanical_press
+cmd setblock 4 -60 0 air
+cmd setblock 6 -60 0 spacecraft:atmosphere_collector
+cmd setblock 6 -60 -3 create:brass_casing
+cmd setblock 7 -60 0 air
+cmd setblock 9 -60 0 spacecraft:battery_bank[facing=south]
+cmd setblock 9 -60 -3 create:fluid_tank
+cmd setblock 10 -60 0 air
+cmd setblock 12 -60 0 spacecraft:circuit_fabricator
+cmd setblock 12 -60 -3 create:mechanical_mixer
+cmd setblock 13 -60 0 air
+cmd setblock 15 -60 0 spacecraft:combustion_generator[facing=south]
+cmd setblock 15 -60 -3 create:spout
+cmd setblock 16 -60 0 air
+cmd setblock 18 -60 0 spacecraft:electrolyzer[facing=south]
+cmd setblock 18 -60 -3 create:item_drain
+cmd setblock 19 -60 0 air
+cmd setblock 21 -60 0 spacecraft:fluid_tank[facing=south]
+cmd setblock 21 -60 -3 create:deployer
+cmd setblock 22 -60 0 air
+cmd setblock 24 -60 0 spacecraft:fusion_generator[facing=south]
+cmd setblock 24 -60 -3 create:steam_engine
+cmd setblock 25 -60 0 air
+cmd setblock 27 -60 0 spacecraft:hydroponic_bay
+cmd setblock 27 -60 -3 create:basin
+cmd setblock 28 -60 0 air
+cmd setblock 30 -60 0 spacecraft:ice_melter
+cmd setblock 30 -60 -3 create:blaze_burner
+cmd setblock 31 -60 0 air
+cmd setblock 33 -60 0 spacecraft:machine_casing
+cmd setblock 33 -60 -3 create:encased_fan
+cmd setblock 34 -60 0 air
+cmd setblock 36 -60 0 spacecraft:navigation_computer[facing=south]
+cmd setblock 36 -60 -3 create:copper_casing
+cmd setblock 37 -60 0 air
+cmd setblock 39 -60 0 spacecraft:oxygen_distributor
+cmd setblock 39 -60 -3 create:millstone
+cmd setblock 40 -60 0 air
+cmd setblock 42 -60 0 spacecraft:refinery
+cmd setblock 42 -60 -3 create:gearbox
+cmd setblock 43 -60 0 air
+cmd setblock 45 -60 0 spacecraft:solar_panel[facing=south]
+cmd setblock 45 -60 -3 create:mechanical_saw
+cmd setblock 46 -60 0 air
+cmd setblock 48 -60 0 spacecraft:suit_station[facing=south]
+cmd setblock 48 -60 -3 create:andesite_casing
+cmd setblock 49 -60 0 air
+cmd setblock 51 -60 0 spacecraft:thermal_regulator
+cmd setblock 51 -60 -3 create:mechanical_press
+cmd setblock 52 -60 0 air
+cmd setblock 54 -60 0 spacecraft:trajectory_table[facing=south]
+cmd setblock 54 -60 -3 create:brass_casing
+cmd setblock 55 -60 0 air
+cmd setblock 57 -60 0 spacecraft:vehicle_assembler
+cmd setblock 57 -60 -3 create:fluid_tank
+cmd setblock 58 -60 0 air
+cmd setblock 60 -60 0 spacecraft:gas_pipe
+cmd setblock 60 -60 -3 create:mechanical_mixer
+cmd setblock 61 -60 0 air
+cmd setblock 63 -60 0 spacecraft:power_cable
+cmd setblock 63 -60 -3 create:spout
+cmd setblock 64 -60 0 air
+espera 40
+cmd tp @a 3.5 -57.6 5.2 180 22
+espera 25
+foto maq_1
+cmd tp @a 7.0 -57.6 -7.5 25 22
+espera 25
+foto maq_1v
+cmd tp @a 12.5 -57.6 5.2 180 22
+espera 25
+foto maq_2
+cmd tp @a 16.0 -57.6 -7.5 25 22
+espera 25
+foto maq_2v
+cmd tp @a 21.5 -57.6 5.2 180 22
+espera 25
+foto maq_3
+cmd tp @a 25.0 -57.6 -7.5 25 22
+espera 25
+foto maq_3v
+cmd tp @a 30.5 -57.6 5.2 180 22
+espera 25
+foto maq_4
+cmd tp @a 34.0 -57.6 -7.5 25 22
+espera 25
+foto maq_4v
+cmd tp @a 39.5 -57.6 5.2 180 22
+espera 25
+foto maq_5
+cmd tp @a 43.0 -57.6 -7.5 25 22
+espera 25
+foto maq_5v
+cmd tp @a 48.5 -57.6 5.2 180 22
+espera 25
+foto maq_6
+cmd tp @a 52.0 -57.6 -7.5 25 22
+espera 25
+foto maq_6v
+cmd tp @a 57.5 -57.6 5.2 180 22
+espera 25
+foto maq_7
+cmd tp @a 61.0 -57.6 -7.5 25 22
+espera 25
+foto maq_7v
+cmd tp @a 66.5 -57.6 5.2 180 22
+espera 25
+foto maq_8
+cmd tp @a 70.0 -57.6 -7.5 25 22
+espera 25
+foto maq_8v
+fim

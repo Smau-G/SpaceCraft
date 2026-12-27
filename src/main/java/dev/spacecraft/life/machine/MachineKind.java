@@ -26,10 +26,16 @@ public enum MachineKind {
     public final int in, out, tanksIn, tanksOut, energy;
     /** Guarda para os outros: nao enche outra que tambem so guarda. */
     public final boolean storage;
+    /** Tem encaixe de eixo atras: roda com a rotacao do Create ou com energia. Arco e eletrolise so com energia. */
+    public final boolean shaft;
 
     MachineKind(String id, int in, int out, int tanksIn, int tanksOut, int energy) {
         this.id = id; this.in = in; this.out = out; this.tanksIn = tanksIn; this.tanksOut = tanksOut; this.energy = energy;
         this.storage = id.equals("battery_bank") || id.equals("fluid_tank");
+        this.shaft = switch (id) {
+            case "circuit_fabricator", "refinery", "ice_melter", "atmosphere_collector", "hydroponic_bay", "oxygen_distributor", "thermal_regulator", "vehicle_assembler" -> true;
+            default -> false;
+        };
     }
 
     public boolean generator() { return this == COMBUSTION || this == SOLAR || this == FUSION; }

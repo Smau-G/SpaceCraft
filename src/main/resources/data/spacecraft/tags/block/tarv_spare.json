@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:beds",
+  {
+   "id": "spacecraft:airlock_door",
+   "required": false
+  }
+ ]
+}

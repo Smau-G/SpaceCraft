@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/mat_moss_2"
- }
-}
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/mat_moss_top_2", "side": "spacecraft:block/mat_moss_side_2", "bottom": "spacecraft:block/tide_silt"}}

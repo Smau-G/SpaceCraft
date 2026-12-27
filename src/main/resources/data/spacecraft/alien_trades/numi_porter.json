@@ -1,0 +1,42 @@
+{
+ "show": 4,
+ "trades": [
+  {
+   "want": [
+    "minecraft:gold_ingot*8"
+   ],
+   "give": "minecraft:shulker_shell",
+   "uses": 2
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot"
+   ],
+   "give": "minecraft:oak_log*32"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot"
+   ],
+   "give": "minecraft:dirt*48"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*2"
+   ],
+   "give": "minecraft:white_wool*24"
+  },
+  {
+   "want": [
+    "minecraft:iron_ingot*6"
+   ],
+   "give": "minecraft:barrel*6"
+  },
+  {
+   "want": [
+    "minecraft:gold_ingot*2"
+   ],
+   "give": "minecraft:glass*48"
+  }
+ ]
+}

@@ -41,6 +41,8 @@ public final class Fuel {
     public static final Map<String, Yield> YIELD = new LinkedHashMap<>();
     /** Quem monta naves sob medida troca isto para ler a ficha da propria nave; devolve null para usar a tabela. */
     public static Function<ItemStack, Ship> custom = st -> null;
+    /** Peso da nave com a carga e as pecas; 1 e o Pardal vazio. A mesa e o voo multiplicam o gasto por ele. */
+    public static java.util.function.ToDoubleFunction<ItemStack> mass = st -> 1;
 
     static {
         for (String f : new String[]{"rocket_fuel", "deuterium_fuel", "antimatter_fuel"}) YIELD.put(f, new Yield(1, 1, f));
@@ -81,10 +83,11 @@ public final class Fuel {
     }
 
     /** O que a mesa recomenda, com uma folga pequena e honesta para manobras. */
-    public static int advise(Ship s, Body from, Body to, boolean back) {
+    public static int advise(Ship s, Body from, Body to, boolean back) { return advise(s, from, to, back, 1); }
+    public static int advise(Ship s, Body from, Body to, boolean back, double mass) {
         double way = Math.max(0, from.pos.distance(to.pos) - from.radius - to.radius) * 20 / s.cruise / s.gain().cruise();
         double go = leave(s, from) + way + arrive(s, to), total = back ? go + leave(s, to) + way + arrive(s, from) : go;
-        return (int) Math.ceil(total * 1.05 / 50) * 50;
+        return (int) Math.ceil(total * mass * 1.05 / 50) * 50;
     }
 
     private static double leave(Ship s, Body b) { return b.landable() ? (lift(s, b) + 60 * s.weight()) / s.gain().lift() : 0; }

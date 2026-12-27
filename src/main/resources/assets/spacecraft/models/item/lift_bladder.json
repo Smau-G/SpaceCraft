@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/lift_bladder"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/lift_bladder"}}

@@ -1,0 +1,1 @@
+cd /home/user/spacecraft; CP=build/classes/java/main:src/main/resources:$(find ~/.gradle -name "gson-2.1*.jar" | head -1):$(find ~/.gradle -name "joml-1*.jar" | grep -v sources| head -1); javac -cp $CP -d /tmp/tst /tmp/tst/G.java 2>&1 | grep -v Picked; java -cp /tmp/tst:$CP dev.spacecraft.core.G 2>&1 | grep -v Picked

@@ -1,0 +1,37 @@
+{
+ "kind": "ship",
+ "width": 9.0,
+ "height": 9.0,
+ "pivot": 5.0,
+ "seats": 6,
+ "cargo": 162,
+ "weight": 14.0,
+ "thrust": 10.0,
+ "cruise": 600,
+ "low_speed": 36,
+ "turn": 0.36,
+ "camera": 42,
+ "hull": 480,
+ "burn": 1.0,
+ "perks": [
+  "garden"
+ ],
+ "fluid": "deuterium_fuel",
+ "fuel": 32000,
+ "mass": 1,
+ "length": 31,
+ "span": 30.4,
+ "draft": 1.8,
+ "sound": "ship.sparrow",
+ "eye": [
+  0.0,
+  3.25,
+  -9.375
+ ],
+ "board": {
+  "type": "ramp",
+  "x": 0,
+  "z": 140,
+  "y": 32
+ }
+}

@@ -1,0 +1,328 @@
+mundo flat blo
+hud nao
+vista 6
+espera 60
+cmd gamemode spectator
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd kill @e[type=!player]
+cmd time set 5000
+cmd weather clear
+fov 60
+cmd tp @a 17.5 -53 14 180 14
+espera 30
+cmd fill 0 -60 0 2 -58 0 spacecraft:europa_deep_ice
+cmd fill 0 -61 1 2 -61 3 spacecraft:europa_deep_ice
+cmd fill 4 -60 0 6 -58 0 spacecraft:europa_deuterium_ore
+cmd fill 4 -61 1 6 -61 3 spacecraft:europa_deuterium_ore
+cmd fill 8 -60 0 10 -58 0 spacecraft:europa_ice
+cmd fill 8 -61 1 10 -61 3 spacecraft:europa_ice
+cmd fill 12 -60 0 14 -58 0 spacecraft:europa_red_ice
+cmd fill 12 -61 1 14 -61 3 spacecraft:europa_red_ice
+cmd fill 16 -60 0 18 -58 0 spacecraft:europa_salt_ore
+cmd fill 16 -61 1 18 -61 3 spacecraft:europa_salt_ore
+cmd fill 20 -60 0 22 -58 0 spacecraft:europa_seabed
+cmd fill 20 -61 1 22 -61 3 spacecraft:europa_seabed
+cmd fill 24 -60 0 26 -58 0 spacecraft:asteroid_carbon_rock
+cmd fill 24 -61 1 26 -61 3 spacecraft:asteroid_carbon_rock
+cmd fill 28 -60 0 30 -58 0 spacecraft:asteroid_ice_ore
+cmd fill 28 -61 1 30 -61 3 spacecraft:asteroid_ice_ore
+cmd fill 32 -60 0 34 -58 0 spacecraft:asteroid_iridium_ore
+cmd fill 32 -61 1 34 -61 3 spacecraft:asteroid_iridium_ore
+cmd fill 0 -56 -3 2 -54 -3 spacecraft:asteroid_metal
+cmd fill 4 -56 -3 6 -54 -3 spacecraft:asteroid_nickel_ore
+cmd fill 8 -56 -3 10 -54 -3 spacecraft:asteroid_platinum_ore
+cmd fill 12 -56 -3 14 -54 -3 spacecraft:asteroid_rock
+cmd fill 16 -56 -3 18 -54 -3 spacecraft:asteroid_zinc_ore
+cmd fill 20 -56 -3 22 -54 -3 spacecraft:mercury_chromium_ore
+cmd fill 24 -56 -3 26 -54 -3 spacecraft:mercury_core_iron_ore
+cmd fill 28 -56 -3 30 -54 -3 spacecraft:mercury_dust
+cmd fill 32 -56 -3 34 -54 -3 spacecraft:mercury_graphite_ore
+espera 45
+foto mun_0
+cmd tp @a 217.5 -53 14 180 14
+espera 30
+cmd fill 200 -60 0 202 -58 0 spacecraft:mercury_graphite_rock
+cmd fill 200 -61 1 202 -61 3 spacecraft:mercury_graphite_rock
+cmd fill 204 -60 0 206 -58 0 spacecraft:mercury_hollow_stone
+cmd fill 204 -61 1 206 -61 3 spacecraft:mercury_hollow_stone
+cmd fill 208 -60 0 210 -58 0 spacecraft:mercury_rock
+cmd fill 208 -61 1 210 -61 3 spacecraft:mercury_rock
+cmd fill 212 -60 0 214 -58 0 spacecraft:mercury_sulfur_ore
+cmd fill 212 -61 1 214 -61 3 spacecraft:mercury_sulfur_ore
+cmd fill 216 -60 0 218 -58 0 spacecraft:mercury_sun_glaze
+cmd fill 216 -61 1 218 -61 3 spacecraft:mercury_sun_glaze
+cmd fill 220 -60 0 222 -58 0 spacecraft:phobos_blue_regolith
+cmd fill 220 -61 1 222 -61 3 spacecraft:phobos_blue_regolith
+cmd fill 224 -60 0 226 -58 0 spacecraft:phobos_carbon_ore
+cmd fill 224 -61 1 226 -61 3 spacecraft:phobos_carbon_ore
+cmd fill 228 -60 0 230 -58 0 spacecraft:phobos_nickel_ore
+cmd fill 228 -61 1 230 -61 3 spacecraft:phobos_nickel_ore
+cmd fill 232 -60 0 234 -58 0 spacecraft:phobos_regolith
+cmd fill 232 -61 1 234 -61 3 spacecraft:phobos_regolith
+cmd fill 200 -56 -3 202 -54 -3 spacecraft:phobos_rock
+cmd fill 204 -56 -3 206 -54 -3 spacecraft:phobos_slab_stone
+cmd fill 208 -56 -3 210 -54 -3 spacecraft:deimos_carbon_ore
+cmd fill 212 -56 -3 214 -54 -3 spacecraft:deimos_clay_ore
+cmd fill 216 -56 -3 218 -54 -3 spacecraft:deimos_clay_pocket
+cmd fill 220 -56 -3 222 -54 -3 spacecraft:deimos_dust
+cmd fill 224 -56 -3 226 -54 -3 spacecraft:deimos_pale_dust
+cmd fill 228 -56 -3 230 -54 -3 spacecraft:deimos_rock
+cmd fill 232 -56 -3 234 -54 -3 spacecraft:ceres_ammonia_clay
+espera 45
+foto mun_1
+cmd tp @a 417.5 -53 14 180 14
+espera 30
+cmd fill 400 -60 0 402 -58 0 spacecraft:ceres_brine
+cmd fill 400 -61 1 402 -61 3 spacecraft:ceres_brine
+cmd fill 404 -60 0 406 -58 0 spacecraft:ceres_clay
+cmd fill 404 -61 1 406 -61 3 spacecraft:ceres_clay
+cmd fill 408 -60 0 410 -58 0 spacecraft:ceres_cryolava
+cmd fill 408 -61 1 410 -61 3 spacecraft:ceres_cryolava
+cmd fill 412 -60 0 414 -58 0 spacecraft:ceres_frost_lens
+cmd fill 412 -61 1 414 -61 3 spacecraft:ceres_frost_lens
+cmd fill 416 -60 0 418 -58 0 spacecraft:ceres_mudrock
+cmd fill 416 -61 1 418 -61 3 spacecraft:ceres_mudrock
+cmd fill 420 -60 0 422 -58 0 spacecraft:ceres_salt_crust
+cmd fill 420 -61 1 422 -61 3 spacecraft:ceres_salt_crust
+cmd fill 424 -60 0 426 -58 0 spacecraft:ceres_salt_ore
+cmd fill 424 -61 1 426 -61 3 spacecraft:ceres_salt_ore
+cmd fill 428 -60 0 430 -58 0 spacecraft:io_black_crust
+cmd fill 428 -61 1 430 -61 3 spacecraft:io_black_crust
+cmd fill 432 -60 0 434 -58 0 spacecraft:io_gold_ore
+cmd fill 432 -61 1 434 -61 3 spacecraft:io_gold_ore
+cmd fill 400 -56 -3 402 -54 -3 spacecraft:io_ionite_ore
+cmd fill 404 -56 -3 406 -54 -3 spacecraft:io_red_sulfur
+cmd fill 408 -56 -3 410 -54 -3 spacecraft:io_rock
+cmd fill 412 -56 -3 414 -54 -3 spacecraft:io_sulfur_frost
+cmd fill 416 -56 -3 418 -54 -3 spacecraft:io_sulfur_ore
+cmd fill 420 -56 -3 422 -54 -3 spacecraft:io_yellow_sulfur
+cmd fill 424 -56 -3 426 -54 -3 spacecraft:ganymede_dark_ice
+cmd fill 428 -56 -3 430 -54 -3 spacecraft:ganymede_deuterium_ore
+cmd fill 432 -56 -3 434 -54 -3 spacecraft:ganymede_groove_ice
+espera 45
+foto mun_2
+cmd tp @a 617.5 -53 14 180 14
+espera 30
+cmd fill 600 -60 0 602 -58 0 spacecraft:ganymede_iron_ore
+cmd fill 600 -61 1 602 -61 3 spacecraft:ganymede_iron_ore
+cmd fill 604 -60 0 606 -58 0 spacecraft:ganymede_lodestone
+cmd fill 604 -61 1 606 -61 3 spacecraft:ganymede_lodestone
+cmd fill 608 -60 0 610 -58 0 spacecraft:ganymede_magnet_ore
+cmd fill 608 -61 1 610 -61 3 spacecraft:ganymede_magnet_ore
+cmd fill 612 -60 0 614 -58 0 spacecraft:ganymede_polar_frost
+cmd fill 612 -61 1 614 -61 3 spacecraft:ganymede_polar_frost
+cmd fill 616 -60 0 618 -58 0 spacecraft:ganymede_rock
+cmd fill 616 -61 1 618 -61 3 spacecraft:ganymede_rock
+cmd fill 620 -60 0 622 -58 0 spacecraft:callisto_ancient_ice_ore
+cmd fill 620 -61 1 622 -61 3 spacecraft:callisto_ancient_ice_ore
+cmd fill 624 -60 0 626 -58 0 spacecraft:callisto_annal_stone
+cmd fill 624 -61 1 626 -61 3 spacecraft:callisto_annal_stone
+cmd fill 628 -60 0 630 -58 0 spacecraft:callisto_bright_ice
+cmd fill 628 -61 1 630 -61 3 spacecraft:callisto_bright_ice
+cmd fill 632 -60 0 634 -58 0 spacecraft:callisto_dirty_ice
+cmd fill 632 -61 1 634 -61 3 spacecraft:callisto_dirty_ice
+cmd fill 600 -56 -3 602 -54 -3 spacecraft:callisto_dust
+cmd fill 604 -56 -3 606 -54 -3 spacecraft:callisto_iridium_speck
+cmd fill 608 -56 -3 610 -54 -3 spacecraft:callisto_iridium_speck_ore
+cmd fill 612 -56 -3 614 -54 -3 spacecraft:callisto_meteor_nickel_ore
+cmd fill 616 -56 -3 618 -54 -3 spacecraft:titan_cobble_ice
+cmd fill 620 -56 -3 622 -54 -3 spacecraft:titan_ice_bedrock
+cmd fill 624 -56 -3 626 -54 -3 spacecraft:titan_salt_ore
+cmd fill 628 -56 -3 630 -54 -3 spacecraft:titan_shore_mud
+cmd fill 632 -56 -3 634 -54 -3 spacecraft:titan_tholin_sand
+espera 45
+foto mun_3
+cmd tp @a 817.5 -53 14 180 14
+espera 30
+cmd fill 800 -60 0 802 -58 0 spacecraft:titan_tholin_seam
+cmd fill 800 -61 1 802 -61 3 spacecraft:titan_tholin_seam
+cmd fill 804 -60 0 806 -58 0 spacecraft:enceladus_ice
+cmd fill 804 -61 1 806 -61 3 spacecraft:enceladus_ice
+cmd fill 808 -60 0 810 -58 0 spacecraft:enceladus_powder
+cmd fill 808 -61 1 810 -61 3 spacecraft:enceladus_powder
+cmd fill 812 -60 0 814 -58 0 spacecraft:enceladus_quartz_ore
+cmd fill 812 -61 1 814 -61 3 spacecraft:enceladus_quartz_ore
+cmd fill 816 -60 0 818 -58 0 spacecraft:enceladus_salt_ore
+cmd fill 816 -61 1 818 -61 3 spacecraft:enceladus_salt_ore
+cmd fill 820 -60 0 822 -58 0 spacecraft:enceladus_silica_ore
+cmd fill 820 -61 1 822 -61 3 spacecraft:enceladus_silica_ore
+cmd fill 824 -60 0 826 -58 0 spacecraft:enceladus_stripe_ice
+cmd fill 824 -61 1 826 -61 3 spacecraft:enceladus_stripe_ice
+cmd fill 828 -60 0 830 -58 0 spacecraft:enceladus_vent_rim
+cmd fill 828 -61 1 830 -61 3 spacecraft:enceladus_vent_rim
+cmd fill 832 -60 0 834 -58 0 spacecraft:iapetus_clear_ice_ore
+cmd fill 832 -61 1 834 -61 3 spacecraft:iapetus_clear_ice_ore
+cmd fill 800 -56 -3 802 -54 -3 spacecraft:iapetus_dark_crust
+cmd fill 804 -56 -3 806 -54 -3 spacecraft:iapetus_dark_dust_ore
+cmd fill 808 -56 -3 810 -54 -3 spacecraft:iapetus_eye_tile
+cmd fill 812 -56 -3 814 -54 -3 spacecraft:iapetus_ridge_quartz_ore
+cmd fill 816 -56 -3 818 -54 -3 spacecraft:iapetus_ridge_stone
+cmd fill 820 -56 -3 822 -54 -3 spacecraft:iapetus_white_ice
+cmd fill 824 -56 -3 826 -54 -3 spacecraft:miranda_fault_rock
+cmd fill 828 -56 -3 830 -54 -3 spacecraft:miranda_frost
+cmd fill 832 -56 -3 834 -54 -3 spacecraft:miranda_groove_ice
+espera 45
+foto mun_4
+cmd tp @a 1017.5 -53 14 180 14
+espera 30
+cmd fill 1000 -60 0 1002 -58 0 spacecraft:miranda_ice_ore
+cmd fill 1000 -61 1 1002 -61 3 spacecraft:miranda_ice_ore
+cmd fill 1004 -60 0 1006 -58 0 spacecraft:miranda_ice_vein
+cmd fill 1004 -61 1 1006 -61 3 spacecraft:miranda_ice_vein
+cmd fill 1008 -60 0 1010 -58 0 spacecraft:miranda_patch_ice
+cmd fill 1008 -61 1 1010 -61 3 spacecraft:miranda_patch_ice
+cmd fill 1012 -60 0 1014 -58 0 spacecraft:triton_bedrock_ice
+cmd fill 1012 -61 1 1014 -61 3 spacecraft:triton_bedrock_ice
+cmd fill 1016 -60 0 1018 -58 0 spacecraft:triton_clear_nitrogen
+cmd fill 1016 -61 1 1018 -61 3 spacecraft:triton_clear_nitrogen
+cmd fill 1020 -60 0 1022 -58 0 spacecraft:triton_nitrogen_ore
+cmd fill 1020 -61 1 1022 -61 3 spacecraft:triton_nitrogen_ore
+cmd fill 1024 -60 0 1026 -58 0 spacecraft:triton_pink_frost
+cmd fill 1024 -61 1 1026 -61 3 spacecraft:triton_pink_frost
+cmd fill 1028 -60 0 1030 -58 0 spacecraft:triton_rind
+cmd fill 1028 -61 1 1030 -61 3 spacecraft:triton_rind
+cmd fill 1032 -60 0 1034 -58 0 spacecraft:triton_soot
+cmd fill 1032 -61 1 1034 -61 3 spacecraft:triton_soot
+cmd fill 1000 -56 -3 1002 -54 -3 spacecraft:triton_tholin_ore
+cmd fill 1004 -56 -3 1006 -54 -3 spacecraft:pluto_blade_ice
+cmd fill 1008 -56 -3 1010 -54 -3 spacecraft:pluto_glacier_ice
+cmd fill 1012 -56 -3 1014 -54 -3 spacecraft:pluto_nitrogen_ore
+cmd fill 1016 -56 -3 1018 -54 -3 spacecraft:pluto_tar_dust
+cmd fill 1020 -56 -3 1022 -54 -3 spacecraft:pluto_tholin_ore
+cmd fill 1024 -56 -3 1026 -54 -3 spacecraft:pluto_water_ice
+cmd fill 1028 -56 -3 1030 -54 -3 spacecraft:charon_ammonia_glaze
+cmd fill 1032 -56 -3 1034 -54 -3 spacecraft:charon_dock_stone
+espera 45
+foto mun_5
+cmd tp @a 1217.5 -53 14 180 14
+espera 30
+cmd fill 1200 -60 0 1202 -58 0 spacecraft:charon_grey_ice
+cmd fill 1200 -61 1 1202 -61 3 spacecraft:charon_grey_ice
+cmd fill 1204 -60 0 1206 -58 0 spacecraft:charon_iron_ore
+cmd fill 1204 -61 1 1206 -61 3 spacecraft:charon_iron_ore
+cmd fill 1208 -60 0 1210 -58 0 spacecraft:charon_red_sand
+cmd fill 1208 -61 1 1210 -61 3 spacecraft:charon_red_sand
+cmd fill 1212 -60 0 1214 -58 0 spacecraft:comet_crust
+cmd fill 1212 -61 1 1214 -61 3 spacecraft:comet_crust
+cmd fill 1216 -60 0 1218 -58 0 spacecraft:comet_ice_ore
+cmd fill 1216 -61 1 1218 -61 3 spacecraft:comet_ice_ore
+cmd fill 1220 -60 0 1222 -58 0 spacecraft:kuiper_blue_core
+cmd fill 1220 -61 1 1222 -61 3 spacecraft:kuiper_blue_core
+cmd fill 1224 -60 0 1226 -58 0 spacecraft:kuiper_neck_dust
+cmd fill 1224 -61 1 1226 -61 3 spacecraft:kuiper_neck_dust
+cmd fill 1228 -60 0 1230 -58 0 spacecraft:kuiper_red_ice
+cmd fill 1228 -61 1 1230 -61 3 spacecraft:kuiper_red_ice
+cmd fill 1232 -60 0 1234 -58 0 spacecraft:kuiper_tholin_ore
+cmd fill 1232 -61 1 1234 -61 3 spacecraft:kuiper_tholin_ore
+cmd fill 1200 -56 -3 1202 -54 -3 spacecraft:nine_dark_ground
+cmd fill 1204 -56 -3 1206 -54 -3 spacecraft:nine_diamond_ore
+cmd fill 1208 -56 -3 1210 -54 -3 spacecraft:nine_ember_rock
+cmd fill 1212 -56 -3 1214 -54 -3 spacecraft:nine_glass_trunk
+cmd fill 1216 -56 -3 1218 -54 -3 spacecraft:nine_heavy_stone
+cmd fill 1220 -56 -3 1222 -54 -3 spacecraft:k186_black_log
+cmd fill 1224 -56 -3 1226 -54 -3 spacecraft:k186_black_needles
+cmd fill 1228 -56 -3 1230 -54 -3 spacecraft:k186_dark_shale
+cmd fill 1232 -56 -3 1234 -54 -3 spacecraft:k186_ember_berry
+espera 45
+foto mun_6
+cmd tp @a 1417.5 -53 14 180 14
+espera 30
+cmd fill 1400 -60 0 1402 -58 0 spacecraft:k186_glacier_ice
+cmd fill 1400 -61 1 1402 -61 3 spacecraft:k186_glacier_ice
+cmd fill 1404 -60 0 1406 -58 0 spacecraft:k186_mineral_crust
+cmd fill 1404 -61 1 1406 -61 3 spacecraft:k186_mineral_crust
+cmd fill 1408 -60 0 1410 -58 0 spacecraft:k186_needle_floor
+cmd fill 1408 -61 1 1410 -61 3 spacecraft:k186_needle_floor
+cmd fill 1412 -60 0 1414 -58 0 spacecraft:k186_rose_snow_block
+cmd fill 1412 -61 1 1414 -61 3 spacecraft:k186_rose_snow_block
+cmd fill 1416 -60 0 1418 -58 0 spacecraft:k186_snow_root
+cmd fill 1416 -61 1 1418 -61 3 spacecraft:k186_snow_root
+cmd fill 1420 -60 0 1422 -58 0 spacecraft:k186_spring_mat
+cmd fill 1420 -61 1 1422 -61 3 spacecraft:k186_spring_mat
+cmd fill 1424 -60 0 1426 -58 0 spacecraft:k442_copper_leaves
+cmd fill 1424 -61 1 1426 -61 3 spacecraft:k442_copper_leaves
+cmd fill 1428 -60 0 1430 -58 0 spacecraft:k442_copper_log
+cmd fill 1428 -61 1 1430 -61 3 spacecraft:k442_copper_log
+cmd fill 1432 -60 0 1434 -58 0 spacecraft:k442_glow_moss
+cmd fill 1432 -61 1 1434 -61 3 spacecraft:k442_glow_moss
+cmd fill 1400 -56 -3 1402 -54 -3 spacecraft:k442_lamp_fungus
+cmd fill 1404 -56 -3 1406 -54 -3 spacecraft:k442_leaf_litter
+cmd fill 1408 -56 -3 1410 -54 -3 spacecraft:k442_limestone
+cmd fill 1412 -56 -3 1414 -54 -3 spacecraft:k442_marsh_mud
+cmd fill 1416 -56 -3 1418 -54 -3 spacecraft:k442_root_soil
+cmd fill 1420 -56 -3 1422 -54 -3 spacecraft:k452_barrel_log
+cmd fill 1424 -56 -3 1426 -54 -3 spacecraft:k452_creeper_lily
+cmd fill 1428 -56 -3 1430 -54 -3 spacecraft:k452_heavy_wheat
+cmd fill 1432 -56 -3 1434 -54 -3 spacecraft:k452_iron_loam
+espera 45
+foto mun_7
+cmd tp @a 1617.5 -53 14 180 14
+espera 30
+cmd fill 1600 -60 0 1602 -58 0 spacecraft:k452_loam
+cmd fill 1600 -61 1 1602 -61 3 spacecraft:k452_loam
+cmd fill 1604 -60 0 1606 -58 0 spacecraft:k452_old_granite
+cmd fill 1604 -61 1 1606 -61 3 spacecraft:k452_old_granite
+cmd fill 1608 -60 0 1610 -58 0 spacecraft:k452_olive_turf
+cmd fill 1608 -61 1 1610 -61 3 spacecraft:k452_olive_turf
+cmd fill 1612 -60 0 1614 -58 0 spacecraft:k452_prop_fern
+cmd fill 1612 -61 1 1614 -61 3 spacecraft:k452_prop_fern
+cmd fill 1616 -60 0 1618 -58 0 spacecraft:k452_shell_sand
+cmd fill 1616 -61 1 1618 -61 3 spacecraft:k452_shell_sand
+cmd fill 1620 -60 0 1622 -58 0 spacecraft:k452_table_leaves
+cmd fill 1620 -61 1 1622 -61 3 spacecraft:k452_table_leaves
+cmd fill 1624 -60 0 1626 -58 0 spacecraft:k62_berg_ice
+cmd fill 1624 -61 1 1626 -61 3 spacecraft:k62_berg_ice
+cmd fill 1628 -60 0 1630 -58 0 spacecraft:k62_black_sand
+cmd fill 1628 -61 1 1630 -61 3 spacecraft:k62_black_sand
+cmd fill 1632 -60 0 1634 -58 0 spacecraft:k62_island_moss
+cmd fill 1632 -61 1 1634 -61 3 spacecraft:k62_island_moss
+cmd fill 1600 -56 -3 1602 -54 -3 spacecraft:k62_pillow_basalt
+cmd fill 1604 -56 -3 1606 -54 -3 spacecraft:k62_sea_floor
+cmd fill 1608 -56 -3 1610 -54 -3 spacecraft:k62_sea_moss
+cmd fill 1612 -56 -3 1614 -54 -3 spacecraft:k62_vent_coral
+cmd fill 1616 -56 -3 1618 -54 -3 spacecraft:t700_anchor_log
+cmd fill 1620 -56 -3 1622 -54 -3 spacecraft:t700_bent_grass
+cmd fill 1624 -56 -3 1626 -54 -3 spacecraft:t700_blown_ice
+cmd fill 1628 -56 -3 1630 -54 -3 spacecraft:t700_drag_wheat
+cmd fill 1632 -56 -3 1634 -54 -3 spacecraft:t700_flag_leaves
+espera 45
+foto mun_8
+cmd tp @a 1817.5 -53 14 180 14
+espera 30
+cmd fill 1800 -60 0 1802 -58 0 spacecraft:t700_noon_sand
+cmd fill 1800 -61 1 1802 -61 3 spacecraft:t700_noon_sand
+cmd fill 1804 -60 0 1806 -58 0 spacecraft:t700_silt
+cmd fill 1804 -61 1 1806 -61 3 spacecraft:t700_silt
+cmd fill 1808 -60 0 1810 -58 0 spacecraft:t700_spinner
+cmd fill 1808 -61 1 1810 -61 3 spacecraft:t700_spinner
+cmd fill 1812 -60 0 1814 -58 0 spacecraft:t700_whistle_reed
+cmd fill 1812 -61 1 1814 -61 3 spacecraft:t700_whistle_reed
+cmd fill 1816 -60 0 1818 -58 0 spacecraft:t700_wind_stone
+cmd fill 1816 -61 1 1818 -61 3 spacecraft:t700_wind_stone
+cmd fill 1820 -60 0 1822 -58 0 spacecraft:tee_arch_log
+cmd fill 1820 -61 1 1822 -61 3 spacecraft:tee_arch_log
+cmd fill 1824 -60 0 1826 -58 0 spacecraft:tee_black_peat
+cmd fill 1824 -61 1 1826 -61 3 spacecraft:tee_black_peat
+cmd fill 1828 -60 0 1830 -58 0 spacecraft:tee_dark_tuff
+cmd fill 1828 -61 1 1830 -61 3 spacecraft:tee_dark_tuff
+cmd fill 1832 -60 0 1834 -58 0 spacecraft:tee_ember_lily
+cmd fill 1832 -61 1 1834 -61 3 spacecraft:tee_ember_lily
+cmd fill 1800 -56 -3 1802 -54 -3 spacecraft:tee_lantern_leaves
+cmd fill 1804 -56 -3 1806 -54 -3 spacecraft:tee_light_fruit
+cmd fill 1808 -56 -3 1810 -54 -3 spacecraft:tee_peat_rice
+cmd fill 1812 -56 -3 1814 -54 -3 spacecraft:tee_root_mat
+cmd fill 1816 -56 -3 1818 -54 -3 spacecraft:tee_thin_ice
+cmd fill 1820 -56 -3 1822 -54 -3 spacecraft:venus_cracked_rock
+cmd fill 1824 -56 -3 1826 -54 -3 spacecraft:venus_rock
+cmd fill 1828 -56 -3 1830 -54 -3 spacecraft:venus_sulfur_ore
+cmd fill 1832 -56 -3 1834 -54 -3 spacecraft:venus_tessera_rock
+espera 45
+foto mun_9
+cmd tp @a 2017.5 -53 14 180 14
+espera 30
+cmd fill 2000 -60 0 2002 -58 0 spacecraft:venus_tungsten_ore
+cmd fill 2000 -61 1 2002 -61 3 spacecraft:venus_tungsten_ore
+espera 45
+foto mun_10
+fim

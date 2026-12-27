@@ -1,0 +1,930 @@
+{
+ "map_frame": "Anos-luz, Sol na origem. x aponta para o centro da galáxia, y para o norte galáctico, z para a direção da rotação (longitude 90). Posições calculadas das coordenadas reais, menos gargantua, que é fictício.",
+ "notes": [
+  "`scenery_bodies` são planetas visíveis em que ainda não se pousa.",
+  "`offset_u` é a posição da estrela em relação ao centro do sistema, onde orbita o mundo jogável. Kepler-16: as duas giram em volta do ponto 0.",
+  "Raios e órbitas estão em escala de jogo; dados reais ficam em `facts` de cada mundo.",
+  "Distâncias e temperaturas conferidas em 26/12/2026 (Wikipédia, NASA e arXiv). Onde as medidas divergem foi escolhido um valor dentro da faixa: Betelgeuse 400 a 700 anos-luz; TRAPPIST-1 2325 a 2566 K."
+ ],
+ "systems": [
+  {
+   "id": "sol",
+   "name": {
+    "pt": "Sistema Solar",
+    "en": "Solar System"
+   },
+   "kind": "single",
+   "distance_ly": 0,
+   "map_xyz": [
+    0,
+    0,
+    0
+   ],
+   "tier": 1,
+   "stars": [
+    {
+     "id": "sun",
+     "name": "Sol",
+     "spectral": "G2V",
+     "temperature_k": 5772,
+     "color": "#FFF2D8",
+     "radius_u": 1200,
+     "look": "Disco creme com grãos dourados; coroa branca só em eclipse."
+    }
+   ],
+   "worlds": [
+    "mercury",
+    "venus",
+    "earth",
+    "moon",
+    "mars",
+    "phobos",
+    "deimos",
+    "asteroid_belt",
+    "ceres",
+    "jupiter",
+    "io",
+    "europa",
+    "ganymede",
+    "callisto",
+    "saturn",
+    "titan",
+    "enceladus",
+    "iapetus",
+    "uranus",
+    "miranda",
+    "neptune",
+    "triton",
+    "pluto",
+    "charon",
+    "kuiper_belt",
+    "planet_nine"
+   ],
+   "scenery_bodies": [],
+   "hook": "A sua casa, que fica menor na janela a cada viagem.",
+   "nav_note": "Origem do mapa. A boca do buraco de minhoca fica perto de Saturno: ver `wormhole` no sistema gargantua.",
+   "easter_eggs": []
+  },
+  {
+   "id": "alpha_centauri",
+   "name": {
+    "pt": "Alfa Centauri",
+    "en": "Alpha Centauri"
+   },
+   "kind": "triple",
+   "distance_ly": 4.25,
+   "map_xyz": [
+    2.95,
+    -0.14,
+    -3.06
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "proxima_centauri",
+     "name": "Próxima Centauri",
+     "spectral": "M5.5Ve",
+     "temperature_k": 2992,
+     "color": "#FF6A3C",
+     "radius_u": 700,
+     "look": "Vermelha, pequena, com manchas escuras e clarões brancos.",
+     "offset_u": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "alpha_cen_a",
+     "name": "Alfa Centauri A",
+     "spectral": "G2V",
+     "temperature_k": 5748,
+     "color": "#FFF0D0",
+     "radius_u": 1300,
+     "look": "Quase gêmea do Sol, amarela.",
+     "offset_u": [
+      190000,
+      14000,
+      60000
+     ]
+    },
+    {
+     "id": "alpha_cen_b",
+     "name": "Alfa Centauri B",
+     "spectral": "K1V",
+     "temperature_k": 5154,
+     "color": "#FFC888",
+     "radius_u": 1050,
+     "look": "Laranja-clara, uma volta com A a cada 80 anos.",
+     "offset_u": [
+      204000,
+      14000,
+      52000
+     ]
+    }
+   ],
+   "worlds": [
+    "proxima_b"
+   ],
+   "scenery_bodies": [],
+   "hook": "A estrela mais perto de casa, com um gênio terrível.",
+   "nav_note": "Primeiro salto de dobra: 40 s de túnel. O mapa centra em Próxima, a mais perto do Sol; A e B ficam a 4,34 anos-luz e se chega a elas voando dentro do sistema.",
+   "easter_eggs": [
+    "O Pouso da Primeira Vela é uma sonda levada por luz, ideia de projetos reais de vela a laser.",
+    "Do planeta, o Sol é só mais uma estrela em Cassiopeia: apontar a luneta para ele por 10 s dá a conquista Ponto de Partida."
+   ]
+  },
+  {
+   "id": "trappist_1",
+   "name": {
+    "pt": "TRAPPIST-1",
+    "en": "TRAPPIST-1"
+   },
+   "kind": "single",
+   "distance_ly": 40.7,
+   "map_xyz": [
+    7.76,
+    -34.0,
+    20.99
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "trappist_1_star",
+     "name": "TRAPPIST-1",
+     "spectral": "M8V",
+     "temperature_k": 2566,
+     "color": "#FF5030",
+     "radius_u": 520,
+     "look": "Brasa vermelho-escura pouco maior que Júpiter, sem brilho forte."
+    }
+   ],
+   "worlds": [
+    "trappist_1e",
+    "trappist_1f"
+   ],
+   "scenery_bodies": [
+    {
+     "id": "trappist_1b",
+     "name": "TRAPPIST-1b",
+     "parent": "trappist_1_star",
+     "orbit": {
+      "radius_u": 1500,
+      "period_days": 1.5,
+      "body_radius_u": 340
+     },
+     "look": "Rocha escura queimada."
+    },
+    {
+     "id": "trappist_1c",
+     "name": "TRAPPIST-1c",
+     "parent": "trappist_1_star",
+     "orbit": {
+      "radius_u": 2400,
+      "period_days": 2.4,
+      "body_radius_u": 335
+     },
+     "look": "Cor de tijolo."
+    },
+    {
+     "id": "trappist_1d",
+     "name": "TRAPPIST-1d",
+     "parent": "trappist_1_star",
+     "orbit": {
+      "radius_u": 4000,
+      "period_days": 4,
+      "body_radius_u": 235
+     },
+     "look": "Bege com faixa branca."
+    },
+    {
+     "id": "trappist_1g",
+     "name": "TRAPPIST-1g",
+     "parent": "trappist_1_star",
+     "orbit": {
+      "radius_u": 11200,
+      "period_days": 12,
+      "body_radius_u": 345
+     },
+     "look": "Gelo branco-azulado com rachaduras."
+    },
+    {
+     "id": "trappist_1h",
+     "name": "TRAPPIST-1h",
+     "parent": "trappist_1_star",
+     "orbit": {
+      "radius_u": 14800,
+      "period_days": 19,
+      "body_radius_u": 235
+     },
+     "look": "Bola de gelo pequena."
+    }
+   ],
+   "hook": "Sete mundos tão juntos que um vira a lua do outro.",
+   "nav_note": "Saia da dobra acima do plano para ver os sete em fila. Entre e e f a viagem leva poucos segundos; olhar o céu serve de mapa.",
+   "easter_eggs": [
+    "O Relógio dos Sete só abre no alinhamento.",
+    "A sequência dos arcos toca as razões reais das órbitas, que quase formam acordes.",
+    "Nome do sistema vem do telescópio que o achou; a placa da estação homenageia telescópios pequenos."
+   ]
+  },
+  {
+   "id": "kepler_16",
+   "name": {
+    "pt": "Kepler-16",
+    "en": "Kepler-16"
+   },
+   "kind": "binary",
+   "distance_ly": 245.4,
+   "map_xyz": [
+    29.41,
+    73.25,
+    232.36
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "kepler_16_a",
+     "name": "Kepler-16 A",
+     "spectral": "K7V",
+     "temperature_k": 4450,
+     "color": "#FFA858",
+     "radius_u": 950,
+     "look": "Laranja, a maior das duas.",
+     "offset_u": [
+      -900,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "kepler_16_b_star",
+     "name": "Kepler-16 B",
+     "spectral": "M",
+     "temperature_k": 3311,
+     "color": "#E0483C",
+     "radius_u": 400,
+     "look": "Vermelha e miúda. As duas giram em torno do centro em 41 dias reais, 5 no jogo.",
+     "offset_u": [
+      2900,
+      0,
+      0
+     ]
+    }
+   ],
+   "worlds": [
+    "twinshade"
+   ],
+   "scenery_bodies": [
+    {
+     "id": "kepler_16b",
+     "name": "Kepler-16b",
+     "parent": "kepler_16_a",
+     "orbit": {
+      "radius_u": 14000,
+      "period_days": 229,
+      "body_radius_u": 700
+     },
+     "look": "Gigante bege com anéis finos, do tamanho de Saturno. Sem pouso."
+    }
+   ],
+   "hook": "Dois sóis se põem juntos, e nada tem uma sombra só.",
+   "nav_note": "Voe em volta das duas estrelas, nunca entre elas: a gravidade puxa para os dois lados. O destino é a lua do gigante Kepler-16b.",
+   "easter_eggs": [
+    "Cadeira na Fazenda de Orvalho virada para o pôr dos sóis: sentar até o fim toca um tema próprio e dá a conquista Dois de Uma Vez.",
+    "Um capuz de lona pendurado na porta da fazenda serve de item de roupa."
+   ]
+  },
+  {
+   "id": "cancri_55",
+   "name": {
+    "pt": "55 Cancri",
+    "en": "55 Cancri"
+   },
+   "kind": "binary",
+   "distance_ly": 41,
+   "map_xyz": [
+    -31.06,
+    25.07,
+    -9.37
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "copernicus",
+     "name": "Copernicus (55 Cancri A)",
+     "spectral": "K0 IV-V",
+     "temperature_k": 5172,
+     "color": "#FFD8A0",
+     "radius_u": 1150,
+     "look": "Amarelo-alaranjada, vista de muito perto."
+    },
+    {
+     "id": "cancri_55_b_star",
+     "name": "55 Cancri B",
+     "spectral": "M4.5V",
+     "temperature_k": 3320,
+     "color": "#E85A40",
+     "radius_u": 480,
+     "look": "Anã vermelha companheira, longe.",
+     "offset_u": [
+      160000,
+      9000,
+      -70000
+     ]
+    }
+   ],
+   "worlds": [
+    "janssen"
+   ],
+   "scenery_bodies": [
+    {
+     "id": "galileo_planet",
+     "name": "Galileo (55 Cancri b)",
+     "parent": "copernicus",
+     "orbit": {
+      "radius_u": 9000,
+      "period_days": 15,
+      "body_radius_u": 650
+     },
+     "look": "Gigante creme com faixas."
+    },
+    {
+     "id": "lipperhey",
+     "name": "Lipperhey (55 Cancri d)",
+     "parent": "copernicus",
+     "orbit": {
+      "radius_u": 60000,
+      "period_days": 5000,
+      "body_radius_u": 800
+     },
+     "look": "Gigante frio, marrom-claro."
+    }
+   ],
+   "hook": "O planeta que custa mais caro só para olhar.",
+   "nav_note": "Chegue sempre pelo lado da sombra. O painel mostra quantos segundos o casco aguenta no lado do dia.",
+   "easter_eggs": [
+    "Cofre do Joalheiro guarda moldes de coroas para reis que nunca vieram.",
+    "Os nomes oficiais dos planetas daqui homenageiam astrônomos e fabricantes de lente."
+   ]
+  },
+  {
+   "id": "hd_189733",
+   "name": {
+    "pt": "HD 189733",
+    "en": "HD 189733"
+   },
+   "kind": "binary",
+   "distance_ly": 64.5,
+   "map_xyz": [
+    31.23,
+    -4.41,
+    56.26
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "hd_189733_a",
+     "name": "HD 189733 A",
+     "spectral": "K1.5V",
+     "temperature_k": 4875,
+     "color": "#FFC078",
+     "radius_u": 1000,
+     "look": "Laranja, com manchas e erupções."
+    },
+    {
+     "id": "hd_189733_b_dwarf",
+     "name": "HD 189733 B",
+     "spectral": "M",
+     "temperature_k": 3200,
+     "color": "#E05038",
+     "radius_u": 380,
+     "look": "Anã vermelha a 216 vezes a distância Terra-Sol. Temperatura estimada pelo tipo.",
+     "offset_u": [
+      120000,
+      5000,
+      40000
+     ]
+    }
+   ],
+   "worlds": [
+    "hd_189733_b"
+   ],
+   "scenery_bodies": [],
+   "hook": "De longe parece a Terra; de perto, chove vidro de lado.",
+   "nav_note": "O rádio brinca com a semelhança: na aproximação o computador pergunta se você quer marcar como casa. Entre voando a favor do vento, de oeste para leste.",
+   "easter_eggs": [
+    "Responder sim à pergunta do computador muda o nome no mapa para Quase Casa.",
+    "Um dos vitrais das torres mostra a sua própria nave, na cor atual."
+   ]
+  },
+  {
+   "id": "psr_b1257_12",
+   "name": {
+    "pt": "Lich (PSR B1257+12)",
+    "en": "Lich (PSR B1257+12)"
+   },
+   "kind": "pulsar",
+   "distance_ly": 2300,
+   "map_xyz": [
+    382.28,
+    2225.87,
+    -435.14
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "lich",
+     "name": "Lich",
+     "spectral": "pulsar",
+     "temperature_k": 28856,
+     "color": "#D8FFF0",
+     "radius_u": 40,
+     "look": "Ponto branco minúsculo com dois feixes verdes que varrem o sistema. No jogo, uma volta a cada 12 s, sem piscar."
+    }
+   ],
+   "worlds": [
+    "draugr",
+    "poltergeist"
+   ],
+   "scenery_bodies": [
+    {
+     "id": "phobetor",
+     "name": "Phobetor",
+     "parent": "lich",
+     "orbit": {
+      "radius_u": 10500,
+      "period_days": 98,
+      "body_radius_u": 400
+     },
+     "look": "Cinza com manchas que lembram rostos. Reservado para uma atualização; por ora só se vê do espaço."
+    }
+   ],
+   "hook": "Uma estrela morta que ainda mantém os seus mortos de pé.",
+   "nav_note": "Use os feixes como farol: a nave só enxerga pedra solta quando eles passam. Radiação 3 em todo o sistema.",
+   "easter_eggs": [
+    "Os nomes dos três planetas e da estrela são oficiais e todos vêm de assombrações.",
+    "Phobetor muda de rosto toda noite; na noite de lua nova da Terra ele sorri.",
+    "A placa do Posto do Cronometrista celebra 1992, ano dos primeiros planetas confirmados fora do Sistema Solar."
+   ],
+   "pulsar_beam": {
+    "real_spin_ms": 6.22,
+    "game_turn_s": 12,
+    "note": "Transição de luz de 1 s; nunca pisca."
+   }
+  },
+  {
+   "id": "betelgeuse",
+   "name": {
+    "pt": "Betelgeuse",
+    "en": "Betelgeuse"
+   },
+   "kind": "red_supergiant",
+   "distance_ly": 548,
+   "map_xyz": [
+    -509.35,
+    -85.34,
+    -183.25
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "betelgeuse_star",
+     "name": "Betelgeuse",
+     "spectral": "M1-M2 Ia-ab",
+     "temperature_k": 3600,
+     "color": "#FF5A28",
+     "radius_u": 9000,
+     "look": "Mar vermelho de bolhas gigantes que incha e encolhe 6%, borda difusa, poeira em volta."
+    },
+    {
+     "id": "siwarha",
+     "name": "Siwarha",
+     "spectral": "B/A (estimado)",
+     "temperature_k": 10000,
+     "color": "#C8DCFF",
+     "radius_u": 260,
+     "look": "Companheira azul-branca que passa por dentro da borda da gigante. Tipo e temperatura ainda incertos na vida real.",
+     "offset_u": [
+      11500,
+      0,
+      0
+     ]
+    }
+   ],
+   "worlds": [
+    "farewell"
+   ],
+   "scenery_bodies": [],
+   "hook": "Uma estrela prestes a morrer e o mundo que já fez as malas.",
+   "nav_note": "Entre pela borda e pare antes da poeira vermelha: ela esquenta o casco. Antes de saltar, veja no painel o estágio da supernova.",
+   "easter_eggs": [
+    "O brilho cai sozinho por alguns dias, como no Grande Escurecimento de 2019 e 2020, sem que nada aconteça.",
+    "Na Última Plataforma, uma das malas de pedra tem o nome do jogador."
+   ],
+   "event": "supernova: ver mundos/farewell.json, campo supernova"
+  },
+  {
+   "id": "sirius",
+   "name": {
+    "pt": "Sirius",
+    "en": "Sirius"
+   },
+   "kind": "binary",
+   "distance_ly": 8.6,
+   "map_xyz": [
+    -5.77,
+    -1.33,
+    -6.24
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "sirius_a",
+     "name": "Sirius A",
+     "spectral": "A0mA1 Va",
+     "temperature_k": 9845,
+     "color": "#D4E4FF",
+     "radius_u": 1900,
+     "look": "Branco-azulada, luz dura, sem manchas.",
+     "offset_u": [
+      36000,
+      2000,
+      0
+     ]
+    },
+    {
+     "id": "sirius_b",
+     "name": "Sirius B",
+     "spectral": "DA2",
+     "temperature_k": 25000,
+     "color": "#F0F6FF",
+     "radius_u": 110,
+     "look": "Anã branca do tamanho da Terra: ponto agudo com cruz de luz.",
+     "offset_u": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "worlds": [
+    "sirius_mirror"
+   ],
+   "scenery_bodies": [],
+   "hook": "A estrela mais brilhante do céu esconde o corpo da irmã morta.",
+   "nav_note": "Aproxime-se com o filtro fechado. O planeta gira em volta de Sirius B; Sirius A é quem ilumina.",
+   "easter_eggs": [
+    "Cão metade prata, metade preto: as duas estrelas do Cão Maior.",
+    "Quem fica 10 minutos sem pisar na luz ganha a conquista Pé na Sombra."
+   ]
+  },
+  {
+   "id": "gargantua",
+   "name": {
+    "pt": "Gargântua",
+    "en": "Gargantua"
+   },
+   "kind": "black_hole",
+   "distance_ly": 180000,
+   "map_xyz": [
+    34000,
+    175000,
+    25377
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "gargantua_hole",
+     "name": "Gargântua",
+     "spectral": "buraco negro supermassivo",
+     "temperature_k": 6000,
+     "color": "#FFD08A",
+     "radius_u": 2400,
+     "look": "Sombra preta com disco dourado dobrado por cima e por baixo. A temperatura e a cor são do disco; o buraco não emite luz."
+    },
+    {
+     "id": "pharos_star",
+     "name": "Farol",
+     "spectral": "G8V (fictícia)",
+     "temperature_k": 5400,
+     "color": "#FFE0A8",
+     "radius_u": 800,
+     "look": "Estrela pequena que ilumina Alvorada.",
+     "offset_u": [
+      33000,
+      1500,
+      6000
+     ]
+    }
+   ],
+   "worlds": [
+    "gargantua_hole",
+    "shallows",
+    "hardcloud",
+    "daybreak",
+    "endless_shelf"
+   ],
+   "scenery_bodies": [],
+   "hook": "Do outro lado do buraco de minhoca, cada minuto tem preço e há um lugar para começar de novo.",
+   "nav_note": "Só se chega pelo buraco de minhoca. O mapa da galáxia mostra o ponto fora do disco da Via Láctea, inalcançável por dobra comum. A caneta atravessando a folha dobrada aparece como desenho no painel.",
+   "easter_eggs": [
+    "Atravessar o buraco de minhoca com a mão no vidro: outra mão, de luz, encosta do lado de fora. É a sua, na volta da Estante.",
+    "O companheiro robô baixa a voz e desliga o humor sozinho ao chegar.",
+    "Numa parede da Estação da Longa Espera há 23 anos de recados de rádio, todos escritos para o mod."
+   ],
+   "fictional": true,
+   "wormhole": {
+    "id": "saturn_wormhole",
+    "mouth_a": {
+     "system": "sol",
+     "near": "saturn",
+     "orbit": {
+      "radius_u": 9000,
+      "tilt_deg": 12
+     }
+    },
+    "mouth_b": {
+     "system": "gargantua",
+     "position_u": [
+      29000,
+      2500,
+      -4000
+     ]
+    },
+    "min_tier": 4,
+    "radius_u": 60,
+    "look": "Esfera, não túnel: bola de vidro cheia de estrelas de outro céu, com as bordas entortando Saturno.",
+    "discovery": "As antenas ouvem 6 estalos repetidos vindos de Saturno; com 3 `star_chart_fragment` o mapa marca a esfera.",
+    "transit": "35 s sem carregamento: a dimensão de destino é preparada enquanto a esfera cresce no vidro; paredes de luz passam por fora, casco treme em ondas.",
+    "access": "Nave de nível 4 atravessa e chega à Estação da Longa Espera. Pousar nos planetas pede nível 5. Zonas próxima e borda pedem nível 6.",
+    "closing": "A boca do lado de lá fecha por 10 minutos depois de cada tempestade do disco: é um dos jeitos de ficar preso longe de casa, com aviso de 60 s."
+   }
+  },
+  {
+   "id": "wow_signal",
+   "name": {
+    "pt": "Sinal de 72 Segundos",
+    "en": "The 72-Second Signal"
+   },
+   "kind": "star",
+   "distance_ly": 1800,
+   "map_xyz": [
+    1659.6,
+    -597.8,
+    358.3
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "wow_star",
+     "name": "A Estrela que Chamou",
+     "spectral": "G",
+     "temperature_k": 5780,
+     "color": "#FFF0C8",
+     "radius_u": 1180,
+     "look": "Quase igual ao Sol. Dá saudade."
+    }
+   ],
+   "worlds": [
+    "tarval"
+   ],
+   "scenery_bodies": [],
+   "hook": "Em 1977 um rádio da Terra ouviu 72 segundos de um sinal que nunca se repetiu. Aqui está quem chamou.",
+   "nav_note": "Não aparece no mapa. Com 3 `signal_recorder` com chamados dos Tarv gravados, a mesa de trajetória marca a direção.",
+   "easter_eggs": [
+    "O sinal real de 1977 é chamado de sinal Wow!. A estrela é uma candidata proposta por um astrônomo, não uma origem confirmada; Tarval e seu povo são inventados."
+   ]
+  },
+  {
+   "id": "kepler_452",
+   "name": {
+    "pt": "Kepler-452",
+    "en": "Kepler-452"
+   },
+   "kind": "single",
+   "distance_ly": 1800,
+   "map_xyz": [
+    372.68,
+    312.17,
+    1733.11
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_452_star",
+     "name": "Kepler-452",
+     "spectral": "G2V",
+     "temperature_k": 5757,
+     "color": "#FFF0C8",
+     "radius_u": 1260,
+     "look": "O nosso Sol, um pouco mais velho e mais aceso."
+    }
+   ],
+   "worlds": [
+    "kepler_452b"
+   ],
+   "scenery_bodies": [],
+   "hook": "Outra Terra, 1,5 bilhão de anos adiantada.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "kepler_442",
+   "name": {
+    "pt": "Kepler-442",
+    "en": "Kepler-442"
+   },
+   "kind": "single",
+   "distance_ly": 1196,
+   "map_xyz": [
+    399.88,
+    309.22,
+    1083.93
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_442_star",
+     "name": "Kepler-442",
+     "spectral": "K5V",
+     "temperature_k": 4402,
+     "color": "#FFC078",
+     "radius_u": 900,
+     "look": "Laranja de fim de tarde."
+    }
+   ],
+   "worlds": [
+    "kepler_442b"
+   ],
+   "scenery_bodies": [],
+   "hook": "Talvez melhor para a vida do que a nossa casa.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "kepler_186",
+   "name": {
+    "pt": "Kepler-186",
+    "en": "Kepler-186"
+   },
+   "kind": "single",
+   "distance_ly": 579,
+   "map_xyz": [
+    114.07,
+    82.29,
+    561.66
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_186_star",
+     "name": "Kepler-186",
+     "spectral": "M1V",
+     "temperature_k": 3755,
+     "color": "#FF8858",
+     "radius_u": 720,
+     "look": "Laranja-escuro, dá para olhar direto."
+    }
+   ],
+   "worlds": [
+    "kepler_186f"
+   ],
+   "scenery_bodies": [],
+   "hook": "O primeiro do tamanho certo, com a luz errada.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "toi_700",
+   "name": {
+    "pt": "TOI-700",
+    "en": "TOI-700"
+   },
+   "kind": "single",
+   "distance_ly": 101.6,
+   "map_xyz": [
+    8.64,
+    -45.94,
+    -90.21
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "toi_700_star",
+     "name": "TOI-700",
+     "spectral": "M2V",
+     "temperature_k": 3480,
+     "color": "#FF9464",
+     "radius_u": 620,
+     "look": "Vermelho calmo, quase sem clarões."
+    }
+   ],
+   "worlds": [
+    "toi_700d"
+   ],
+   "scenery_bodies": [],
+   "hook": "Um planeta com o cabelo sempre para o mesmo lado.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "teegarden",
+   "name": {
+    "pt": "Estrela de Teegarden",
+    "en": "Teegarden's Star"
+   },
+   "kind": "single",
+   "distance_ly": 12.5,
+   "map_xyz": [
+    -9.39,
+    -7.53,
+    3.37
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "teegarden_star",
+     "name": "Estrela de Teegarden",
+     "spectral": "M7V",
+     "temperature_k": 3034,
+     "color": "#D8482C",
+     "radius_u": 420,
+     "look": "Brasa coberta. Some do céu a poucos anos-luz."
+    }
+   ],
+   "worlds": [
+    "teegarden_b"
+   ],
+   "scenery_bodies": [],
+   "hook": "Tão perto, e ninguém tinha visto até 2003.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "kepler_62",
+   "name": {
+    "pt": "Kepler-62",
+    "en": "Kepler-62"
+   },
+   "kind": "single",
+   "distance_ly": 981,
+   "map_xyz": [
+    239.91,
+    314.44,
+    897.74
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_62_star",
+     "name": "Kepler-62",
+     "spectral": "K2V",
+     "temperature_k": 4925,
+     "color": "#FFD49C",
+     "radius_u": 960,
+     "look": "Pequena e pálida."
+    }
+   ],
+   "worlds": [
+    "kepler_62f"
+   ],
+   "scenery_bodies": [],
+   "hook": "Mar até onde a vista alcança.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  }
+ ],
+ "earth_cousins": {
+  "note": "Planetas primos da Terra, do mais parecido ao menos. Quando o Overworld é destruído por uma incursão, o primeiro desta lista que ainda existir vira o novo mundo de partida: quem morre no espaço ou sem cama nasce nele. Se todos sumirem, vale a prima gerada mais perto que alguém já visitou; sem nenhuma, o refúgio gerado mais perto do Sol.",
+  "order": [
+   {
+    "world": "kepler_452b",
+    "arrival": "Ao lado da Segunda Casa, no Prado Oliva, em chão plano de dia."
+   },
+   {
+    "world": "kepler_442b",
+    "arrival": "Numa clareira da Mata de Cobre."
+   },
+   {
+    "world": "kepler_186f",
+    "arrival": "Ao lado de um Pouso Quente, nas Fontes de Brasa."
+   },
+   {
+    "world": "toi_700d",
+    "arrival": "Atrás de uma crista, na Pradaria Deitada, sem vento."
+   },
+   {
+    "world": "teegarden_b",
+    "arrival": "Numa Vila de Palafita."
+   }
+  ],
+  "rules": [
+   "O mundo de partida precisa de ar respirável, madeira, comida e todos os minérios comuns do jogo, mais zinco e bauxita: dá para recomeçar do zero até a primeira nave.",
+   "Vale para o servidor inteiro, uma vez decidido; fica salvo.",
+   "Portal do Nether aceso no novo mundo de partida funciona como no Overworld e volta para lá.",
+   "No lugar da Terra fica um buraco negro pequeno, de 60 u de raio. A Lua continua no lugar e segue pousável.",
+   "A bússola comum e o `home_beacon` sem cama passam a apontar para o ponto de partida novo."
+  ]
+ }
+}

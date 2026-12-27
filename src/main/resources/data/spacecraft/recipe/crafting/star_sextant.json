@@ -6,19 +6,22 @@
    "item": "spacecraft:lunar_tear"
   },
   {
-   "item": "spacecraft:gold_plate"
+   "tag": "c:plates/gold"
   },
   {
-   "item": "spacecraft:gold_plate"
+   "tag": "c:plates/gold"
   },
   {
-   "item": "spacecraft:gold_plate"
+   "tag": "c:plates/gold"
   },
   {
-   "item": "spacecraft:gold_plate"
+   "tag": "c:plates/gold"
   },
   {
    "item": "spacecraft:gyroscope"
+  },
+  {
+   "item": "create:precision_mechanism"
   }
  ],
  "result": {

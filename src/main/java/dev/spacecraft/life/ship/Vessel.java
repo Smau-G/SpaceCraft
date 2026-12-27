@@ -16,6 +16,9 @@ public interface Vessel {
         return s == null ? null : s.with(fuelId());
     }
 
+    /** Peso com carga e pecas; ver {@link Fuel#mass}. */
+    default double mass() { return Fuel.mass.applyAsDouble(asItem()); }
+
     /** Combustivel no tanque, em mB. */
     int fuel();
     void setFuel(int mb);

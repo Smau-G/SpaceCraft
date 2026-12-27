@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "spacecraft:block/moon_frosted_regolith",
+        "weight": 2
+      },
+      {
+        "model": "spacecraft:block/moon_frosted_regolith_1",
+        "weight": 3
+      },
+      {
+        "model": "spacecraft:block/moon_frosted_regolith_2",
+        "weight": 2
+      },
+      {
+        "model": "spacecraft:block/moon_frosted_regolith_3",
+        "weight": 3
+      }
+    ]
+  }
+}

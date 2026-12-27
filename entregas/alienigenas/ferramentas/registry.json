@@ -1,0 +1,592 @@
+{
+ "blocks": [
+  {
+   "id": "moon_regolith"
+  },
+  {
+   "id": "moon_dark_regolith"
+  },
+  {
+   "id": "moon_frosted_regolith"
+  },
+  {
+   "id": "moon_rock"
+  },
+  {
+   "id": "moon_rock_bricks"
+  },
+  {
+   "id": "polished_moon_rock"
+  },
+  {
+   "id": "moon_basalt"
+  },
+  {
+   "id": "moon_basalt_bricks"
+  },
+  {
+   "id": "polished_moon_basalt"
+  },
+  {
+   "id": "moon_ilmenite_ore"
+  },
+  {
+   "id": "moon_ice_ore"
+  },
+  {
+   "id": "moon_iron_ore"
+  },
+  {
+   "id": "mars_sand"
+  },
+  {
+   "id": "mars_sandstone"
+  },
+  {
+   "id": "cut_mars_sandstone"
+  },
+  {
+   "id": "chiseled_mars_sandstone"
+  },
+  {
+   "id": "mars_rock"
+  },
+  {
+   "id": "mars_rock_bricks"
+  },
+  {
+   "id": "polished_mars_rock"
+  },
+  {
+   "id": "mars_layered_rock"
+  },
+  {
+   "id": "mars_basalt"
+  },
+  {
+   "id": "mars_basalt_bricks"
+  },
+  {
+   "id": "polished_mars_basalt"
+  },
+  {
+   "id": "mars_clay"
+  },
+  {
+   "id": "mars_iron_ore"
+  },
+  {
+   "id": "mars_cobalt_ore"
+  },
+  {
+   "id": "perchlorate_crust"
+  },
+  {
+   "id": "mars_buried_ice"
+  },
+  {
+   "id": "mars_dry_ice"
+  },
+  {
+   "id": "helium3_regolith",
+   "light": 3
+  },
+  {
+   "id": "lunar_glass",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "aluminum_block"
+  },
+  {
+   "id": "raw_aluminum_block"
+  },
+  {
+   "id": "titanium_block"
+  },
+  {
+   "id": "raw_titanium_block"
+  },
+  {
+   "id": "cobalt_block"
+  },
+  {
+   "id": "raw_cobalt_block"
+  },
+  {
+   "id": "tungsten_block"
+  },
+  {
+   "id": "raw_tungsten_block"
+  },
+  {
+   "id": "machine_casing"
+  },
+  {
+   "id": "ship_hull"
+  },
+  {
+   "id": "ship_hull_panel"
+  },
+  {
+   "id": "landing_pad"
+  },
+  {
+   "id": "oxygen_generator",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "electric_furnace",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "metal_press",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "ship_assembler",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "solar_generator",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "navigation_computer",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "electrolyzer",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "suit_station",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "crusher",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "circuit_fabricator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "combustion_generator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "fusion_generator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "refinery",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "ice_melter",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "atmosphere_collector",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "hydroponic_bay",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "thermal_regulator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "fluid_tank",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "battery_bank",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "solar_panel",
+   "solid": false
+  },
+  {
+   "id": "lunar_tear_ore"
+  },
+  {
+   "id": "mars_opal_ore"
+  },
+  {
+   "id": "hull_window",
+   "type": "glass",
+   "render": "cutout"
+  },
+  {
+   "id": "led_lamp"
+  },
+  {
+   "id": "led_lamp_on",
+   "light": 15
+  },
+  {
+   "id": "bauxite_ore"
+  },
+  {
+   "id": "deepslate_bauxite_ore"
+  },
+  {
+   "id": "zz_door_top",
+   "solid": false
+  },
+  {
+   "id": "zz_door_bottom",
+   "solid": false
+  },
+  {
+   "id": "zz_cable",
+   "solid": false
+  },
+  {
+   "id": "zz_cable_t",
+   "solid": false
+  },
+  {
+   "id": "zz_pipe",
+   "solid": false
+  },
+  {
+   "id": "zz_pipe_t",
+   "solid": false
+  },
+  {
+   "id": "moon_rock_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "moon_rock_slab",
+   "type": "slab"
+  },
+  {
+   "id": "moon_rock_wall",
+   "type": "wall"
+  },
+  {
+   "id": "moon_basalt_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "moon_basalt_slab",
+   "type": "slab"
+  },
+  {
+   "id": "moon_basalt_wall",
+   "type": "wall"
+  },
+  {
+   "id": "mars_sandstone_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "mars_sandstone_slab",
+   "type": "slab"
+  },
+  {
+   "id": "mars_sandstone_wall",
+   "type": "wall"
+  },
+  {
+   "id": "mars_rock_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "mars_rock_slab",
+   "type": "slab"
+  },
+  {
+   "id": "mars_rock_wall",
+   "type": "wall"
+  },
+  {
+   "id": "mars_basalt_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "mars_basalt_slab",
+   "type": "slab"
+  },
+  {
+   "id": "zz_a_regolith"
+  },
+  {
+   "id": "zz_a_rock"
+  },
+  {
+   "id": "zz_a_ilmenite"
+  },
+  {
+   "id": "zz_a_sand"
+  },
+  {
+   "id": "zz_a_mrock"
+  },
+  {
+   "id": "zz_a_cobalt"
+  },
+  {
+   "id": "zz_b_regolith"
+  },
+  {
+   "id": "zz_b_rock"
+  },
+  {
+   "id": "zz_b_ilmenite"
+  },
+  {
+   "id": "zz_b_sand"
+  },
+  {
+   "id": "zz_b_mrock"
+  },
+  {
+   "id": "zz_b_cobalt"
+  },
+  {
+   "id": "zz_c_regolith"
+  },
+  {
+   "id": "zz_c_rock"
+  },
+  {
+   "id": "zz_c_ilmenite"
+  },
+  {
+   "id": "zz_c_sand"
+  },
+  {
+   "id": "zz_c_mrock"
+  },
+  {
+   "id": "zz_c_cobalt"
+  }
+ ],
+ "items": [
+  "raw_aluminum",
+  "raw_bauxite",
+  "aluminum_ingot",
+  "aluminum_plate",
+  "raw_titanium",
+  "ilmenite",
+  "titanium_ingot",
+  "titanium_plate",
+  "raw_cobalt",
+  "cobalt_ingot",
+  "cobalt_plate",
+  "raw_tungsten",
+  "tungsten_ingot",
+  "tungsten_plate",
+  "helium3_dust",
+  "lunar_ice",
+  "lunar_tear",
+  "perchlorate",
+  "mars_opal",
+  "dust_fur",
+  "glass_fang",
+  "rust_plate",
+  "glide_membrane",
+  "maw_tooth",
+  "circuit_board",
+  "fuel_canister",
+  "oxygen_tank",
+  "rocket_nozzle",
+  "star_map",
+  "broken_star_map",
+  "aluminum_dust",
+  "titanium_dust",
+  "cobalt_dust",
+  "tungsten_dust",
+  "steel_dust",
+  "iron_dust",
+  "copper_dust",
+  "gold_dust",
+  "steel_ingot",
+  "steel_plate",
+  "iron_plate",
+  "copper_plate",
+  "gold_plate",
+  "copper_wire",
+  "silicon",
+  "silicon_wafer",
+  "basic_circuit",
+  "battery_cell",
+  "electric_motor",
+  "pressure_valve",
+  "pump",
+  "solar_cell",
+  "polymer",
+  "pressure_fabric",
+  "oxygen_filter",
+  "combustion_chamber",
+  "fuel_tank_part",
+  "gyroscope",
+  "flight_computer",
+  "parachute",
+  "airlock_door",
+  "oxygen_canister",
+  "oxygen_candle",
+  "seal_patch",
+  "leak_detector",
+  "space_ration",
+  "nutrient_paste",
+  "algae",
+  "anti_radiation_pills",
+  "exo_legs",
+  "thermal_module",
+  "radiation_module",
+  "jet_module",
+  "solar_module",
+  "recycler_module",
+  "magnetic_module",
+  "advanced_circuit",
+  "thermal_fabric",
+  "heat_shield_tile",
+  "landing_gear",
+  "radar_dish",
+  "aerospace_frame",
+  "star_chart_fragment",
+  "signal_recorder",
+  "mission_log_moon",
+  "mission_log_mars",
+  "music_disc_moon",
+  "music_disc_mars",
+  "star_sextant",
+  "music_disc_uncharted"
+ ],
+ "entities": [
+  "ship_pardal",
+  "probe",
+  "satellite",
+  "dust_hopper",
+  "tube_stalker",
+  "shade_wisp",
+  "rust_strider",
+  "canyon_ray",
+  "dune_maw",
+  "sparrow",
+  "crater_grazer",
+  "glass_lark",
+  "regolith_mole",
+  "tide_mimic",
+  "earthshine_moth",
+  "vault_crawler",
+  "ice_scarab",
+  "dust_fox",
+  "sail_crab",
+  "cliff_goat",
+  "frost_shrimp",
+  "olympus_tusker",
+  "lake_ghost",
+  "opal_viper",
+  "storm_crow",
+  "ember_crab",
+  "cloud_whale",
+  "pressure_golem",
+  "sulfur_drake",
+  "acid_petal",
+  "galena_yak",
+  "lantern_shoal",
+  "choir_ray",
+  "under_ice_hunter",
+  "vent_crab",
+  "ribbon_eel",
+  "ice_skater",
+  "ore_tick",
+  "void_jelly",
+  "rock_mimic",
+  "tumble_crab",
+  "hull_barnacle",
+  "lode_whale",
+  "tarv_scout",
+  "tarv_soldier",
+  "tarv_shieldbearer",
+  "tarv_breaker",
+  "tarv_commander",
+  "numi_trader",
+  "numi_porter",
+  "numi_guide",
+  "numi_cook",
+  "tchip_scavenger",
+  "tchip_mechanic",
+  "tchip_thief",
+  "tchip_boss",
+  "pauru_sprout",
+  "pauru_healer",
+  "pauru_walker",
+  "pauru_rootmother",
+  "okrun_spark",
+  "okrun_smith",
+  "okrun_guardian",
+  "okrun_colossus",
+  "drenn_rider",
+  "drenn_harpooner",
+  "drenn_tamer",
+  "drenn_hurr",
+  "ixel_swarm",
+  "ixel_walker",
+  "ixel_claw",
+  "ixel_tower",
+  "bolm_diver",
+  "bolm_glassmaker",
+  "bolm_engineer",
+  "bolm_fry",
+  "sarn_hunter",
+  "sarn_apprentice",
+  "sarn_tracker",
+  "sarn_elder",
+  "elui_singer",
+  "elui_windkeeper",
+  "elui_calf",
+  "elui_elder",
+  "tessar_keeper",
+  "tessar_archivist",
+  "tessar_sentinel",
+  "tessar_judge",
+  "miral_copy",
+  "miral_beast",
+  "miral_mother",
+  "hael_traveler",
+  "hael_guardian",
+  "hael_echo",
+  "tarv_pod",
+  "tarv_mothership"
+ ],
+ "armor": [
+  "space_suit"
+ ]
+}

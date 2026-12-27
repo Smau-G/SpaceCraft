@@ -1,0 +1,26 @@
+{
+ "type": "create:compacting",
+ "ingredients": [
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "tag": "spacecraft:space_fiber"
+  },
+  {
+   "tag": "spacecraft:space_fiber"
+  },
+  {
+   "item": "spacecraft:aluminum_dust"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:pressure_fabric",
+   "count": 2
+  }
+ ]
+}

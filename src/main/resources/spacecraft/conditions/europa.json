@@ -1,0 +1,40 @@
+{
+ "id": "europa",
+ "name": {
+  "pt": "Europa",
+  "en": "Europa"
+ },
+ "gravity": 0.13,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Gelo que estala e geme longe; embaixo d'água, cantos.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -130,
+  "night": -170,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": true,
+  "formations": [
+   "rift_valley",
+   "ice_spikes"
+  ],
+  "minerals": [
+   "deuterium_ice",
+   "sodium_salt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "radiation",
+   "sea"
+  ]
+ }
+}

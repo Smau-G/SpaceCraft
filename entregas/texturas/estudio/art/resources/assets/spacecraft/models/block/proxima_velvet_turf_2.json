@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/proxima_velvet_turf_top_2", "side": "spacecraft:block/proxima_velvet_turf_side_2", "bottom": "spacecraft:block/proxima_soil"}}

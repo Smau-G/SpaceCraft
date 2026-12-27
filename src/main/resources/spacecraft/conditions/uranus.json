@@ -1,0 +1,38 @@
+{
+ "id": "uranus",
+ "name": {
+  "pt": "Urano",
+  "en": "Uranus"
+ },
+ "gravity": 0.89,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 2,
+  "wind": 0.35,
+  "sound": "Quase silêncio. Tinidos de vidro perto da chuva de diamante. Sem filtro no traje, o rádio brinca: cheiro de ovo podre.",
+  "gases": {
+   "H2": 83,
+   "He": 15,
+   "CH4": 2
+  }
+ },
+ "temperature": {
+  "day": -197,
+  "night": -205,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0.9,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "pressed_diamond",
+   "sulfur"
+  ],
+  "life": [
+   "thick",
+   "frozen"
+  ]
+ }
+}

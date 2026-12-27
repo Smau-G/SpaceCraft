@@ -11,7 +11,7 @@
    "item": "spacecraft:copper_wire"
   },
   "P": {
-   "item": "spacecraft:iron_plate"
+   "tag": "c:plates/iron"
   },
   "B": {
    "item": "spacecraft:basic_circuit"

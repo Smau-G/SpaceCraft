@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "spacecraft:block/moon_dark_regolith",
+        "weight": 8
+      },
+      {
+        "model": "spacecraft:block/moon_dark_regolith_1",
+        "weight": 8
+      },
+      {
+        "model": "spacecraft:block/moon_dark_regolith_2"
+      },
+      {
+        "model": "spacecraft:block/moon_dark_regolith_3",
+        "weight": 2
+      }
+    ]
+  }
+}

@@ -82,6 +82,7 @@ public final class Export {
         o.put("ores", s.ores().stream().map(x -> map("block", "spacecraft:" + x.id(), "drops", x.drops(), "min_y", x.y().min(), "max_y", x.y().max(),
                 "size", Math.rint(x.vein().lerp(0.5)), "per_chunk", Math.max(1, Math.rint(x.perChunk().lerp(0.5) * s.richness().get(x.id()))), "richness", r(s.richness().get(x.id())))).toList());
         nature(o, s, c);
+        o.put("earth_match", map("percent", r(p.earth().percent()), "cousin", p.cousin(), "off", p.earth().off()));
         o.put("mobs", s.creatures().stream().map(Export::creature).toList());
         o.put("hazards", s.hazards().stream().map(Catalog.Hazard::id).toList());
         double hot = Math.max(s.day(), s.night());

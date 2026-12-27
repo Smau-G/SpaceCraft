@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/hush_silver"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/hush_silver"}}

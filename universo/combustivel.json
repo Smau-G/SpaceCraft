@@ -1,0 +1,46 @@
+{
+ "note": "Em baldes. Custo de uma viagem = (takeoff*g_saida + landing*g_chegada + cruise_per_u*distancia) * peso. peso = 1 + 0.15 * (tanque cheio de 0 a 1 na saída). Acelerando: cruise x boost_cruise, takeoff x boost_takeoff. g de corpo sem chão ou cinturão = 0.",
+ "boost_speed": 1.6,
+ "boost_cruise": 1.9,
+ "boost_takeoff": 1.6,
+ "full_tank_weight": 0.15,
+ "ships": {
+  "sparrow": {
+   "tank": 6,
+   "takeoff": 1.2,
+   "landing": 0.4,
+   "cruise_per_u": 0.00045
+  },
+  "swallow": {
+   "tank": 12,
+   "takeoff": 1.6,
+   "landing": 0.6,
+   "cruise_per_u": 0.00016
+  },
+  "hawk": {
+   "tank": 16,
+   "takeoff": 1.8,
+   "landing": 0.7,
+   "cruise_per_u": 5.5e-05
+  },
+  "macaw": {
+   "tank": 32,
+   "takeoff": 2.6,
+   "landing": 1.0,
+   "cruise_per_u": 5e-05
+  },
+  "harpy": {
+   "tank": 32,
+   "takeoff": 2.4,
+   "landing": 0.9,
+   "cruise_per_u": 4e-05
+  },
+  "ciranda": {
+   "tank": 64,
+   "takeoff": 0,
+   "landing": 0,
+   "cruise_per_u": 6e-05,
+   "lands": false
+  }
+ }
+}

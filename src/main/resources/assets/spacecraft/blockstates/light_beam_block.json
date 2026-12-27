@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/light_beam_block"
-   },
-   {
-    "model": "spacecraft:block/light_beam_block_1"
-   },
-   {
-    "model": "spacecraft:block/light_beam_block_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/light_beam_block"}, {"model": "spacecraft:block/light_beam_block_1"}, {"model": "spacecraft:block/light_beam_block_2"}, {"model": "spacecraft:block/light_beam_block_3"}]}}

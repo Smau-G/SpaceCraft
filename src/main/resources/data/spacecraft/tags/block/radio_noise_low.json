@@ -1,0 +1,66 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:blast_furnace",
+  {
+   "id": "spacecraft:arc_furnace",
+   "required": false
+  },
+  {
+   "id": "spacecraft:atmosphere_collector",
+   "required": false
+  },
+  {
+   "id": "spacecraft:battery_bank",
+   "required": false
+  },
+  {
+   "id": "spacecraft:circuit_fabricator",
+   "required": false
+  },
+  {
+   "id": "spacecraft:combustion_generator",
+   "required": false
+  },
+  {
+   "id": "spacecraft:crusher",
+   "required": false
+  },
+  {
+   "id": "spacecraft:electrolyzer",
+   "required": false
+  },
+  {
+   "id": "spacecraft:fusion_generator",
+   "required": false
+  },
+  {
+   "id": "spacecraft:ice_melter",
+   "required": false
+  },
+  {
+   "id": "spacecraft:metal_press",
+   "required": false
+  },
+  {
+   "id": "spacecraft:oxygen_distributor",
+   "required": false
+  },
+  {
+   "id": "spacecraft:refinery",
+   "required": false
+  },
+  {
+   "id": "spacecraft:suit_station",
+   "required": false
+  },
+  {
+   "id": "spacecraft:thermal_regulator",
+   "required": false
+  },
+  {
+   "id": "spacecraft:vehicle_assembler",
+   "required": false
+  }
+ ]
+}

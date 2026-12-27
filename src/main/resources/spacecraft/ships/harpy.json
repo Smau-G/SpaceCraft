@@ -1,0 +1,39 @@
+{
+ "kind": "ship",
+ "width": 12.0,
+ "height": 11.0,
+ "pivot": 6.6,
+ "seats": 8,
+ "cargo": 324,
+ "weight": 26.0,
+ "thrust": 22.0,
+ "cruise": 800,
+ "low_speed": 42,
+ "turn": 0.27,
+ "camera": 62,
+ "hull": 900,
+ "burn": 1.0,
+ "perks": [
+  "jump",
+  "garden"
+ ],
+ "shield": 120,
+ "fluid": "antimatter_fuel",
+ "fuel": 32000,
+ "mass": 1,
+ "length": 45,
+ "span": 47.7,
+ "draft": 2.2,
+ "sound": "ship.sparrow",
+ "eye": [
+  0.0,
+  4.4,
+  -16.375
+ ],
+ "board": {
+  "type": "lift",
+  "x": 0,
+  "z": -96,
+  "y": 41
+ }
+}

@@ -3,7 +3,7 @@
  "category": "misc",
  "pattern": [
   "F F",
-  "A A"
+  "AHA"
  ],
  "key": {
   "F": {
@@ -11,6 +11,9 @@
   },
   "A": {
    "item": "spacecraft:aluminum_plate"
+  },
+  "H": {
+   "item": "create:copper_diving_boots"
   }
  },
  "result": {

@@ -1,0 +1,38 @@
+conectar
+aguarda 1
+vista 8
+naves pousada
+foto ana_1
+tecla key.jump 1
+espera 60
+naves subindo
+espera 60
+naves subindo2
+foto ana_2
+aguarda 3
+reconectar
+aguarda 4
+naves voltou
+estado voltou
+foto ana_3
+tecla key.jump 0
+aguarda 5
+estado terra
+naves terra
+espera 10
+tecla key.jump 1
+espera 200
+estado subida10s
+espera 200
+estado subida20s
+espera 200
+estado subida30s
+foto ana_4
+espera 300
+estado subida45s
+naves espaco
+foto ana_5
+aguarda 6
+foto ana_6
+naves juntos
+fim

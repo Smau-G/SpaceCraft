@@ -1,0 +1,50 @@
+{
+ "id": "kepler_186f",
+ "name": {
+  "pt": "Kepler-186 f",
+  "en": "Kepler-186 f"
+ },
+ "gravity": 1.0,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 0.75,
+  "wind": 0.35,
+  "sound": "Vento em agulhas, neve que range, um uivo comprido.",
+  "gases": {
+   "N2": 80,
+   "O2": 18,
+   "CO2": 1,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 6,
+  "night": -24,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0.8,
+  "sea": false,
+  "formations": [
+   "glacier_tongues",
+   "travertine_terraces",
+   "spires"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "cold",
+   "dim_star"
+  ]
+ }
+}

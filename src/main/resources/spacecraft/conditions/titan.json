@@ -1,0 +1,43 @@
+{
+ "id": "titan",
+ "name": {
+  "pt": "Titã",
+  "en": "Titan"
+ },
+ "gravity": 0.14,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1.45,
+  "wind": 0.25,
+  "sound": "Som cheio e grave, viaja longe; chuva em pingos espaçados, quase tambor.",
+  "gases": {
+   "N2": 95,
+   "CH4": 5
+  }
+ },
+ "temperature": {
+  "day": -179,
+  "night": -181,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": true,
+  "formations": [
+   "dune_field",
+   "canyons",
+   "cryovolcano",
+   "sinkholes"
+  ],
+  "minerals": [
+   "sodium_salt",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "frozen",
+   "sea"
+  ]
+ }
+}

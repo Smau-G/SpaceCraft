@@ -1,0 +1,45 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "AWWWA",
+  "KMBMK",
+  "KNCNK",
+  "SSXSS"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "K": {
+   "item": "minecraft:copper_block"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "N": {
+   "item": "create:encased_fan"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "X": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "id": "spacecraft:thermal_regulator",
+  "count": 1
+ }
+}

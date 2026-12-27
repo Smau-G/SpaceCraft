@@ -1,0 +1,41 @@
+{
+ "id": "farewell",
+ "name": {
+  "pt": "Adeus",
+  "en": "Farewell"
+ },
+ "gravity": 0.75,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.6,
+  "wind": 0.25,
+  "sound": "Folha seca, sino solto, ronco muito baixo da estrela.",
+  "gases": {
+   "N2": 82,
+   "CO2": 9,
+   "O2": 8
+  }
+ },
+ "temperature": {
+  "day": 38,
+  "night": 4,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "canyons",
+   "mesas"
+  ],
+  "minerals": [
+   "minecraft:redstone",
+   "raw_technetium"
+  ],
+  "life": [
+   "mild",
+   "dim_star"
+  ]
+ }
+}

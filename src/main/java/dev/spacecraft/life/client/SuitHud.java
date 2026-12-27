@@ -90,7 +90,7 @@ final class SuitHud {
             bar(g, x + 14, ry, v.dose() / 100, 0xFFB8F040);
             small(g, mc, Math.round(v.dose()) + "", x + 56, ry, rc);
         }
-        String warn = s == null && !v.air() ? "no_suit" : s != null && s.oxygen() <= 0 && !v.air() ? "oxygen" : v.heat() <= -60 ? "cold"
+        String warn = s == null && !v.air() && !p.getAbilities().invulnerable ? "no_suit" : s != null && s.oxygen() <= 0 && !v.air() ? "oxygen" : v.heat() <= -60 ? "cold"
                 : v.heat() >= 60 ? "heat" : v.dose() >= 60 ? "radiation" : null;
         if (warn != null && blink) {
             Component m = Component.translatable("warning.spacecraft." + warn);

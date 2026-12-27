@@ -1,0 +1,47 @@
+mundo normal atual
+espera 100
+estado terra
+foto terra
+cmd gamemode creative
+hud nao
+medir ida_moon
+cmd execute in spacecraft:cosmos run tp @s -29417472 180 24576 0 25
+espera 200
+parar
+estado moon
+foto moon
+medir ida_mars
+cmd execute in spacecraft:cosmos run tp @s -29401088 180 24576 0 25
+espera 200
+parar
+estado mars
+foto mars
+medir ida_venus
+cmd execute in spacecraft:cosmos run tp @s -29450240 180 24576 0 25
+espera 200
+parar
+estado venus
+foto venus
+medir ida_europa
+cmd execute in spacecraft:cosmos run tp @s -29351936 180 24576 0 25
+espera 200
+parar
+estado europa
+foto europa
+cmd gamemode survival
+espera 100
+estado queda_sobrevivencia
+foto sobrevivencia
+cmd gamemode creative
+cmd execute in spacecraft:cosmos run tp @s 0 200 -392000 0 0
+cmd gamemode spectator
+espera 100
+estado espaco
+foto espaco
+cmd execute in minecraft:overworld run tp @s 0 120 0
+medir volta
+espera 200
+parar
+estado volta
+foto volta
+fim

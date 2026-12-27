@@ -1,0 +1,30 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  " AVA ",
+  "ATTTA",
+  "ATTTA",
+  " APA "
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "T": {
+   "item": "create:fluid_tank"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  }
+ },
+ "result": {
+  "id": "spacecraft:fuel_tank_part",
+  "count": 1
+ }
+}

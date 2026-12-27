@@ -137,6 +137,18 @@ public final class Universe {
         return s;
     }
 
+    /** A outra Terra de uma incursao. Nao entra na lista do sistema: quem desenha a poe no lugar certo a cada quadro. */
+    public static Body twin(long seed) {
+        Body e = SOL.body("earth");
+        return new Body("earth_twin", Body.Kind.PLANET, SOL, e.parent, new Vector3d(e.pos), e.radius, null, -1, seed, e.palette, 0, 0);
+    }
+
+    /** O que sobra depois do choque, no lugar da Terra. */
+    public static Body scar(double radius) {
+        Body e = SOL.body("earth");
+        return new Body("earth_scar", Body.Kind.BLACK_HOLE, SOL, e.parent, new Vector3d(e.pos), radius, null, -1, 7, new int[] {0x5A1C08, 0xFFB454, 0xFFF3DC}, 0, 0);
+    }
+
     private static Body add(StarSystem s, String id, Body.Kind kind, Body parent, double orbit, double angleDeg, double radius,
                             double rin, double rout, int... palette) {
         WorldDef def = WorldDef.get(id);

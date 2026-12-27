@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/golden_leaf"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/golden_leaf"}}

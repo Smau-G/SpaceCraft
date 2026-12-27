@@ -1,0 +1,41 @@
+{
+ "id": "draugr",
+ "name": {
+  "pt": "Draugr",
+  "en": "Draugr"
+ },
+ "gravity": 0.25,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Nada no ar; pelo chão, uma batida seca a cada passagem do feixe.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -40,
+  "night": -190,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "conditions": {
+  "magnetic_field": 0.5,
+  "sea": false,
+  "formations": [
+   "boulder_field",
+   "spires"
+  ],
+  "minerals": [
+   "minecraft:bone",
+   "raw_osmium"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold",
+   "swing",
+   "radiation",
+   "dim_star"
+  ]
+ }
+}

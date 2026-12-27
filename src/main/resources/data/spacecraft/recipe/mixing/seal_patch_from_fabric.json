@@ -1,0 +1,20 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:pressure_fabric"
+  },
+  {
+   "item": "spacecraft:aluminum_plate"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:seal_patch",
+   "count": 2
+  }
+ ]
+}

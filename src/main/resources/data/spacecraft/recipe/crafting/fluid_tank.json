@@ -3,7 +3,7 @@
  "category": "misc",
  "pattern": [
   "SGS",
-  "G G",
+  "GTG",
   "SGS"
  ],
  "key": {
@@ -12,6 +12,9 @@
   },
   "G": {
    "item": "minecraft:glass"
+  },
+  "T": {
+   "item": "create:fluid_tank"
   }
  },
  "result": {

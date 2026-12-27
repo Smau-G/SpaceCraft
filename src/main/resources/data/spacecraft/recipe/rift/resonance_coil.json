@@ -1,0 +1,34 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "S": {
+   "item": "create:shadow_steel"
+  },
+  "R": {
+   "item": "create:refined_radiance"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "Q": {
+   "item": "spacecraft:quantum_circuit"
+  },
+  "A": {
+   "item": "spacecraft:antimatter_trace"
+  }
+ },
+ "pattern": [
+  "SRS",
+  "WQW",
+  "WAW",
+  "WQW",
+  "SRS"
+ ],
+ "result": {
+  "id": "spacecraft:resonance_coil",
+  "count": 1
+ },
+ "show_notification": true
+}

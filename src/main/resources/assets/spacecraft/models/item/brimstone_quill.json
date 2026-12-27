@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/brimstone_quill"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/brimstone_quill"}}

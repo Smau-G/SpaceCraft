@@ -25,6 +25,11 @@
   "rarity": "common"
  },
  {
+  "id": "amber_honey",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
   "id": "ammonia_ice",
   "stack": 64,
   "rarity": "common"
@@ -170,6 +175,11 @@
   "rarity": "common"
  },
  {
+  "id": "condition_scanner",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
   "id": "core_mote",
   "stack": 64,
   "rarity": "common"
@@ -288,6 +298,11 @@
   "id": "elastic_hide",
   "stack": 64,
   "rarity": "common"
+ },
+ {
+  "id": "elder_acorn",
+  "stack": 16,
+  "rarity": "epic"
  },
  {
   "id": "ember_shell",
@@ -468,6 +483,11 @@
   "id": "haze_wisp",
   "stack": 64,
   "rarity": "common"
+ },
+ {
+  "id": "hearth_pearl",
+  "stack": 16,
+  "rarity": "epic"
  },
  {
   "id": "helium3_dust",
@@ -1000,6 +1020,26 @@
   "rarity": "common"
  },
  {
+  "id": "music_disc_kepler_186f",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_kepler_442b",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_kepler_452b",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_kepler_62f",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
   "id": "music_disc_kuiper_belt",
   "stack": 1,
   "rarity": "common"
@@ -1080,7 +1120,17 @@
   "rarity": "common"
  },
  {
+  "id": "music_disc_teegarden_b",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
   "id": "music_disc_titan",
+  "stack": 1,
+  "rarity": "common"
+ },
+ {
+  "id": "music_disc_toi_700d",
   "stack": 1,
   "rarity": "common"
  },
@@ -1143,6 +1193,11 @@
   "id": "never_ice_chip",
   "stack": 64,
   "rarity": "common"
+ },
+ {
+  "id": "night_eye",
+  "stack": 16,
+  "rarity": "epic"
  },
  {
   "id": "ninth_ember",
@@ -1550,6 +1605,11 @@
   "rarity": "common"
  },
  {
+  "id": "still_feather",
+  "stack": 16,
+  "rarity": "epic"
+ },
+ {
   "id": "still_second",
   "stack": 16,
   "rarity": "epic"
@@ -1688,6 +1748,11 @@
   "id": "weather_satellite",
   "stack": 1,
   "rarity": "uncommon"
+ },
+ {
+  "id": "whale_song_shell",
+  "stack": 16,
+  "rarity": "epic"
  },
  {
   "id": "white_ember",

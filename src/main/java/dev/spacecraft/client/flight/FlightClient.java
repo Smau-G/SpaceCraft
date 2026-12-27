@@ -91,6 +91,8 @@ public final class FlightClient {
     private double phaseTime, holdUp;
     private boolean upReleased = true;
     public double heat, gear = 1, squash, squashVel, main, vertical, shake, lookYaw, lookPitch, camDist = 11, bank, fov;
+    /** Combate levanta a camera para a propria nave nao tapar o alvo. */
+    public double lift;
     public boolean waitingGround;
     private double clock = Double.NaN, clockHold;
     public double seconds;
@@ -329,13 +331,16 @@ public final class FlightClient {
         double grip = body == null ? 0 : 1 - smooth(500, 1050, alt);
 
         // tanque seco: os motores calam, no espaco a nave segue no embalo e no ar ela cai
-        boolean dry = fuel <= 0 && !mc.player.getAbilities().instabuild;
+        ShipEntity me = shipEntity();
+        boolean dry = fuel <= 0 && !mc.player.getAbilities().instabuild || me != null && dev.spacecraft.ship.ShipHooks.broken.test(me);
         holdUp = controls.up && !dry ? holdUp + dt : 0;
         if (!controls.up) upReleased = true;
         switch (phase) {
             case PARKED -> {
                 // largada no espaco nao tem do que decolar: basta sentar
                 if (space) { go(Phase.FLIGHT); break; }
+                // parada sem chao embaixo: com motor ela paira, apagada ela cai
+                if (agl > 3 && phaseTime > 0.5 && chunksReady(pos.x, pos.z)) { go(Phase.FLIGHT); break; }
                 throttle = 0;
                 vel.zero();
                 if (leave(mc.screen == null && mc.options.keyShift.isDown())) break;
@@ -387,15 +392,18 @@ public final class FlightClient {
         // ---- a nave persegue a mira com inercia e inclina nas curvas
         if (phase == Phase.FLIGHT || phase == Phase.LIFTOFF && agl > 4) {
             Quaterniond inv = rot.conjugate(new Quaterniond());
-            Vector3d local = inv.transform(aim.transform(new Vector3d(0, 0, -1)));
+            // o desvio e medido no referencial da mira: medido na nave ja inclinada, a inclinacao realimentava a si mesma e ela balancava
+            Vector3d local = aim.conjugate(new Quaterniond()).transform(rot.transform(new Vector3d(0, 0, -1)));
+            local.x = -local.x;
             double speed = vel.length() / (space ? spec.cruise() : spec.highSpeed());
-            double bankTo = Math.clamp(Math.atan2(local.x, -local.z) * 1.5, -1, 1) * (space ? 0.45 : 0.3 + 0.6 * Math.min(1, speed * 3));
-            bank += (bankTo - bank) * Math.min(1, dt * 4);
+            double bankTo = Math.clamp(Math.atan2(local.x, -local.z) * 1.5, -1, 1) * (0.25 + (space ? 0.75 : 0.65) * Math.min(1, speed * 3));
+            bank += (bankTo - bank) * (1 - Math.exp(-dt * 2.6));
             Vector3d t = toAxis(inv.mul(new Quaterniond(aim).rotateZ(-bank)));
-            double authority = phase == Phase.LIFTOFF ? 0.6 : 2.6;
+            // 2,2 e 9 dao amortecimento critico: a nave chega na mira e para, sem passar do ponto e voltar
+            double authority = phase == Phase.LIFTOFF ? 0.6 : 2.2;
             t.mul(authority * spec.turn());
             if (t.length() > 1.9 * spec.turn()) t.normalize(1.9 * spec.turn());
-            spin.lerp(t, Math.min(1, dt * 5 * spec.turn()));
+            spin.lerp(t, 1 - Math.exp(-dt * 9 * spec.turn()));
         } else spin.mul(Math.max(0, 1 - dt * 6));
         double w = spin.length() * dt;
         if (w > 1e-9) rot.rotateAxis(w, new Vector3d(spin).normalize()).normalize();
@@ -453,11 +461,12 @@ public final class FlightClient {
         vertical += (want - vertical) * Math.min(1, dt * (phase == Phase.PARKED ? 1.8 : 3.5));
         boolean gearDown = phase != Phase.FLIGHT && !(phase == Phase.LIFTOFF && agl > 6) || !space && phase == Phase.FLIGHT && agl < 40 && speed < 26 && boost < 0.1 && chunksReady(pos.x, pos.z);
         gear = approach(gear, gearDown ? 1 : 0, dt / 1.3);
-        squashVel += (-squash * 130 - squashVel * 11) * dt;
+        squashVel += (-squash * 130 - squashVel * 23) * dt;
         squash = Math.clamp(squash + squashVel * dt, -0.3, 1);
         double entry = body == null || vel.y > -20 ? 0 : Math.min(1, body.pressure() * 3) * smooth(60, 140, speed) * smooth(200, 420, alt) * (1 - smooth(900, 1180, alt));
         heat += (entry - heat) * Math.min(1, dt * 1.4);
-        double rumble = (vertical * (phase == Phase.IGNITION ? 1.1 : 0.45) + main * 0.25 + boost * 0.5) * (0.25 + 0.75 * Math.min(1, air * 1.5)) + heat * 1.3;
+        // voando, a nave fica firme: so tremem a partida dos motores, a subida orbital dentro do ar e a reentrada
+        double rumble = ((phase == Phase.IGNITION ? vertical * 0.5 : phase == Phase.LIFTOFF ? 0.2 : 0) + boost * 0.18) * Math.min(1, air * 1.5) + heat * 0.6;
         shake += (rumble - shake) * Math.min(1, dt * 5);
 
         // ---- travessia dentro do cosmos: so contas, no mesmo quadro
@@ -597,9 +606,10 @@ public final class FlightClient {
         if (!hitX && !hitY && !hitZ) return;
         double impact = vel.length();
         if (hitY && d.y < 0 && !space() && (phase == Phase.FLIGHT || phaseTime > 1)) { touchDown(-vel.y, impact); return; }
-        if (hitX) vel.x *= -0.2;
-        if (hitZ) vel.z *= -0.2;
-        if (hitY) vel.y *= -0.2;
+        // raspa e escorrega em vez de quicar
+        if (hitX) vel.x = 0;
+        if (hitZ) vel.z = 0;
+        if (hitY) vel.y = 0;
         if (impact > 8) PacketDistributor.sendToServer(new Net.Impact(shipId, impact, new Vec3(hitX ? -Math.signum(d.x) : 0, hitY ? -Math.signum(d.y) : 0, hitZ ? -Math.signum(d.z) : 0)));
         if (impact > 8 && !hitY) { shake = Math.min(3, shake + impact * 0.05); sound.play("ship.damage", 0.6); }
     }
@@ -612,13 +622,17 @@ public final class FlightClient {
         return l.getFluidState(new BlockPos(x, y, z)).isEmpty() ? -1e9 : y + 1 - spec.draft();
     }
 
+    private double scraped = -9;
+
     private void touchDown(double down, double speed) {
-        if (down > 14 || gear < 0.5 && speed > 6) PacketDistributor.sendToServer(new Net.Impact(shipId, Math.max(down, gear < 0.5 ? speed : 0), new Vec3(0, 1, 0)));
+        boolean fresh = seconds - scraped > 0.6;
+        if (gear < 0.5 && speed > 6) scraped = seconds;
+        if (down > 14 || fresh && gear < 0.5 && speed > 6) PacketDistributor.sendToServer(new Net.Impact(shipId, Math.max(down, gear < 0.5 ? speed : 0), new Vec3(0, 1, 0)));
         if (gear < 0.5 && speed > 6) {
-            // barrigada: quica e perde velocidade em vez de estacionar sem trem
-            vel.mul(0.6);
-            vel.y = Math.min(4, down * 0.25);
-            shake = Math.min(3, shake + speed * 0.06);
+            // barrigada: arrasta no chao e perde velocidade em vez de estacionar sem trem
+            vel.mul(fresh ? 0.7 : 0.97);
+            vel.y = 0;
+            if (fresh) shake = Math.min(2, shake + speed * 0.04);
             return;
         }
         if (Math.hypot(vel.x, vel.z) > 5) { vel.x *= 0.9; vel.z *= 0.9; vel.y = 0; return; }
@@ -672,9 +686,10 @@ public final class FlightClient {
         } else {
             // a camera fica para tras quando a nave arranca e passa do ponto quando ela freia
             Vector3d lag = new Vector3d(slowVel).sub(vel).mul(unit * 0.07);
-            if (lag.length() > 7) lag.normalize(7);
+            lag.y *= 0.35;
+            if (lag.length() > 5) lag.normalize(5);
             double want = spec.camera() * (phase == Phase.PARKED ? 0.86 : 1) + boost * 2.5;
-            cameraRot.transform(new Vector3d(sx, spec.camera() * 0.245 + sy, want), camOffset).add(lag);
+            cameraRot.transform(new Vector3d(sx, spec.camera() * (0.245 + lift) + sy, want), camOffset).add(lag);
             double len = camOffset.length();
             Vec3 a = new Vec3(pivot.x, pivot.y + 0.6, pivot.z);
             HitResult hit = mc.level.clip(new ClipContext(a, new Vec3(pivot.x + camOffset.x, pivot.y + camOffset.y, pivot.z + camOffset.z),

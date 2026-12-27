@@ -1,0 +1,39 @@
+{
+ "id": "ganymede",
+ "name": {
+  "pt": "Ganimedes",
+  "en": "Ganymede"
+ },
+ "gravity": 0.15,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Zumbido elétrico que muda de tom conforme você vira o corpo.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -120,
+  "night": -190,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "conditions": {
+  "magnetic_field": 0.3,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "crater_chain"
+  ],
+  "minerals": [
+   "deuterium_ice",
+   "minecraft:raw_iron",
+   "natural_magnet"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

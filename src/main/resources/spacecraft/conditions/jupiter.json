@@ -1,0 +1,39 @@
+{
+ "id": "jupiter",
+ "name": {
+  "pt": "Júpiter",
+  "en": "Jupiter"
+ },
+ "gravity": 2.0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1,
+  "wind": 1.0,
+  "sound": "Rugido grave sem pausa; trovões que chegam primeiro no peito e depois no ouvido.",
+  "gases": {
+   "H2": 90,
+   "He": 10
+  }
+ },
+ "temperature": {
+  "day": -108,
+  "night": -110,
+  "swing_s": 240
+ },
+ "radiation": 2,
+ "conditions": {
+  "magnetic_field": 20,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "deuterium_canister",
+   "helium3_dust"
+  ],
+  "life": [
+   "heavy",
+   "frozen",
+   "radiation",
+   "windy"
+  ]
+ }
+}
