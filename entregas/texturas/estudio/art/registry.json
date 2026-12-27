@@ -1,0 +1,1782 @@
+{
+ "blocks": [
+  {
+   "id": "moon_regolith"
+  },
+  {
+   "id": "moon_dark_regolith"
+  },
+  {
+   "id": "moon_frosted_regolith"
+  },
+  {
+   "id": "moon_rock"
+  },
+  {
+   "id": "moon_rock_bricks"
+  },
+  {
+   "id": "polished_moon_rock"
+  },
+  {
+   "id": "moon_basalt"
+  },
+  {
+   "id": "moon_basalt_bricks"
+  },
+  {
+   "id": "polished_moon_basalt"
+  },
+  {
+   "id": "moon_ilmenite_ore"
+  },
+  {
+   "id": "moon_ice_ore"
+  },
+  {
+   "id": "moon_iron_ore"
+  },
+  {
+   "id": "mars_sand"
+  },
+  {
+   "id": "mars_sandstone"
+  },
+  {
+   "id": "cut_mars_sandstone"
+  },
+  {
+   "id": "chiseled_mars_sandstone"
+  },
+  {
+   "id": "mars_rock"
+  },
+  {
+   "id": "mars_rock_bricks"
+  },
+  {
+   "id": "polished_mars_rock"
+  },
+  {
+   "id": "mars_layered_rock"
+  },
+  {
+   "id": "mars_basalt"
+  },
+  {
+   "id": "mars_basalt_bricks"
+  },
+  {
+   "id": "polished_mars_basalt"
+  },
+  {
+   "id": "mars_clay"
+  },
+  {
+   "id": "mars_iron_ore"
+  },
+  {
+   "id": "mars_cobalt_ore"
+  },
+  {
+   "id": "perchlorate_crust"
+  },
+  {
+   "id": "mars_buried_ice"
+  },
+  {
+   "id": "mars_dry_ice"
+  },
+  {
+   "id": "helium3_regolith",
+   "light": 3
+  },
+  {
+   "id": "lunar_glass",
+   "type": "glass",
+   "render": "translucent"
+  },
+  {
+   "id": "aluminum_block"
+  },
+  {
+   "id": "raw_aluminum_block"
+  },
+  {
+   "id": "titanium_block"
+  },
+  {
+   "id": "raw_titanium_block"
+  },
+  {
+   "id": "cobalt_block"
+  },
+  {
+   "id": "raw_cobalt_block"
+  },
+  {
+   "id": "tungsten_block"
+  },
+  {
+   "id": "raw_tungsten_block"
+  },
+  {
+   "id": "machine_casing"
+  },
+  {
+   "id": "ship_hull"
+  },
+  {
+   "id": "ship_hull_panel"
+  },
+  {
+   "id": "landing_pad"
+  },
+  {
+   "id": "oxygen_generator",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "electric_furnace",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "metal_press",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "ship_assembler",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "solar_generator",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "navigation_computer",
+   "type": "machine",
+   "light": 10,
+   "solid": false
+  },
+  {
+   "id": "electrolyzer",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "suit_station",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "crusher",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "circuit_fabricator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "combustion_generator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "fusion_generator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "refinery",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "ice_melter",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "atmosphere_collector",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "hydroponic_bay",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "thermal_regulator",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "fluid_tank",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "battery_bank",
+   "type": "machine",
+   "light": 8
+  },
+  {
+   "id": "solar_panel",
+   "solid": false
+  },
+  {
+   "id": "lunar_tear_ore"
+  },
+  {
+   "id": "mars_opal_ore"
+  },
+  {
+   "id": "hull_window",
+   "type": "glass",
+   "render": "cutout"
+  },
+  {
+   "id": "led_lamp"
+  },
+  {
+   "id": "led_lamp_on",
+   "light": 15
+  },
+  {
+   "id": "bauxite_ore"
+  },
+  {
+   "id": "deepslate_bauxite_ore"
+  },
+  {
+   "id": "zz_door_top",
+   "solid": false
+  },
+  {
+   "id": "zz_door_bottom",
+   "solid": false
+  },
+  {
+   "id": "zz_cable",
+   "solid": false
+  },
+  {
+   "id": "zz_cable_t",
+   "solid": false
+  },
+  {
+   "id": "zz_pipe",
+   "solid": false
+  },
+  {
+   "id": "zz_pipe_t",
+   "solid": false
+  },
+  {
+   "id": "moon_rock_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "moon_rock_slab",
+   "type": "slab"
+  },
+  {
+   "id": "moon_rock_wall",
+   "type": "wall"
+  },
+  {
+   "id": "moon_basalt_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "moon_basalt_slab",
+   "type": "slab"
+  },
+  {
+   "id": "moon_basalt_wall",
+   "type": "wall"
+  },
+  {
+   "id": "mars_sandstone_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "mars_sandstone_slab",
+   "type": "slab"
+  },
+  {
+   "id": "mars_sandstone_wall",
+   "type": "wall"
+  },
+  {
+   "id": "mars_rock_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "mars_rock_slab",
+   "type": "slab"
+  },
+  {
+   "id": "mars_rock_wall",
+   "type": "wall"
+  },
+  {
+   "id": "mars_basalt_stairs",
+   "type": "stairs"
+  },
+  {
+   "id": "mars_basalt_slab",
+   "type": "slab"
+  },
+  {
+   "id": "zz_a_regolith"
+  },
+  {
+   "id": "zz_a_rock"
+  },
+  {
+   "id": "zz_a_ilmenite"
+  },
+  {
+   "id": "zz_a_sand"
+  },
+  {
+   "id": "zz_a_mrock"
+  },
+  {
+   "id": "zz_a_cobalt"
+  },
+  {
+   "id": "zz_b_regolith"
+  },
+  {
+   "id": "zz_b_rock"
+  },
+  {
+   "id": "zz_b_ilmenite"
+  },
+  {
+   "id": "zz_b_sand"
+  },
+  {
+   "id": "zz_b_mrock"
+  },
+  {
+   "id": "zz_b_cobalt"
+  },
+  {
+   "id": "zz_c_regolith"
+  },
+  {
+   "id": "zz_c_rock"
+  },
+  {
+   "id": "zz_c_ilmenite"
+  },
+  {
+   "id": "zz_c_sand"
+  },
+  {
+   "id": "zz_c_mrock"
+  },
+  {
+   "id": "zz_c_cobalt"
+  },
+  {
+   "id": "zz_v1_electrolyzer",
+   "solid": false
+  },
+  {
+   "id": "zz_v1_crusher",
+   "solid": false
+  },
+  {
+   "id": "zz_v2_electrolyzer",
+   "solid": false
+  },
+  {
+   "id": "zz_v2_crusher",
+   "solid": false
+  },
+  {
+   "id": "zz_v3_electrolyzer",
+   "solid": false
+  },
+  {
+   "id": "zz_v3_crusher",
+   "solid": false
+  },
+  {
+   "id": "zz_c1",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c2",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c3",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c4",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c5",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c6",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c7",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c8",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c9",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c10",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c11",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c12",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c13",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c14",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c15",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c16",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c17",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c18",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c19",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c20",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c21",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c22",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c23",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c24",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c25",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c26",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c27",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c28",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c29",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c30",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c31",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c32",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c33",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c34",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c35",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c36",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c37",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c38",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c39",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "zz_c40",
+   "type": "block",
+   "solid": false
+  },
+  {
+   "id": "mars_zinc_ore",
+   "type": "block"
+  },
+  {
+   "id": "venus_rock",
+   "type": "block"
+  },
+  {
+   "id": "venus_cracked_rock",
+   "type": "block"
+  },
+  {
+   "id": "venus_tessera_rock",
+   "type": "block"
+  },
+  {
+   "id": "galena_frost",
+   "type": "block"
+  },
+  {
+   "id": "venus_tungsten_ore",
+   "type": "block"
+  },
+  {
+   "id": "venus_sulfur_ore",
+   "type": "block"
+  },
+  {
+   "id": "europa_ice",
+   "type": "block"
+  },
+  {
+   "id": "europa_deep_ice",
+   "type": "block"
+  },
+  {
+   "id": "europa_red_ice",
+   "type": "block"
+  },
+  {
+   "id": "europa_seabed",
+   "type": "block"
+  },
+  {
+   "id": "europa_deuterium_ore",
+   "type": "block"
+  },
+  {
+   "id": "europa_salt_ore",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_rock",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_carbon_rock",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_metal",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_nickel_ore",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_platinum_ore",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_iridium_ore",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "asteroid_zinc_ore",
+   "type": "block"
+  },
+  {
+   "id": "mercury_dust",
+   "type": "block"
+  },
+  {
+   "id": "mercury_rock",
+   "type": "block"
+  },
+  {
+   "id": "mercury_graphite_rock",
+   "type": "block"
+  },
+  {
+   "id": "mercury_hollow_stone",
+   "type": "block"
+  },
+  {
+   "id": "mercury_sun_glaze",
+   "type": "block"
+  },
+  {
+   "id": "mercury_chromium_ore",
+   "type": "block"
+  },
+  {
+   "id": "mercury_graphite_ore",
+   "type": "block"
+  },
+  {
+   "id": "mercury_sulfur_ore",
+   "type": "block"
+  },
+  {
+   "id": "mercury_core_iron_ore",
+   "type": "block"
+  },
+  {
+   "id": "io_yellow_sulfur",
+   "type": "block"
+  },
+  {
+   "id": "io_red_sulfur",
+   "type": "block"
+  },
+  {
+   "id": "io_sulfur_frost",
+   "type": "block"
+  },
+  {
+   "id": "io_black_crust",
+   "type": "block"
+  },
+  {
+   "id": "io_rock",
+   "type": "block"
+  },
+  {
+   "id": "io_ionite_ore",
+   "type": "block"
+  },
+  {
+   "id": "io_sulfur_ore",
+   "type": "block"
+  },
+  {
+   "id": "io_gold_ore",
+   "type": "block"
+  },
+  {
+   "id": "titan_tholin_sand",
+   "type": "block"
+  },
+  {
+   "id": "titan_ice_bedrock",
+   "type": "block"
+  },
+  {
+   "id": "titan_cobble_ice",
+   "type": "block"
+  },
+  {
+   "id": "titan_shore_mud",
+   "type": "block"
+  },
+  {
+   "id": "titan_tholin_seam",
+   "type": "block"
+  },
+  {
+   "id": "titan_salt_ore",
+   "type": "block"
+  },
+  {
+   "id": "pluto_glacier_ice",
+   "type": "block"
+  },
+  {
+   "id": "pluto_water_ice",
+   "type": "block"
+  },
+  {
+   "id": "pluto_blade_ice",
+   "type": "block"
+  },
+  {
+   "id": "pluto_tar_dust",
+   "type": "block"
+  },
+  {
+   "id": "pluto_nitrogen_ore",
+   "type": "block"
+  },
+  {
+   "id": "pluto_tholin_ore",
+   "type": "block"
+  },
+  {
+   "id": "ceres_clay",
+   "type": "block"
+  },
+  {
+   "id": "ceres_mudrock",
+   "type": "block"
+  },
+  {
+   "id": "ceres_salt_crust",
+   "type": "block"
+  },
+  {
+   "id": "ceres_cryolava",
+   "type": "block"
+  },
+  {
+   "id": "ceres_salt_ore",
+   "type": "block"
+  },
+  {
+   "id": "ceres_ammonia_clay",
+   "type": "block"
+  },
+  {
+   "id": "ceres_frost_lens",
+   "type": "block"
+  },
+  {
+   "id": "phobos_regolith",
+   "type": "block"
+  },
+  {
+   "id": "phobos_blue_regolith",
+   "type": "block"
+  },
+  {
+   "id": "phobos_rock",
+   "type": "block"
+  },
+  {
+   "id": "phobos_slab_stone",
+   "type": "block"
+  },
+  {
+   "id": "phobos_carbon_ore",
+   "type": "block"
+  },
+  {
+   "id": "phobos_nickel_ore",
+   "type": "block"
+  },
+  {
+   "id": "callisto_dust",
+   "type": "block"
+  },
+  {
+   "id": "callisto_dirty_ice",
+   "type": "block"
+  },
+  {
+   "id": "callisto_bright_ice",
+   "type": "block"
+  },
+  {
+   "id": "callisto_annal_stone",
+   "type": "block"
+  },
+  {
+   "id": "callisto_ancient_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "callisto_meteor_nickel_ore",
+   "type": "block"
+  },
+  {
+   "id": "callisto_iridium_speck",
+   "type": "block"
+  },
+  {
+   "id": "charon_red_sand",
+   "type": "block"
+  },
+  {
+   "id": "charon_grey_ice",
+   "type": "block"
+  },
+  {
+   "id": "charon_dock_stone",
+   "type": "block"
+  },
+  {
+   "id": "charon_ammonia_glaze",
+   "type": "block"
+  },
+  {
+   "id": "red_tholin_ore",
+   "type": "block"
+  },
+  {
+   "id": "charon_iron_ore",
+   "type": "block"
+  },
+  {
+   "id": "deimos_dust",
+   "type": "block"
+  },
+  {
+   "id": "deimos_pale_dust",
+   "type": "block"
+  },
+  {
+   "id": "deimos_rock",
+   "type": "block"
+  },
+  {
+   "id": "deimos_carbon_ore",
+   "type": "block"
+  },
+  {
+   "id": "deimos_clay_pocket",
+   "type": "block"
+  },
+  {
+   "id": "enceladus_powder",
+   "type": "block"
+  },
+  {
+   "id": "enceladus_ice",
+   "type": "block"
+  },
+  {
+   "id": "enceladus_stripe_ice",
+   "type": "block"
+  },
+  {
+   "id": "enceladus_vent_rim",
+   "type": "block"
+  },
+  {
+   "id": "enceladus_silica_ore",
+   "type": "block"
+  },
+  {
+   "id": "enceladus_salt_ore",
+   "type": "block"
+  },
+  {
+   "id": "enceladus_quartz_ore",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_groove_ice",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_dark_ice",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_rock",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_lodestone",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_polar_frost",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_magnet_ore",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_iron_ore",
+   "type": "block"
+  },
+  {
+   "id": "ganymede_deuterium_ore",
+   "type": "block"
+  },
+  {
+   "id": "iapetus_dark_crust",
+   "type": "block"
+  },
+  {
+   "id": "iapetus_white_ice",
+   "type": "block"
+  },
+  {
+   "id": "iapetus_ridge_stone",
+   "type": "block"
+  },
+  {
+   "id": "iapetus_eye_tile",
+   "type": "block"
+  },
+  {
+   "id": "iapetus_dark_dust_ore",
+   "type": "block"
+  },
+  {
+   "id": "iapetus_clear_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "iapetus_ridge_quartz_ore",
+   "type": "block"
+  },
+  {
+   "id": "jupiter_cream_cloud",
+   "type": "block"
+  },
+  {
+   "id": "jupiter_rust_cloud",
+   "type": "block"
+  },
+  {
+   "id": "jupiter_storm_cloud",
+   "type": "block"
+  },
+  {
+   "id": "jupiter_ammonia_ice",
+   "type": "block"
+  },
+  {
+   "id": "jupiter_deuterium_pocket",
+   "type": "block"
+  },
+  {
+   "id": "jupiter_helium_drizzle",
+   "type": "block"
+  },
+  {
+   "id": "saturn_ring_ice_block",
+   "type": "block"
+  },
+  {
+   "id": "saturn_ring_rubble",
+   "type": "block"
+  },
+  {
+   "id": "saturn_gold_cloud",
+   "type": "block"
+  },
+  {
+   "id": "saturn_blue_cloud",
+   "type": "block"
+  },
+  {
+   "id": "saturn_ring_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "saturn_ring_iron_ore",
+   "type": "block"
+  },
+  {
+   "id": "saturn_helium_rain",
+   "type": "block"
+  },
+  {
+   "id": "methane_slush",
+   "type": "block"
+  },
+  {
+   "id": "uranus_pale_ice",
+   "type": "block"
+  },
+  {
+   "id": "uranus_deep_slush",
+   "type": "block"
+  },
+  {
+   "id": "diamond_gravel",
+   "type": "block"
+  },
+  {
+   "id": "diamond_hail_cluster",
+   "type": "block"
+  },
+  {
+   "id": "uranus_sulfide_ore",
+   "type": "block"
+  },
+  {
+   "id": "miranda_frost",
+   "type": "block"
+  },
+  {
+   "id": "miranda_patch_ice",
+   "type": "block"
+  },
+  {
+   "id": "miranda_groove_ice",
+   "type": "block"
+  },
+  {
+   "id": "miranda_fault_rock",
+   "type": "block"
+  },
+  {
+   "id": "fractured_quartz_ore",
+   "type": "block"
+  },
+  {
+   "id": "miranda_ice_vein",
+   "type": "block"
+  },
+  {
+   "id": "neptune_carved_ice",
+   "type": "block"
+  },
+  {
+   "id": "neptune_cirrus",
+   "type": "block"
+  },
+  {
+   "id": "neptune_storm_glass",
+   "type": "block"
+  },
+  {
+   "id": "neptune_deep_crust",
+   "type": "block"
+  },
+  {
+   "id": "superionic_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "neptune_deuterium_ore",
+   "type": "block"
+  },
+  {
+   "id": "triton_rind",
+   "type": "block"
+  },
+  {
+   "id": "triton_pink_frost",
+   "type": "block"
+  },
+  {
+   "id": "triton_clear_nitrogen",
+   "type": "block"
+  },
+  {
+   "id": "triton_soot",
+   "type": "block"
+  },
+  {
+   "id": "triton_bedrock_ice",
+   "type": "block"
+  },
+  {
+   "id": "triton_nitrogen_ore",
+   "type": "block"
+  },
+  {
+   "id": "triton_tholin_ore",
+   "type": "block"
+  },
+  {
+   "id": "kuiper_red_ice",
+   "type": "block"
+  },
+  {
+   "id": "comet_crust",
+   "type": "block"
+  },
+  {
+   "id": "kuiper_blue_core",
+   "type": "block"
+  },
+  {
+   "id": "kuiper_neck_dust",
+   "type": "block"
+  },
+  {
+   "id": "comet_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "kuiper_tholin_ore",
+   "type": "block"
+  },
+  {
+   "id": "nine_dark_ground",
+   "type": "block"
+  },
+  {
+   "id": "nine_heavy_stone",
+   "type": "block"
+  },
+  {
+   "id": "nine_ember_rock",
+   "type": "block"
+  },
+  {
+   "id": "nine_glass_trunk",
+   "type": "block"
+  },
+  {
+   "id": "dark_ice_ore",
+   "type": "block"
+  },
+  {
+   "id": "nine_diamond_ore",
+   "type": "block"
+  },
+  {
+   "id": "sunworn_plate",
+   "type": "block"
+  },
+  {
+   "id": "golden_sail_foil",
+   "type": "block"
+  },
+  {
+   "id": "k452_loam",
+   "type": "block"
+  },
+  {
+   "id": "k452_olive_turf",
+   "type": "block"
+  },
+  {
+   "id": "k452_iron_loam",
+   "type": "block"
+  },
+  {
+   "id": "k452_old_granite",
+   "type": "block"
+  },
+  {
+   "id": "k452_shell_sand",
+   "type": "block"
+  },
+  {
+   "id": "k452_barrel_log",
+   "type": "pillar"
+  },
+  {
+   "id": "k452_table_leaves",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "k442_root_soil",
+   "type": "block"
+  },
+  {
+   "id": "k442_leaf_litter",
+   "type": "block"
+  },
+  {
+   "id": "k442_glow_moss",
+   "type": "block"
+  },
+  {
+   "id": "k442_marsh_mud",
+   "type": "block"
+  },
+  {
+   "id": "k442_limestone",
+   "type": "block"
+  },
+  {
+   "id": "k442_copper_log",
+   "type": "pillar"
+  },
+  {
+   "id": "k442_copper_leaves",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "k186_dark_shale",
+   "type": "block"
+  },
+  {
+   "id": "k186_needle_floor",
+   "type": "block"
+  },
+  {
+   "id": "k186_rose_snow_block",
+   "type": "block"
+  },
+  {
+   "id": "k186_glacier_ice",
+   "type": "block"
+  },
+  {
+   "id": "k186_mineral_crust",
+   "type": "block"
+  },
+  {
+   "id": "k186_black_log",
+   "type": "pillar"
+  },
+  {
+   "id": "k186_black_needles",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "t700_silt",
+   "type": "block"
+  },
+  {
+   "id": "t700_bent_grass",
+   "type": "block"
+  },
+  {
+   "id": "t700_wind_stone",
+   "type": "block"
+  },
+  {
+   "id": "t700_noon_sand",
+   "type": "block"
+  },
+  {
+   "id": "t700_blown_ice",
+   "type": "block"
+  },
+  {
+   "id": "t700_anchor_log",
+   "type": "pillar"
+  },
+  {
+   "id": "t700_flag_leaves",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "tee_black_peat",
+   "type": "block"
+  },
+  {
+   "id": "tee_root_mat",
+   "type": "block"
+  },
+  {
+   "id": "tee_dark_tuff",
+   "type": "block"
+  },
+  {
+   "id": "tee_thin_ice",
+   "type": "block"
+  },
+  {
+   "id": "tee_arch_log",
+   "type": "pillar"
+  },
+  {
+   "id": "tee_lantern_leaves",
+   "type": "block",
+   "solid": false,
+   "render": "cutout"
+  },
+  {
+   "id": "k62_pillow_basalt",
+   "type": "block"
+  },
+  {
+   "id": "k62_black_sand",
+   "type": "block"
+  },
+  {
+   "id": "k62_sea_floor",
+   "type": "block"
+  },
+  {
+   "id": "k62_sea_moss",
+   "type": "block"
+  },
+  {
+   "id": "k62_berg_ice",
+   "type": "block"
+  },
+  {
+   "id": "k452_cushion_bush",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k452_heavy_wheat",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k452_creeper_lily",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k452_prop_fern",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k442_honey_vine",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k442_honey_vine_end",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k442_lamp_fungus",
+   "type": "cross",
+   "light": 9,
+   "render": "cutout"
+  },
+  {
+   "id": "k442_bucket_flower",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k442_red_cane",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k442_red_cane_end",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k186_ember_berry",
+   "type": "cross",
+   "light": 4,
+   "render": "cutout"
+  },
+  {
+   "id": "k186_snow_root",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k186_spring_mat",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "t700_spinner",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "t700_whistle_reed",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "t700_drag_wheat",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "tee_light_fruit",
+   "type": "cross",
+   "light": 8,
+   "render": "cutout"
+  },
+  {
+   "id": "tee_peat_rice",
+   "type": "cross",
+   "light": 5,
+   "render": "cutout"
+  },
+  {
+   "id": "tee_ember_lily",
+   "type": "cross",
+   "light": 3,
+   "render": "cutout"
+  },
+  {
+   "id": "k62_giant_kelp",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k62_giant_kelp_end",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k62_island_moss",
+   "type": "cross",
+   "light": 0,
+   "render": "cutout"
+  },
+  {
+   "id": "k62_vent_coral",
+   "type": "cross",
+   "light": 3,
+   "render": "cutout"
+  }
+ ],
+ "items": [
+  "raw_aluminum",
+  "raw_bauxite",
+  "aluminum_ingot",
+  "aluminum_plate",
+  "raw_titanium",
+  "ilmenite",
+  "titanium_ingot",
+  "titanium_plate",
+  "raw_cobalt",
+  "cobalt_ingot",
+  "cobalt_plate",
+  "raw_tungsten",
+  "tungsten_ingot",
+  "tungsten_plate",
+  "helium3_dust",
+  "lunar_ice",
+  "lunar_tear",
+  "perchlorate",
+  "mars_opal",
+  "dust_fur",
+  "glass_fang",
+  "rust_plate",
+  "glide_membrane",
+  "maw_tooth",
+  "circuit_board",
+  "fuel_canister",
+  "oxygen_tank",
+  "rocket_nozzle",
+  "star_map",
+  "broken_star_map",
+  "aluminum_dust",
+  "titanium_dust",
+  "cobalt_dust",
+  "tungsten_dust",
+  "steel_dust",
+  "iron_dust",
+  "copper_dust",
+  "gold_dust",
+  "steel_ingot",
+  "steel_plate",
+  "iron_plate",
+  "copper_plate",
+  "gold_plate",
+  "copper_wire",
+  "silicon",
+  "silicon_wafer",
+  "basic_circuit",
+  "battery_cell",
+  "electric_motor",
+  "pressure_valve",
+  "pump",
+  "solar_cell",
+  "polymer",
+  "pressure_fabric",
+  "oxygen_filter",
+  "combustion_chamber",
+  "fuel_tank_part",
+  "gyroscope",
+  "flight_computer",
+  "parachute",
+  "airlock_door",
+  "oxygen_canister",
+  "oxygen_candle",
+  "seal_patch",
+  "leak_detector",
+  "space_ration",
+  "nutrient_paste",
+  "algae",
+  "anti_radiation_pills",
+  "exo_legs",
+  "thermal_module",
+  "radiation_module",
+  "jet_module",
+  "solar_module",
+  "recycler_module",
+  "magnetic_module",
+  "advanced_circuit",
+  "thermal_fabric",
+  "heat_shield_tile",
+  "landing_gear",
+  "radar_dish",
+  "aerospace_frame",
+  "star_chart_fragment",
+  "signal_recorder",
+  "mission_log_moon",
+  "mission_log_mars",
+  "music_disc_moon",
+  "music_disc_mars",
+  "star_sextant",
+  "music_disc_uncharted",
+  "earthshine_scale",
+  "tube_glow",
+  "desert_fur",
+  "canyon_hide",
+  "storm_feather",
+  "galena_wool",
+  "ember_shell",
+  "buoyant_membrane",
+  "sulfur",
+  "biolume_gel",
+  "hunter_chitin",
+  "sodium_salt",
+  "ion_filament",
+  "pallasite_gem",
+  "alien_meat",
+  "raw_nickel",
+  "nickel_ingot",
+  "nickel_plate",
+  "nickel_dust",
+  "raw_platinum",
+  "platinum_ingot",
+  "platinum_plate",
+  "platinum_dust",
+  "raw_iridium",
+  "iridium_ingot",
+  "iridium_plate",
+  "iridium_dust",
+  "raw_chromium",
+  "chromium_ingot",
+  "chromium_plate",
+  "chromium_dust",
+  "music_disc_venus",
+  "music_disc_europa",
+  "music_disc_asteroid_belt",
+  "music_disc_callisto",
+  "music_disc_ceres",
+  "music_disc_charon",
+  "music_disc_daybreak",
+  "music_disc_deimos",
+  "music_disc_draugr",
+  "music_disc_earth",
+  "music_disc_enceladus",
+  "music_disc_endless_shelf",
+  "music_disc_farewell",
+  "music_disc_ganymede",
+  "music_disc_gargantua_hole",
+  "music_disc_hardcloud",
+  "music_disc_hd_189733_b",
+  "music_disc_iapetus",
+  "music_disc_io",
+  "music_disc_janssen",
+  "music_disc_jupiter",
+  "music_disc_kuiper_belt",
+  "music_disc_mercury",
+  "music_disc_miranda",
+  "music_disc_neptune",
+  "music_disc_phobos",
+  "music_disc_planet_nine",
+  "music_disc_pluto",
+  "music_disc_poltergeist",
+  "music_disc_proxima_b",
+  "music_disc_saturn",
+  "music_disc_shallows",
+  "music_disc_sirius_mirror",
+  "music_disc_sun",
+  "music_disc_tarval",
+  "music_disc_titan",
+  "music_disc_trappist_1e",
+  "music_disc_trappist_1f",
+  "music_disc_triton",
+  "music_disc_twinshade",
+  "music_disc_uranus",
+  "carbon_fiber",
+  "ion_thruster",
+  "radiation_shielding",
+  "navigation_core",
+  "quantum_circuit",
+  "fusion_core",
+  "life_support_core",
+  "ship_welder",
+  "repair_plate",
+  "incomplete_electric_motor",
+  "incomplete_pressure_valve",
+  "incomplete_pump",
+  "incomplete_gyroscope",
+  "incomplete_battery_cell",
+  "incomplete_solar_cell",
+  "incomplete_oxygen_filter",
+  "incomplete_flight_computer",
+  "incomplete_combustion_chamber",
+  "incomplete_heat_shield_tile",
+  "incomplete_aerospace_frame",
+  "incomplete_ion_thruster",
+  "incomplete_radiation_shielding",
+  "incomplete_navigation_core"
+ ],
+ "entities": [
+  "ship_pardal",
+  "probe",
+  "satellite",
+  "dust_hopper",
+  "tube_stalker",
+  "shade_wisp",
+  "rust_strider",
+  "canyon_ray",
+  "dune_maw",
+  "sparrow",
+  "crater_grazer",
+  "glass_lark",
+  "regolith_mole",
+  "tide_mimic",
+  "earthshine_moth",
+  "vault_crawler",
+  "ice_scarab",
+  "dust_fox",
+  "sail_crab",
+  "cliff_goat",
+  "frost_shrimp",
+  "olympus_tusker",
+  "lake_ghost",
+  "opal_viper",
+  "storm_crow",
+  "ember_crab",
+  "cloud_whale",
+  "pressure_golem",
+  "sulfur_drake",
+  "acid_petal",
+  "galena_yak",
+  "lantern_shoal",
+  "choir_ray",
+  "under_ice_hunter",
+  "vent_crab",
+  "ribbon_eel",
+  "ice_skater",
+  "ore_tick",
+  "void_jelly",
+  "rock_mimic",
+  "tumble_crab",
+  "hull_barnacle",
+  "lode_whale"
+ ],
+ "armor": [
+  "space_suit"
+ ]
+}

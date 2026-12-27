@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/door_top_left", "render_type": "minecraft:cutout", "textures": {"bottom": "spacecraft:block/airlock_door_bottom", "top": "spacecraft:block/airlock_door_top"}}
