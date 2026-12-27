@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -171,7 +172,7 @@ public final class CreatureSpawner {
             for (GenKind k : all) {
                 boolean swims = k.medium().equals("water"), deep = !swims && k.biomes().stream().anyMatch(o -> o.endsWith("_ocean"));
                 if (midwater && !swims || swims && !wet || !swims && wet && !(deep && under) || deep && !wet || under && !swims && (k.medium().equals("air") || k.giant()) || k.night() && !night || k.hunts() && level.getDifficulty() == Difficulty.PEACEFUL
-                        || k.id().equals("lode_whale") && LodeBack.grieves(p) || alive.getOrDefault(k, 0) >= cap(k) || !k.biomes().isEmpty() && !WorldSense.inBiome(level, at, k.biomes().toArray(String[]::new))) continue;
+                        || k.id().equals("lode_whale") && LodeBack.grieves(p) || alive.getOrDefault(k, 0) >= cap(k) || !lives(level, k, at, under ? wet ? "_ocean" : "_hollow" : null)) continue;
                 fit.add(k);
                 sum += weight(k);
             }
@@ -184,6 +185,11 @@ public final class CreatureSpawner {
             for (int i = 0; i < n; i++) if (place(level, k, midwater ? p.getBlockY() : under ? p.getBlockY() + 8 : Integer.MAX_VALUE, midwater, i == 0 ? x : x + rnd.nextGaussian() * spread, i == 0 ? z : z + rnd.nextGaussian() * spread, rnd)) born++;
             if (born > 0) return;
         }
+    }
+
+    /** O mapa de biomas e plano: o mar debaixo do gelo e o oco de Deimos nao aparecem nele, entao quem esta la dentro ja esta no bioma deles. */
+    private static boolean lives(ServerLevel level, GenKind k, BlockPos at, @Nullable String below) {
+        return k.biomes().isEmpty() || below != null && k.biomes().stream().anyMatch(o -> o.endsWith(below)) || WorldSense.inBiome(level, at, k.biomes().toArray(String[]::new));
     }
 
     private static int cap(GenKind k) { return k.giant() ? k.max() : Math.min(14, k.max() + k.max() / 2); }
