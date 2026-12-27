@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/disk_event_ore"
-   },
-   {
-    "model": "spacecraft:block/disk_event_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/disk_event_ore"}]}}

@@ -68,6 +68,7 @@ public final class Catalog {
 
     public final PeopleRules people;
     public final NatureRules nature;
+    public final EarthMatch.Rules earth;
     public final List<StarType> stars;
     public final List<SizeClass> sizes;
     public final List<BeltType> belts;
@@ -161,7 +162,9 @@ public final class Catalog {
         meteors = map(meteorRules, "types", j -> new Meteor(j.str("id"), j.num("weight"), j.num("per_hour"),
                 j.has("max_temperature") ? j.num("max_temperature") : Double.POSITIVE_INFINITY));
         people = people(read(source, "povos.json").get("generated"));
-        nature = nature(read(source, "condicoes.json"));
+        Json conditions = read(source, "condicoes.json");
+        nature = nature(conditions);
+        earth = earth(conditions.get("earth_match"));
         check();
     }
 
@@ -180,6 +183,12 @@ public final class Catalog {
                 map(j, "twists", t -> new Twist(t.str("id"), t.str("name"), t.str("life"), t.num("relief"), t.num("fauna_scale"), t.num("flora_scale"),
                         t.num("flora_density"), t.num("glow"))),
                 j.num("twist_chance"), leaves, j.num("arcane_chance"), map(j, "arcane_wild", Catalog::growth), j.range("trace_richness"));
+    }
+
+    private static EarthMatch.Rules earth(Json j) {
+        Map<String, EarthMatch.Measure> measures = new LinkedHashMap<>();
+        j.get("measures").map().forEach((k, v) -> measures.put(k, new EarthMatch.Measure(v.list().get(0).num(), v.list().get(1).num())));
+        return new EarthMatch.Rules(measures, j.num("candidate_chance"), j.range("closeness"), j.range("candidate_base_c"), j.strings("guaranteed_ores"));
     }
 
     private static Growth growth(Json j) {
@@ -220,6 +229,7 @@ public final class Catalog {
         for (Growth p : nature.flora()) for (String t : p.textures()) if (!textures.containsKey(t)) throw new IllegalArgumentException(p.id() + ": textura " + t);
         for (StarType s : stars) if (!nature.leaves().containsKey(s.id())) throw new IllegalArgumentException("Sem cor de folha: " + s.id());
         for (Theme t : themes) for (Atmosphere a : t.atmospheres()) if (!nature.gases().containsKey(a.id())) throw new IllegalArgumentException("Sem gases: " + a.id());
+        for (String id : earth.guaranteedOres()) if (ores.stream().noneMatch(o -> o.id().equals(id))) throw new IllegalArgumentException("earth_match: minério " + id);
         for (Theme t : themes) {
             for (String id : t.textures()) if (!textures.containsKey(id)) throw new IllegalArgumentException(t.id() + ": textura sem cadastro " + id);
             for (Biome b : t.biomes())

@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/janssen_graphite_vein"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/janssen_graphite_vein"}}

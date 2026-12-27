@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/tarval_verdigris_grass"
- }
-}
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/tarval_verdigris_grass_top", "side": "spacecraft:block/tarval_verdigris_grass_side", "bottom": "spacecraft:block/tarval_plum_soil"}}

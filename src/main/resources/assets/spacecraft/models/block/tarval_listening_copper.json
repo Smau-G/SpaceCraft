@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/tarval_listening_copper"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/tarval_listening_copper"}}

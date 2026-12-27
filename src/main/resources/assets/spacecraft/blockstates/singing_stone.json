@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/singing_stone"
-   },
-   {
-    "model": "spacecraft:block/singing_stone_1"
-   },
-   {
-    "model": "spacecraft:block/singing_stone_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/singing_stone"}, {"model": "spacecraft:block/singing_stone_1"}]}}

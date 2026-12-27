@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/blank_page_block"
-   },
-   {
-    "model": "spacecraft:block/blank_page_block_1"
-   },
-   {
-    "model": "spacecraft:block/blank_page_block_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/blank_page_block"}, {"model": "spacecraft:block/blank_page_block_1"}, {"model": "spacecraft:block/blank_page_block_2"}, {"model": "spacecraft:block/blank_page_block_3"}]}}

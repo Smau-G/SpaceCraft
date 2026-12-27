@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/ivory_sand"
-   },
-   {
-    "model": "spacecraft:block/ivory_sand_1"
-   },
-   {
-    "model": "spacecraft:block/ivory_sand_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/ivory_sand"}, {"model": "spacecraft:block/ivory_sand_1"}, {"model": "spacecraft:block/ivory_sand_2"}, {"model": "spacecraft:block/ivory_sand_3"}]}}

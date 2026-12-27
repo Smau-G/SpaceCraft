@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/resin_clot"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/resin_clot"}}

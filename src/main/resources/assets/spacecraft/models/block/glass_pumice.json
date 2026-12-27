@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/glass_pumice"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/glass_pumice"}}

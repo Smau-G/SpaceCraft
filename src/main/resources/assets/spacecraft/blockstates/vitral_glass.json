@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/vitral_glass"
-  }
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/vitral_glass"}, {"model": "spacecraft:block/vitral_glass_1"}, {"model": "spacecraft:block/vitral_glass_2"}, {"model": "spacecraft:block/vitral_glass_3"}]}}

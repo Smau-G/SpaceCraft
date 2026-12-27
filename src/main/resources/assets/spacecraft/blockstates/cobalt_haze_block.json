@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/cobalt_haze_block"
-   },
-   {
-    "model": "spacecraft:block/cobalt_haze_block_1"
-   },
-   {
-    "model": "spacecraft:block/cobalt_haze_block_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/cobalt_haze_block"}, {"model": "spacecraft:block/cobalt_haze_block_1"}, {"model": "spacecraft:block/cobalt_haze_block_2"}, {"model": "spacecraft:block/cobalt_haze_block_3"}]}}

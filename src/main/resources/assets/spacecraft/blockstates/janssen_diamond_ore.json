@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/janssen_diamond_ore"
-   },
-   {
-    "model": "spacecraft:block/janssen_diamond_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/janssen_diamond_ore"}]}}

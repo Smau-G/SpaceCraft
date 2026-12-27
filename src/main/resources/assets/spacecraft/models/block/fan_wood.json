@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/fan_wood"
- }
-}
+{"parent": "minecraft:block/cube_column", "textures": {"end": "spacecraft:block/fan_wood_top", "side": "spacecraft:block/fan_wood"}}

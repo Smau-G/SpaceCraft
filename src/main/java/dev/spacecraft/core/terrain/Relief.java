@@ -7,6 +7,9 @@ import java.util.Random;
 
 /** Formas que varios mundos usam: placas, dunas, cristas em grade, laminas, domos, caldeiras, linhas longas e patamares. */
 abstract class Relief extends Terrain {
+    /** Distorcao de borda (wx, wz) e aspereza de um bloco: quase toda receita usa. */
+    final Noise bentX = noise(901, 75, 3), bentZ = noise(902, 75, 3), grain = noise(903, 17, 2);
+
     Relief(Body b) { super(b); }
 
     /** Ruido proprio desta receita; key diferente = desenho diferente. */
@@ -116,6 +119,22 @@ abstract class Relief extends Terrain {
 
     static final class Cell { double near, edge, dx, dz; int i, j; }
 
+    /** Placas hexagonais que fecham a volta: distancia ate a borda em o.edge, sorteio em rand(). size = largura. */
+    final void hex(double x, double z, double size, Cell o) {
+        int n = (int) Math.max(4, Math.round(circ / size));
+        double w = circ / n, v = w * 0.8660254, a = 1e9, b = 1e9;
+        int j0 = Noise.floor(z / v);
+        for (int j = j0 - 1; j <= j0 + 2; j++) {
+            double off = (j & 1) == 0 ? 0 : 0.5;
+            int i0 = Noise.floor(x / w - off);
+            for (int i = i0; i <= i0 + 1; i++) {
+                double dx = x - (i + off) * w, dz = z - j * v, d = Math.sqrt(dx * dx + dz * dz);
+                if (d < a) { b = a; a = d; o.i = Math.floorMod(i, n); o.j = j; o.dx = dx; o.dz = dz; } else if (d < b) b = d;
+            }
+        }
+        o.near = a; o.edge = (b - a) * 0.5;
+    }
+
     /** Uma bacia por vez: soma ao relevo o perfil de cada cratera da camada. */
     final double dents(Craters layer, double x, double z, double strength) {
         double[] h = {0};
@@ -123,8 +142,102 @@ abstract class Relief extends Terrain {
         return h[0];
     }
 
+    /** Menor distancia (em raios) a uma forma da camada; 9 se nenhuma alcanca. */
+    static double closest(Craters layer, double x, double z) {
+        double[] t = {9};
+        layer.near(x, z, (k, u, dx, dz) -> t[0] = Math.min(t[0], u));
+        return t[0];
+    }
+
+    /** Numero fixo desta coluna, 0..1. */
+    static double dice(Column c) { return Noise.rand((int) c.x, (int) c.z, 43); }
+
     /** Coluna estreita e pontuda, 0..1, com perfil de agulha. */
     static double spike(double t) { return t >= 1 ? 0 : (1 - t) * (1 - t) * 0.75 + (1 - t) * 0.25; }
+
+    enum Shape { TABLE, GIANT, NEEDLE, FLAG, ARCH, FAN, ROUND }
+
+    /** Arvore a plantar numa coluna. height = altura do tronco; root = largura do tronco (1 a 5). */
+    record Tree(Shape shape, int height, int root, int log, int leaves) {}
+
+    /** Arvore que nasce nesta coluna, ou null. pick = sorteio 0..1 da vaga. So e chamada nas vagas de {@link #treeGap}. */
+    Tree tree(Column c, double pick) { return null; }
+
+    /** Distancia media entre vagas de arvore, em blocos. 0 = mundo sem arvore. */
+    int treeGap = 0;
+
+    /** Raio maximo de copa que atravessa a borda do chunk. */
+    private static final int CROWN = 11;
+
+    /** Arvores saem como blocos unicos: cada chunk calcula as que nascem ate CROWN blocos fora dele e guarda so a sua parte. */
+    @Override public void singles(int x0, int z0, int x1, int z1, List<int[]> out) {
+        if (treeGap == 0) return;
+        int g = treeGap, turn = (int) Math.floor(circ / g);
+        for (int j = Math.floorDiv(z0 - CROWN, g); j <= Math.floorDiv(z1 + CROWN, g); j++) for (int i = Math.floorDiv(x0 - CROWN, g); i <= Math.floorDiv(x1 + CROWN, g); i++) {
+            int w = Math.floorMod(i, turn), id = Noise.hash(w, j, (int) seed + 611);
+            int x = i * g + (id >>> 4) % g, z = j * g + (id >>> 14 & 0xFFF) % g;
+            if (x < x0 - CROWN || x > x1 + CROWN || z < z0 - CROWN || z > z1 + CROWN) continue;
+            Column c = new Column(), e = new Column();
+            c.clear(((x % circ) + circ) % circ, z);
+            sample(c.x, z, c);
+            Tree t = c.spans > 0 ? null : tree(c, Noise.rand(w, j, 612));
+            if (t == null) continue;
+            e.clear((c.x + 2) % circ, z + 2);
+            sample(e.x, e.z, e);
+            if (Math.abs(e.h - c.h) > 3) continue; // nada de arvore pendurada em paredao
+            grow(t, x, Noise.floor(c.h), z, id, (px, py, pz, b) -> { if (px >= x0 && px <= x1 && pz >= z0 && pz <= z1 && py < MAX_Y) out.add(new int[] {px, py, pz, b}); });
+        }
+    }
+
+    private interface Put { void at(int x, int y, int z, int block); }
+
+    private static void grow(Tree t, int x, int y, int z, int id, Put put) {
+        int h = t.height, w = t.root, lo = -(w - 1) / 2, hi = w / 2;
+        double lean = (id >>> 20 & 255) / 255.0;
+        // copa primeiro, tronco depois: o tronco ganha
+        switch (t.shape) {
+            case TABLE -> { for (int k = 0; k < 3; k++) disc(put, x, y + h - k * 3 + 1, z, 4.5 + w * 0.8 + (k == 0 ? 1.5 : 0) - k * 1.1, k == 0 ? 2 : 1, t.leaves, id + k); }
+            case GIANT -> {
+                blob(put, x, y + h, z, 7.5, 4.2, t.leaves, id);
+                for (int k = 0; k < 4; k++) { double a = k * 1.57 + lean * 6; int bx = x + (int) Math.round(Math.cos(a) * 5), bz = z + (int) Math.round(Math.sin(a) * 5); blob(put, bx, y + h - 5 - k * 2, bz, 4.2, 2.6, t.leaves, id + k); line(put, x, y + h - 9 - k * 2, z, bx, y + h - 5 - k * 2, bz, t.log); }
+            }
+            case NEEDLE -> { for (int k = 0; k <= h - 2; k++) { double r = k == 0 ? 0.6 : Math.min(4.2, 0.6 + k * 0.24) * (k % 3 == 2 ? 0.55 : 1); disc(put, x, y + h + 1 - k, z, r, 1, t.leaves, id + k); } }
+            case FLAG -> { for (int k = 0; k < 4; k++) blob(put, x + h / 3 + 1 + k * 2, y + h - k / 2, z, 2.6 - k * 0.35, 1.3, t.leaves, id + k); }
+            case ARCH -> blob(put, x, y + h, z, 4.6, 2.2, t.leaves, id);
+            case FAN -> { boolean alongX = lean < 0.5; for (int u = -7; u <= 7; u++) for (int v = 0; v <= 8; v++) { double r = Math.hypot(u, v * 1.05); if (r <= 7.6 && r > 1.4 && Math.floorMod((int) Math.round(Math.atan2(v, u) * 9), 4) != 0) put.at(alongX ? x + u : x, y + h + v - 1, alongX ? z : z + u, t.leaves); } }
+            default -> blob(put, x, y + h, z, 3.4 + w * 0.4, 2.9, t.leaves, id);
+        }
+        if (t.shape == Shape.ARCH) {
+            // raizes em arco: o tronco so comeca a 8 blocos do chao
+            int top = Math.max(5, h - 5);
+            for (int k = 0; k < 5; k++) { double a = k * 1.2566 + lean * 6; for (int s = 0; s <= 12; s++) { double q = s / 12.0, r = 5.2 * Math.sin(q * 1.5708); put.at(x + (int) Math.round(Math.cos(a) * r), y + 1 + (int) Math.round(top * Math.cos(q * 1.5708)) - (s == 12 ? 1 : 0), z + (int) Math.round(Math.sin(a) * r), t.log); } }
+            for (int k = top; k <= h; k++) put.at(x, y + k, z, t.log);
+            return;
+        }
+        for (int k = -1; k <= h; k++) {
+            int ox = t.shape == Shape.FLAG ? k * k / (3 * Math.max(1, h)) : 0;
+            double keep = w > 2 ? w * 0.5 + 0.35 : 9;
+            for (int i = lo; i <= hi; i++) for (int j = lo; j <= hi; j++) if (Math.hypot(i - (lo + hi) / 2.0, j - (lo + hi) / 2.0) <= keep) put.at(x + i + ox, y + k, z + j, t.log);
+        }
+        // contrafortes nas largas
+        if (w >= 3) for (int k = 0; k < 4; k++) { int dx = k == 0 ? 1 : k == 1 ? -1 : 0, dz = k == 2 ? 1 : k == 3 ? -1 : 0; for (int s = 1; s <= 3; s++) for (int v = -1; v <= 4 - s; v++) put.at(x + dx * (hi + s), y + v, z + dz * (hi + s), t.log); }
+    }
+
+    private static void disc(Put put, int x, int y, int z, double r, int thick, int b, int id) {
+        int n = (int) Math.ceil(r);
+        for (int i = -n; i <= n; i++) for (int j = -n; j <= n; j++) { double d = Math.hypot(i, j) + (Noise.rand(i + id, j, 9) - 0.5) * 0.9; for (int v = 0; v < thick; v++) if (d <= r - v * 1.4) put.at(x + i, y + v, z + j, b); }
+    }
+
+    private static void blob(Put put, int x, int y, int z, double r, double rv, int b, int id) {
+        int n = (int) Math.ceil(r), m = (int) Math.ceil(rv);
+        for (int v = -m; v <= m; v++) for (int i = -n; i <= n; i++) for (int j = -n; j <= n; j++)
+            if ((i * i + j * j) / (r * r) + v * v / (rv * rv) + (Noise.rand(i * 7 + id, j * 13 + v, 9) - 0.5) * 0.45 <= 1) put.at(x + i, y + v, z + j, b);
+    }
+
+    private static void line(Put put, int x, int y, int z, int bx, int by, int bz, int b) {
+        int n = Math.max(Math.abs(bx - x), Math.max(Math.abs(by - y), Math.abs(bz - z)));
+        for (int i = 0; i <= n; i++) put.at(x + (bx - x) * i / n, y + (by - y) * i / n, z + (bz - z) * i / n, b);
+    }
 
     /** Pedras soltas onde pick devolver um bloco (ou -1 para nenhuma). */
     final void rocks(int x0, int z0, int x1, int z1, int spacing, double chance, double rMax, java.util.function.ToIntFunction<Column> pick, List<Boulder> out) {

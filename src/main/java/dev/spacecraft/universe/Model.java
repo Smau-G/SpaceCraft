@@ -32,10 +32,15 @@ public final class Model {
 
     public record Star(Catalog.StarType type, double light, double radiusU, double kelvin) {}
 
-    /** Planeta ou lua. Gigante tem giant; mundo de pouso tem surface. Lua não tem moons. */
+    /** Planeta ou lua. Gigante tem giant; mundo de pouso tem surface e earth. Lua não tem moons. */
     public record Planet(String id, String name, boolean moon, Catalog.SizeClass size, double orbitU, double halfWidthU, double radiusU,
                          double phaseDeg, double tiltDeg, double gravity, int dayTicks, boolean locked, double temperature,
-                         Ring ring, Catalog.GiantType giant, int giantColor, int bandColor, Surface surface, List<Planet> moons) {}
+                         Ring ring, Catalog.GiantType giant, int giantColor, int bandColor, Surface surface, EarthMatch earth, List<Planet> moons) {
+        /** Prima da Terra: rara, só com todas as medidas muito perto das da Terra. */
+        public boolean cousin() {
+            return earth != null && earth.cousin();
+        }
+    }
 
     public record Ring(double innerU, double outerU) {}
 
