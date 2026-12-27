@@ -1,48 +1,56 @@
-Teste do gerador, versão 2, semente 20260114, Java 21.0.13.1
-20000 sistemas sorteados de um cubo de 23 setores de lado (20400 sistemas no cubo); 4.24 ms por sistema, uma thread
+Teste do gerador, versão 3, semente 20260114, Java 21.0.13.1
+20000 sistemas sorteados de um cubo de 23 setores de lado (20400 sistemas no cubo); 5.91 ms por sistema, uma thread
 
 PASSOU  quantidade: 20000 sistemas gerados
 PASSOU  determinismo: segunda geração em outra ordem e em várias threads: 0 sistemas diferentes
-PASSOU  busca pelo id: 21775 mundos refeitos só pelo id, 0 diferentes
-PASSOU  medidas do código: 0 sistemas com mais de 32 corpos (maior: 32), 0 mundos com raio fora de 20 a 320 u
+PASSOU  busca pelo id: 21759 mundos refeitos só pelo id, 0 diferentes
+PASSOU  medidas do código: 0 sistemas com mais de 32 corpos (maior: 30), 0 mundos com raio fora de 20 a 320 u
 PASSOU  órbitas: 0 cruzamentos entre planetas/cinturões, 0 entre luas e anéis, 0 dentro da estrela, 0 além de 190000 u; menor folga 900 u, mais longe 185866 u
-PASSOU  limites dos temas: 219253 mundos; fora do limite: gravidade 0, temperatura 0, dia/noite 0, ar 0, mar 0, altura 0, regra geral de 0,03 a 2,0 g 0
-PASSOU  discos: 219253 mundos, 219253 sinfonias diferentes, 0 fora do lugar na segunda conta
+PASSOU  limites dos temas: 219057 mundos; fora do limite: gravidade 0, temperatura 0, dia/noite 0, ar 0, mar 0, altura 0, regra geral de 0,03 a 2,0 g 0
+PASSOU  discos: 219057 mundos, 219057 sinfonias diferentes, 0 fora do lugar na segunda conta
 PASSOU  contraste: 0 mundos abaixo do mínimo; piores casos: céu/chão 0.160 (shattered_world, mínimo 0.16), planta/chão 0.120, fluido/chão 0.120, realce/chão 0.140
 PASSOU  contraste do céu em todos os biomas: 0 biomas abaixo do mínimo; pior 0.160 (black_water)
 PASSOU  nomes: 0 repetidos dentro de um sistema, 0 com pedaço proibido, 0 ids repetidos ou inválidos
        17705 nomes de sistema diferentes em 20000 (repetir entre sistemas distantes é permitido, o id não repete)
        amostra: Dindivuna Rogum Dakum Wayayesh Pesion Jysking Jalhybund Jyrsobgard Lahloa Homuwmoana Kuwmoana Riskopon Vasheim Ranara
-PASSOU  distribuição dos temas, planetas: 68652 mundos, 34 temas, menor 1.04%, maior 7.14%
-       crushing_world 7.1%, basalt_organ 6.8%, neon_lichen 6.0%, aurora_veils 5.9%, frozen_waves 5.6%, ice_cathedral 5.3%, gear_world 5.3%, breathing_world 4.8%, ship_graveyard 4.3%, shattered_world 3.9%, mercury_rivers 3.9%, singing_crystal_forest 3.7%, sand_sea 3.6%, ash_garden 3.4%, storm_plateau 3.4%, magnet_hills 2.7%, ink_sea 2.3%, salt_mirror 2.0%, jelly_world 1.6%, drifting_crust 1.5%, titan_bones 1.4%, biolume_night_sea 1.4%, hollow_world 1.4%, geyser_terraces 1.3%, glass_dunes 1.2%, giant_tide 1.2%, twilight_ring 1.2%, soot_diamond 1.2%, living_coral_desert 1.1%, fog_mushrooms 1.1%, giant_vines 1.1%, amber_wood 1.1%, hive_world 1.1%, balloon_meadow 1.0%
-PASSOU  distribuição dos temas, planetas e luas: 219253 mundos, 34 temas, menor 0.37%, maior 8.00%
-       shattered_world 8.0%, aurora_veils 7.9%, ice_cathedral 7.7%, neon_lichen 7.7%, ship_graveyard 7.5%, frozen_waves 7.4%, breathing_world 6.7%, basalt_organ 6.4%, singing_crystal_forest 5.7%, gear_world 5.5%, balloon_meadow 3.0%, hollow_world 2.8%, crushing_world 2.2%, sand_sea 2.0%, ash_garden 2.0%, ink_sea 1.8%, mercury_rivers 1.6%, giant_vines 1.5%, jelly_world 1.5%, titan_bones 1.4%, storm_plateau 1.0%, salt_mirror 1.0%, living_coral_desert 0.8%, magnet_hills 0.8%, geyser_terraces 0.8%, drifting_crust 0.7%, glass_dunes 0.7%, hive_world 0.7%, fog_mushrooms 0.6%, biolume_night_sea 0.6%, soot_diamond 0.5%, amber_wood 0.5%, giant_tide 0.4%, twilight_ring 0.4%
+PASSOU  distribuição dos temas, planetas: 68627 mundos, 34 temas, menor 1.03%, maior 7.14%
+       crushing_world 7.1%, basalt_organ 6.8%, neon_lichen 6.0%, aurora_veils 5.9%, frozen_waves 5.6%, ice_cathedral 5.3%, gear_world 5.3%, breathing_world 4.8%, ship_graveyard 4.3%, shattered_world 3.9%, mercury_rivers 3.9%, singing_crystal_forest 3.7%, sand_sea 3.6%, ash_garden 3.4%, storm_plateau 3.3%, magnet_hills 2.7%, ink_sea 2.3%, salt_mirror 2.0%, jelly_world 1.5%, drifting_crust 1.5%, titan_bones 1.4%, biolume_night_sea 1.4%, hollow_world 1.3%, geyser_terraces 1.3%, glass_dunes 1.2%, giant_tide 1.2%, twilight_ring 1.2%, soot_diamond 1.2%, living_coral_desert 1.1%, fog_mushrooms 1.1%, giant_vines 1.1%, amber_wood 1.1%, hive_world 1.1%, balloon_meadow 1.0%
+PASSOU  distribuição dos temas, planetas e luas: 219057 mundos, 34 temas, menor 0.37%, maior 8.00%
+       shattered_world 8.0%, aurora_veils 7.9%, ice_cathedral 7.7%, neon_lichen 7.7%, ship_graveyard 7.5%, frozen_waves 7.4%, breathing_world 6.6%, basalt_organ 6.4%, singing_crystal_forest 5.7%, gear_world 5.5%, balloon_meadow 3.0%, hollow_world 2.8%, crushing_world 2.2%, sand_sea 2.0%, ash_garden 2.0%, ink_sea 1.8%, mercury_rivers 1.6%, giant_vines 1.5%, jelly_world 1.5%, titan_bones 1.4%, storm_plateau 1.0%, salt_mirror 1.0%, living_coral_desert 0.8%, magnet_hills 0.8%, geyser_terraces 0.8%, drifting_crust 0.7%, glass_dunes 0.7%, hive_world 0.7%, fog_mushrooms 0.6%, biolume_night_sea 0.6%, soot_diamond 0.5%, amber_wood 0.5%, giant_tide 0.4%, twilight_ring 0.4%
 PASSOU  cobertura: 0 de 45248 combinações de gravidade e temperatura sem tema; 5408 com menos de 3 temas
-PASSOU  criaturas: 2521952 bichos; 0 mundos com menos de 8, 0 montagens quebradas, 0 bravos sem ataque, 0 corpos no mesmo ofício ou nomes repetidos no mundo, 0 altos demais para a gravidade
-       11470 combinações diferentes de corpo, cabeça, dorso e pele; espécies por mundo: {9=36402, 10=36614, 11=36501, 12=36576, 13=36469, 14=36691}
-PASSOU  natureza: 0 ares errados, 0 mundos com menos de 5 plantas, 0 de 3956 respiráveis sem madeira, 0 com menos de 3 formações, 0 com menos de 6 minérios, 0 plantas fora do lugar
+PASSOU  criaturas: 2519670 bichos; 0 mundos com menos de 8, 0 montagens quebradas, 0 bravos sem ataque, 0 corpos no mesmo ofício ou nomes repetidos no mundo, 0 altos demais para a gravidade
+       11470 combinações diferentes de corpo, cabeça, dorso e pele; espécies por mundo: {9=36376, 10=36584, 11=36466, 12=36538, 13=36438, 14=36655}
+PASSOU  natureza: 0 ares errados, 0 mundos com menos de 5 plantas, 0 de 4030 respiráveis sem madeira, 0 com menos de 3 formações, 0 com menos de 6 minérios, 0 plantas fora do lugar
 PASSOU  mundos diferentes: 0.007% repetem ao mesmo tempo tema, formações, plantas e minérios de outro
 PASSOU  vaga de magia: em 32.4% dos mundos (alvo perto de 33)
-       plantas por mundo: {6=43895, 7=75810, 8=44809, 9=34566, 10=20173}
+       plantas por mundo: {6=43866, 7=75653, 8=44804, 9=34563, 10=20171}
        regras de vida: blue_star 5.2%, cold 26.3%, crushing 0.3%, dim_star 32.8%, frozen 30.3%, heavy 4.8%, light 62.5%, mild 4.9%, oxygen_rich 1.7%, radiation 5.9%, scorched 17.8%, sea 8.1%, still 10.0%, swing 30.6%, thick 5.8%, thin 34.4%, vacuum 31.3%, windy 7.7%
-       mudança geral: bare 6.7%, flat 6.7%, giants 6.7%, lit_nights 6.6%, miniature 6.6%, none 40.0%, overgrown 6.7%, silent 6.7%, steep 6.7%, twins 6.6%
+       mudança geral: bare 6.7%, flat 6.7%, giants 6.7%, lit_nights 6.7%, miniature 6.6%, none 40.0%, overgrown 6.7%, silent 6.7%, steep 6.7%, twins 6.6%
 PASSOU  buracos de minhoca: 1 a cada 38 sistemas (alvo 40); 0 sem volta, 0 perto demais de um corpo; o mais comprido liga 287 anos-luz
-PASSOU  povos: 12.6% dos mundos com povo próprio (alvo 12.5), 22704 aparências diferentes em 27567, 3889 hostis; 17.4% com povo conhecido; 0 sem roupa no vácuo, 0 sem o que trocar; Elui em 17.5% dos gigantes
-       povos conhecidos: {bolm=299, drenn=2118, hael=175, ixel=8116, miral=1141, numi=8865, okrun=2278, pauru=706, sarn=1581, tarv=1048, tchip=5694, tessar=6136}
+PASSOU  povos: 12.6% dos mundos com povo próprio (alvo 12.5), 22697 aparências diferentes em 27549, 3886 hostis; 17.4% com povo conhecido; 0 sem roupa no vácuo, 0 sem o que trocar; Elui em 17.5% dos gigantes
+       povos conhecidos: {bolm=300, drenn=2115, hael=175, ixel=8106, miral=1141, numi=8862, okrun=2278, pauru=708, sarn=1580, tarv=1048, tchip=5681, tessar=6129}
 PASSOU  órbita de espera: 0 planetas com menos de 15 u de folga; menor folga 60 u
 PASSOU  dobra_crystal: em 17.0% dos sistemas, 1 a cada 5.9 (alvo: 1 a cada 6)
 PASSOU  strange_matter: 833 sistemas, 0 fora de estrela de nêutrons, pulsar ou buraco negro; 0 raros sem lugar
-       raros, % dos sistemas: degenerate_diamond 2.80, dobra_crystal 16.95, feather_stone 14.66, frozen_light 2.69, gravity_lens 11.50, helium_flash_gem 2.93, living_alloy 30.60, mapmaker_heart 27.60, singing_shard 29.11, star_seed 3.00, storm_core 8.72, strange_matter 4.17, tide_pearl 11.47, titan_marrow 9.24, twin_sun_opal 3.65, void_amber 12.07
+       raros, % dos sistemas: degenerate_diamond 2.80, dobra_crystal 16.95, feather_stone 14.66, frozen_light 2.69, gravity_lens 11.49, helium_flash_gem 2.93, living_alloy 30.60, mapmaker_heart 27.60, singing_shard 29.10, star_seed 3.00, storm_core 8.71, strange_matter 4.17, tide_pearl 11.46, titan_marrow 9.22, twin_sun_opal 3.65, void_amber 12.07
 PASSOU  região de partida: 2000 partidas: 0 sem refúgio a 1 setor, 0 sem combustível, 0 com pouso duro; distância média 11.8 anos-luz, maior 20.6
        mesmo sem contar refúgios, 2000 de 2000 partidas têm outro sistema com pouso e combustível
 PASSOU  outras sementes: 6 sementes x 500 sistemas: 0 erros, 0 sistemas iguais entre sementes vizinhas
+PASSOU  sem fim: 17927 mundos em setores de mil a 1 bilhão de distância do Sol: 0 erros, 0 mudaram na segunda conta, 0 repetidos
+PASSOU  primas da Terra: 53 em 20000 sistemas (1 a cada 377); 0 fora das medidas, 0 sem minério, madeira, semente ou carne; semelhança mínima 93.6%; 38 quase primas; a mais parecida que não é prima: 96.3%
+       tipos {Arquipélago Irmão=14, Continentes Irmãos=17, Serra Irmã=22}; o que faltou às quase primas {day_ticks=14, gravity=13, magnetic_field=10, o2=16, pressure=16, temperature=12}
+       gen/0_1_-3/1/2 Qusahr
+       gen/-2_10_9/0/1 Wakimnui
+       gen/10_8_3/0/4 Ximoktli
+       gen/-9_-10_1/0/1 Sirim
+       gen/-4_3_-5/0/1 Quzijadan
 PASSOU  nêutrons e buracos negros: nêutrons e pulsares 4.53% (alvo 3 a 6), buracos negros 2.37% (alvo 1,5 a 3,5)
 
 Números gerais (não são teste):
   estrelas: black_hole 2.4%, blue_star 2.9%, neutron 2.6%, orange_star 21.8%, pale_star 10.1%, pulsar 1.9%, red_dwarf 24.5%, red_giant 6.5%, white_dwarf 5.6%, white_star 4.6%, yellow_star 17.1%
-  binárias 12.6%; planetas por sistema 4.62 (gigantes: 23773); luas por sistema 7.53; cinturões por sistema 0.77; 14791 planetas com anel
+  binárias 12.6%; planetas por sistema 4.62 (gigantes: 23739); luas por sistema 7.52; cinturões por sistema 0.77; 14779 planetas com anel
   sistemas sem nenhum pouso 0.00%; sem combustível 6.08%
-  mundos com ar respirável 1.80%; planetas com uma face presa na estrela 11.58% dos de pouso
-  perigo: nível 1 4.0%, nível 2 24.9%, nível 3 40.9%, nível 4 22.0%, nível 5 8.1%
+  mundos com ar respirável 1.84%; planetas com uma face presa na estrela 11.58% dos de pouso
+  perigo: nível 1 4.0%, nível 2 24.9%, nível 3 40.9%, nível 4 22.1%, nível 5 8.2%
 
 RESULTADO: tudo passou.

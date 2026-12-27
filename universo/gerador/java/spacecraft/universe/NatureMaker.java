@@ -15,10 +15,14 @@ final class NatureMaker {
         this.rules = catalog.nature;
     }
 
-    /** Porcentagem de cada gás, somando 100. Vazio = sem ar. */
-    Map<String, Double> gases(Seed s, String atmosphere) {
+    /** Porcentagem de cada gás, somando 100. Vazio = sem ar. o2 >= 0 fixa o oxigênio e o resto se ajeita em volta. */
+    Map<String, Double> gases(Seed s, String atmosphere, double o2) {
         Map<String, Double> parts = new LinkedHashMap<>(), out = new LinkedHashMap<>();
         rules.gases().get(atmosphere).forEach((gas, range) -> parts.put(gas, s.in(gas, range)));
+        if (o2 >= 0) {
+            parts.remove("O2");
+            parts.put("O2", parts.values().stream().mapToDouble(v -> v).sum() * o2 / (100 - o2));
+        }
         double sum = parts.values().stream().mapToDouble(v -> v).sum();
         parts.forEach((gas, v) -> out.put(gas, 100 * v / sum));
         return out;
@@ -41,7 +45,7 @@ final class NatureMaker {
         return Math.max(0.1, Math.min(9, w));
     }
 
-    Model.Nature make(Seed s, Conditions c, Map<String, Double> gases, List<Catalog.LifeRule> life, Catalog.Twist twist, boolean breathable, boolean locked) {
+    Model.Nature make(Seed s, Conditions c, Map<String, Double> gases, List<Catalog.LifeRule> life, Catalog.Twist twist, boolean breathable, boolean locked, EarthMatch.Twin twin) {
         double lift = StrictMath.pow(Math.max(0.15, c.gravity()), -0.35); // gravidade baixa deixa crescer mais alto
         List<Model.Growth> formations = new ArrayList<>(), flora = new ArrayList<>();
         List<Catalog.Growth> rocks = new ArrayList<>(rules.formations().stream().filter(f -> f.when().fits(c)).toList());
@@ -54,6 +58,7 @@ final class NatureMaker {
         int count = s.intIn("flora_count", rules.floraCount());
         // Ar que se respira sempre vem com madeira; mar sempre vem com algo crescendo nele.
         if (breathable) takeFrom(f, plants, plants.stream().filter(p -> p.use().contains("adeira")).toList(), life, scale, flora);
+        if (twin != null) takeFrom(f, plants, plants.stream().filter(p -> p.id().equals("grass")).toList(), life, scale, flora);
         if (c.sea()) takeFrom(f, plants, plants.stream().filter(p -> p.when().sea()).toList(), life, scale, flora);
         while (flora.size() < count && !plants.isEmpty()) takeFrom(f, plants, plants, life, scale, flora);
 
@@ -63,7 +68,7 @@ final class NatureMaker {
             if (slot != null) arcane = slot.id();
         }
         double m = s.unit("magnetic");
-        return new Model.Nature(c, gases, 2.2 * m * m * (locked ? 0.3 : 1), life, twist, List.copyOf(formations), List.copyOf(flora), arcane);
+        return new Model.Nature(c, gases, twin != null ? twin.magnetic() : 2.2 * m * m * (locked ? 0.3 : 1), life, twist, List.copyOf(formations), List.copyOf(flora), arcane);
     }
 
     private static void takeFrom(Seed s, List<Catalog.Growth> left, List<Catalog.Growth> options, List<Catalog.LifeRule> life, double scale, List<Model.Growth> out) {

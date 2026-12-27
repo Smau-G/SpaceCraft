@@ -896,7 +896,7 @@
   }
  ],
  "earth_cousins": {
-  "note": "Planetas primos da Terra, do mais parecido ao menos. Quando o Overworld é destruído por uma incursão, o primeiro desta lista que ainda existir vira o novo mundo de partida: quem morre no espaço ou sem cama nasce nele. Se todos sumirem, vale o refúgio gerado mais perto do Sol.",
+  "note": "Planetas primos da Terra, do mais parecido ao menos. Quando o Overworld é destruído por uma incursão, o primeiro desta lista que ainda existir vira o novo mundo de partida: quem morre no espaço ou sem cama nasce nele. Se todos sumirem, vale a prima gerada mais perto que alguém já visitou; sem nenhuma, o refúgio gerado mais perto do Sol.",
   "order": [
    {
     "world": "kepler_452b",

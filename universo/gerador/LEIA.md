@@ -6,9 +6,10 @@ Dá um universo sem fim a partir de um número: a semente do mundo. O mesmo ende
 | Arquivo | O que é |
 |---|---|
 | `estrelas.json` | 11 tipos de estrela, regras de órbita, tamanhos, cinturões, clima, sílabas dos nomes, setores reservados |
-| `temas.json` | 34 temas de mundo: relevo, biomas, cores, perigos, estruturas, clima da música |
-| `criaturas.json` | Bichos montados por peças: 16 corpos, 13 cabeças, 13 dorsos, 10 peles |
+| `temas.json` | 37 temas de mundo, 3 deles só para primas da Terra: relevo, biomas, cores, perigos, estruturas, clima da música |
+| `criaturas.json` | Bichos montados por peças: 22 corpos, com cabeça, dorso e pele |
 | `raros.json` | 16 recursos raríssimos, minérios comuns, meteoros |
+| `condicoes.json` | Gases, regras de vida, formações, plantas, vagas de magia e as medidas das primas da Terra (ver `../03-CONDICOES-E-VIDA.md`) |
 | `povos.json` | Os 13 povos e onde vivem, e as peças para montar povos só de um mundo |
 | `texturas-base.json` | 67 texturas cinza de 16x16, pintadas por mundo |
 | `java/spacecraft/universe/` | O gerador, Java 21, sem Minecraft e sem bibliotecas |
@@ -31,11 +32,17 @@ Se o código só tiver um índice por sistema, basta contar os setores em espira
 Atenção: `Export.world` usa alguns nomes de campo diferentes de `mundos/*.json` (`day_length` em vez de `day_ticks`, por exemplo) e traz `tints`. Quem ligar os dois faz essa ponte num lugar só.
 
 ## Regras que o teste garante
-- Até 32 corpos por sistema, raio de 20 a 320 u, tudo dentro de 190 mil u, nenhuma órbita se cruza.
+- Até 30 planetas, luas e cinturões por sistema, para caber com duas estrelas nas 32 vagas do código, raio de 20 a 320 u, tudo dentro de 190 mil u, nenhuma órbita se cruza.
 - Tema nunca repete no mesmo sistema enquanto houver outro que sirva.
 - Chão, planta, fluido e céu sempre se distinguem.
 - Em cada cubo de 2x2x2 setores há um sistema **refúgio**: mundo ameno e combustível.
 - Nenhum sistema gerado cai em cima do Sol ou dos sistemas famosos.
+
+- Prima da Terra é rara e passa em todas as medidas; dá para recomeçar a vida nela.
+- O espaço não acaba e a mesma seed dá sempre o mesmo universo.
+
+## Versão 3
+Mudou o limite de corpos (30) e entraram as primas geradas. `Model.Planet` ganhou o campo `earth`. Sistemas salvos com a versão 2 podem mudar.
 
 ## Cuidados
 - `UniverseGenerator.VERSION` muda quando a conta muda. Guarde a versão junto de cada sistema já visitado, senão uma atualização corta o terreno no meio.

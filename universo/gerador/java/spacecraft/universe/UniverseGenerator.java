@@ -11,7 +11,7 @@ import java.util.Set;
  */
 public final class UniverseGenerator {
     /** Muda só quando a conta muda; vai junto com o que for salvo. */
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
 
     private final Catalog catalog;
     private final Seed root;
@@ -242,23 +242,28 @@ public final class UniverseGenerator {
         boolean hasMoon = !p.moons().orbits().isEmpty(), giant = p.size().id().equals("giant");
         boolean locked = !giant && lightDistance < catalog.orbits.num("lock_au_per_sqrt_light") * 2
                 && catalog.orbits.strings("lock_stars").contains(star.type().id()) && s.chance("lock", lockChance(lightDistance));
-        double gravity = s.in("gravity", p.size().gravity());
-        int day = locked ? 0 : s.intIn("day", catalog.orbits.range("day_ticks"));
+        EarthMatch.Twin twin = p.size().id().equals("rocky") && catalog.earth.sunLike(star) && !binary && catalog.earth.candidateBase().contains(baseCelsius)
+                && s.chance("earthlike", catalog.earth.candidateChance()) ? EarthMatch.Twin.roll(s.with("twin"), catalog.earth) : null;
+        locked &= twin == null;
+        double gravity = twin != null ? twin.gravity() : s.in("gravity", p.size().gravity());
+        int day = twin != null ? twin.dayTicks() : locked ? 0 : s.intIn("day", catalog.orbits.range("day_ticks"));
         double phase = 360 * s.unit("phase"), tilt = 60 * s.unit("tilt") * s.unit("tilt2");
 
         double celsius = baseCelsius;
         Catalog.GiantType giantType = null;
         int color = 0, bands = 0;
         Model.Surface surface = null;
+        EarthMatch earth = null;
         if (giant) {
             giantType = Pick.weighted(s.with("giant"), catalog.giants.stream().filter(g -> g.temperature().contains(baseCelsius)).toList(),
                     Catalog.GiantType::id, Catalog.GiantType::weight);
             color = PaletteMaker.roll(s.with("horizon"), giantType.horizon(), java.util.Map.of()).rgb();
             bands = PaletteMaker.roll(s.with("bands"), giantType.bands(), java.util.Map.of()).rgb();
         } else {
-            celsius = warmed(s, gravity, baseCelsius);
-            surface = surfaces.make(s.with("surface"), id, new SurfaceMaker.Site(false, locked, hasMoon, gravity, celsius, star.type(), binary, belt, haven), themes);
+            celsius = twin != null ? twin.temperature() : warmed(s, gravity, baseCelsius);
+            surface = surfaces.make(s.with("surface"), id, new SurfaceMaker.Site(false, locked, hasMoon, gravity, celsius, star.type(), binary, belt, haven, twin), themes);
             themes.add(surface.theme().id());
+            earth = EarthMatch.of(catalog.earth, star, false, locked, day, surface);
         }
 
         List<Model.Planet> moons = new ArrayList<>();
@@ -267,13 +272,15 @@ public final class UniverseGenerator {
             double r = p.moons().radii().get(i), g = m.in("gravity", catalog.moons.range("gravity"));
             double moonCelsius = warmed(m, g, baseCelsius);
             String moonId = id + "/" + (i + 1);
-            Model.Surface ms = surfaces.make(m.with("surface"), moonId, new SurfaceMaker.Site(true, false, false, g, moonCelsius, star.type(), binary, belt, haven), themes);
+            Model.Surface ms = surfaces.make(m.with("surface"), moonId, new SurfaceMaker.Site(true, false, false, g, moonCelsius, star.type(), binary, belt, haven, null), themes);
             themes.add(ms.theme().id());
+            int moonDay = m.intIn("day", catalog.orbits.range("day_ticks"));
             moons.add(new Model.Planet(moonId, names.unique(m.with("name"), family, taken), true, null, p.moons().orbits().get(i), r, r,
-                    360 * m.unit("phase"), 0, g, m.intIn("day", catalog.orbits.range("day_ticks")), false, moonCelsius, null, null, 0, 0, ms, List.of()));
+                    360 * m.unit("phase"), 0, g, moonDay, false, moonCelsius, null, null, 0, 0, ms,
+                    EarthMatch.of(catalog.earth, star, true, false, moonDay, ms), List.of()));
         }
         return new Model.Planet(id, name, false, p.size(), p.orbit(), p.half(), p.radius(), phase, tilt, gravity, day, locked, celsius,
-                p.moons().ring(), giantType, color, bands, surface, List.copyOf(moons));
+                p.moons().ring(), giantType, color, bands, surface, earth, List.copyOf(moons));
     }
 
     /** Quanto mais perto da estrela, mais provável ter uma face sempre virada para ela. */

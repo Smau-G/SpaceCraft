@@ -1,22 +1,19 @@
 # O que falta nesta parte (mundos, sistemas, gerador)
-Atualizado em 27/12/2026, 14:50 de Brasília. Ramo do repositório: `universo`.
+Atualizado em 27/12/2026, 15:15 de Brasília. Ramo do repositório: `universo`.
 
 ## Pronto
-- 49 fichas de mundo, 17 sistemas, 420 bichos, 337 itens, 21 receitas (`mundos/`, `itens.json`, `receitas.json`). `ferramentas/validar.py` passa.
-- Terrenos em Java de 23 mundos: Vênus, Europa, Mercúrio, Io, Titã, Plutão, Ceres, Fobos, Ganimedes, Calisto, Encélado, Jápeto, Miranda, Tritão, Caronte, Deimos, Planeta Nove e as seis primas da Terra. Entregues em `spacecraft/entregas/mundos/`. Vistos só na prévia fora do jogo.
-- Gerador versão 3 (`gerador/`): primas da Terra geradas, raras, cerca de 1 a cada 364 sistemas, com todas as medidas perto das da Terra.
+- 49 fichas de mundo, 17 sistemas, 420 bichos, 337 itens, 21 receitas. `ferramentas/validar.py` passa.
+- Terrenos em Java de 36 mundos: 17 do Sistema Solar, as seis primas da Terra e 13 dos sistemas famosos. Entregues em `spacecraft/entregas/mundos/`. Vistos só na prévia fora do jogo.
+- Gerador versão 3: primas da Terra geradas, 1 a cada 377 sistemas; espaço sem fim, igual para a mesma seed. Teste de 20 mil sistemas passou inteiro.
+- `03-CONDICOES-E-VIDA.md`.
 
-## Em andamento
-1. Teste completo da versão 3 do gerador, 20 mil sistemas. O curto, de 4 mil, passou em tudo menos na parte de cada tema, que falha por azar em amostra pequena.
-
-## Falta fazer
-2. Terrenos dos sistemas famosos: proxima_b, trappist_1e, trappist_1f, farewell, twinshade, janssen, draugr, poltergeist, sirius_mirror, shallows, hardcloud, daybreak, tarval, endless_shelf. A receita de cada um está no campo `terrain` da ficha.
-3. Terreno dos mundos gerados: uma classe que lê tema, formações e plantas do gerador e usa as peças de `Relief.java`.
-4. Explicação `03-CONDICOES-E-VIDA.md`: como gravidade, pressão, gases e temperatura decidem bicho e planta.
-5. Acertar textos antigos: `00-REGRAS.md`, `01-NAVEGACAO-E-PERDIDO.md` parte 7 (49 discos), `gerador/LEIA.md`.
-6. `validar.py`: conferir também que cada prima da Terra tem ar, madeira, comida e todos os minérios comuns.
-7. Quando o Create Hemomancia tiver arquivos, escolher o que cada vaga de `magia-vagas.json` solta.
+## Falta fazer aqui
+1. Farewell é o terreno mais fraco (nota 7): falta bosque dourado em anel e torre sem porta. A ficha não tem bloco de madeira; criar um com a frente de texturas.
+2. Madeira e copa próprias para Trappist-1 e, se a frente de texturas desenhar.
+3. Quando o Create Hemomancia tiver arquivos, escolher o que cada vaga de `magia-vagas.json` solta.
+4. Ver cada terreno dentro do jogo e corrigir o que ficar abaixo de 8,5.
+5. A Estante (`endless_shelf`) não tem terreno aqui: não é planeta, é da frente de buracos negros.
 
 ## Depende da construção do mod
-- Ligar os terrenos em `Surfaces.java` e registrar os fluidos `liquid_methane` e `ceres_brine`.
-- Ligar o gerador: hoje `Universe.system()` só devolve o Sol. Usar a seed do mapa, e dar uma vaga no cosmos a cada sistema na primeira visita.
+- Ligar os terrenos novos em `Surfaces.java`, trocar o `Relief.java` e registrar os fluidos `liquid_methane` e `ceres_brine`.
+- Trocar a cópia do gerador pela versão 3.

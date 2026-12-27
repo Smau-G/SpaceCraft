@@ -93,6 +93,19 @@ for s in S:
 listed={w for s in S for w in s['worlds']}|{'sun'}
 for w in W:
     if w not in listed:bad('mundo fora dos sistemas',w)
+# --- primas da Terra: dá para recomeçar a vida nelas
+need={'minecraft:coal','minecraft:raw_iron','minecraft:raw_copper','minecraft:raw_gold','minecraft:redstone','minecraft:lapis_lazuli','minecraft:diamond','create:raw_zinc','raw_bauxite'}
+for x in J('sistemas.json')['earth_cousins']['order']:
+    n=x['world'];w=W.get(n)
+    if not w:bad('prima sem ficha',n);continue
+    miss=need-{o['drops'] for o in w['ores']}
+    if miss:bad(n,'prima sem minério',sorted(miss))
+    if not w['atmosphere']['breathable']:bad(n,'prima sem ar')
+    if not any(b['id'].endswith('_log') for b in w['blocks']):bad(n,'prima sem madeira')
+    if not any('meat' in d['item'] or 'food' in str(items.get(d['item'],{}).get('use','')) or d['item'].startswith('minecraft:') for m in w['creatures'] for d in m['drops']):bad(n,'prima sem comida')
+rules=J('gerador/condicoes.json')
+gone=set(rules['earth_match']['guaranteed_ores'])-{o['id'] for o in rar['common_ores']}
+if gone:bad('prima gerada: minério sem cadastro',gone)
 # --- dá para fabricar? sobe nível a nível, só com o que já se alcança
 got=set();made=set();log=[]
 yields=lambda w:{o['drops'] for o in w['ores']}|{d['item'] for x in w.get('creatures',[]) for d in x['drops']}|{l for x in w['structures'] for l in x['loot']}|({w['rare']['item']} if 'rare' in w else set())|{f['bucket'] for f in w.get('fluids',[]) if f.get('bucket')}

@@ -88,7 +88,7 @@ Cada mundo tem **um disco e só um**. O lugar está no campo `disc` de cada fich
 - No multijogador, cada jogador pode pegar o seu nesse mesmo ponto, uma vez.
 - Dica no jogo: a 64 blocos a melodia começa a soar baixinho, e aumenta até você achar.
 - **Mundos gerados:** `UniverseGenerator.disc(id)` devolve o lugar (fração da volta e da largura do mundo) e a semente da música. No ponto fica o **Coreto Vazio** (`silent_bandstand`): plataforma redonda de 9 blocos com a pedra do lugar, 6 colunas, um toca-discos apagado no centro e um instrumento diferente por tema. O item é `music_disc_uncharted`, com o id do mundo guardado nele.
-- A frase do campo `music` de cada tema em `gerador/temas.json` é o clima. Para fechar todos os discos, 43: a prateleira da Ciranda tem exatamente esse número de vagas para os fixos, e mais uma parede para os gerados.
+- A frase do campo `music` de cada tema em `gerador/temas.json` é o clima. Para fechar todos os discos, 49: a prateleira da Ciranda tem exatamente esse número de vagas para os fixos, e mais uma parede para os gerados.
 - O disco da Terra não está na Terra. Está pregado na sonda que vai embora, no Cinturão de Kuiper.
 
 ## 8. Onde piratas, naves perdidas e monstros podem aparecer
