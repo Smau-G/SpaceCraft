@@ -1,0 +1,39 @@
+{
+ "type": "create:mixing",
+ "heat_requirement": "superheated",
+ "ingredients": [
+  {
+   "item": "spacecraft:neutron_matter"
+  },
+  {
+   "item": "spacecraft:event_dust"
+  },
+  {
+   "item": "spacecraft:event_dust"
+  },
+  {
+   "item": "spacecraft:star_carbon"
+  },
+  {
+   "item": "spacecraft:star_carbon"
+  },
+  {
+   "item": "create:polished_rose_quartz"
+  },
+  {
+   "item": "create:polished_rose_quartz"
+  },
+  {
+   "item": "create:polished_rose_quartz"
+  },
+  {
+   "item": "create:polished_rose_quartz"
+  }
+ ],
+ "results": [
+  {
+   "id": "create:chromatic_compound",
+   "count": 1
+  }
+ ]
+}

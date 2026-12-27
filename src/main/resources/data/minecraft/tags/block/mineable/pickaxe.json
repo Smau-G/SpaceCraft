@@ -103,6 +103,12 @@
     "spacecraft:airlock_door",
     "spacecraft:bauxite_ore",
     "spacecraft:deepslate_bauxite_ore",
-    "spacecraft:trajectory_table"
+    "spacecraft:trajectory_table",
+    "spacecraft:cataclysm_incursor",
+    "spacecraft:world_displacer",
+    "spacecraft:resonance_drive",
+    "spacecraft:resonance_coil",
+    "spacecraft:heart_pedestal",
+    "spacecraft:world_siphon"
   ]
 }

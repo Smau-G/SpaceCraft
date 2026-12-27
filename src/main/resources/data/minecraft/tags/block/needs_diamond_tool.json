@@ -1,7 +1,13 @@
 {
- "values": [
-  "spacecraft:asteroid_platinum_ore",
-  "spacecraft:lunar_tear_ore",
-  "spacecraft:venus_tungsten_ore"
- ]
+  "values": [
+    "spacecraft:asteroid_platinum_ore",
+    "spacecraft:lunar_tear_ore",
+    "spacecraft:venus_tungsten_ore",
+    "spacecraft:cataclysm_incursor",
+    "spacecraft:world_displacer",
+    "spacecraft:resonance_drive",
+    "spacecraft:resonance_coil",
+    "spacecraft:heart_pedestal",
+    "spacecraft:world_siphon"
+  ]
 }

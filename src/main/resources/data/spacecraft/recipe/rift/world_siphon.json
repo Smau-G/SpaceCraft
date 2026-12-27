@@ -1,0 +1,40 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "P": {
+   "item": "spacecraft:superalloy_plate"
+  },
+  "G": {
+   "item": "create:brass_casing"
+  },
+  "C": {
+   "item": "spacecraft:resonance_coil"
+  },
+  "M": {
+   "item": "create:precision_mechanism"
+  },
+  "F": {
+   "item": "spacecraft:restless_core"
+  },
+  "S": {
+   "item": "create:shadow_steel_casing"
+  },
+  "O": {
+   "item": "spacecraft:neutron_matter"
+  }
+ },
+ "pattern": [
+  "PPGPP",
+  "PCMCP",
+  "SCFCS",
+  "S O S",
+  "S O S"
+ ],
+ "result": {
+  "id": "spacecraft:world_siphon",
+  "count": 1
+ },
+ "show_notification": true
+}

@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "spacecraft:block/resonance_drive"
+  },
+  "facing=down": {
+   "model": "spacecraft:block/resonance_drive",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "spacecraft:block/resonance_drive",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "spacecraft:block/resonance_drive",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "spacecraft:block/resonance_drive",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "spacecraft:block/resonance_drive",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

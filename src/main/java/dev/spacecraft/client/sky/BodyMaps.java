@@ -16,7 +16,7 @@ final class BodyMaps {
     static MapTexture of(Body b) {
         return MAPS.computeIfAbsent(b, k -> {
             if (b.isEarth()) earth = b;
-            return new MapTexture(b.kind == Body.Kind.MOON && !b.landable() ? 128 : 256, 0xFF000000 | b.palette[b.palette.length / 2]).paint(() -> painter(b));
+            return new MapTexture(b.earthLike() && !b.isEarth() ? 512 : b.kind == Body.Kind.MOON && !b.landable() ? 128 : 256, 0xFF000000 | b.palette[b.palette.length / 2]).paint(() -> painter(b));
         });
     }
 
@@ -29,10 +29,10 @@ final class BodyMaps {
     /** null quando o corpo nao tem nuvens. */
     static MapTexture clouds(Body b) {
         if (!hasClouds(b)) return null;
-        return CLOUDS.computeIfAbsent(b, k -> new MapTexture(256, 0).paint(() -> b.isEarth() ? BodyMaps::earthClouds : thickClouds(b)));
+        return CLOUDS.computeIfAbsent(b, k -> new MapTexture(256, 0).paint(() -> b.earthLike() ? BodyMaps::earthClouds : thickClouds(b)));
     }
 
-    static boolean hasClouds(Body b) { return b.isEarth() || b.def != null && b.def.pressure > 10; }
+    static boolean hasClouds(Body b) { return b.earthLike() || b.def != null && b.def.pressure > 10; }
 
     /** Fundo da galaxia; alfa = estrelas pintadas, usadas so quando o buraco negro entorta a luz. */
     static MapTexture sky() {
@@ -42,6 +42,7 @@ final class BodyMaps {
 
     private static MapTexture.Painter painter(Body b) {
         if (b.isEarth()) return EarthMap.painter(b);
+        if (b.earthLike()) return TwinMap.painter(Incursions.fate(), EarthMap.painter(b));
         int s = (int) (b.seed ^ b.seed >>> 32);
         if (b.kind == Body.Kind.GAS_GIANT) return (x, y, z) -> gas(b, s, x, y, z);
         if (b.landable()) {

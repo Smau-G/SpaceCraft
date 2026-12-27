@@ -33,7 +33,7 @@ public final class SkyRenderer {
     private static final float TEXEL = 0.0078F, GRID = 0.0039F;
     private static RenderTarget layer, copy;
 
-    private record Seen(Body body, Vector3d dir, double dist) {
+    record Seen(Body body, Vector3d dir, double dist) {
         double angle() { return Math.asin(Math.min(1, body.radius / dist)); }
     }
 
@@ -43,7 +43,10 @@ public final class SkyRenderer {
         if (!SkyShaders.ready()) return;
         if (warmed != SkyShaders.paste) warm(view, new Matrix4f(projection).mul(modelView));
         double w = SkyViews.strength(view);
-        if (w <= 0) return;
+        if (w <= 0) {
+            Incursions.overVanilla(view, new Matrix4f(projection).mul(modelView).rotate(new Quaternionf(view.toLocal())));
+            return;
+        }
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
         if (w < 1) {
             layer = fit(layer, main);
@@ -61,6 +64,7 @@ public final class SkyRenderer {
             cube(s, new Matrix4f(projection).mul(modelView));
         }
         end();
+        if (view.overworld()) Incursions.overVanilla(view, new Matrix4f(projection).mul(modelView).rotate(new Quaternionf(view.toLocal())));
     }
 
     private static ShaderInstance warmed;
@@ -75,6 +79,7 @@ public final class SkyRenderer {
         paint(view, new Matrix4f(mat).rotate(new Quaternionf(view.toLocal())));
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        SkyShaders.blackHole.setSampler("Scene", painted());
         for (ShaderInstance s : new ShaderInstance[]{SkyShaders.sun, SkyShaders.ring, SkyShaders.blackHole, SkyShaders.body}) cube(s, mat);
         copy = fit(copy, main);
         RenderSystem.disableBlend();
@@ -92,7 +97,7 @@ public final class SkyRenderer {
         end();
     }
 
-    private static void begin() {
+    static void begin() {
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
@@ -100,7 +105,7 @@ public final class SkyRenderer {
         RenderSystem.setShaderColor(1, 1, 1, 1);
     }
 
-    private static void end() {
+    static void end() {
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.enableDepthTest();
         RenderSystem.depthFunc(515);
@@ -121,7 +126,7 @@ public final class SkyRenderer {
 
         List<Seen> all = new ArrayList<>();
         Seen host = null;
-        for (Body b : v.system().bodies) {
+        for (Body b : Incursions.bodies(v)) {
             if (b.kind == Body.Kind.BELT) continue;
             Vector3d d = new Vector3d(b.pos).sub(v.cam());
             double dist = Math.max(d.length(), b.radius * 1.00001);
@@ -148,10 +153,11 @@ public final class SkyRenderer {
 
         RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         // o buraco negro redesenha o fundo entortado, entao vem logo depois dele
-        for (Seen q : all) if (q.body.kind == Body.Kind.BLACK_HOLE) blackHole(v, mat, q);
         if (host != null) body(v, mat, host, null);
         for (Seen q : all) {
-            if (q == host || q.body.kind == Body.Kind.BLACK_HOLE) continue;
+            if (q == host) continue;
+            // tudo que esta mais longe ja foi pintado, entao tambem aparece dobrado
+            if (q.body.kind == Body.Kind.BLACK_HOLE) { blackHole(v, mat, q); continue; }
             Seen before = host != null && q.dist > host.dist ? host : null;
             if (q.body.kind == Body.Kind.STAR) sun(v, mat, q, before);
             else {
@@ -159,6 +165,7 @@ public final class SkyRenderer {
                 if (q.angle() < 0.0045) dot(v, mat, q, before);
             }
         }
+        Incursions.clash(v, mat);
         RenderSystem.defaultBlendFunc();
     }
 
@@ -196,7 +203,7 @@ public final class SkyRenderer {
         };
     }
 
-    private static void body(SkyView v, Matrix4f mat, Seen q, Seen host) {
+    static void body(SkyView v, Matrix4f mat, Seen q, Seen host) {
         Body b = q.body;
         ShaderInstance s = SkyShaders.body;
         double k = q.dist / b.radius, blocks = AirLook.altitudeBlocks(b, q.dist), spin = Frames.spin(b, v.dayTime());
@@ -213,7 +220,7 @@ public final class SkyRenderer {
         s.safeGetUniform("BodyRot").set(rot);
         vec(s, "SunDir", AirLook.sunFrom(b));
         s.safeGetUniform("SunCol").set(starLight(v));
-        s.safeGetUniform("Cities").set(b.isEarth() ? 1F : 0F);
+        s.safeGetUniform("Cities").set(b.earthLike() ? 1F : 0F);
         // nuvens so existem para quem esta acima delas
         float shown = clouds == null || !clouds.isReady() ? 0 : (float) Noise3.step(150, b.isEarth() ? 330 : 700, blocks);
         s.safeGetUniform("CloudGeo").set((float) (1 + 130 / b.surfaceRadius()), shown, 256F, (float) (v.dayTime() / 24000 * 0.22 % (2 * Math.PI)));
@@ -280,6 +287,8 @@ public final class SkyRenderer {
 
     private static void blackHole(SkyView v, Matrix4f mat, Seen q) {
         ShaderInstance s = SkyShaders.blackHole;
+        s.setSampler("Scene", painted());
+        s.safeGetUniform("Live").set(1F);
         MapTexture sky = BodyMaps.sky();
         double k = q.dist / q.body.radius, reach = Math.min(1.35, Math.atan(26 / k));
         s.setSampler("Map", sky.id());
@@ -287,14 +296,14 @@ public final class SkyRenderer {
         vec(s, "BodyC", q.dir);
         s.safeGetUniform("BodyGeo").set((float) k, (float) (k - 1), GRID * 0.75F, TEXEL);
         vec(s, "RingN", new Vector3d(0.10, 0.99, 0.06).normalize());
-        s.safeGetUniform("Disk").set(2.3F, 11F);
+        s.safeGetUniform("Disk").set(2.3F, 11F * Incursions.diskGrowth(q.body()));
         s.safeGetUniform("Edge").set((float) Math.cos(reach));
         s.safeGetUniform("Time").set((float) (v.seconds() % 7200));
         billboard(s, mat, q, reach);
     }
 
     /** Longe demais para ser disco: um ponto quadrado que nunca some. */
-    private static void dot(SkyView v, Matrix4f mat, Seen q, Seen host) {
+    static void dot(SkyView v, Matrix4f mat, Seen q, Seen host) {
         ShaderInstance s = SkyShaders.star;
         s.safeGetUniform("SkyMat").set(mat);
         s.safeGetUniform("Twinkle").set(0F);
@@ -324,7 +333,7 @@ public final class SkyRenderer {
         s.clear();
     }
 
-    private static void cube(ShaderInstance s, Matrix4f mat) {
+    static void cube(ShaderInstance s, Matrix4f mat) {
         s.safeGetUniform("SkyMat").set(mat);
         s.apply();
         StarField.cube().bind();
@@ -333,13 +342,27 @@ public final class SkyRenderer {
         s.clear();
     }
 
-    private static void vec(ShaderInstance s, String n, Vector3d v) { s.safeGetUniform(n).set((float) v.x, (float) v.y, (float) v.z); }
+    static void vec(ShaderInstance s, String n, Vector3d v) { s.safeGetUniform(n).set((float) v.x, (float) v.y, (float) v.z); }
 
     /** Um efeito de tela inteira, com dir saindo da camera nos eixos do mundo. */
     static void pass(ShaderInstance s, Matrix4f mat) {
         begin();
         cube(s, mat);
         end();
+    }
+
+    private static RenderTarget scene;
+
+    /** Copia do que ja foi pintado neste quadro, para os efeitos que dobram a luz. */
+    static RenderTarget painted() {
+        RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
+        int from = org.lwjgl.opengl.GL11.glGetInteger(36006);
+        scene = fit(scene, main);
+        GlStateManager._glBindFramebuffer(36008, from);
+        GlStateManager._glBindFramebuffer(36009, scene.frameBufferId);
+        GlStateManager._glBlitFrameBuffer(0, 0, main.width, main.height, 0, 0, scene.width, scene.height, 16384, 9728);
+        GlStateManager._glBindFramebuffer(36160, from);
+        return scene;
     }
 
     static RenderTarget fit(RenderTarget t, RenderTarget main) {
