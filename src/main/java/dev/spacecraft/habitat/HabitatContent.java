@@ -5,6 +5,7 @@ import dev.spacecraft.habitat.part.ArmorBlock;
 import dev.spacecraft.habitat.part.EngineBlock;
 import dev.spacecraft.habitat.part.RampBlock;
 import dev.spacecraft.habitat.part.SolarWingBlock;
+import dev.spacecraft.habitat.part.SupportBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -54,6 +55,7 @@ public final class HabitatContent {
     public static final DeferredBlock<Block> LIGHTS = BLOCKS.registerBlock("ship_lights", Block::new, metal().lightLevel(s -> 9));
     public static final DeferredBlock<EngineBlock> ENGINE = BLOCKS.registerBlock("ship_engine", EngineBlock::new, metal().lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 15 : 0));
     public static final DeferredBlock<SolarWingBlock> SOLAR_WING = BLOCKS.registerBlock("ship_solar_wing", SolarWingBlock::new, metal());
+    public static final DeferredBlock<SupportBlock> SUPPORT = BLOCKS.registerBlock("ship_life_support", SupportBlock::new, metal().noOcclusion().lightLevel(s -> 5));
     public static final DeferredBlock<RampBlock> RAMP = BLOCKS.registerBlock("ship_ramp", RampBlock::new, metal().noOcclusion());
     public static final DeferredBlock<RampBlock.Step> RAMP_STEP = BLOCKS.registerBlock("ship_ramp_step", RampBlock.Step::new, BlockBehaviour.Properties.of().replaceable().noLootTable().noOcclusion().sound(SoundType.METAL));
 
@@ -62,10 +64,10 @@ public final class HabitatContent {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RampBlock.Entity>> RAMP_ENTITY = ENTITIES.register("ship_ramp", () -> BlockEntityType.Builder.of(RampBlock.Entity::new, RAMP.get()).build(null));
 
     static void register(IEventBus bus) {
-        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, RAMP)) ITEMS.registerSimpleBlockItem(b);
+        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, SUPPORT, RAMP)) ITEMS.registerSimpleBlockItem(b);
         ENTITIES.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
-                e.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, SOLAR_WING_ENTITY.get(), (w, side) -> w.energy));
+                e.registerBlock(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, (l, p, s, be, side) -> l instanceof ServerLevel sl ? SupportBlock.battery(sl, p) : null, SUPPORT.get()));
         BLOCKS.register(bus);
         ITEMS.register(bus);
     }

@@ -1212,5 +1212,6 @@
  "block.spacecraft.ship_engine": "Motor de Nave",
  "block.spacecraft.ship_solar_wing": "Asa Solar",
  "block.spacecraft.ship_ramp": "Rampa de Embarque",
- "spacecraft.habitat.ramp_locked": "A rampa fica travada em voo"
+ "spacecraft.habitat.ramp_locked": "A rampa fica travada em voo",
+ "block.spacecraft.ship_life_support": "Suporte de Vida"
 }

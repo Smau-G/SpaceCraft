@@ -3,8 +3,6 @@ package dev.spacecraft.habitat.part;
 import dev.spacecraft.habitat.HabitatContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -17,8 +15,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.EnergyStorage;
 
 /** Asa solar: um caixote no casco de onde sai um painel comprido, em sanfona, quando a nave esta no espaco. */
 public final class SolarWingBlock extends BaseEntityBlock {
@@ -38,26 +34,21 @@ public final class SolarWingBlock extends BaseEntityBlock {
     public static final class Entity extends BlockEntity {
         /** Pedacos dobraveis de meio bloco. */
         public static final int FOLDS = 28;
-        private static final int BUFFER = 40_000, FULL = 160;
+        private static final int FULL = 160;
         /** So no cliente: 0 dobrado, 1 aberto. */
         public float open, openO;
         public static java.util.function.Consumer<Entity> animate = e -> {};
-        public final EnergyStorage energy = new EnergyStorage(BUFFER, 0, 2000);
 
         public Entity(BlockPos p, BlockState s) { super(HabitatContent.SOLAR_WING_ENTITY.get(), p, s); }
 
-        /** Gera pela luz da estrela onde a nave esta de verdade, e empurra para o vizinho de tras. */
+        /** Gera pela luz da estrela onde a nave esta de verdade; a energia vai para a bateria da nave. */
         void produce() {
+            // a luz muda devagar: conta uma vez por segundo
+            if (level.getGameTime() % 20 != 0) return;
             var ship = dev.spacecraft.habitat.Habitats.of(level.getServer()).at(level, worldPosition);
-            if (ship == null || !ship.leg.kind().aloft()) return;
-            int make = (int) (FULL * Math.min(3, dev.spacecraft.habitat.Habitats.sun(level, ship)));
-            energy.deserializeNBT(level.registryAccess(), net.minecraft.nbt.IntTag.valueOf(Math.min(BUFFER, energy.getEnergyStored() + make)));
-            Direction back = getBlockState().getValue(FACING).getOpposite();
-            var to = level.getCapability(Capabilities.EnergyStorage.BLOCK, worldPosition.relative(back), back.getOpposite());
-            if (to != null) energy.extractEnergy(to.receiveEnergy(energy.extractEnergy(2000, true), false), false);
+            if (ship == null || ship.leg.kind() != dev.spacecraft.habitat.Leg.Kind.ORBIT && ship.leg.kind() != dev.spacecraft.habitat.Leg.Kind.CRUISE) return;
+            int make = (int) (20 * FULL * Math.min(3, dev.spacecraft.habitat.Habitats.sun(level, ship)));
+            dev.spacecraft.habitat.Habitats.charge(ship, make);
         }
-
-        @Override protected void saveAdditional(CompoundTag t, HolderLookup.Provider p) { super.saveAdditional(t, p); t.putInt("Energy", energy.getEnergyStored()); }
-        @Override protected void loadAdditional(CompoundTag t, HolderLookup.Provider p) { super.loadAdditional(t, p); energy.deserializeNBT(p, net.minecraft.nbt.IntTag.valueOf(t.getInt("Energy"))); }
     }
 }

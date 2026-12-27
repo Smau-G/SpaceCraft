@@ -61,6 +61,7 @@ public final class HabitatScenes {
                         cmd("execute in spacecraft:cosmos run tp @s %d %d %d 0 20", x + 11, y + 18, z - 12);
                     }
                     if (t == 120) { var o = new net.minecraft.core.BlockPos(x, y, z); onServer(l -> DemoShip.build(l, o)); }
+                    if (t == 140) { var o = new net.minecraft.core.BlockPos(x, y, z); onServer(l -> DemoShip.fill(l, o)); }
                     if (t == 160) cmd("tp @s %d %d %d -45 22", x - 16, y + 14, z - 14);
                     if (t == 185) Scene.shot("hab_0_fora");
                     if (t == 186) cmd("tp @s %d %d %d -140 14", x - 14, y + 11, z + 66);
@@ -72,8 +73,16 @@ public final class HabitatScenes {
                     if (t == 280) mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND,
                             new net.minecraft.world.phys.BlockHitResult(new Vec3(x + 11.5, y + 2, z + 4.9), net.minecraft.core.Direction.SOUTH, new net.minecraft.core.BlockPos(x + 11, y + 1, z + 4), false));
                     if (t == 289 && h == null) { throw new IllegalStateException("casco recusado"); }
+                    if (t == 286) Scene.shot("hab_1_tela");
+                    if (t == 287 && mc.screen instanceof HelmScreen hs) hs.choose("mars");
+                    if (t == 288) Scene.shot("hab_1_tela_marte");
+                    if (t == 289) mc.setScreen(null);
                     if (t == 290) { look(9.5, 1, 40, -160, 6); }
-                    if (t == 310) { Scene.shot("hab_1_dentro"); cmd("habitat launch"); next(t + 1); }
+                    if (t == 305) Scene.shot("hab_1_dentro");
+                    if (t == 306) look(11.5, 1, 40, 0, 8);
+                    if (t == 330) Scene.shot("hab_1_tanques");
+                    if (t == 331) report(mc);
+                    if (t == 340) { cmd("habitat launch"); next(t + 1); }
                 }
                 case 1 -> {
                     if (age == 150) Scene.shot("hab_2_ignicao");
@@ -137,12 +146,12 @@ public final class HabitatScenes {
                 var p = s.getPlayerList().getPlayers().get(0);
                 for (Habitat h : dev.spacecraft.habitat.Habitats.of(s).all()) {
                     var l = s.getLevel(h.dim);
-                    var chest = (net.minecraft.world.Container) l.getBlockEntity(h.min.offset(4, 1, 29));
-                    var fire = (net.minecraft.world.Container) l.getBlockEntity(h.min.offset(4, 1, 32));
+                    var chest = (net.minecraft.world.Container) l.getBlockEntity(h.min.offset(5, 1, 29));
+                    var fire = (net.minecraft.world.Container) l.getBlockEntity(h.min.offset(5, 1, 32));
                     System.out.println("CENA: " + h.leg.kind() + " bau=" + (chest == null ? null : chest.getItem(0)) + " fornalha=" + (fire == null ? null : fire.getItem(0) + "/" + fire.getItem(2))
-                            + " trigo=" + l.getBlockState(h.min.offset(17, 2, 30)) + " vacas=" + l.getEntitiesOfClass(net.minecraft.world.entity.animal.Cow.class, new net.minecraft.world.phys.AABB(h.min).inflate(70)).size()
+                            + " trigo=" + l.getBlockState(h.min.offset(15, 2, 30)) + " vacas=" + l.getEntitiesOfClass(net.minecraft.world.entity.animal.Cow.class, new net.minecraft.world.phys.AABB(h.min).inflate(70)).size()
                             + " itens soltos=" + l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.min).inflate(60)).size()
-                            + " jogador dentro=" + h.holds(p.position()) + " " + p.position() + " tick=" + s.getAverageTickTimeNanos() / 1e6);
+                            + " jogador dentro=" + h.holds(p.position()) + " " + p.position() + " peso=" + h.mass + " motores=" + h.lifters + "/" + h.pushers + " combustivel=" + (int) h.fuelLift + "/" + h.tankRoom + " o2=" + h.oxygen + " fe=" + h.energy + " ar=" + h.pressure + " plantas=" + h.plants + " tick=" + s.getAverageTickTimeNanos() / 1e6);
                 }
             });
         }

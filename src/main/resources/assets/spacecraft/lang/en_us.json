@@ -1212,5 +1212,6 @@
  "block.spacecraft.ship_engine": "Ship Engine",
  "block.spacecraft.ship_solar_wing": "Solar Wing",
  "block.spacecraft.ship_ramp": "Boarding Ramp",
- "spacecraft.habitat.ramp_locked": "The ramp is locked in flight"
+ "spacecraft.habitat.ramp_locked": "The ramp is locked in flight",
+ "block.spacecraft.ship_life_support": "Life Support"
 }

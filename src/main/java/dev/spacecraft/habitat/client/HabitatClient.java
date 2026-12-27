@@ -79,6 +79,12 @@ public final class HabitatClient {
     static final class Setup {
         @SubscribeEvent static void setup(FMLClientSetupEvent e) {
             HabitatNet.onSheet = h -> SHIPS.put(h.id, h);
+            HabitatNet.onGauges = g -> {
+                Habitat h = SHIPS.get(g.ship());
+                if (h == null) return;
+                h.readGauges(g.tag());
+                if (g.open()) Minecraft.getInstance().setScreen(new HelmScreen(h.id));
+            };
             HabitatNet.onGone = SHIPS::remove;
             HabitatNet.onShift = HabitatClient::shifted;
             ShipFx.init();

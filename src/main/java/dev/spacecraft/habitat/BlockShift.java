@@ -74,6 +74,12 @@ public final class BlockShift {
         t.putInt("x", t.getInt("x") + d.getX());
         t.putInt("y", t.getInt("y") + d.getY());
         t.putInt("z", t.getInt("z") + d.getZ());
+        // as pecas do Create guardam onde estao as vizinhas de que dependem
+        for (String k : new String[] {"Controller", "LastKnownPos", "Source"}) if (t.get(k) instanceof net.minecraft.nbt.IntArrayTag a && a.size() == 3)
+            t.putIntArray(k, new int[] {a.get(0).getAsInt() + d.getX(), a.get(1).getAsInt() + d.getY(), a.get(2).getAsInt() + d.getZ()});
+        if (t.contains("LastKnownPosition", 4)) t.putLong("LastKnownPosition", BlockPos.of(t.getLong("LastKnownPosition")).offset(d).asLong());
+        // o numero da rede de rotacao e a posicao da fonte: sem isto, duas naves iguais dividiriam a mesma rede
+        if (t.getCompound("Network").contains("Id", 4)) t.getCompound("Network").putLong("Id", BlockPos.of(t.getCompound("Network").getLong("Id")).offset(d).asLong());
         return t;
     }
 

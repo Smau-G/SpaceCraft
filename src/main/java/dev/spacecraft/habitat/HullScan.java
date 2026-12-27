@@ -85,7 +85,7 @@ public final class HullScan {
                 if (x == 0 || y == 0 || z == 0 || x == row - 1 || y == s.getY() - 1 || z == s.getZ() - 1) break;
                 int walls = 0;
                 for (int j : new int[] {i - 1, i + 1, i - row, i + row, i - layer, i + layer}) if (solid.get(j)) walls++;
-                if (walls > tight) { tight = walls; best = i; }
+                if (walls >= tight && i != at) { tight = walls; best = i; }
             }
             return fail(Problem.OPEN, corner.offset(best % row, best / layer, best / row % s.getZ()));
         }

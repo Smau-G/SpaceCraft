@@ -32,7 +32,24 @@ public final class HabitatNet {
         @Override public Type<Gone> type() { return TYPE; }
     }
 
+    /** Mostradores de quem esta a bordo; open abre a mesa do painel. */
+    public record Gauges(UUID ship, net.minecraft.nbt.CompoundTag tag, boolean open) implements CustomPacketPayload {
+        public static final Type<Gauges> TYPE = new Type<>(SpaceCraft.id("habitat_gauges"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Gauges> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Gauges::ship, net.minecraft.network.codec.ByteBufCodecs.TRUSTED_COMPOUND_TAG, Gauges::tag,
+                net.minecraft.network.codec.ByteBufCodecs.BOOL, Gauges::open, Gauges::new);
+        @Override public Type<Gauges> type() { return TYPE; }
+    }
+
+    /** O piloto apertou o botao: pousar, ou decolar/partir para body ("" = so ficar em orbita). */
+    public record Order(UUID ship, boolean land, String body) implements CustomPacketPayload {
+        public static final Type<Order> TYPE = new Type<>(SpaceCraft.id("habitat_order"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Order> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Order::ship, net.minecraft.network.codec.ByteBufCodecs.BOOL, Order::land,
+                net.minecraft.network.codec.ByteBufCodecs.stringUtf8(64), Order::body, Order::new);
+        @Override public Type<Order> type() { return TYPE; }
+    }
+
     /** Preenchidos so no cliente. */
+    public static Consumer<Gauges> onGauges = g -> {};
     public static Consumer<Habitat> onSheet = h -> {};
     public static Consumer<Shift> onShift = s -> {};
     public static Consumer<UUID> onGone = i -> {};
@@ -41,6 +58,8 @@ public final class HabitatNet {
         var r = e.registrar("habitat1");
         r.playToClient(Sheet.TYPE, Sheet.CODEC, (p, c) -> onSheet.accept(p.ship));
         r.playToClient(Shift.TYPE, Shift.CODEC, (p, c) -> onShift.accept(p));
+        r.playToClient(Gauges.TYPE, Gauges.CODEC, (p, c) -> onGauges.accept(p));
+        r.playToServer(Order.TYPE, Order.CODEC, (p, c) -> { if (c.player() instanceof net.minecraft.server.level.ServerPlayer sp) Habitats.order(p, sp); });
         r.playToClient(Gone.TYPE, Gone.CODEC, (p, c) -> onGone.accept(p.ship));
     }
 }

@@ -90,12 +90,24 @@ public final class Habitats extends SavedData {
 
     static void use(ServerLevel l, BlockPos helm, Direction front, ServerPlayer p) {
         Habitat h = of(l.getServer()).refresh(l, helm, front, p);
-        if (h != null) p.displayClientMessage(Component.translatable("spacecraft.habitat.ready", h.size.getX(), h.size.getY(), h.size.getZ(), h.inner.cardinality()), true);
+if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.gauges(new CompoundTag()), true));
+    }
+
+    static void order(HabitatNet.Order o, ServerPlayer p) {
+        Habitats all = of(p.server);
+        Habitat h = all.ships.get(o.ship());
+        if (h == null || h.dim != p.level().dimension() || p.distanceToSqr(h.min.offset(h.helm).getCenter()) > 100) return;
+        Body to = o.body().isEmpty() ? null : Universe.SOL.body(o.body());
+        if (to == null && !o.body().isEmpty()) return;
+        String err = o.land() ? all.land(p.server, h) : all.launch(p.server, h, o.body().isEmpty() ? null : o.body());
+        if (err != null) p.displayClientMessage(Component.translatable("spacecraft.helm.refused"), true);
     }
 
     /** Confere o casco e atualiza a ficha; cria a nave na primeira vez. null se o casco nao serve, ja avisando o jogador. */
     Habitat refresh(ServerLevel l, BlockPos helm, Direction front, ServerPlayer p) {
         HullScan.Result r = HullScan.run(l, helm);
+        Habitat old = at(l, helm);
+        if (r.problem() == HullScan.Problem.OPEN && old != null && old.leg != null) old.leak = r.leak().subtract(old.min);
         if (!r.ok()) {
             if (p != null) p.displayClientMessage(Component.translatable("spacecraft.habitat.problem." + r.problem().name().toLowerCase(java.util.Locale.ROOT),
                     r.leak().getX(), r.leak().getY(), r.leak().getZ()), false);
@@ -107,13 +119,14 @@ public final class Habitats extends SavedData {
             h.dim = l.dimension();
             ships.put(h.id, h);
         }
-        h.min = r.min(); h.size = r.size(); h.cells = r.cells(); h.inner = r.inner(); h.helm = helm.subtract(r.min()); h.front = front;
+        h.min = r.min(); h.size = r.size(); h.cells = r.cells(); h.inner = r.inner(); h.helm = helm.subtract(r.min()); h.front = front; h.leak = null;
         if (h.leg == null) {
             Body b = bodyAt(l, h.min);
             if (b == null) { ships.remove(h.id); return null; }
             if (b.isEarth()) h.anchor = new BlockPos(helm.getX(), 0, helm.getZ());
             h.leg = Leg.landed(l.getGameTime(), b.id, siteOf(h, b), h.min.getY(), false);
         }
+        Works.survey(l, h);
         changed(l.getServer(), h);
         return h;
     }
@@ -129,6 +142,18 @@ public final class Habitats extends SavedData {
         return Course.site(b, h.pivot().x - originX(h, b), h.pivot().z - originZ(h, b));
     }
 
+    public static void charge(Habitat h, int fe) { Works.charge(h, fe); }
+    public static int energyMax(Habitat h) { return Works.energyMax(h); }
+
+    /** Um bloco mudou na nave: confere o casco dali a pouco. */
+    private static void touched(net.minecraft.world.level.LevelAccessor w, BlockPos p) {
+        if (!(w instanceof ServerLevel l) || l.getServer().getLevel(ModWorld.COSMOS) == null) return;
+        for (Habitat h : of(l.getServer()).ships.values()) if (h.dim == l.dimension() && h.near(p.getCenter(), 2)) h.checkAt = Math.min(h.checkAt, l.getGameTime() + 30);
+    }
+    @SubscribeEvent static void placed(net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent e) { touched(e.getLevel(), e.getPos()); }
+    @SubscribeEvent static void broken(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) { touched(e.getLevel(), e.getPos()); }
+    @SubscribeEvent static void blown(net.neoforged.neoforge.event.level.ExplosionEvent.Detonate e) { for (BlockPos p : e.getAffectedBlocks()) touched(e.getLevel(), p); }
+
     // ---------------------------------------------------------------- comandos de voo
 
     /** Decola; bound = para onde seguir depois, ou null para ficar em orbita. */
@@ -138,6 +163,9 @@ public final class Habitats extends SavedData {
             Habitat fresh = refresh(l, h.min.offset(h.helm), h.front, null);
             if (fresh == null) return "open";
             Body b = bodyAt(l, h.min);
+            if (Works.liftersMissing(h, b) > 0) return "weak";
+            double need = Works.liftCost(h, b);
+            if (h.fuelLift < need || bound != null && h.fuelCruise * (1 - need / h.fuelLift) < Works.tripCost(h, b, Universe.SOL.body(bound))) return "fuel";
             closeRamps(l, h);
             if (b.isEarth()) {
                 h.anchor = new BlockPos(h.min.offset(h.helm).getX(), 0, h.min.offset(h.helm).getZ());
@@ -150,6 +178,9 @@ public final class Habitats extends SavedData {
             return null;
         }
         if (h.leg.kind() != Leg.Kind.ORBIT || bound == null || bound.equals(h.leg.from())) return "busy";
+        Works.measure(s.getLevel(h.dim), h);
+        if (Works.pushersMissing(h) > 0) return "slow";
+        if (h.fuelCruise < Works.tripCost(h, Works.here(h), Universe.SOL.body(bound))) return "fuel";
         depart(s, h, bound);
         return null;
     }
@@ -162,6 +193,7 @@ public final class Habitats extends SavedData {
         if (b.landable() && !b.isEarth()) h.site = flat(b, h);
         Quaterniond plane = b.landable() && !b.isEarth() ? sitePlane(h, b) : Course.site(b, 0, 0);
         h.leg = Course.plan(a, b, h.leg.planeA(), h.leg.phaseA() + (now - h.leg.start()) * Course.RATE, plane, h.frontVector(), now, l.getDayTime(), Course.tripTicks(a, b));
+        h.owed = Works.tripCost(h, a, b);
         h.bound = null;
         changed(s, h);
     }
@@ -175,6 +207,8 @@ public final class Habitats extends SavedData {
         if (h.leg.kind() != Leg.Kind.ORBIT) return "busy";
         Body b = Universe.SOL.body(h.leg.from());
         if (!b.landable()) return "no_ground";
+        Works.measure(s.getLevel(h.dim), h);
+        if (h.fuelLift < Works.landCost(h, b)) return "fuel";
         if (h.site == null) h.site = b.isEarth() ? new BlockPos(h.anchor.getX(), 0, h.anchor.getZ()) : flat(b, h);
         long now = s.overworld().getGameTime();
         Quaterniond site = sitePlane(h, b);
@@ -186,6 +220,7 @@ public final class Habitats extends SavedData {
         left -= 2 * Math.PI * Math.floor((left - 0.9) / (2 * Math.PI));
         double ground = b.isEarth() ? 320 : h.site.getY();
         h.leg = new Leg(Leg.Kind.DESCENT, now, Course.descentTicks(left), b.id, b.id, h.leg.planeA(), phase, site, left, h.leg.altA(), ground, 0);
+        h.owed = Works.landCost(h, b);
         changed(s, h);
         return null;
     }
@@ -233,7 +268,15 @@ public final class Habitats extends SavedData {
         long now = cosmos.getGameTime();
         Leg l = h.leg;
         if (now % 5 == 0) engines(here, h, now);
-        if (now % 10 == 0 && here.hasChunkAt(h.min)) for (var e : BlockShift.aboard(here, h.min, h.size, h.inner)) dev.spacecraft.life.env.Air.addShelter(e);
+        if (here.hasChunkAt(h.min)) {
+            if (now >= h.checkAt) {
+                h.checkAt = now + (h.cells.size() > 400_000 ? 2400 : 600);
+                refresh(here, h.min.offset(h.helm), h.front, null);
+            }
+            if (now % 10 == 0) Works.air(here, h, now);
+            if (now % 20 == 0) { Works.burn(here, h, now); Works.measure(here, h); }
+            if (now % 20 == 0) for (ServerPlayer p : here.players()) if (h.near(p.position(), 4)) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.gauges(new CompoundTag()), false));
+        }
         Body b = Universe.SOL.body(l.from());
         if (now % 20 == 0 && l.kind() != Leg.Kind.LANDED) {
             hold(here, h.min, h);
@@ -245,11 +288,13 @@ public final class Habitats extends SavedData {
             }
         }
         if (!l.over(now)) return;
+        Works.burn(here, h, Long.MAX_VALUE / 2);
         switch (l.kind()) {
             case IGNITION -> {
                 shift(s, h, cosmos, Cells.corner(h.cell, h.min, h.size.getY()));
                 double arc = Course.ascentArc();
                 h.leg = new Leg(Leg.Kind.ASCENT, now, Course.ASCENT_TICKS, b.id, b.id, l.planeA(), 0, l.planeA(), arc, l.altA(), Course.orbitAltitude(b), 0);
+                h.owed = Works.liftCost(h, b);
                 h.site = null;
             }
             case ASCENT -> {
@@ -320,9 +365,12 @@ public final class Habitats extends SavedData {
         var pack = new HabitatNet.Shift(h.id, h.min, at, from != to);
         // quem olha de fora tambem guarda a imagem da nave antes de os blocos sairem
         for (ServerPlayer p : from.players()) if (h.near(p.position(), 160)) PacketDistributor.sendToPlayer(p, pack);
+        BlockPos d = at.subtract(h.min);
         BlockShift.move(from, h.min, to, at, h.size, h.cells);
         h.min = at;
         h.dim = to.dimension();
+        for (int i = 0; i < h.tanks.size(); i++) h.tanks.set(i, h.tanks.get(i).offset(d));
+        Works.rezone(to, h);
         LOG.info("nave habitavel {}: {} blocos levados em {} ms, chunks em {} ms", h.id, h.cells.cardinality(), (System.nanoTime() - t1) / 1_000_000, (t1 - t0) / 1_000_000);
     }
 

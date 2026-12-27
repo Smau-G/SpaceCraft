@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"spacecraft:block/ship_life_support"},"facing=east":{"model":"spacecraft:block/ship_life_support","y":90},"facing=south":{"model":"spacecraft:block/ship_life_support","y":180},"facing=west":{"model":"spacecraft:block/ship_life_support","y":270}}}

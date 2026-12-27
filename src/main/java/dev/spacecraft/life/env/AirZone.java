@@ -58,6 +58,15 @@ public final class AirZone {
                 && cells.contains(p.asLong());
     }
 
+    /** Para quem ja sabe onde o ar fica, como uma nave: troca a sala inteira, sem busca. hole null = vedada. */
+    public void fill(LongOpenHashSet in, BlockPos hole) {
+        if (!in.equals(cells) || !java.util.Objects.equals(hole, leak)) version++;
+        cells = in;
+        bounds();
+        leak = hole;
+        state = hole == null ? State.SEALED : State.LEAKING;
+    }
+
     /** Um bloco mudou em p: se encosta na sala, confere de novo logo. */
     public void touched(BlockPos p, long now) {
         boolean near = p.getX() >= minX - 1 && p.getX() <= maxX + 1 && p.getY() >= minY - 1 && p.getY() <= maxY + 1

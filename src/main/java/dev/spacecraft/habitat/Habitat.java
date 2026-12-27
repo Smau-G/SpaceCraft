@@ -38,6 +38,21 @@ public final class Habitat {
     /** Destino pedido para depois da subida; null = ficar em orbita. */
     public String bound;
 
+    // o que a vistoria encontrou e o que ha guardado; ver Works
+    public int mass, lifters, pushers, wings, plants, supports, energy, oxygen, tankRoom, rampsOpen;
+    /** Combustivel a bordo ja em rendimento, em mB de querosene: subindo e viajando. */
+    public double fuelLift, fuelCruise;
+    public float pressure;
+    /** Furo no casco, a partir de min; null se vedado. */
+    public BlockPos leak;
+    /** Combustivel que o trecho atual ainda vai gastar. */
+    double owed, spare, airDebt;
+    java.util.List<BlockPos> tanks = java.util.List.of();
+    dev.spacecraft.life.env.AirZone zone;
+    net.minecraft.server.level.ServerLevel zoneLevel;
+    /** Quando conferir o casco de novo. */
+    long checkAt;
+
     /** Bocas acesas agora: 1 = de tras, 2 = de baixo; -1 = ainda nao conferido. So no servidor. */
     int burning = -1;
 
@@ -63,6 +78,25 @@ public final class Habitat {
         return new Quaterniond(f.rot()).transform(new Vector3d(p.x - pivot.x, p.y - pivot.y, p.z - pivot.z)).div(dev.spacecraft.core.Frames.SCALE).add(f.pos());
     }
 
+    /** So o que os mostradores usam, sem a planta da nave. */
+    public CompoundTag gauges(CompoundTag t) {
+        t.putIntArray("Works", new int[] {mass, lifters, pushers, wings, plants, supports, energy, oxygen, tankRoom, rampsOpen});
+        t.putDouble("FuelLift", fuelLift);
+        t.putDouble("FuelCruise", fuelCruise);
+        t.putFloat("Pressure", pressure);
+        if (leak != null) t.put("Leak", NbtUtils.writeBlockPos(leak));
+        return t;
+    }
+
+    public void readGauges(CompoundTag t) {
+        int[] w = t.getIntArray("Works");
+        if (w.length == 10) { mass = w[0]; lifters = w[1]; pushers = w[2]; wings = w[3]; plants = w[4]; supports = w[5]; energy = w[6]; oxygen = w[7]; tankRoom = w[8]; rampsOpen = w[9]; }
+        fuelLift = t.getDouble("FuelLift");
+        fuelCruise = t.getDouble("FuelCruise");
+        pressure = t.getFloat("Pressure");
+        leak = t.contains("Leak") ? pos(t, "Leak") : null;
+    }
+
     public CompoundTag save() {
         CompoundTag t = new CompoundTag();
         t.putUUID("Id", id);
@@ -79,6 +113,8 @@ public final class Habitat {
         t.put("Anchor", NbtUtils.writeBlockPos(anchor));
         if (site != null) t.put("Site", NbtUtils.writeBlockPos(site));
         if (bound != null) t.putString("Bound", bound);
+        gauges(t);
+        t.putDouble("Owed", owed);
         return t;
     }
 
@@ -94,6 +130,9 @@ public final class Habitat {
         h.front = Direction.byName(t.getString("Front"));
         h.leg = Leg.load(t.getCompound("Leg"));
         h.anchor = pos(t, "Anchor");
+        h.readGauges(t);
+        h.owed = t.getDouble("Owed");
+
         if (t.contains("Site")) h.site = pos(t, "Site");
         if (t.contains("Bound")) h.bound = t.getString("Bound");
         return h;
