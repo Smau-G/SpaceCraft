@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/daybreak_stone_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/daybreak_stone_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/daybreak_stone"
+  }
+ }
+}

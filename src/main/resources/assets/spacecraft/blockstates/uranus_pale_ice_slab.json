@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/uranus_pale_ice_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/uranus_pale_ice_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/uranus_pale_ice"
+  }
+ }
+}

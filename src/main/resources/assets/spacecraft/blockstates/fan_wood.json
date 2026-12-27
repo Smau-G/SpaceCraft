@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/fan_wood"
+   },
+   {
+    "model": "spacecraft:block/fan_wood_1"
+   },
+   {
+    "model": "spacecraft:block/fan_wood_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "spacecraft:oxygen_canister",
+   "required": false
+  },
+  {
+   "id": "spacecraft:oxygen_candle",
+   "required": false
+  },
+  {
+   "id": "spacecraft:oxygen_tank",
+   "required": false
+  }
+ ]
+}

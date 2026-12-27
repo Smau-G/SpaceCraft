@@ -1,0 +1,33 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "L": {
+   "item": "create:fluid_tank"
+  },
+  "S": {
+   "item": "spacecraft:radiation_shielding"
+  },
+  "R": {
+   "item": "spacecraft:raw_thorium"
+  },
+  "P": {
+   "item": "spacecraft:titanium_plate"
+  },
+  "N": {
+   "item": "spacecraft:rocket_nozzle"
+  }
+ },
+ "pattern": [
+  " L ",
+  "SRS",
+  "SRS",
+  "PNP"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:nuclear_engine"
+ },
+ "show_notification": false
+}

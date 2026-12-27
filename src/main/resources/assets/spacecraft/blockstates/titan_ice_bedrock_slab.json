@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/titan_ice_bedrock_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/titan_ice_bedrock_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/titan_ice_bedrock"
+  }
+ }
+}

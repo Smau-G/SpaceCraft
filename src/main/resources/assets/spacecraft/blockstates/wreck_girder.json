@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "spacecraft:block/wreck_girder"
+  },
+  "axis=z": {
+   "model": "spacecraft:block/wreck_girder_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "spacecraft:block/wreck_girder_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

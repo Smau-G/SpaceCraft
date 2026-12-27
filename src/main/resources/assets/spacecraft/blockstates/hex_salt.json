@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/hex_salt"
+   },
+   {
+    "model": "spacecraft:block/hex_salt_1"
+   },
+   {
+    "model": "spacecraft:block/hex_salt_2"
+   }
+  ]
+ }
+}

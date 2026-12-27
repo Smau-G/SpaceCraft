@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/janssen_graphite_vein"
+   },
+   {
+    "model": "spacecraft:block/janssen_graphite_vein_1"
+   }
+  ]
+ }
+}

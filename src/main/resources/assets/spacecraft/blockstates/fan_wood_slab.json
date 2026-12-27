@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/fan_wood_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/fan_wood_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/fan_wood"
+  }
+ }
+}

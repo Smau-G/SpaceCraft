@@ -38,6 +38,9 @@ public final class CosmosBiomes extends BiomeSource {
             String id = e.getAsJsonObject().get("id").getAsString();
             biomes.put(id, lookup.getOrThrow(ResourceKey.create(Registries.BIOME, SpaceCraft.id(id))));
         }
+        try (var in = new java.io.InputStreamReader(CosmosBiomes.class.getResourceAsStream("/spacecraft/generated_biomes.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+            for (var e : com.google.gson.JsonParser.parseReader(in).getAsJsonArray()) biomes.put(e.getAsString(), lookup.getOrThrow(ResourceKey.create(Registries.BIOME, SpaceCraft.id(e.getAsString()))));
+        } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
     }
 
     @Override protected MapCodec<? extends BiomeSource> codec() { return CODEC; }

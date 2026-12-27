@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/lilac_turf"
+   },
+   {
+    "model": "spacecraft:block/lilac_turf_1"
+   },
+   {
+    "model": "spacecraft:block/lilac_turf_2"
+   }
+  ]
+ }
+}

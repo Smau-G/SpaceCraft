@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": "spacecraft:block/t700_drag_wheat_stage2"}}

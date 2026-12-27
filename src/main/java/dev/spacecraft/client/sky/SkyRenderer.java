@@ -122,6 +122,9 @@ public final class SkyRenderer {
         ShaderInstance s = SkyShaders.background;
         s.setSampler("Map", sky.id());
         s.safeGetUniform("MapN").set((float) sky.activeSize());
+        // embaixo de nuvem grossa, como a de Venus, nao se ve estrela nem planeta, nem de noite
+        double open = v.ground() != null && v.ground().pressure() > 10 ? Noise3.step(250, 700, v.altitude()) : 1;
+        s.safeGetUniform("Open").set((float) open);
         cube(s, mat);
 
         List<Seen> all = new ArrayList<>();
@@ -145,6 +148,7 @@ public final class SkyRenderer {
         double inside = host == null ? 0 : 1 - Noise3.step(200, 900, AirLook.altitudeBlocks(host.body, host.dist));
         s.safeGetUniform("Twinkle").set((float) (0.45 * inside));
         s.safeGetUniform("Behind").set(0F);
+        s.safeGetUniform("Open").set((float) open);
         s.apply();
         StarField.stars().bind();
         StarField.stars().draw();
@@ -155,7 +159,7 @@ public final class SkyRenderer {
         // o buraco negro redesenha o fundo entortado, entao vem logo depois dele
         if (host != null) body(v, mat, host, null);
         for (Seen q : all) {
-            if (q == host) continue;
+            if (q == host || open < 0.5 && q.body.kind != Body.Kind.STAR && q.body.kind != Body.Kind.BLACK_HOLE) continue;
             // tudo que esta mais longe ja foi pintado, entao tambem aparece dobrado
             if (q.body.kind == Body.Kind.BLACK_HOLE) { blackHole(v, mat, q); continue; }
             Seen before = host != null && q.dist > host.dist ? host : null;
@@ -166,6 +170,8 @@ public final class SkyRenderer {
             }
         }
         Incursions.clash(v, mat);
+        SkyExtras.paint(v, mat);
+        RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
     }
 

@@ -17,7 +17,9 @@ public final class Steps {
     private Vec3 last, drift = Vec3.ZERO;
     private boolean wasGround = true;
     private float fast, slow;
-    private int climb;
+    private int climb, air;
+    /** Ticks que ainda dura o susto de um pulo que acabou de bater no chao. */
+    public int stomp;
     /** Raio, em blocos, em que a vibracao e sentida agora. */
     public float noise;
     /** 0 a RHYTHM_MAX. Sobe com passo constante sobre areia, cai com pausa, mudanca de passo ou chao firme. */
@@ -55,6 +57,9 @@ public final class Steps {
         if (ground != wasGround && !quiet) loud = Math.max(loud, 14);
         if (p.swinging) loud = Math.max(loud, 12);
         noise = Math.max(loud, noise * 0.9F - 0.05F);
+        // batida de pe: so conta quem saiu mesmo do chao
+        stomp = ground && !wasGround && air > 5 && !quiet ? 6 : Math.max(0, stomp - 1);
+        air = ground ? 0 : air + 1;
         wasGround = ground;
 
         boolean sand = p.level().getBlockState(walker.getOnPos()).is(ModCreatures.MAW_SWIM);

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 
 final class SkyShaders {
-    static ShaderInstance background, star, body, sun, ring, blackHole, dissolve, paste, heat, wormhole, incursion, clash, tint;
+    static ShaderInstance background, star, body, sun, ring, blackHole, dissolve, paste, heat, wormhole, incursion, clash, tint, tunnel;
 
     private SkyShaders() {}
 
@@ -26,6 +26,7 @@ final class SkyShaders {
         add(e, "incursao", DefaultVertexFormat.POSITION, s -> incursion = s);
         add(e, "tinta", DefaultVertexFormat.POSITION, s -> tint = s);
         add(e, "choque", DefaultVertexFormat.POSITION, s -> clash = s);
+        add(e, "tunel", DefaultVertexFormat.POSITION, s -> tunnel = s);
         add(e, "calor", DefaultVertexFormat.POSITION, s -> heat = s);
     }
 

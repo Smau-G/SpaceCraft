@@ -1,0 +1,8 @@
+{
+ "parent": "block/outer_stairs",
+ "textures": {
+  "bottom": "spacecraft:block/hovering_brick",
+  "top": "spacecraft:block/hovering_brick",
+  "side": "spacecraft:block/hovering_brick"
+ }
+}

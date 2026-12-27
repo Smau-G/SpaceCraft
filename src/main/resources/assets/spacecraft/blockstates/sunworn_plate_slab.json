@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/sunworn_plate_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/sunworn_plate_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/sunworn_plate"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/dusk_neodymium_ore"
+   },
+   {
+    "model": "spacecraft:block/dusk_neodymium_ore_1"
+   }
+  ]
+ }
+}

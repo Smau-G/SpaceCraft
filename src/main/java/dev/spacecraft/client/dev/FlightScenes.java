@@ -32,6 +32,8 @@ public final class FlightScenes {
             Scenes.ALL.put("voo", () -> new Trip("earth", "moon"));
             Scenes.ALL.put("volta", () -> new Trip("moon", "earth"));
             Scenes.ALL.put("nave", Parked::new);
+            Scenes.ALL.put("rapido", Fast::new);
+            Scenes.ALL.put("dobra", Jump::new);
             Scenes.ALL.put("seco:ar", () -> new Dry(false));
             Scenes.ALL.put("seco:espaco", () -> new Dry(true));
             Scenes.ALL.put("filme:decolagem", () -> new Trip("earth", "moon").film("decolagem"));
@@ -88,6 +90,80 @@ public final class FlightScenes {
     }
 
     static void mount() { Scene.command("ride @s mount @e[type=spacecraft:sparrow,limit=1,sort=nearest]"); }
+
+    /** Mil e trezentos blocos por segundo no alto do Overworld, depois freia e pousa num lugar novo; a luz da nave e medida na troca para o espaco. */
+    static final class Fast implements Scene {
+        final Script in = new Script();
+        int stage, at;
+        double worst;
+        long last;
+        @Override public boolean tick(int t, Minecraft mc) {
+            if (t == 3) { Scene.command("gamemode creative"); Scene.command("time set 5000"); Scene.command("execute in minecraft:overworld run tp @s 0 900 0"); }
+            if (t == 4) mc.player.getAbilities().flying = true;
+            if (t == 40) { dev.spacecraft.ship.ShipSpec.stats = (q, parts) -> q.with(1, 3, 1, 160, 42, 6000, 0); Scene.command("summon spacecraft:sparrow 0 900 0 {Phase:3b,Main:1f}"); }
+            if (t == 60) mount();
+            FlightClient f = FlightClient.get();
+            if (t < 80) return false;
+            if (f == null) { System.out.println("CENA: sem controle em t=" + t); return true; }
+            f.controls = in;
+            if (t == 80) { f.phase = ShipEntity.Phase.FLIGHT; f.aim.set(new Quaterniond().rotateY(-Math.PI / 2)); at = t; }
+            int age = t - at;
+            if (stage == 0) {
+                f.throttle = 1;
+                if (age == 150 || age == 400) Scene.shot("rapido_" + age);
+                if (age > 500) { stage = 1; at = t; }
+            } else if (stage == 1) {
+                f.throttle = f.altitude() > 400 ? 0.02 : 0;
+                in.down = true;
+                if (age % 100 == 60) Scene.shot("rapido_freando_" + age);
+                if (f.phase == ShipEntity.Phase.PARKED) { Scene.shot("rapido_pousou"); return true; }
+            }
+            if (t % 20 == 0) {
+                var ship = mc.player.getVehicle();
+                System.out.printf("CENA: t=%d fase=%d %s x=%.0f alt=%.0f vel=%.0f fps=%d esperando=%b entidade=%s cruzeiro=%b%n", t, stage, f.phase, f.pos.x, f.altitude(), f.vel.length(), mc.getFps(), f.waitingGround,
+                        ship == null ? null : ship.blockPosition().toShortString(), ship instanceof ShipEntity s && s.cruising());
+            }
+            return t > 5000;
+        }
+    }
+
+    /** Carta estelar, salto ate um sistema famoso e depois ate um gerado. */
+    static final class Jump implements Scene {
+        final Script in = new Script();
+        int leg, at, arrived = -1;
+        String to;
+        @Override public boolean tick(int t, Minecraft mc) {
+            Vector3d p = new Vector3d(Universe.SOL.body("moon").pos).add(0, 0, -900);
+            if (t == 3) { Scene.command("gamemode creative"); Scene.command("execute in spacecraft:cosmos run tp @s " + (int) p.x + " " + (int) p.y + " " + (int) p.z); }
+            if (t == 4) mc.player.getAbilities().flying = true;
+            if (t == 60) Scene.command("execute in spacecraft:cosmos run summon spacecraft:sparrow " + (int) p.x + " " + (int) p.y + " " + (int) p.z + " {Phase:3b}");
+            if (t == 80) mount();
+            FlightClient f = FlightClient.get();
+            if (t < 110) return false;
+            if (f == null) { System.out.println("CENA: sem controle em t=" + t); return true; }
+            f.controls = in;
+            if (at == 0) at = t;
+            int age = t - at;
+            if (age == 5) mc.setScreen(new dev.spacecraft.client.flight.StarChart());
+            if (mc.screen instanceof dev.spacecraft.client.flight.StarChart c) {
+                if (age == 130) {
+                    Scene.shot("dobra_carta_" + leg + "a");
+                    to = leg == 0 ? "trappist_1" : dev.spacecraft.core.Generated.near(Universe.systemAt(f.pos.x, f.pos.z).positionLy, 1, 1).getFirst().id();
+                    System.out.println("CENA: escolher " + to + " " + c.choose(to));
+                }
+                if (age == 140) Scene.shot("dobra_carta_" + leg + "b");
+                if (age == 145) { c.onClose(); net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.spacecraft.net.Net.WarpAsk(to)); }
+            }
+            if (age == 220 || age == 243 || age == 249 || age == 255 || age == 262 || age == 300 || age == 380) Scene.shot("dobra_" + leg + "_" + age);
+            if (age > 200 && arrived < 0 && Universe.systemAt(f.pos.x, f.pos.z).id.equals(to)) { arrived = t; System.out.println("CENA: chegou em " + to + " depois de " + (age - 145) + " ticks"); }
+            if (arrived > 0) {
+                int k = t - arrived;
+                if (k == 2 || k == 12 || k == 22 || k == 30 || k == 38 || k == 90) Scene.shot("dobra_" + leg + "_chegada_" + k);
+                if (k == 200) { System.out.println("CENA: nave " + (mc.player.getVehicle() != null) + " pos " + f.pos + " vel " + f.vel.length()); if (leg++ == 1) return true; at = t; arrived = -1; }
+            }
+            return age > 1500;
+        }
+    }
 
     /** Tanque quase vazio no modo sobrevivencia: no ar a nave cai, no espaco segue no embalo. */
     static final class Dry implements Scene {
@@ -214,6 +290,10 @@ public final class FlightScenes {
             }
             if (f != null && t % 40 == 0) System.out.printf("CENA: t=%d fase=%d %s alt=%.0f agl=%.0f vel=%.1f dist=%.0f fps=%d%n", t, stage, f.phase, f.altitude(), f.agl(), f.vel.length(),
                     f.space() ? to.pos.distance(f.pos) - to.radius : -1, mc.getFps());
+            if (f != null && f.altitude() > 1100 && t % 10 == 0) {
+                var l = com.mojang.blaze3d.systems.RenderSystem.getShaderFogStart();
+                System.out.println("CENA: luz " + mc.level.dimension().location().getPath() + " nevoa=" + l + ".." + com.mojang.blaze3d.systems.RenderSystem.getShaderFogEnd() + " frente=" + f.rot.transform(new Vector3d(0, 0, -1)) + " cima=" + f.rot.transform(new Vector3d(0, 1, 0)));
+            }
             if (f != null && stage == 4 && (t % 40 == 0 || at > t - 12)) debug(mc);
             if (stage == 100 || t > 7000) { log.close(); log = null; return true; }
             return false;

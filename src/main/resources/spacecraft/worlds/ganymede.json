@@ -1,0 +1,657 @@
+{
+ "id": "ganymede",
+ "name": {
+  "pt": "Ganimedes",
+  "en": "Ganymede"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "jupiter",
+ "tier": 3,
+ "theme": "A lua-ímã: norte e sul puxam, empurram e pintam o céu.",
+ "wow": "A aurora desce até tocar o gelo em cortinas verdes e rosas, e milhares de pedras se soltam do chão e ficam boiando ao redor de você.",
+ "orbit": {
+  "radius_u": 2100,
+  "period_days": 7,
+  "body_radius_u": 165,
+  "tilt_deg": 0,
+  "parking_u": 225
+ },
+ "gravity": 0.15,
+ "day_ticks": 171700,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Zumbido elétrico que muda de tom conforme você vira o corpo.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -120,
+  "night": -190,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#070A18",
+  "horizon": "#122036",
+  "fog": "#0D1628",
+  "fog_end_chunks": 28,
+  "stars_by_day": true,
+  "sun_scale": 0.22,
+  "bodies": [
+   {
+    "id": "jupiter",
+    "scale": 9,
+    "note": "Parado, com auroras próprias nos polos."
+   },
+   {
+    "id": "europa",
+    "scale": 0.4,
+    "note": "Ponto branco grande."
+   },
+   {
+    "id": "callisto",
+    "scale": 0.4,
+    "note": "Ponto cinza."
+   }
+  ],
+  "note": "Aurora toda noite: cortina verde e rosa que se inclina na direção do polo. A cor sob ela diz a polaridade: rosa é norte, verde é sul."
+ },
+ "descent": "Metade escura, metade clara, com faixas penteadas como campo arado; a bússola da nave gira uma vez inteira e trava.",
+ "palette": [
+  "#141A2A",
+  "#39425A",
+  "#6C7A94",
+  "#AAB8CC",
+  "#4FE0A0",
+  "#E86AB8"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 84,
+  "amplitude": 36,
+  "recipe": "Terreno claro: feixes de 6 a 14 sulcos paralelos (4 de fundo, 5 de largura) que se cruzam em ângulo como pano trançado. Terreno escuro: planalto velho com crateras chatas. Ilhas de magnetita de 5 a 20 blocos flutuam de 10 a 60 acima dos veios. Os sulcos funcionam como trilhos: com `natural_magnet` na mão ou bota de ferro, você desliza sem atrito a até 18 blocos por segundo na direção do polo oposto.",
+  "caves": "Salões hexagonais com faces de polaridade alternada: dá para andar nas paredes e no teto."
+ },
+ "biomes": [
+  {
+   "id": "ganymede_grooves",
+   "name": "Campos Trançados",
+   "share": 0.45,
+   "surface": "ganymede_groove_ice",
+   "under": "ganymede_rock",
+   "features": [
+    "trilhos naturais",
+    "cruzamentos"
+   ],
+   "mood": "veloz, gráfico"
+  },
+  {
+   "id": "ganymede_dark_plateau",
+   "name": "Planalto Galileu",
+   "share": 0.3,
+   "surface": "ganymede_dark_ice",
+   "under": "ganymede_rock",
+   "features": [
+    "crateras chatas",
+    "ímãs à vista"
+   ],
+   "mood": "velho e parado"
+  },
+  {
+   "id": "ganymede_floating_reef",
+   "name": "Recife Flutuante",
+   "share": 0.15,
+   "surface": "ganymede_lodestone",
+   "under": "ganymede_lodestone",
+   "features": [
+    "ilhas suspensas",
+    "pontes de limalha"
+   ],
+   "mood": "impossível"
+  },
+  {
+   "id": "ganymede_aurora_pole",
+   "name": "Polo da Aurora",
+   "share": 0.1,
+   "surface": "ganymede_polar_frost",
+   "under": "ganymede_groove_ice",
+   "features": [
+    "aurora que toca o chão",
+    "geada em pé"
+   ],
+   "mood": "catedral"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "ganymede_groove_ice",
+   "name": "Gelo Penteado",
+   "kind": "ice",
+   "colors": [
+    "#AAB8CC",
+    "#98A7BD",
+    "#BCC9DA",
+    "#7F8EA6"
+   ],
+   "look": "Linhas paralelas que giram conforme a direção do bloco e ligam com o vizinho.",
+   "hardness": 0.8,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "ganymede_dark_ice",
+   "name": "Gelo Escuro",
+   "kind": "ice",
+   "colors": [
+    "#39425A",
+    "#323A50",
+    "#444E68",
+    "#2A3144"
+   ],
+   "look": "Azul-ardósia com pó marrom preso.",
+   "hardness": 0.9
+  },
+  {
+   "id": "ganymede_rock",
+   "name": "Rocha de Ganimedes",
+   "kind": "stone",
+   "colors": [
+    "#4A5064",
+    "#40465A",
+    "#565C72",
+    "#343A4C"
+   ],
+   "look": "Granito azulado com grãos alinhados num só sentido.",
+   "hardness": 2.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "ganymede_lodestone",
+   "name": "Rocha-Ímã",
+   "kind": "metal",
+   "colors": [
+    "#23262E",
+    "#2E323C",
+    "#1A1C22",
+    "#E86AB8"
+   ],
+   "look": "Preta com linhas curvas de campo; uma ponta rosa, outra verde. Vizinhos de cor igual se empurram.",
+   "hardness": 3.0
+  },
+  {
+   "id": "ganymede_polar_frost",
+   "name": "Geada em Pé",
+   "kind": "soft",
+   "colors": [
+    "#E2F4EE",
+    "#C6E8DC",
+    "#FFFFFF",
+    "#A6D8C8"
+   ],
+   "look": "Agulhas brancas verticais com reflexo verde.",
+   "hardness": 0.3
+  }
+ ],
+ "ores": [
+  {
+   "block": "ganymede_magnet_ore",
+   "drops": "natural_magnet",
+   "host": "ganymede_rock",
+   "y": [
+    -20,
+    100
+   ],
+   "vein": 5,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Pedra preta com barba de limalha que aponta para o jogador."
+  },
+  {
+   "block": "ganymede_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "ganymede_dark_ice",
+   "y": [
+    60,
+    110
+   ],
+   "vein": 8,
+   "per_chunk": 7,
+   "tool": "stone",
+   "look": "Grãos de ferro em arcos, como desenho de ímã."
+  },
+  {
+   "block": "ganymede_deuterium_ore",
+   "drops": "deuterium_ice",
+   "host": "ganymede_groove_ice",
+   "y": [
+    50,
+    100
+   ],
+   "vein": 4,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Bolhas violeta em fila dentro dos sulcos."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "compass_elk",
+   "name": "Alce-Bússola",
+   "look": "Alce esguio cinza-azulado, chifres de ferro em arco com ponta rosa de um lado e verde do outro, fios de aurora pendurados.",
+   "size": [
+    1.4,
+    2.6
+   ],
+   "hp": 46,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "O rebanho sempre descansa virado para o norte: serve de bússola quando o mapa cai. Machos duelam com chifres que se repelem sem tocar.",
+   "spawn": "Campos Trançados, 4 a 7",
+   "drops": [
+    {
+     "item": "polar_antler",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Desliza nos sulcos com as quatro patas juntas; chifres vibram antes da investida."
+  },
+  {
+   "id": "filing_swarm",
+   "name": "Limalheiro",
+   "look": "Nuvem de 200 lascas de ferro que monta formas: peixe, mão, cadeira, você.",
+   "size": [
+    1.8,
+    1.8
+   ],
+   "hp": 30,
+   "damage": 4,
+   "temper": "neutro",
+   "behavior": "Copia a forma de quem chega perto. Puxa ferro e aço do chão e brinca com eles. Fica agressivo se você usa armadura de ferro; cobre e ouro não interessam.",
+   "spawn": "Recife Flutuante, 1 a 2",
+   "drops": [
+    {
+     "item": "minecraft:iron_nugget",
+     "count": [
+      4,
+      9
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "natural_magnet",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    }
+   ],
+   "anim": "Desmancha em poeira e remonta em 14 ticks, com lascas atrasadas nas pontas."
+  },
+  {
+   "id": "pole_twins",
+   "name": "Gêmeos Polares",
+   "look": "Dois guardiões magros de rocha-ímã, um com núcleo rosa, outro verde, ligados por um arco de luz.",
+   "size": [
+    1.0,
+    2.4
+   ],
+   "hp": 60,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Um puxa, o outro empurra, tentando prender você no meio. Se um cai, o outro o refaz em 15 s: derrube os dois juntos ou jogue um contra o outro.",
+   "spawn": "Polo da Aurora e salões, 1 par",
+   "drops": [
+    {
+     "item": "natural_magnet",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Giram um em volta do outro; estalo e aceleração quando ficam a 4 blocos."
+  },
+  {
+   "id": "rail_hare",
+   "name": "Lebre de Trilho",
+   "look": "Lebre cinza-azul com faixas de metal nas patas, orelhas em antena.",
+   "size": [
+    0.7,
+    0.8
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Desliza sem tocar o chão nos Campos Trançados, sempre no mesmo trilho. Botas magnéticas deixam você ir atrás.",
+   "spawn": "Campos Trançados, 2 a 6",
+   "drops": [
+    {
+     "item": "natural_magnet",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.25
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Orelhas apontam para o norte; deita e desliza."
+  },
+  {
+   "id": "aurora_crane",
+   "name": "Grou da Aurora",
+   "look": "Ave alta e preta com penas que pegam a cor do céu.",
+   "size": [
+    1.2,
+    2.4
+   ],
+   "hp": 26,
+   "damage": 4,
+   "temper": "pacífico",
+   "behavior": "Dança quando a aurora acende; o círculo da dança tem gravidade normal por alguns segundos.",
+   "spawn": "Polo da Aurora, 2 a 5",
+   "drops": [
+    {
+     "item": "polar_antler",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.2
+    }
+   ],
+   "anim": "Dois passos, um salto lento, asas em leque com atraso de cor."
+  },
+  {
+   "id": "iron_ox",
+   "name": "Boi de Ferro",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de metal, linhas acesas; testa-escudo, bolsa de filhotes.",
+   "size": [
+    3.1,
+    3.2
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pasta limalha; o rebanho sempre aponta para o norte.",
+   "spawn": "Sulcos, 2 a 6",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "egg_pouch",
+    "skin": "metal",
+    "pattern": "glow_lines",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "burr_wisp",
+   "name": "Carrapicho Magnético",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de metal, borda de placa; sem cabeça.",
+   "size": [
+    1.5,
+    3.8
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Gruda em quem usa armadura de ferro.",
+   "spawn": "Planalto Escuro, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "swarm",
+    "medium": "hover",
+    "head": "bare",
+    "back": "plain",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "follow_light",
+    "attack": "shard_shot",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "rift_eel",
+   "name": "Enguia de Fenda",
+   "look": "Dez a catorze segmentos que diminuem, sem pernas, barriga lisa. Pele de casca, faixas; mandíbula partida, bolsa de filhotes.",
+   "size": [
+    3.2,
+    4.0
+   ],
+   "hp": 18,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Só ataca quando a aurora apaga.",
+   "spawn": "Sulcos, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Cada segmento repete o anterior com 2 ticks de atraso; bote em S de 8 ticks.",
+   "build": {
+    "body": "serpent",
+    "niche": "predator",
+    "medium": "ground",
+    "head": "split_jaw",
+    "back": "egg_pouch",
+    "skin": "shell",
+    "pattern": "bands",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "compass_snail",
+   "name": "Tartaruga-Bússola",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, rachaduras; pente de filtro, cristais.",
+   "size": [
+    2.5,
+    4.6
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "A concha gira devagar; a ponta mostra a base mais perto.",
+   "spawn": "Planalto Escuro, 1",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "giant",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "crystal_growth",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "carry_seeds",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "pole_flip",
+   "name": "Virada dos polos",
+   "trigger": "A cada 1 a 2 dias, dura 3 minutos",
+   "effect": "Trilhos mudam de sentido, ilhas flutuantes descem 10 a 20 blocos, bússola e mapa mentem.",
+   "warning": "A aurora troca de cor de ponta a ponta e o zumbido sobe de tom por 25 s.",
+   "counter": "Sair dos trilhos, agarrar na rocha, seguir os alces."
+  },
+  {
+   "id": "metal_grab",
+   "name": "Puxão de metal",
+   "trigger": "A menos de 12 blocos de veio grande de rocha-ímã",
+   "effect": "Itens de ferro largados voam, armadura de ferro arrasta o jogador e a nave perde 30% do impulso.",
+   "warning": "Limalha se arrepia no visor e a ferramenta treme na mão 5 s antes.",
+   "counter": "Guardar o ferro, usar titânio ou alumínio, ou empurrar com `natural_magnet` virado ao contrário."
+  }
+ ],
+ "structures": [
+  {
+   "id": "sling_station",
+   "name": "Estação do Estilingue",
+   "look": "Trilho de anéis de cobre de 80 blocos apontado para o céu; religado, atira carga ou jogador até a órbita.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "battery_cell",
+    "basic_circuit",
+    "mission_log_ganymede"
+   ]
+  },
+  {
+   "id": "floating_shrine",
+   "name": "Santuário Suspenso",
+   "look": "Sete pilares de rocha-ímã que não encostam em nada, com um arco-íris de limalha no centro.",
+   "rarity": "1 a cada 450 chunks de recife",
+   "loot": [
+    "natural_magnet",
+    "minecraft:lodestone",
+    "star_chart_fragment"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "aurora_shard",
+  "where": "Quando a aurora toca o chão do polo, por 2 minutos, a luz congela em um único cristal; ele evapora se a cortina subir antes de você chegar. Cerca de 1 por noite em cada polo.",
+  "use": "Gerador de escudo da nave: desvia radiação e micrometeoros.",
+  "look": "Lasca de vidro onde verde e rosa escorrem sem se misturar."
+ },
+ "music": "Vidro esfregado e coro agudo, com ecos que trocam de lado.",
+ "disc": {
+  "item": "music_disc_ganymede",
+  "structure": "sling_station",
+  "where": "No centro do anel magnético, flutuando."
+ },
+ "conditions": {
+  "magnetic_field": 0.3,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "crater_chain"
+  ],
+  "minerals": [
+   "deuterium_ice",
+   "minecraft:raw_iron",
+   "natural_magnet"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_05"
+ ]
+}

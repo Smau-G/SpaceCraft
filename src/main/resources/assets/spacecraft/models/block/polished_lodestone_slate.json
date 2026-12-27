@@ -1,0 +1,6 @@
+{
+ "parent": "block/cube_all",
+ "textures": {
+  "all": "spacecraft:block/polished_lodestone_slate"
+ }
+}

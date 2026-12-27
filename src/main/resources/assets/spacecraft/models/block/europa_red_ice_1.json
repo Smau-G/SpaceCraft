@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/europa_red_ice_1"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/europa_red_ice_1"}}

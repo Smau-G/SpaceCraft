@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/mirror_metal_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/mirror_metal_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/mirror_metal"
+  }
+ }
+}

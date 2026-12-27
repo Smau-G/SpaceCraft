@@ -1,0 +1,6 @@
+{
+ "parent": "block/cube_all",
+ "textures": {
+  "all": "spacecraft:block/tide_lithium_ore_1"
+ }
+}

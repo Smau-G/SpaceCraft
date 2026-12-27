@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/core_alloy_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/core_alloy_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/core_alloy"
+  }
+ }
+}

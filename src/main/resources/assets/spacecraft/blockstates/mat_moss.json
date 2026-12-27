@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/mat_moss"
+   },
+   {
+    "model": "spacecraft:block/mat_moss_1"
+   },
+   {
+    "model": "spacecraft:block/mat_moss_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/mercury_hollow_stone",
+  "top": "spacecraft:block/mercury_hollow_stone",
+  "side": "spacecraft:block/mercury_hollow_stone"
+ }
+}

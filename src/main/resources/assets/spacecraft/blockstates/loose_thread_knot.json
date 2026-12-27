@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/loose_thread_knot"
+   },
+   {
+    "model": "spacecraft:block/loose_thread_knot_1"
+   }
+  ]
+ }
+}

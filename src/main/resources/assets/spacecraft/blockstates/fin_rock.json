@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/fin_rock"
+   },
+   {
+    "model": "spacecraft:block/fin_rock_1"
+   },
+   {
+    "model": "spacecraft:block/fin_rock_2"
+   }
+  ]
+ }
+}

@@ -14,7 +14,8 @@
   "radius_u": 1500,
   "period_days": 4,
   "body_radius_u": 110,
-  "tilt_deg": 0
+  "tilt_deg": 0,
+  "parking_u": 170
  },
  "gravity": 0.13,
  "day_ticks": 85000,
@@ -22,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Gelo que estala e geme longe; embaixo d'água, cantos."
+  "sound": "Gelo que estala e geme longe; embaixo d'água, cantos.",
+  "gases": {}
  },
  "temperature": {
   "day": -130,
@@ -374,6 +376,133 @@
     }
    ],
    "anim": "Patinada longa, risca o gelo com faíscas brancas."
+  },
+  {
+   "id": "tube_slug",
+   "name": "Lesma de Tubo",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, líquen; focinho macio, anel de pedrinhas.",
+   "size": [
+    3.1,
+    5.4
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Come a crosta das chaminés e as mantém abertas.",
+   "spawn": "Oceano Escondido, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "pebble_ring",
+    "skin": "shell",
+    "pattern": "lichen",
+    "behavior": "startle_wave",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "blind_dart",
+   "name": "Dardo Cego",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de couro, faixas; coroa de chifres, antenas.",
+   "size": [
+    2.9,
+    4.0
+   ],
+   "hp": 9,
+   "damage": 3,
+   "temper": "hostil",
+   "behavior": "Caça pelo tremor; pare e ele passa.",
+   "spawn": "Oceano Escondido, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "predator",
+    "medium": "water",
+    "head": "horn_crown",
+    "back": "long_antennae",
+    "skin": "skin",
+    "pattern": "bands",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "chaos_golem",
+   "name": "Placa Viva",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, mármore; anel de olhos, anel de pedrinhas.",
+   "size": [
+    2.6,
+    4.9
+   ],
+   "hp": 35,
+   "damage": 4,
+   "temper": "territorial",
+   "behavior": "Uma placa do Caos que se levanta se você minerar nela.",
+   "spawn": "Terreno do Caos, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "pebble_ring",
+    "skin": "ice",
+    "pattern": "marble",
+    "behavior": "hold_ground",
+    "attack": "shard_shot",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -414,6 +543,17 @@
    "loot": [
     "star_chart_fragment"
    ]
+  },
+  {
+   "id": "bolm_glass_dome",
+   "name": "Cúpula de Vidro Bolm",
+   "look": "Bolhas de vidro azul coladas no teto de gelo, de cabeça para baixo, com luz morna dentro.",
+   "rarity": "1 a cada 200 chunks",
+   "loot": [
+    "minecraft:glass",
+    "minecraft:prismarine_crystals"
+   ],
+   "biome": "europa_ocean"
   }
  ],
  "rare": {
@@ -427,5 +567,27 @@
   "item": "music_disc_europa",
   "structure": "ice_drill_station",
   "where": "No fundo do poço, já embaixo d'água: o Cantor do Abismo conhece a melodia."
- }
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": true,
+  "formations": [
+   "rift_valley",
+   "ice_spikes"
+  ],
+  "minerals": [
+   "deuterium_ice",
+   "sodium_salt"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "radiation",
+   "sea"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_04"
+ ]
 }

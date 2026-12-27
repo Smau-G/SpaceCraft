@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab_top",
+ "textures": {
+  "bottom": "spacecraft:block/callisto_dirty_ice",
+  "top": "spacecraft:block/callisto_dirty_ice",
+  "side": "spacecraft:block/callisto_dirty_ice"
+ }
+}

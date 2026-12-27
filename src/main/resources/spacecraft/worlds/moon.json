@@ -14,7 +14,8 @@
   "radius_u": 1400,
   "period_days": 28,
   "body_radius_u": 120,
-  "tilt_deg": 5
+  "tilt_deg": 5,
+  "parking_u": 180
  },
  "gravity": 0.17,
  "day_ticks": 192000,
@@ -22,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Só passos abafados, respiração e rádio."
+  "sound": "Só passos abafados, respiração e rádio.",
+  "gases": {}
  },
  "temperature": {
   "day": 120,
@@ -599,5 +601,29 @@
  "heat_haze": {
   "strength": 0.38,
   "when": "de dia"
- }
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "crater_chain",
+   "lava_tubes",
+   "boulder_field"
+  ],
+  "minerals": [
+   "helium3_dust",
+   "ilmenite",
+   "lunar_ice",
+   "minecraft:raw_iron"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "scorched",
+   "swing"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_01"
+ ]
 }

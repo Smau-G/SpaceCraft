@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/tee_dark_tuff_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/tee_dark_tuff_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/tee_dark_tuff"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/proxima_velvet_turf"
+   },
+   {
+    "model": "spacecraft:block/proxima_velvet_turf_1"
+   },
+   {
+    "model": "spacecraft:block/proxima_velvet_turf_2"
+   }
+  ]
+ }
+}

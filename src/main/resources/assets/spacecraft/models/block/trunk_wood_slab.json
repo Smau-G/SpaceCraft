@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/trunk_wood",
+  "top": "spacecraft:block/trunk_wood",
+  "side": "spacecraft:block/trunk_wood"
+ }
+}

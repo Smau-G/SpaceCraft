@@ -1,7 +1,7 @@
 import json,os,math,random
 from PIL import Image
 import numpy as np
-R='/home/user/mod/src/main/resources/'; A=R+'assets/spacecraft/'; D=R+'data/spacecraft/'
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../src/main/resources/'); A=R+'assets/spacecraft/'; D=R+'data/spacecraft/'
 def w(p,o):
     os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(o,open(p,'w'),ensure_ascii=False,indent=1)
 C='create:block/'

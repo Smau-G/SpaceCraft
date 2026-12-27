@@ -26,22 +26,38 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 public final class CreatureSpawner {
     private enum Place { SURFACE, AIR, TUBE, CLOUD }
+    private enum When { ANY, NIGHT, DUSK, STORM }
 
     /** chance: por tentativa, uma tentativa a cada 2 s. cap: quantos cabem em volta do jogador. */
-    private record Rule(String world, Supplier<? extends EntityType<? extends Mob>> type, Place place, boolean night, boolean hostile,
+    private record Rule(String world, Supplier<? extends EntityType<? extends Mob>> type, Place place, When when, boolean hostile,
                         int min, int max, int cap, float chance, String... biomes) {}
 
     private static final int NEAR = 26, FAR = 60, COUNT = 96;
     private static final List<Rule> RULES = List.of(
-            new Rule("moon", ModCreatures.DUST_HOPPER, Place.SURFACE, false, false, 3, 6, 10, 0.12F, "lunar_mare"),
-            new Rule("moon", ModCreatures.TUBE_STALKER, Place.TUBE, false, true, 1, 2, 4, 0.25F),
-            new Rule("moon", ModCreatures.SHADE_WISP, Place.SURFACE, true, true, 1, 3, 4, 0.15F, "lunar_shadow_crater"),
-            new Rule("mars", ModCreatures.RUST_STRIDER, Place.SURFACE, false, false, 4, 8, 8, 0.08F, "mars_dunes"),
-            new Rule("mars", ModCreatures.CANYON_RAY, Place.AIR, false, false, 2, 5, 6, 0.12F, "mars_canyon"),
-            new Rule("mars", ModCreatures.DUNE_MAW, Place.SURFACE, true, true, 1, 1, 1, 0.06F, "mars_dunes"),
-            new Rule("venus", ModCreatures.EMBER_CRAB, Place.SURFACE, false, false, 2, 4, 6, 0.10F, "venus_lava_plains"),
-            new Rule("venus", ModCreatures.CLOUD_WHALE, Place.CLOUD, false, false, 1, 1, 1, 0.05F),
-            new Rule("venus", ModCreatures.PRESSURE_GOLEM, Place.SURFACE, false, true, 1, 1, 2, 0.05F, "venus_tessera"));
+            new Rule("moon", ModCreatures.DUST_HOPPER, Place.SURFACE, When.ANY, false, 3, 6, 10, 0.12F, "lunar_mare"),
+            new Rule("moon", ModCreatures.TUBE_STALKER, Place.TUBE, When.ANY, true, 1, 2, 4, 0.25F),
+            new Rule("moon", ModCreatures.SHADE_WISP, Place.SURFACE, When.NIGHT, true, 1, 3, 4, 0.15F, "lunar_shadow_crater"),
+            new Rule("moon", ModCreatures.GLASS_LARK, Place.SURFACE, When.ANY, false, 5, 9, 9, 0.08F, "lunar_mare"),
+            new Rule("moon", ModCreatures.REGOLITH_MOLE, Place.SURFACE, When.ANY, false, 1, 2, 3, 0.06F, "lunar_mare"),
+            new Rule("moon", ModCreatures.TIDE_MIMIC, Place.SURFACE, When.ANY, true, 1, 1, 1, 0.012F, "lunar_mare"),
+            new Rule("moon", ModCreatures.CRATER_GRAZER, Place.SURFACE, When.ANY, false, 1, 3, 4, 0.08F, "lunar_highlands"),
+            new Rule("moon", ModCreatures.EARTHSHINE_MOTH, Place.SURFACE, When.NIGHT, false, 4, 10, 10, 0.12F, "lunar_highlands"),
+            new Rule("moon", ModCreatures.VAULT_CRAWLER, Place.TUBE, When.ANY, false, 1, 3, 4, 0.2F),
+            new Rule("moon", ModCreatures.ICE_SCARAB, Place.SURFACE, When.ANY, false, 2, 4, 5, 0.12F, "lunar_shadow_crater"),
+            new Rule("mars", ModCreatures.RUST_STRIDER, Place.SURFACE, When.ANY, false, 4, 8, 8, 0.08F, "mars_dunes"),
+            new Rule("mars", ModCreatures.CANYON_RAY, Place.AIR, When.ANY, false, 2, 5, 6, 0.12F, "mars_canyon"),
+            new Rule("mars", ModCreatures.DUNE_MAW, Place.SURFACE, When.NIGHT, true, 1, 1, 1, 0.06F, "mars_dunes"),
+            new Rule("mars", ModCreatures.SAIL_CRAB, Place.SURFACE, When.ANY, false, 8, 16, 18, 0.10F, "mars_dunes"),
+            new Rule("mars", ModCreatures.DUST_FOX, Place.SURFACE, When.ANY, false, 1, 3, 3, 0.06F, "mars_dunes"),
+            new Rule("mars", ModCreatures.CLIFF_GOAT, Place.SURFACE, When.ANY, false, 3, 6, 7, 0.10F, "mars_canyon"),
+            new Rule("mars", ModCreatures.FROST_SHRIMP, Place.SURFACE, When.ANY, false, 6, 14, 16, 0.14F, "mars_polar"),
+            new Rule("mars", ModCreatures.OLYMPUS_TUSKER, Place.SURFACE, When.ANY, false, 1, 2, 2, 0.05F, "mars_volcanic"),
+            new Rule("mars", ModCreatures.LAKE_GHOST, Place.SURFACE, When.DUSK, false, 5, 12, 12, 0.20F, "mars_ancient_lake"),
+            new Rule("mars", ModCreatures.OPAL_VIPER, Place.SURFACE, When.ANY, true, 1, 1, 2, 0.05F, "mars_ancient_lake"),
+            new Rule("mars", ModCreatures.STORM_CROW, Place.AIR, When.STORM, true, 3, 7, 7, 0.25F),
+            new Rule("venus", ModCreatures.EMBER_CRAB, Place.SURFACE, When.ANY, false, 2, 4, 6, 0.10F, "venus_lava_plains"),
+            new Rule("venus", ModCreatures.CLOUD_WHALE, Place.CLOUD, When.ANY, false, 1, 1, 1, 0.05F),
+            new Rule("venus", ModCreatures.PRESSURE_GOLEM, Place.SURFACE, When.ANY, true, 1, 1, 2, 0.05F, "venus_tessera"));
 
     private CreatureSpawner() {}
 
@@ -90,7 +106,9 @@ public final class CreatureSpawner {
         }
         BlockPos at = BlockPos.containing(x, gy, z);
         if (!level.getFluidState(at).isEmpty() || !WorldSense.inBiome(level, at, r.biomes)) return null;
-        if (r.night && WorldSense.sun(level, x, z) > -0.05) {
+        if (r.when == When.DUSK && Math.abs(WorldSense.sun(level, x, z)) > 0.22) return null;
+        if (r.when == When.STORM && !Omens.now(level, Omens.Kind.STORM, new Vec3(x, y, z))) return null;
+        if (r.when == When.NIGHT && WorldSense.sun(level, x, z) > -0.05) {
             // a cratera da sombra eterna e sempre noite
             if (level.getBiome(at).unwrapKey().map(k -> !k.location().getPath().equals("lunar_shadow_crater")).orElse(true)) return null;
         }

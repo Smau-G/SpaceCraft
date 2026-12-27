@@ -1,0 +1,661 @@
+{
+ "id": "trappist_1e",
+ "name": {
+  "pt": "TRAPPIST-1e",
+  "en": "TRAPPIST-1e"
+ },
+ "system": "trappist_1",
+ "kind": "planet",
+ "parent": "trappist_1_star",
+ "tier": 5,
+ "theme": "Fim de tarde eterno com mundos vizinhos do tamanho da Lua passando no céu.",
+ "wow": "Você planta os pés num penhasco lilás e vê quatro planetas em fila, dois deles maiores que a Lua da Terra, com nuvens e sombra própria.",
+ "orbit": {
+  "radius_u": 6200,
+  "period_days": 6,
+  "body_radius_u": 290,
+  "tilt_deg": 0,
+  "parking_u": 377
+ },
+ "gravity": 0.82,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.8,
+  "wind": 0.8,
+  "sound": "Vento contínuo que canta nos furos da rocha em notas longas.",
+  "gases": {
+   "N2": 80,
+   "CO2": 14,
+   "O2": 5
+  }
+ },
+ "temperature": {
+  "day": 28,
+  "night": -60,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#4A3A78",
+  "horizon": "#FF9A78",
+  "fog": "#C88AA8",
+  "fog_end_chunks": 28,
+  "sunset": [
+   "#FF9A78",
+   "#FFC8A0"
+  ],
+  "stars_by_day": true,
+  "sun_scale": 2.2,
+  "bodies": [
+   {
+    "id": "trappist_1b",
+    "scale": 0.7,
+    "note": "Pequeno e escuro, passa na frente da estrela."
+   },
+   {
+    "id": "trappist_1c",
+    "scale": 0.9,
+    "note": "Cor de tijolo."
+   },
+   {
+    "id": "trappist_1d",
+    "scale": 1.3,
+    "note": "Bege com faixa branca, em fase crescente perto da estrela."
+   },
+   {
+    "id": "trappist_1f",
+    "scale": 1.8,
+    "note": "O maior do céu: azul-petróleo com ilhas. É destino, dá para apontar a nave e ir."
+   },
+   {
+    "id": "trappist_1g",
+    "scale": 1.0,
+    "note": "Branco-azulado."
+   },
+   {
+    "id": "trappist_1h",
+    "scale": 0.4,
+    "note": "Bolinha de gelo."
+   }
+  ],
+  "note": "As posições vêm das órbitas; a cada 9 dias do jogo d, f e g se alinham."
+ },
+ "descent": "Os vizinhos ficam no vidro o tempo todo; a borda do planeta mostra uma linha de luz rosa, e a nave entra exatamente nela, com o vento empurrando de lado.",
+ "palette": [
+  "#2E2450",
+  "#5A4688",
+  "#9A6EA8",
+  "#E08AA0",
+  "#FFB890",
+  "#8FE0D8"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 90,
+  "amplitude": 80,
+  "recipe": "Cristas compridas todas na direção do vento (leste-oeste), separadas por vales de 30 a 60. Rochas furadas em arco: subtrair ruído 3D acima do y 110. Terraços naturais a cada 6 blocos nas encostas.",
+  "caves": "Túneis de vento retos que atravessam a crista; correnteza empurra 4 blocos por segundo."
+ },
+ "biomes": [
+  {
+   "id": "trappist_wind_terraces",
+   "name": "Terraços do Vento",
+   "share": 0.45,
+   "surface": "lilac_turf",
+   "under": "dusk_stone",
+   "features": [
+    "degraus",
+    "árvores inclinadas a favor do vento"
+   ],
+   "mood": "aberto, musical"
+  },
+  {
+   "id": "trappist_arch_forest",
+   "name": "Bosque dos Arcos",
+   "share": 0.3,
+   "surface": "lilac_turf",
+   "under": "dusk_stone",
+   "features": [
+    "arcos de pedra de 20 a 50",
+    "cipós com sementes voadoras"
+   ],
+   "mood": "protegido e dourado"
+  },
+  {
+   "id": "trappist_shadow_edge",
+   "name": "Beira da Sombra",
+   "share": 0.25,
+   "surface": "dusk_gravel",
+   "under": "dusk_stone",
+   "features": [
+    "poças de água turquesa acesa",
+    "neve fina"
+   ],
+   "mood": "azul, frio, quieto",
+   "temperature": {
+    "day": -35,
+    "night": -60
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "lilac_turf",
+   "name": "Relva Lilás",
+   "kind": "grass",
+   "colors": [
+    "#9A6EA8",
+    "#8A5E9A",
+    "#B284BC",
+    "#744C88"
+   ],
+   "look": "Fios curtos deitados todos para o mesmo lado.",
+   "hardness": 0.6
+  },
+  {
+   "id": "dusk_stone",
+   "name": "Pedra do Crepúsculo",
+   "kind": "stone",
+   "colors": [
+    "#5A4688",
+    "#4C3A78",
+    "#6A5698",
+    "#7E6AAA"
+   ],
+   "look": "Linhas finas de vento, com furinhos escuros.",
+   "hardness": 1.6,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "dusk_gravel",
+   "name": "Cascalho da Sombra",
+   "kind": "falling",
+   "colors": [
+    "#3C3464",
+    "#4A4278",
+    "#2E2450",
+    "#8FE0D8"
+   ],
+   "look": "Pedrinhas índigo com raras turquesa.",
+   "hardness": 0.6
+  },
+  {
+   "id": "singing_stone",
+   "name": "Pedra Cantora",
+   "kind": "stone",
+   "colors": [
+    "#E08AA0",
+    "#C87490",
+    "#F2A8B4",
+    "#A85C7C"
+   ],
+   "look": "Rosa com três furos em cada face. Toca nota diferente conforme os blocos de ar atrás dela.",
+   "hardness": 1.4,
+   "family": [
+    "chiseled",
+    "slab"
+   ]
+  }
+ ],
+ "plants": [
+  {
+   "id": "lean_tree",
+   "name": "Árvore-Vela",
+   "look": "Tronco curvo e copa coral em triângulo, sempre apontando a favor do vento.",
+   "use": "Madeira clara que resiste a vento; bússola natural."
+  },
+  {
+   "id": "kite_seed",
+   "name": "Semente-Pipa",
+   "look": "Folha em losango presa num fio, voa a 10 blocos do chão.",
+   "use": "Segurar a maior plana por 30 s."
+  }
+ ],
+ "ores": [
+  {
+   "block": "dusk_neodymium_ore",
+   "drops": "raw_neodymium",
+   "host": "dusk_stone",
+   "y": [
+    -40,
+    100
+   ],
+   "vein": 6,
+   "per_chunk": 7,
+   "tool": "diamond",
+   "look": "Barras rosa-prata coladas em pares."
+  },
+  {
+   "block": "dusk_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "dusk_stone",
+   "y": [
+    -64,
+    40
+   ],
+   "vein": 7,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Pepitas douradas contra o roxo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "ribbon_glider",
+   "name": "Fita-do-Vento",
+   "look": "Animal em fita de 5 blocos, coral de um lado e turquesa do outro, cabeça de losango.",
+   "size": [
+    1.2,
+    0.4
+   ],
+   "hp": 16,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Voa contra o vento quase parado, em grupos que formam escada. Alimentada com semente-pipa, carrega o jogador até o próximo arco.",
+   "spawn": "Terraços, 3 a 8",
+   "drops": [
+    {
+     "item": "wind_ribbon",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Onda em 12 partes, cada uma 2 ticks atrás da anterior."
+  },
+  {
+   "id": "terrace_tortoise",
+   "name": "Jardineiro",
+   "look": "Tartaruga alta de casco em degraus com relva e florzinhas crescendo em cima.",
+   "size": [
+    2.2,
+    1.8
+   ],
+   "hp": 70,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Replanta o que comeu. Seguir uma leva a poça de água; dá para plantar no casco.",
+   "spawn": "Bosque, 1 a 2",
+   "drops": [
+    {
+     "item": "terrace_shell",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Um passo a cada 2 s, casco balança com atraso."
+  },
+  {
+   "id": "eclipse_heron",
+   "name": "Garça do Eclipse",
+   "look": "Ave de pernas longas, corpo índigo, bico em agulha branca, disco claro no peito.",
+   "size": [
+    1.0,
+    2.6
+   ],
+   "hp": 34,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Só ataca quando um planeta cobre a estrela: nesses 60 s defende o território em bando.",
+   "spawn": "Beira da Sombra, 2 a 4",
+   "drops": [
+    {
+     "item": "heron_quill",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Imóvel numa perna; bicada de 4 ticks com o pescoço em S."
+  },
+  {
+   "id": "arch_monkey",
+   "name": "Macaco dos Arcos",
+   "look": "Macaco verde-musgo de cauda dupla e asas de pele curtas.",
+   "size": [
+    0.8,
+    0.9
+   ],
+   "hp": 14,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Atravessa os arcos planando em corrente, um segurando o outro. Traz de volta item que caiu lá embaixo, por comida.",
+   "spawn": "Bosque dos Arcos, 4 a 8",
+   "drops": [
+    {
+     "item": "wind_ribbon",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Corrente de cinco balança e solta o último."
+  },
+  {
+   "id": "gloom_cat",
+   "name": "Gato da Beira",
+   "look": "Felino cinza com sete pintas no dorso.",
+   "size": [
+    1.2,
+    1.0
+   ],
+   "hp": 34,
+   "damage": 7,
+   "temper": "hostil",
+   "behavior": "Só ataca quem está na sombra. As pintas acendem conforme os planetas nascem: sete acesas e ele dorme.",
+   "spawn": "Beira da Sombra, 1",
+   "drops": [
+    {
+     "item": "terrace_shell",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    }
+   ],
+   "anim": "Rasteja na linha de sombra."
+  },
+  {
+   "id": "wind_ox",
+   "name": "Boi de Vento",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, faixas; coroa de chifres.",
+   "size": [
+    1.8,
+    1.4
+   ],
+   "hp": 23,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Deita de costas para o vento; o rebanho aponta o caminho.",
+   "spawn": "Terraços de Vento, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "startle_wave",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "arch_mite",
+   "name": "Miúdo de Arco",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, linhas acesas; sem cabeça, bolsas de luz.",
+   "size": [
+    0.7,
+    0.5
+   ],
+   "hp": 8,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Cola pedrinhas e aumenta o arco.",
+   "spawn": "Bosque de Arcos, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "cloud_defend",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "sail_sidler",
+   "name": "Lateral-Vela",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de casca, pintas; anel de olhos, chaminés.",
+   "size": [
+    1.2,
+    0.8
+   ],
+   "hp": 21,
+   "damage": 5,
+   "temper": "neutro",
+   "behavior": "Abre a vela e deixa o vento levar.",
+   "spawn": "Terraços de Vento, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "heat_vents",
+    "skin": "shell",
+    "pattern": "spots",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "seven_swallow",
+   "name": "Andorinha dos Sete",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, faixas; bico longo.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 7,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Aparecem mais quando os planetas se alinham.",
+   "spawn": "Bosque de Arcos, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "carry_seeds",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "terminator_gale",
+   "name": "Ventania da borda",
+   "trigger": "A cada 15 a 30 minutos, por 90 s",
+   "effect": "Empurra 6 blocos por segundo para o lado escuro; quem está no ar vai longe.",
+   "warning": "As Fitas descem e as pedras cantoras sobem uma oitava, 25 s antes.",
+   "counter": "Ficar atrás de crista ou em arco, agachar, ou prender corda."
+  },
+  {
+   "id": "planet_eclipse",
+   "name": "Eclipse dos vizinhos",
+   "trigger": "Quando b, c ou d passa na frente da estrela, cerca de 1 por hora",
+   "effect": "60 s de escuro, -30 °C, Garças em alerta.",
+   "warning": "Uma mordida preta aparece no disco da estrela 30 s antes.",
+   "counter": "Afastar-se dos ninhos ou acender fogueira elétrica."
+  }
+ ],
+ "structures": [
+  {
+   "id": "seven_dials",
+   "name": "Relógio dos Sete",
+   "look": "Praça redonda com sete arcos de tamanhos diferentes; cada arco enquadra um planeta na hora certa.",
+   "rarity": "1 a cada 450 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "heron_quill",
+    "minecraft:amethyst_shard"
+   ]
+  },
+  {
+   "id": "kite_station",
+   "name": "Estação das Pipas",
+   "look": "Laboratório pequeno preso por cabos a três pipas geradoras ainda no ar.",
+   "rarity": "1 a cada 180 chunks",
+   "loot": [
+    "basic_circuit",
+    "solar_cell",
+    "mission_log_trappist_1e"
+   ]
+  },
+  {
+   "id": "tarv_relay_spire",
+   "name": "Torre de Repasse",
+   "look": "Três búzios de cobre empilhados sobre um arco de pedra; os macacos dos arcos não chegam perto.",
+   "rarity": "1 a cada 700 chunks",
+   "loot": [
+    "basic_circuit",
+    "signal_recorder"
+   ],
+   "biome": "trappist_wind_terraces"
+  },
+  {
+   "id": "pauru_spore_colony",
+   "name": "Colônia de Esporos",
+   "look": "Cogumelos novos sobre um arco. Vieram pelo espaço do mundo vizinho, e já sabem quem você é.",
+   "rarity": "1 a cada 600 chunks",
+   "loot": [
+    "minecraft:brown_mushroom"
+   ],
+   "biome": "trappist_arch_forest"
+  }
+ ],
+ "rare": {
+  "item": "sevenfold_prism",
+  "where": "No centro do Relógio dos Sete, só durante o alinhamento de d, f e g, por 3 minutos; fora dali não existe.",
+  "use": "Lente do mapa estelar completo: mostra sistemas gerados num raio de 50 anos-luz.",
+  "look": "Prisma com sete faces, cada uma da cor de um mundo."
+ },
+ "facts": "Real: 40,7 anos-luz, órbita de 6,10 dias, 0,82 g, sete planetas rochosos muito próximos. Inventado: ar, vida e cor.",
+ "music": "Flautas graves afinadas com as pedras cantoras, harpa espaçada.",
+ "disc": {
+  "item": "music_disc_trappist_1e",
+  "structure": "seven_dials",
+  "where": "No centro dos sete relógios, quando os sete planetas aparecem."
+ },
+ "conditions": {
+  "magnetic_field": 0.4,
+  "sea": false,
+  "formations": [
+   "arches",
+   "yardangs",
+   "mesas"
+  ],
+  "minerals": [
+   "minecraft:raw_gold",
+   "raw_neodymium"
+  ],
+  "life": [
+   "mild",
+   "windy",
+   "dim_star"
+  ]
+ }
+}

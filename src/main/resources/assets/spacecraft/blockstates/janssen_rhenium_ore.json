@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/janssen_rhenium_ore"
+   },
+   {
+    "model": "spacecraft:block/janssen_rhenium_ore_1"
+   }
+  ]
+ }
+}

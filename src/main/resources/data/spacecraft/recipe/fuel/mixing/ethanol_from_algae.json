@@ -1,0 +1,23 @@
+{
+ "type": "create:mixing",
+ "heat_requirement": "heated",
+ "ingredients": [
+  {
+   "item": "spacecraft:algae"
+  },
+  {
+   "item": "spacecraft:algae"
+  },
+  {
+   "type": "neoforge:single",
+   "amount": 250,
+   "fluid": "minecraft:water"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:ethanol",
+   "amount": 250
+  }
+ ]
+}

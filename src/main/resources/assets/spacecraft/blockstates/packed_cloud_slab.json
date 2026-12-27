@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/packed_cloud_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/packed_cloud_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/packed_cloud"
+  }
+ }
+}

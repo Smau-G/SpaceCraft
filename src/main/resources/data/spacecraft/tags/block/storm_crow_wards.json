@@ -1,0 +1,11 @@
+{
+ "values": [
+  "minecraft:sea_lantern",
+  "minecraft:beacon",
+  "minecraft:glowstone",
+  {
+   "id": "spacecraft:led_lamp",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/hovering_brick_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/hovering_brick_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/hovering_brick"
+  }
+ }
+}

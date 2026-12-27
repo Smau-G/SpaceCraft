@@ -1,0 +1,8 @@
+{
+ "parent": "block/outer_stairs",
+ "textures": {
+  "bottom": "spacecraft:block/iapetus_ridge_stone",
+  "top": "spacecraft:block/iapetus_ridge_stone",
+  "side": "spacecraft:block/iapetus_ridge_stone"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "fuel_tower",
+ "ticks": 10,
+ "heat": "none",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:hydrazine",
+   "amount": 50
+  },
+  {
+   "fluid": "spacecraft:nitrogen_tetroxide",
+   "amount": 50
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:hypergolic_fuel",
+   "amount": 100
+  }
+ ]
+}

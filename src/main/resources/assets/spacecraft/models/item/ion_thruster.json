@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "spacecraft:item/ion_thruster"
- }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "spacecraft:item/ion_thruster"}}

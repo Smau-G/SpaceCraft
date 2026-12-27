@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/hovering_brick"
+   },
+   {
+    "model": "spacecraft:block/hovering_brick_1"
+   },
+   {
+    "model": "spacecraft:block/hovering_brick_2"
+   }
+  ]
+ }
+}

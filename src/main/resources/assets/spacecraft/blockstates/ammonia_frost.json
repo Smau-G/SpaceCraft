@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/ammonia_frost"
+   },
+   {
+    "model": "spacecraft:block/ammonia_frost_1"
+   },
+   {
+    "model": "spacecraft:block/ammonia_frost_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/tide_zinc_ore"
+   },
+   {
+    "model": "spacecraft:block/tide_zinc_ore_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/tarval_listening_copper_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/tarval_listening_copper_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/tarval_listening_copper"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 400,
+ "heat": "superheated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:liquid_hydrogen",
+   "amount": 250
+  }
+ ],
+ "item_inputs": [
+  {
+   "item": "spacecraft:antimatter_trace",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:deuterium_ice",
+   "count": 1
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:antimatter_fuel",
+   "amount": 250
+  }
+ ]
+}

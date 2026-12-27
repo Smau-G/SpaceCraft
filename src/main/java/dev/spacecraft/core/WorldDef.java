@@ -60,6 +60,9 @@ public final class WorldDef {
         for (int i = 0; i < p.size(); i++) palette[i] = hex(p.get(i).getAsString());
     }
 
+    /** Ficha feita na hora, para mundos gerados. */
+    static WorldDef of(String id, JsonObject o) { return new WorldDef(id, o); }
+
     /** Devolve null se nao houver ficha para o corpo (ele aparece no ceu, mas ainda nao tem chao). */
     public static WorldDef get(String id) {
         WorldDef d = CACHE.get(id);

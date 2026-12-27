@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/k186_needle_floor_top_1", "side": "spacecraft:block/k186_needle_floor_side_1", "bottom": "spacecraft:block/k186_needle_floor_bottom"}}

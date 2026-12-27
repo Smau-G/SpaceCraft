@@ -1,15 +1,1 @@
-{
-  "variants": {
-    "": [
-      {
-        "model": "spacecraft:block/mars_basalt"
-      },
-      {
-        "model": "spacecraft:block/mars_basalt_1"
-      },
-      {
-        "model": "spacecraft:block/mars_basalt_2"
-      }
-    ]
-  }
-}
+{"variants": {"": [{"model": "spacecraft:block/mars_basalt"}, {"model": "spacecraft:block/mars_basalt_1"}, {"model": "spacecraft:block/mars_basalt_2"}]}}

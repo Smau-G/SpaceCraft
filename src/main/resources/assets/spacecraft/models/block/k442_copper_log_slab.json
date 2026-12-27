@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/k442_copper_log",
+  "top": "spacecraft:block/k442_copper_log",
+  "side": "spacecraft:block/k442_copper_log"
+ }
+}

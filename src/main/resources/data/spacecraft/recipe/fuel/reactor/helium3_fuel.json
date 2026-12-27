@@ -1,0 +1,24 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 100,
+ "heat": "superheated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:deuterium_fuel",
+   "amount": 250
+  }
+ ],
+ "item_inputs": [
+  {
+   "item": "spacecraft:helium3_dust",
+   "count": 1
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:helium3_fuel",
+   "amount": 250
+  }
+ ]
+}

@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/asteroid_rock"
-   },
-   {
-    "model": "spacecraft:block/asteroid_rock_1"
-   },
-   {
-    "model": "spacecraft:block/asteroid_rock_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/asteroid_rock"}, {"model": "spacecraft:block/asteroid_rock_1"}, {"model": "spacecraft:block/asteroid_rock_2"}, {"model": "spacecraft:block/asteroid_rock_3"}]}}

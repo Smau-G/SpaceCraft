@@ -13,7 +13,9 @@ public final class Body {
     public final Kind kind;
     public final StarSystem system;
     public final Body parent;
+    /** Muda so por {@link Universe#arrange}. */
     public final Vector3d pos;
+    final Vector3d base;
     public final double radius;
     /** Pode ser null: corpo que se ve mas onde ainda nao se pousa. */
     public final WorldDef def;
@@ -24,10 +26,14 @@ public final class Body {
     public final int[] palette;
     /** Raio interno e externo dos aneis, em raios do corpo; 0 = sem aneis. */
     public final double ringIn, ringOut;
+    /** Nome proprio de quem nao tem ficha; null usa o texto do idioma. */
+    public String name;
+    /** Tudo que o gerador disse deste corpo; null nos escritos a mao. */
+    public dev.spacecraft.universe.Model.Planet planet;
 
     Body(String id, Kind kind, StarSystem system, Body parent, Vector3d pos, double radius, WorldDef def, int cell, long seed,
          int[] palette, double ringIn, double ringOut) {
-        this.id = id; this.kind = kind; this.system = system; this.parent = parent; this.pos = pos; this.radius = radius;
+        this.id = id; this.kind = kind; this.system = system; this.parent = parent; this.pos = pos; this.base = new Vector3d(pos); this.radius = radius;
         this.def = def; this.cell = cell; this.seed = seed;
         this.palette = def != null ? def.palette : palette;
         this.ringIn = ringIn; this.ringOut = ringOut;

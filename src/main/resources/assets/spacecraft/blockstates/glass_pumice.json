@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/glass_pumice"
+   },
+   {
+    "model": "spacecraft:block/glass_pumice_1"
+   },
+   {
+    "model": "spacecraft:block/glass_pumice_2"
+   }
+  ]
+ }
+}

@@ -32,6 +32,73 @@ public final class BasicScenes {
         });
         // -Pcena=chao:moon  fotos do chao em varias horas do dia
         for (Body b : Universe.SOL.bodies) if (b.landable() && !b.isEarth()) Scenes.ALL.put("chao:" + b.id, () -> new Ground(b));
+        // seis temas de mundo gerado por vez: temas:0 a temas:5
+        for (int i = 0; i < 6; i++) { int g = i; Scenes.ALL.put("temas:" + g, () -> new Themes(g * 6)); }
+        // um tema so, de perto e do alto: tema:hollow_world
+        for (var t : dev.spacecraft.core.Generated.catalog().themes) Scenes.ALL.put("tema:" + t.id(), () -> new Theme(t.id()));
+    }
+
+    /** Leva ate o mundo gerado mais perto do Sol com aquele tema; devolve o corpo quando o cliente ja o conhece. */
+    private static java.util.List<dev.spacecraft.universe.Model.StarSystem> near;
+    static Body visit(Minecraft mc, String theme) {
+        if (near == null) near = dev.spacecraft.core.Generated.near(new double[3], 3, 600);
+        for (var s : near) for (var p : s.landable()) if (p.surface().theme().id().equals(theme)) {
+            Body b = Universe.body(p.id());
+            if (b == null) { var server = mc.getSingleplayerServer(); server.execute(() -> dev.spacecraft.world.Home.open(server, s.id())); }
+            return b;
+        }
+        throw new IllegalStateException("nenhum mundo perto com o tema " + theme);
+    }
+
+    static void place(Body b, double dx, double dz, double up, int yaw, int pitch) {
+        double y = Math.min(318, dev.spacecraft.core.Surface.of(b).height(dx, dz) + up);
+        Scene.command("execute in spacecraft:cosmos run tp @s " + (int) (b.originX() + dx) + " " + (int) y + " " + (int) (b.originZ() + dz) + " " + yaw + " " + pitch);
+    }
+
+    static final class Themes implements Scene {
+        private final java.util.List<String> ids;
+        private int at, since;
+        private Body body;
+        Themes(int from) { ids = dev.spacecraft.core.Generated.catalog().themes.stream().map(t -> t.id()).skip(from).limit(6).toList(); }
+        @Override public boolean tick(int t, Minecraft mc) {
+            if (t == 5) Scene.command("gamemode spectator");
+            if (t < 10) return false;
+            if (at >= ids.size()) return true;
+            if (body == null) {
+                if ((body = visit(mc, ids.get(at))) == null) return false;
+                System.out.println("CENA: " + ids.get(at) + " em " + body.id + " " + body.name + " g=" + body.gravity() + " raio=" + body.radius);
+                since = t;
+                place(body, 0, 0, 14, 35, 12);
+                Scene.command("time set " + (long) (body.dayTicks() * 0.15));
+            }
+            if (t - since == 230) { Scene.shot("tema_" + ids.get(at)); }
+            if (t - since > 236) { body = null; at++; }
+            return false;
+        }
+    }
+
+    static final class Theme implements Scene {
+        private final String id;
+        private int since;
+        private Body body;
+        Theme(String id) { this.id = id; }
+        @Override public boolean tick(int t, Minecraft mc) {
+            if (t == 5) Scene.command("gamemode spectator");
+            if (t < 10) return false;
+            if (body == null) {
+                if ((body = visit(mc, id)) == null) return false;
+                since = t;
+                Scene.command("time set " + (long) (body.dayTicks() * 0.18));
+                place(body, 200, 40, 5, 120, 4);
+            }
+            int a = t - since;
+            if (a == 220) Scene.shot("tema_" + id + "_perto");
+            if (a == 222) place(body, 200, 40, 60, 210, 24);
+            if (a == 330) Scene.shot("tema_" + id + "_alto");
+            if (a == 332) place(body, -300, 200, 9, 300, 6);
+            if (a == 470) Scene.shot("tema_" + id + "_outro");
+            return a > 476;
+        }
     }
 
     record Ground(Body b) implements Scene {

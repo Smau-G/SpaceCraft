@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "spacecraft:block/lunar_glass"
-    }
-  }
-}
+{"variants": {"": [{"model": "spacecraft:block/lunar_glass"}]}}

@@ -1,0 +1,665 @@
+{
+ "id": "farewell",
+ "name": {
+  "pt": "Adeus",
+  "en": "Farewell"
+ },
+ "system": "betelgeuse",
+ "kind": "planet",
+ "parent": "betelgeuse_star",
+ "tier": 5,
+ "theme": "Outono sem fim debaixo de uma estrela condenada, num mundo que já se despediu.",
+ "wow": "A estrela ocupa meio céu e respira: o disco vermelho cresce e encolhe, e a cada volta uma chuva de folhas douradas cai do bosque inteiro.",
+ "orbit": {
+  "radius_u": 26000,
+  "period_days": 180,
+  "body_radius_u": 260,
+  "tilt_deg": 17,
+  "parking_u": 338
+ },
+ "gravity": 0.75,
+ "day_ticks": 72000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.6,
+  "wind": 0.25,
+  "sound": "Folha seca, sino solto, ronco muito baixo da estrela.",
+  "gases": {
+   "N2": 82,
+   "CO2": 9,
+   "O2": 8
+  }
+ },
+ "temperature": {
+  "day": 38,
+  "night": 4,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#6A1E1A",
+  "horizon": "#FFB060",
+  "fog": "#D07A48",
+  "fog_end_chunks": 24,
+  "sunset": [
+   "#FF5A2A",
+   "#FFC46A"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 16.0,
+  "bodies": [
+   {
+    "id": "siwarha",
+    "scale": 0.1,
+    "note": "Companheira azul-branca que mergulha na borda da gigante e some."
+   }
+  ],
+  "note": "O disco tem bolhas de convecção enormes, que mudam ao longo de um dia. Depois da supernova: céu de nebulosa em anéis, estrela vira ponto branco."
+ },
+ "descent": "A gigante não cabe na janela; a nave desce contra a luz e o mundo aparece como lasca dourada, com cidades apagadas em desenho de raiz.",
+ "palette": [
+  "#3A1A18",
+  "#7A3A20",
+  "#B8642A",
+  "#E8A038",
+  "#F8D880",
+  "#8AA0C8"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 78,
+  "amplitude": 46,
+  "recipe": "Vales suaves com rios secos largos, morros redondos e avenidas antigas em curva (faixa lisa de 9 blocos que segue o relevo). Bosques em círculos plantados. Cofres descem em espiral até o y -40.",
+  "caves": "Cofres e cisternas interligadas; poucas cavernas naturais."
+ },
+ "biomes": [
+  {
+   "id": "farewell_gold_groves",
+   "name": "Bosques Dourados",
+   "share": 0.45,
+   "surface": "leaf_litter_turf",
+   "under": "farewell_clay",
+   "features": [
+    "árvores em anel",
+    "folhas que caem no ritmo da estrela"
+   ],
+   "mood": "lindo e triste"
+  },
+  {
+   "id": "farewell_dry_rivers",
+   "name": "Rios de Vidro Seco",
+   "share": 0.3,
+   "surface": "amber_silt",
+   "under": "farewell_clay",
+   "features": [
+    "leitos vazios",
+    "barcos de pedra"
+   ],
+   "mood": "saudade"
+  },
+  {
+   "id": "farewell_empty_avenues",
+   "name": "Avenidas Vazias",
+   "share": 0.25,
+   "surface": "avenue_tile",
+   "under": "farewell_clay",
+   "features": [
+    "torres sem porta",
+    "lâmpadas que ainda acendem à noite"
+   ],
+   "mood": "arrumado para ninguém"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "leaf_litter_turf",
+   "name": "Relva de Folhas",
+   "kind": "grass",
+   "colors": [
+    "#E8A038",
+    "#B8642A",
+    "#F8D880",
+    "#7A3A20"
+   ],
+   "look": "Folhas de três formatos espalhadas; chutar levanta partículas.",
+   "hardness": 0.6
+  },
+  {
+   "id": "farewell_clay",
+   "name": "Barro do Adeus",
+   "kind": "soft",
+   "colors": [
+    "#7A3A20",
+    "#8C4628",
+    "#662E1A",
+    "#A05A38"
+   ],
+   "look": "Barro com marcas de mão muito raras.",
+   "hardness": 0.7
+  },
+  {
+   "id": "amber_silt",
+   "name": "Lodo Âmbar",
+   "kind": "falling_soft",
+   "colors": [
+    "#D08A40",
+    "#C07C36",
+    "#E09E54",
+    "#A8682C"
+   ],
+   "look": "Areia fina em linhas de rio.",
+   "hardness": 0.5
+  },
+  {
+   "id": "avenue_tile",
+   "name": "Ladrilho da Avenida",
+   "kind": "stone",
+   "colors": [
+    "#C8B8A0",
+    "#B4A48C",
+    "#DACCB6",
+    "#8AA0C8"
+   ],
+   "look": "Mosaico creme com um caquinho azul em cada bloco.",
+   "hardness": 2.0,
+   "family": [
+    "stairs",
+    "slab",
+    "wall",
+    "pillar"
+   ]
+  }
+ ],
+ "plants": [
+  {
+   "id": "pulse_maple",
+   "name": "Bordo-Pulsante",
+   "look": "Árvore dourada de tronco cinza; solta folhas quando a estrela encolhe e brota quando cresce.",
+   "use": "Madeira cinza e seiva doce."
+  },
+  {
+   "id": "goodbye_bell",
+   "name": "Sino-do-Adeus",
+   "look": "Flor azul pendurada que toca ao vento.",
+   "use": "Tinta azul; toque pausado acalma os Zeladores.",
+   "light": 3
+  }
+ ],
+ "ores": [
+  {
+   "block": "farewell_technetium_ore",
+   "drops": "raw_technetium",
+   "host": "farewell_clay",
+   "y": [
+    -64,
+    50
+   ],
+   "vein": 5,
+   "per_chunk": 6,
+   "tool": "diamond",
+   "look": "Pastilhas prata com luz azul fraca."
+  },
+  {
+   "block": "farewell_redstone_ore",
+   "drops": "minecraft:redstone",
+   "host": "farewell_clay",
+   "y": [
+    -64,
+    40
+   ],
+   "vein": 8,
+   "per_chunk": 7,
+   "tool": "iron",
+   "look": "Fios vermelhos em desenho de raiz."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "avenue_keeper",
+   "name": "Zelador",
+   "look": "Robô de cerâmica creme com vassoura no lugar do braço, corpo de jarro, remendos dourados nas rachaduras.",
+   "size": [
+    0.9,
+    1.8
+   ],
+   "hp": 70,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Varre folhas que nunca acabam. Conserta bloco quebrado da avenida. Bravo só com quem quebra e não repõe.",
+   "spawn": "Avenidas, 1 a 3",
+   "drops": [
+    {
+     "item": "kintsugi_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Três varridas e uma pausa para olhar a estrela."
+  },
+  {
+   "id": "leaf_fox",
+   "name": "Raposa-Folha",
+   "look": "Raposa miúda cujo rabo é um maço de folhas; troca de dourado para vermelho com a estrela.",
+   "size": [
+    0.7,
+    0.6
+   ],
+   "hp": 12,
+   "damage": 2,
+   "temper": "pacífico",
+   "behavior": "Brinca nas folhas e some nelas. Domada, cava lembranças: 1 item da região por dia.",
+   "spawn": "Bosques, 2 a 4",
+   "drops": [
+    {
+     "item": "golden_leaf",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Mergulho de cabeça na folhagem com as patas de trás no ar."
+  },
+  {
+   "id": "lamp_moth_giant",
+   "name": "Acendedora",
+   "look": "Mariposa cinza de 3 blocos com um lampião azul preso na barriga.",
+   "size": [
+    3.0,
+    1.4
+   ],
+   "hp": 40,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Ao anoitecer acende as lâmpadas uma a uma. Segui-la leva ao Cofre mais perto.",
+   "spawn": "Avenidas, à noite, 1",
+   "drops": [
+    {
+     "item": "blue_wick",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Batida lenta de 2 s; para diante de cada lâmpada e curva o corpo."
+  },
+  {
+   "id": "memory_deer",
+   "name": "Veado das Lembranças",
+   "look": "Veado dourado e translúcido com galhos de folha.",
+   "size": [
+    1.6,
+    2.0
+   ],
+   "hp": 30,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Aparece onde alguém do povo antigo andava e refaz o caminho até a porta de casa.",
+   "spawn": "Bosques Dourados, 1 a 3",
+   "drops": [
+    {
+     "item": "golden_leaf",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Pisa sem amassar; some numa chuva de folhas."
+  },
+  {
+   "id": "river_glasser",
+   "name": "Peixe-Cristaleiro",
+   "look": "Peixe de vidro que nada em rio seco de vidro.",
+   "size": [
+    0.8,
+    0.5
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Deixa um rastro que toca nota ao ser pisado. A trilha inteira é o tema do lugar.",
+   "spawn": "Rios de Vidro Seco, 3 a 7",
+   "drops": [
+    {
+     "item": "kintsugi_plate",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.2
+    }
+   ],
+   "anim": "Nada dentro do bloco, só a luz se vê."
+  },
+  {
+   "id": "gold_stag",
+   "name": "Cervo Dourado",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, olhos falsos; coroa de chifres.",
+   "size": [
+    1.3,
+    1.9
+   ],
+   "hp": 29,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Troca de galhada quando as folhas caem.",
+   "spawn": "Bosques de Ouro, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "carry_seeds",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "leaf_sweeper",
+   "name": "Varredor",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de casca, olhos falsos; luz no peito, bolsas de luz.",
+   "size": [
+    2.3,
+    1.4
+   ],
+   "hp": 31,
+   "damage": 5,
+   "temper": "neutro",
+   "behavior": "Junta folhas em montes; há coisas perdidas dentro.",
+   "spawn": "Avenidas Vazias, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "last_swallow",
+   "name": "Andorinha do Fim",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, faixas; bico longo.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 5,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Todo entardecer voa em direção à estrela e volta.",
+   "spawn": "Bosques de Ouro, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "riverbed_squat",
+   "name": "Sapo de Leito",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, mármore; pente de filtro, par de nadadeiras.",
+   "size": [
+    1.2,
+    0.9
+   ],
+   "hp": 12,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Dorme na lama seca; acorda com um balde de água.",
+   "spawn": "Rios Secos, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "fin_pair",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "herd_graze",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "star_exhale",
+   "name": "Suspiro da estrela",
+   "trigger": "A cada 40 a 70 minutos, por 2 minutos",
+   "effect": "Nuvem de poeira quente: 90 °C, visão de 10 blocos, painel solar para.",
+   "warning": "O disco escurece numa mancha 60 s antes e as folhas caem todas.",
+   "counter": "Entrar em prédio ou cisterna; traje com frio ligado."
+  },
+  {
+   "id": "supernova_event",
+   "name": "Supernova",
+   "trigger": "Evento único do servidor, conforme o config `betelgeuse.supernova`",
+   "effect": "Ver `supernova` neste arquivo.",
+   "warning": "7 dias reais de sinais, com contagem nas últimas 24 h.",
+   "counter": "Sair do sistema, ou estar em Cofre lacrado abaixo do y -20."
+  }
+ ],
+ "supernova": {
+  "config": {
+   "betelgeuse.supernova": {
+    "values": [
+     "off",
+     "cinematic",
+     "full"
+    ],
+    "default": "cinematic"
+   },
+   "betelgeuse.earliest_server_hours": 200,
+   "betelgeuse.latest_server_hours": 600,
+   "betelgeuse.min_players_online": 1,
+   "betelgeuse.protect_builds": true
+  },
+  "modes": {
+   "off": "Nunca acontece; a estrela só pulsa.",
+   "cinematic": "Todo o espetáculo e o novo céu, sem estragar construção.",
+   "full": "Além disso, superfície de Adeus vira a versão de vidro nos chunks sem construção; com `protect_builds=false`, em todos."
+  },
+  "stages": [
+   {
+    "when": "7 dias reais antes",
+    "sign": "Brilho cai à metade em todos os céus onde Betelgeuse aparece. Rádio: mensagem de observatório."
+   },
+   {
+    "when": "24 horas antes",
+    "sign": "Contagem no painel das naves. Zeladores param de varrer e olham para cima."
+   },
+   {
+    "when": "1 hora antes",
+    "sign": "Chuva de neutrinos: pontinhos azuis atravessam a tela a cada 10 s, em qualquer mundo."
+   },
+   {
+    "when": "Momento zero",
+    "sign": "Clarão sobe em 5 s, sem piscar. Na Terra a estrela fica visível de dia."
+   },
+   {
+    "when": "3 horas depois",
+    "sign": "Onda visível cruza o sistema em 90 s. Naves no sistema são empurradas para a borda, com 40% de dano, nunca destruídas."
+   },
+   {
+    "when": "Para sempre",
+    "sign": "Nebulosa em anéis no lugar da estrela, ponto branco no centro. `supernova_seed` passa a aparecer também no espaço."
+   }
+  ],
+  "server": "Guardar um único registro no mundo principal: horário marcado e estágio. Conta só com servidor ligado. Quem estiver offline em Adeus acorda dentro do Cofre mais perto. O administrador pode adiar, disparar ou cancelar: `/spacecraft supernova`.",
+  "why_now": "A estrela está a centenas de anos-luz; na história do jogo ela já explodiu e a frente de luz está chegando."
+ },
+ "structures": [
+  {
+   "id": "farewell_vault",
+   "name": "Cofre da Lembrança",
+   "look": "Espiral que desce 12 andares; em cada nicho, um brinquedo, uma receita ou uma canção gravada.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "signal_recorder",
+    "kintsugi_plate"
+   ]
+  },
+  {
+   "id": "last_platform",
+   "name": "Última Plataforma",
+   "look": "Pista de lançamento com milhares de malas de pedra em fila e uma única nave que não partiu.",
+   "rarity": "1 a cada 500 chunks",
+   "loot": [
+    "battery_cell",
+    "basic_circuit",
+    "mission_log_farewell"
+   ]
+  },
+  {
+   "id": "tessar_swept_square",
+   "name": "Praça Varrida",
+   "look": "A única praça limpa do mundo. Um Zelador varre folhas de ouro há mil anos.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "basic_circuit",
+    "minecraft:gold_nugget"
+   ],
+   "biome": "farewell_empty_avenues"
+  }
+ ],
+ "rare": {
+  "item": "supernova_seed",
+  "where": "Antes da explosão: no 12º andar de 1 em cada 5 Cofres, um por jogador. Depois: também em nós da nebulosa, 1 a cada 200 chunks de espaço.",
+  "use": "Acendimento do reator estelar portátil, energia para uma base inteira.",
+  "look": "Noz dourada com rachadura azul e um sol minúsculo dentro."
+ },
+ "facts": "Real: supergigante vermelha M1 a M2, cerca de 550 anos-luz (medidas vão de 400 a 700), umas 700 vezes maior que o Sol, companheira Siwarha detectada em 2025. A explosão real deve levar por volta de 100 mil anos. O planeta Adeus é inventado.",
+ "music": "Valsa lenta de piano e acordeão, com uma nota a menos a cada volta.",
+ "disc": {
+  "item": "music_disc_farewell",
+  "structure": "farewell_vault",
+  "where": "No último cofre do povo que se despediu."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "canyons",
+   "mesas"
+  ],
+  "minerals": [
+   "minecraft:redstone",
+   "raw_technetium"
+  ],
+  "life": [
+   "mild",
+   "dim_star"
+  ]
+ }
+}

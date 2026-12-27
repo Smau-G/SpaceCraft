@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/enceladus_stripe_ice_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/enceladus_stripe_ice_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/enceladus_stripe_ice"
+  }
+ }
+}

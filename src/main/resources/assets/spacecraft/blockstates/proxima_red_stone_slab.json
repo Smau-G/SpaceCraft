@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/proxima_red_stone_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/proxima_red_stone_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/proxima_red_stone"
+  }
+ }
+}

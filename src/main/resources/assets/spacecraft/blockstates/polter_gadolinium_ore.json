@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/polter_gadolinium_ore"
+   },
+   {
+    "model": "spacecraft:block/polter_gadolinium_ore_1"
+   }
+  ]
+ }
+}

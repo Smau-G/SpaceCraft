@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/europa_red_ice"
-   },
-   {
-    "model": "spacecraft:block/europa_red_ice_1"
-   },
-   {
-    "model": "spacecraft:block/europa_red_ice_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/europa_red_ice"}, {"model": "spacecraft:block/europa_red_ice_1"}, {"model": "spacecraft:block/europa_red_ice_2"}, {"model": "spacecraft:block/europa_red_ice_3"}]}}

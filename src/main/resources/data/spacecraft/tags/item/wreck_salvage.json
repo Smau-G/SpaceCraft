@@ -1,0 +1,37 @@
+{
+ "values": [
+  "minecraft:iron_ingot",
+  {
+   "id": "spacecraft:oxygen_canister",
+   "required": false
+  },
+  {
+   "id": "spacecraft:fuel_canister",
+   "required": false
+  },
+  {
+   "id": "spacecraft:repair_plate",
+   "required": false
+  },
+  {
+   "id": "spacecraft:ship_welder",
+   "required": false
+  },
+  {
+   "id": "spacecraft:space_ration",
+   "required": false
+  },
+  {
+   "id": "spacecraft:oxygen_filter",
+   "required": false
+  },
+  {
+   "id": "spacecraft:oxygen_candle",
+   "required": false
+  },
+  {
+   "id": "spacecraft:battery_cell",
+   "required": false
+  }
+ ]
+}

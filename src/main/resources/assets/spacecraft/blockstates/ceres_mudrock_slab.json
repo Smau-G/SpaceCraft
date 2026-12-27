@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/ceres_mudrock_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/ceres_mudrock_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/ceres_mudrock"
+  }
+ }
+}

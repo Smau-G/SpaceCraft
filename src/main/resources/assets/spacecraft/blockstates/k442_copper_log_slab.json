@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/k442_copper_log_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/k442_copper_log_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/k442_copper_log"
+  }
+ }
+}

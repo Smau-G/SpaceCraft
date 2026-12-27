@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/ceres_salt_crust_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/ceres_salt_crust_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/ceres_salt_crust"
+  }
+ }
+}

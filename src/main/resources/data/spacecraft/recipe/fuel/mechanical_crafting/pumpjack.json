@@ -1,0 +1,43 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "G": {
+   "item": "create:metal_girder"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "R": {
+   "item": "create:rope_pulley"
+  },
+  "S": {
+   "item": "create:large_cogwheel"
+  },
+  "W": {
+   "item": "create:shaft"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "A": {
+   "item": "create:andesite_casing"
+  }
+ },
+ "pattern": [
+  "BGGG ",
+  "CG GS",
+  "R G W",
+  "P G A",
+  "PCAAA"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:pumpjack"
+ },
+ "show_notification": false
+}

@@ -4,7 +4,7 @@ Nunca sobrescreve blockstates e modelos que ja existem (sao da frente de textura
 import json, os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src/main/resources")
 A, D = os.path.join(R, "assets/spacecraft"), os.path.join(R, "data/spacecraft")
-MUNDOS = ["moon", "mars", "venus", "europa", "asteroid_belt"]
+MUNDOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src/main/resources/spacecraft/worlds.json")))
 N = "spacecraft:"
 
 def grava(p, o, so_falta=False):
@@ -88,7 +88,7 @@ for w in MUNDOS:
     tipos = {b["id"]: b["kind"] for b in f["blocks"]}
     for b in f["blocks"]:
         id = b["id"]; ferramenta = "mineable/shovel" if b["kind"].startswith(("falling", "soft")) else "mineable/pickaxe"
-        ids = [(id, None)] + [({"stairs": id + "_stairs", "slab": id + "_slab", "wall": id + "_wall", "bricks": id + "_bricks"}.get(x, f"{x}_{id}"), x) for x in b.get("family", [])]
+        ids = [(id, None)] + [({"stairs": id + "_stairs", "slab": id + "_slab", "wall": id + "_wall", "bricks": id + "_bricks"}.get(x, f"{x}_{id}"), x) for x in b.get("family", []) if x in NOMES_EN]
         for i, x in ids:
             tags[ferramenta].append(N + i)
             loot(i, slab=x == "slab")
@@ -101,7 +101,7 @@ for w in MUNDOS:
                     m = id + (f"_{n}" if n else ""); mb(m, {"parent": "block/cube_all", "textures": {"all": N + "block/" + m}})
                 json.dump({"variants": {f"layer={n}": {"model": N + "block/" + id + (f"_{n}" if n else "")} for n in range(4)}}, open(f"{A}/blockstates/{id}.json", "w"), indent=1); mi(id, N + "block/" + id)
             else: cubo(i)
-    ores = list(f["ores"])
+    ores = [o for o in f["ores"] if o["host"] in tipos]
     if w == "moon": ores.append({"block": "lunar_tear_ore", "drops": "lunar_tear", "host": "moon_rock", "tool": "diamond"})
     if w == "mars": ores.append({"block": "mars_opal_ore", "drops": "mars_opal", "host": "mars_sandstone", "tool": "iron"})
     for o in ores:

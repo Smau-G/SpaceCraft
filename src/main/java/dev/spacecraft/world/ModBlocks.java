@@ -41,8 +41,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Registra tudo que as fichas dos mundos pedem: blocos, familias (tijolo, escada...), minerios e o que eles soltam. */
 public final class ModBlocks {
-    /** Mundos cujas fichas viram blocos. O mesmo texto existe em tools/gen_data.py. */
-    public static final List<String> WORLDS = List.of("moon", "mars", "venus", "europa", "asteroid_belt");
+    /** Mundos cujas fichas viram blocos, na ordem de spacecraft/worlds.json; as ferramentas leem o mesmo arquivo. */
+    public static final List<String> WORLDS = worlds();
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(SpaceCraft.ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpaceCraft.ID);
@@ -56,10 +56,16 @@ public final class ModBlocks {
         for (String w : WORLDS) world(WorldDef.get(w).json);
         TABS.register("worlds", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.spacecraft.worlds"))
                 .icon(() -> ALL.get("mars_layered_rock").get().asItem().getDefaultInstance())
-                .displayItems((p, out) -> { dev.spacecraft.ship.ModShips.SHIPS.values().forEach(out::accept); dev.spacecraft.music.Music.discs().forEach(d -> out.accept(d.get())); ALL.values().forEach(out::accept); MATERIALS.values().forEach(out::accept); }).build());
+                .displayItems((p, out) -> { dev.spacecraft.ship.ModShips.SHIPS.values().forEach(out::accept); dev.spacecraft.music.Music.discs().forEach(d -> out.accept(d.get())); ALL.values().forEach(out::accept); GenBlocks.ALL.values().forEach(out::accept); GenBlocks.ORES.values().forEach(out::accept); MATERIALS.values().forEach(out::accept); }).build());
     }
 
-    static void init(IEventBus bus) { BLOCKS.register(bus); ITEMS.register(bus); TABS.register(bus); }
+    private static List<String> worlds() {
+        try (var in = new java.io.InputStreamReader(ModBlocks.class.getResourceAsStream("/spacecraft/worlds.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+            return com.google.gson.JsonParser.parseReader(in).getAsJsonArray().asList().stream().map(JsonElement::getAsString).toList();
+        } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+    }
+
+    static void init(IEventBus bus) { GenBlocks.init(bus); BLOCKS.register(bus); ITEMS.register(bus); TABS.register(bus); }
 
     private static void world(JsonObject o) {
         for (JsonElement e : o.getAsJsonArray("blocks")) {
@@ -80,7 +86,8 @@ public final class ModBlocks {
                     case "stairs" -> add(id + "_stairs", () -> new StairBlock(base.get().defaultBlockState(), p.get()));
                     case "slab" -> add(id + "_slab", () -> new SlabBlock(p.get()));
                     case "wall" -> add(id + "_wall", () -> new WallBlock(p.get().forceSolidOn()));
-                    default -> add(f.getAsString() + "_" + id, () -> new Block(p.get()));
+                    case "polished", "cut", "chiseled" -> add(f.getAsString() + "_" + id, () -> new Block(p.get()));
+                    default -> { } // cerca, porta, painel, tabuas: esperam desenho proprio
                 }
             }
         }
@@ -88,6 +95,8 @@ public final class ModBlocks {
             JsonObject r = e.getAsJsonObject();
             String id = r.get("block").getAsString(), host = r.get("host").getAsString(), drop = r.get("drops").getAsString();
             JsonObject h = find(o, host);
+            // minerio que mora fora do chao (cauda de cometa, laco solar) vem de outro lugar que nao o relevo
+            if (h == null || id.startsWith("gen_")) continue; // os gen_ sao dos mundos gerados e ja tem dono
             boolean falls = h.get("kind").getAsString().startsWith("falling");
             int dust = 0xFF000000 | WorldDef.hex(h.getAsJsonArray("colors").get(0).getAsString());
             add(id, () -> {
@@ -107,7 +116,7 @@ public final class ModBlocks {
 
     private static JsonObject find(JsonObject o, String id) {
         for (JsonElement e : o.getAsJsonArray("blocks")) if (e.getAsJsonObject().get("id").getAsString().equals(id)) return e.getAsJsonObject();
-        throw new IllegalStateException("bloco hospedeiro sem ficha: " + id);
+        return null;
     }
 
     private static BlockBehaviour.Properties props(JsonObject b) {
@@ -135,7 +144,7 @@ public final class ModBlocks {
         return b;
     }
 
-    private static void material(String id, Rarity rarity) {
+    static void material(String id, Rarity rarity) {
         if (!id.contains(":") && !MATERIALS.containsKey(id)) MATERIALS.put(id, ITEMS.registerSimpleItem(id, new Item.Properties().rarity(rarity)));
     }
 

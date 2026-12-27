@@ -1,0 +1,26 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 40,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:methane",
+   "amount": 100
+  },
+  {
+   "fluid": "minecraft:water",
+   "amount": 200
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:hydrogen",
+   "amount": 400
+  },
+  {
+   "id": "spacecraft:carbon_dioxide",
+   "amount": 100
+  }
+ ]
+}

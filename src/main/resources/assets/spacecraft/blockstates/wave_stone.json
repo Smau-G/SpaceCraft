@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/wave_stone"
+   },
+   {
+    "model": "spacecraft:block/wave_stone_1"
+   },
+   {
+    "model": "spacecraft:block/wave_stone_2"
+   }
+  ]
+ }
+}

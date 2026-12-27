@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "spacecraft:block/cut_mars_sandstone"
-    }
-  }
-}
+{"variants": {"": [{"model": "spacecraft:block/cut_mars_sandstone"}]}}

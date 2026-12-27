@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/iapetus_ridge_stone_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/iapetus_ridge_stone_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/iapetus_ridge_stone"
+  }
+ }
+}

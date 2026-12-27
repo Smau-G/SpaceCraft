@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/foam_crust"
+   },
+   {
+    "model": "spacecraft:block/foam_crust_1"
+   },
+   {
+    "model": "spacecraft:block/foam_crust_2"
+   }
+  ]
+ }
+}

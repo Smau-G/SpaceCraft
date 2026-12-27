@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/nine_heavy_stone",
+  "top": "spacecraft:block/nine_heavy_stone",
+  "side": "spacecraft:block/nine_heavy_stone"
+ }
+}

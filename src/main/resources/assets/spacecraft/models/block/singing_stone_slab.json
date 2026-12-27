@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/singing_stone",
+  "top": "spacecraft:block/singing_stone",
+  "side": "spacecraft:block/singing_stone"
+ }
+}

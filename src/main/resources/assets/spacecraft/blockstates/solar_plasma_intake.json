@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/solar_plasma_intake"
+   },
+   {
+    "model": "spacecraft:block/solar_plasma_intake_1"
+   }
+  ]
+ }
+}

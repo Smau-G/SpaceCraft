@@ -1,0 +1,988 @@
+{
+ "id": "teegarden_b",
+ "name": {
+  "pt": "Teegarden b",
+  "en": "Teegarden's Star b"
+ },
+ "system": "teegarden",
+ "kind": "planet",
+ "parent": "teegarden_star",
+ "tier": 5,
+ "theme": "O vizinho escondido: um mundo morno debaixo de uma estrela que quase não se vê.",
+ "wow": "Parece noite com um sol pendurado, grande e escuro como brasa coberta. Aí seus olhos se acostumam e o pântano inteiro está aceso.",
+ "orbit": {
+  "radius_u": 4300,
+  "period_days": 5,
+  "body_radius_u": 285,
+  "tilt_deg": 0,
+  "parking_u": 370
+ },
+ "gravity": 1.05,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1.3,
+  "wind": 0.1,
+  "sound": "Bolhas, insetos graves, água pingando em água.",
+  "gases": {
+   "N2": 72,
+   "O2": 25,
+   "CO2": 2,
+   "CH4": 1
+  }
+ },
+ "temperature": {
+  "day": 28,
+  "night": -6,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#1C1420",
+  "horizon": "#8C3828",
+  "fog": "#5C2C2C",
+  "fog_end_chunks": 14,
+  "sunset": [
+   "#8C3828",
+   "#4C1C28"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 2.4,
+  "bodies": [],
+  "note": "Anã vermelha muito fraca: disco enorme, escuro, vermelho."
+ },
+ "descent": "Quase preto visto de cima, com uma teia de luz verde-azulada seguindo os rios.",
+ "palette": [
+  "#0E0C12",
+  "#241C24",
+  "#3C2C30",
+  "#6C3C30",
+  "#48C0A0",
+  "#C8F0C0"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 64,
+  "amplitude": 30,
+  "recipe": "Pântano morno em patamares baixos, com poças ligadas por canais. Vulcões baixinhos de 25 blocos com lama quente. Bosques de árvores de raiz aérea em arco. No lado da noite, gelo fino sobre água preta.",
+  "caves": "Tubos de lava baixos, meio cheios de água acesa."
+ },
+ "biomes": [
+  {
+   "id": "tee_ember_marsh",
+   "name": "Brejo de Brasa",
+   "share": 0.4,
+   "surface": "tee_black_peat",
+   "under": "tee_dark_tuff",
+   "features": [
+    "poças acesas",
+    "canais",
+    "bolhas de gás"
+   ],
+   "mood": "noite viva",
+   "water_y": 63
+  },
+  {
+   "id": "tee_arch_mangrove",
+   "name": "Mangue em Arco",
+   "share": 0.27,
+   "surface": "tee_root_mat",
+   "under": "tee_black_peat",
+   "features": [
+    "raízes em arco de 8 blocos",
+    "frutas de luz"
+   ],
+   "mood": "catedral"
+  },
+  {
+   "id": "tee_mud_volcanoes",
+   "name": "Vulcõezinhos",
+   "share": 0.18,
+   "surface": "tee_dark_tuff",
+   "under": "tee_dark_tuff",
+   "features": [
+    "cones de lama",
+    "enxofre",
+    "água quente"
+   ],
+   "mood": "borbulhante"
+  },
+  {
+   "id": "tee_night_ice",
+   "name": "Gelo Fino",
+   "share": 0.15,
+   "surface": "tee_thin_ice",
+   "under": "tee_black_peat",
+   "features": [
+    "gelo transparente",
+    "luz passando por baixo"
+   ],
+   "mood": "não corra",
+   "temperature": {
+    "day": -22,
+    "night": -22
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "tee_black_peat",
+   "name": "Turfa Negra",
+   "kind": "grass",
+   "colors": [
+    "#241C24",
+    "#1C161C",
+    "#30262E",
+    "#48C0A0"
+   ],
+   "look": "Turfa preta com fiapos verde-água acesos.",
+   "hardness": 0.6
+  },
+  {
+   "id": "tee_root_mat",
+   "name": "Tapete de Raiz",
+   "kind": "soft",
+   "colors": [
+    "#3C2C30",
+    "#302428",
+    "#4A383A",
+    "#6C3C30"
+   ],
+   "look": "Raízes finas trançadas.",
+   "hardness": 0.6
+  },
+  {
+   "id": "tee_dark_tuff",
+   "name": "Tufo Escuro",
+   "kind": "stone",
+   "colors": [
+    "#4A3C40",
+    "#3E3236",
+    "#584A4C",
+    "#30282C"
+   ],
+   "look": "Pedra de cinza com furos e grãos vermelhos.",
+   "hardness": 1.4,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "tee_thin_ice",
+   "name": "Gelo Fino",
+   "kind": "ice",
+   "colors": [
+    "#4C6470",
+    "#405660",
+    "#5C7682",
+    "#34464E"
+   ],
+   "look": "Gelo escuro e transparente; racha sob quem corre.",
+   "hardness": 0.3
+  },
+  {
+   "id": "tee_arch_log",
+   "name": "Tronco em Arco",
+   "kind": "wood",
+   "colors": [
+    "#5C3830",
+    "#4E2E28",
+    "#6C463C",
+    "#3E2420"
+   ],
+   "look": "Madeira avermelhada, úmida, com liquens acesos.",
+   "hardness": 2.0,
+   "family": [
+    "planks",
+    "stairs",
+    "slab",
+    "fence",
+    "door",
+    "trapdoor",
+    "sign"
+   ]
+  },
+  {
+   "id": "tee_lantern_leaves",
+   "name": "Folha-Lanterna",
+   "kind": "leaves",
+   "colors": [
+    "#28343A",
+    "#202A30",
+    "#34444A",
+    "#48C0A0"
+   ],
+   "look": "Folhas quase pretas com pontas acesas.",
+   "hardness": 0.2
+  }
+ ],
+ "plants": [
+  {
+   "id": "tee_arch_tree",
+   "name": "Mangue-Arco",
+   "look": "Raízes em arco que levantam o tronco a 8 blocos do chão.",
+   "use": "Madeira que não apodrece na água."
+  },
+  {
+   "id": "tee_light_fruit",
+   "name": "Fruta-Luz",
+   "look": "Fruta redonda verde-água pendurada em fio.",
+   "use": "Comida e lâmpada."
+  },
+  {
+   "id": "tee_peat_rice",
+   "name": "Arroz de Turfa",
+   "look": "Haste preta com grãos acesos.",
+   "use": "Comida; cresce em água sem sol."
+  },
+  {
+   "id": "tee_ember_lily",
+   "name": "Vitória-Brasa",
+   "look": "Folha redonda de 3 blocos boiando.",
+   "use": "Aguenta uma pessoa; ponte natural."
+  }
+ ],
+ "ores": [
+  {
+   "block": "gen_coal_ore",
+   "drops": "minecraft:coal",
+   "host": "tee_dark_tuff",
+   "y": [
+    0,
+    140
+   ],
+   "vein": 14,
+   "per_chunk": 28,
+   "tool": "wood",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "tee_dark_tuff",
+   "y": [
+    -64,
+    100
+   ],
+   "vein": 9,
+   "per_chunk": 14,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_copper_ore",
+   "drops": "minecraft:raw_copper",
+   "host": "tee_dark_tuff",
+   "y": [
+    0,
+    110
+   ],
+   "vein": 10,
+   "per_chunk": 10,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "tee_dark_tuff",
+   "y": [
+    -40,
+    80
+   ],
+   "vein": 10,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "tee_dark_tuff",
+   "y": [
+    -64,
+    30
+   ],
+   "vein": 8,
+   "per_chunk": 4,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_redstone_ore",
+   "drops": "minecraft:redstone",
+   "host": "tee_dark_tuff",
+   "y": [
+    -64,
+    15
+   ],
+   "vein": 7,
+   "per_chunk": 12,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_lapis_ore",
+   "drops": "minecraft:lapis_lazuli",
+   "host": "tee_dark_tuff",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "tee_dark_tuff",
+   "y": [
+    -64,
+    14
+   ],
+   "vein": 6,
+   "per_chunk": 1,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é raro."
+  },
+  {
+   "block": "gen_bauxite_ore",
+   "drops": "raw_bauxite",
+   "host": "tee_dark_tuff",
+   "y": [
+    -20,
+    120
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "tee_peat_buffalo",
+   "name": "Búfalo de Turfa",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de couro, linhas acesas; coroa de chifres.",
+   "size": [
+    1.8,
+    1.6
+   ],
+   "hp": 34,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Anda com lodo até o peito; dá leite aceso.",
+   "spawn": "Brejo de Brasa, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tee_lamp_heron",
+   "name": "Garça-Lampião",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, pintas; bico longo.",
+   "size": [
+    0.8,
+    1.4
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Fica parada numa perna só com a luz do papo acesa.",
+   "spawn": "Mangue em Arco, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "spots",
+    "behavior": "carry_seeds",
+    "attack": "dive",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tee_bell_frog",
+   "name": "Sapo-Sino",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, linhas acesas; isca de luz, bolsas de luz.",
+   "size": [
+    0.7,
+    0.5
+   ],
+   "hp": 10,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "O coro inteiro para quando algo grande chega.",
+   "spawn": "Brejo de Brasa, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "ambusher",
+    "medium": "ground",
+    "head": "lure_lamp",
+    "back": "light_sacs",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "sound_hunt",
+    "attack": "bite",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "tee_candle_fish",
+   "name": "Peixe-Vela",
+   "look": "Folha fina com nadadeira em volta toda; sempre em cardume. Pele de pele transparente, pintas; sem cabeça.",
+   "size": [
+    0.4,
+    0.3
+   ],
+   "hp": 4,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "A luz das poças é ele.",
+   "spawn": "Brejo de Brasa, 6 a 14",
+   "drops": [
+    {
+     "item": "clear_membrane",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Cardume vira junto com 2 a 5 ticks de atraso entre vizinhos.",
+   "build": {
+    "body": "shoal_fish",
+    "niche": "swarm",
+    "medium": "water",
+    "head": "bare",
+    "back": "plain",
+    "skin": "translucent",
+    "pattern": "spots",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tee_log_gator",
+   "name": "Jacaré-Tronco",
+   "look": "Dez a catorze segmentos que diminuem, sem pernas, barriga lisa. Pele de casca, pintas; mandíbula partida.",
+   "size": [
+    1.4,
+    0.7
+   ],
+   "hp": 40,
+   "damage": 12,
+   "temper": "hostil",
+   "behavior": "Boia igual a um tronco em arco caído.",
+   "spawn": "Brejo de Brasa, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Cada segmento repete o anterior com 2 ticks de atraso; bote em S de 8 ticks.",
+   "build": {
+    "body": "serpent",
+    "niche": "predator",
+    "medium": "water",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "spots",
+    "behavior": "sound_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "tee_oar_dragonfly",
+   "name": "Libélula-Remo",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, pintas; isca de luz, antenas.",
+   "size": [
+    2.0,
+    0.5
+   ],
+   "hp": 34,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Muito oxigênio: 2 blocos de asa. Caça vaga-lume.",
+   "spawn": "Mangue em Arco, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "predator",
+    "medium": "air",
+    "head": "lure_lamp",
+    "back": "long_antennae",
+    "skin": "skin",
+    "pattern": "spots",
+    "behavior": "circle_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "tee_root_crab",
+   "name": "Caranguejo-Raiz",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de casca, olhos falsos; focinho macio, cristais.",
+   "size": [
+    1.8,
+    1.0
+   ],
+   "hp": 28,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Poda raiz e abre caminho.",
+   "spawn": "Mangue em Arco, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "crystal_growth",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tee_bellows_mite",
+   "name": "Mosquito-Fole",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, olhos falsos; luz no peito, bolsas de luz.",
+   "size": [
+    0.7,
+    0.5
+   ],
+   "hp": 10,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Só pica quem está quente.",
+   "spawn": "Brejo de Brasa, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "cloud_defend",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tee_mud_snail",
+   "name": "Casa de Lama",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, faixas; coroa de chifres, bolsas de luz.",
+   "size": [
+    2.0,
+    1.8
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Mora na beira do vulcãozinho.",
+   "spawn": "Vulcõezinhos, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "bands",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tee_under_eye",
+   "name": "Olho de Baixo",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de pele transparente, pintas; isca de luz.",
+   "size": [
+    2.0,
+    1.2
+   ],
+   "hp": 30,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Segue você por baixo do gelo.",
+   "spawn": "Gelo Fino, 1 a 2",
+   "drops": [
+    {
+     "item": "clear_membrane",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "predator",
+    "medium": "water",
+    "head": "lure_lamp",
+    "back": "plain",
+    "skin": "translucent",
+    "pattern": "spots",
+    "behavior": "circle_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "tee_mud_golem",
+   "name": "Torrão",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de pedra, rachaduras; fenda sem olhos, par de nadadeiras.",
+   "size": [
+    2.3,
+    2.3
+   ],
+   "hp": 127,
+   "damage": 13,
+   "temper": "territorial",
+   "behavior": "Lama seca em cima, mole por dentro.",
+   "spawn": "Vulcõezinhos, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "blind_slit",
+    "back": "fin_pair",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "tee_gas_pocket",
+   "name": "Bolha de Metano",
+   "trigger": "Fogo perto de bolhas",
+   "effect": "Explosão de 3 blocos.",
+   "warning": "Bolhas em fila e cheiro avisado no visor.",
+   "counter": "Usar fruta-luz em vez de tocha no brejo."
+  },
+  {
+   "id": "tee_thin_ice_crack",
+   "name": "Gelo que Racha",
+   "trigger": "Correr sobre gelo fino",
+   "effect": "Abre e você cai na água a 2 °C.",
+   "warning": "Linhas brancas saem do seu pé.",
+   "counter": "Andar agachado."
+  }
+ ],
+ "structures": [
+  {
+   "id": "tee_stilt_village",
+   "name": "Vila de Palafita",
+   "look": "Casas redondas em cima dos arcos, redes de pesca com luzes ainda acesas.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "minecraft:cod",
+    "minecraft:lead",
+    "star_chart_fragment"
+   ],
+   "biome": "tee_arch_mangrove"
+  },
+  {
+   "id": "tee_dim_observatory",
+   "name": "Observatório do Escuro",
+   "look": "Cúpula virada para longe do sol. O mapa na parede mostra a Terra com um círculo.",
+   "rarity": "1 a cada 400 chunks",
+   "loot": [
+    "minecraft:spyglass",
+    "signal_recorder",
+    "star_chart_fragment"
+   ],
+   "biome": "tee_mud_volcanoes"
+  }
+ ],
+ "rare": {
+  "item": "night_eye",
+  "where": "Dentro do Olho de Baixo mais velho, um por lago de gelo; 1 a cada 250 chunks.",
+  "use": "No capacete, dá visão no escuro para sempre e mostra bichos quentes através de parede fina.",
+  "look": "Esfera preta com íris verde-água."
+ },
+ "facts": "Real: a 12,5 anos-luz, ano de 4,9 dias, massa de pelo menos 1,05 a 1,16 da Terra. A estrela é tão fraca que só foi achada em 2003. Ar e vida são inventados.",
+ "music": "Baixo elétrico macio, gotas de água e um coro de sapos afinado.",
+ "disc": {
+  "item": "music_disc_teegarden_b",
+  "structure": "tee_dim_observatory",
+  "where": "No pé do telescópio."
+ },
+ "home": true,
+ "conditions": {
+  "magnetic_field": 0.4,
+  "sea": true,
+  "formations": [
+   "lava_tubes",
+   "travertine_terraces",
+   "shield_volcano"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "oxygen_rich",
+   "mild",
+   "dim_star",
+   "sea"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_11"
+ ]
+}

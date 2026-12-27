@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/cloud_ice_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/cloud_ice_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/cloud_ice"
+  }
+ }
+}

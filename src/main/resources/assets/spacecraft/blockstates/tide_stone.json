@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/tide_stone"
+   },
+   {
+    "model": "spacecraft:block/tide_stone_1"
+   },
+   {
+    "model": "spacecraft:block/tide_stone_2"
+   }
+  ]
+ }
+}

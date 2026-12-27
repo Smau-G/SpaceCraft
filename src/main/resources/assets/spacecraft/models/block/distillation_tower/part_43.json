@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"render_type":"minecraft:cutout_mipped","textures":{"0":"create:block/brass_block","particle":"create:block/brass_block"},"elements":[{"from":[7,4,3],"to":[19,6,15],"faces":{"west":{"uv":[2.0,2.0,14.0,4.0],"texture":"#0"},"up":{"uv":[2.0,2.0,14.0,14.0],"texture":"#0"},"down":{"uv":[2.0,2.0,14.0,14.0],"texture":"#0"}}}]}

@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab_top",
+ "textures": {
+  "bottom": "spacecraft:block/brushed_alloy",
+  "top": "spacecraft:block/brushed_alloy",
+  "side": "spacecraft:block/brushed_alloy"
+ }
+}

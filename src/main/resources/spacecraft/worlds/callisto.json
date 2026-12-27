@@ -1,0 +1,590 @@
+{
+ "id": "callisto",
+ "name": {
+  "pt": "Calisto",
+  "en": "Callisto"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "jupiter",
+ "tier": 3,
+ "theme": "O lugar mais velho e quieto que existe: aqui nada acontece há quatro bilhões de anos, e ele percebe quando você para.",
+ "wow": "Da borda de Valhalla você vê anéis e mais anéis de cristas brancas até o horizonte, como uma pedra jogada num lago que congelou no mesmo instante.",
+ "orbit": {
+  "radius_u": 3300,
+  "period_days": 17,
+  "body_radius_u": 155,
+  "tilt_deg": 0,
+  "parking_u": 215
+ },
+ "gravity": 0.13,
+ "day_ticks": 400500,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Nada. O jogo corta música e ambiente; você ouve o próprio coração. Todo som seu volta como eco pelo chão, segundos depois.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -110,
+  "night": -190,
+  "swing_s": 20
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#030305",
+  "horizon": "#07070B",
+  "fog": "#08080C",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 0.22,
+  "bodies": [
+   {
+    "id": "jupiter",
+    "scale": 5,
+    "note": "Longe o bastante para caber na mão, com as três luas irmãs em fila."
+   }
+  ],
+  "note": "O céu com mais estrelas do sistema: três camadas e a Via Láctea bem marcada."
+ },
+ "descent": "Uma bola escura salpicada de pontos brancos, como um céu ao contrário; os pontos viram crateras de gelo e o motor parece alto demais.",
+ "palette": [
+  "#0F0E10",
+  "#25211F",
+  "#433B35",
+  "#6B6056",
+  "#C9D3D8",
+  "#D98A2B"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 88,
+  "amplitude": 26,
+  "recipe": "Crateras encostadas umas nas outras, sem espaço livre, todas gastas. Pó escuro nos baixos, gelo limpo nas bordas altas. Valhalla: centro claro de raio 150 e 12 anéis de crista a cada 45 a 70 blocos. Campos de agulhas: pontas de gelo de 15 a 40 blocos, finas, com pó escuro escorrido nos pés.",
+  "caves": "Poços redondos e fundos deixados por gelo que evaporou, com camadas de cor como anéis de árvore: cada bloco para baixo é mais antigo."
+ },
+ "biomes": [
+  {
+   "id": "callisto_crater_sea",
+   "name": "Mar de Crateras",
+   "share": 0.5,
+   "surface": "callisto_dust",
+   "under": "callisto_dirty_ice",
+   "features": [
+    "crateras sobre crateras",
+    "pontos brancos nas bordas"
+   ],
+   "mood": "infinito e parado"
+  },
+  {
+   "id": "callisto_valhalla",
+   "name": "Anéis de Valhalla",
+   "share": 0.25,
+   "surface": "callisto_bright_ice",
+   "under": "callisto_dirty_ice",
+   "features": [
+    "cristas em círculo",
+    "vales-corredor"
+   ],
+   "mood": "monumental"
+  },
+  {
+   "id": "callisto_spires",
+   "name": "Floresta de Agulhas",
+   "share": 0.25,
+   "surface": "callisto_dust",
+   "under": "callisto_bright_ice",
+   "features": [
+    "pontas de gelo finas",
+    "desabamentos lentos"
+   ],
+   "mood": "respeito, passo leve"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "callisto_dust",
+   "name": "Pó Antigo",
+   "kind": "falling_soft",
+   "colors": [
+    "#25211F",
+    "#1D1A18",
+    "#302B27",
+    "#433B35"
+   ],
+   "look": "Marrom quase preto, sem brilho nenhum. Pegadas ficam para sempre.",
+   "hardness": 0.4
+  },
+  {
+   "id": "callisto_dirty_ice",
+   "name": "Gelo Sujo",
+   "kind": "ice",
+   "colors": [
+    "#433B35",
+    "#4F463F",
+    "#6B6056",
+    "#38312C"
+   ],
+   "look": "Gelo marrom com pedrinhas presas em camadas finas.",
+   "hardness": 1.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "callisto_bright_ice",
+   "name": "Gelo de Borda",
+   "kind": "ice",
+   "colors": [
+    "#C9D3D8",
+    "#B4C0C6",
+    "#E3EAEC",
+    "#97A5AC"
+   ],
+   "look": "Branco fosco com lascas em leque.",
+   "hardness": 0.7,
+   "family": [
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "callisto_annal_stone",
+   "name": "Pedra dos Anais",
+   "kind": "stone",
+   "colors": [
+    "#6B6056",
+    "#25211F",
+    "#8A7D70",
+    "#C9D3D8"
+   ],
+   "look": "Listras finíssimas, 16 por bloco, com um ponto âmbar raro. Só nos poços.",
+   "hardness": 2.4,
+   "family": [
+    "polished",
+    "chiseled"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "callisto_ancient_ice_ore",
+   "drops": "ancient_ice",
+   "host": "callisto_dirty_ice",
+   "y": [
+    -64,
+    50
+   ],
+   "vein": 6,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Gelo azul-negro com bolhas de ar de antes dos planetas."
+  },
+  {
+   "block": "callisto_meteor_nickel_ore",
+   "drops": "raw_nickel",
+   "host": "callisto_dirty_ice",
+   "y": [
+    30,
+    90
+   ],
+   "vein": 5,
+   "per_chunk": 4,
+   "tool": "iron",
+   "look": "Estilhaço metálico cravado, com halo derretido."
+  },
+  {
+   "block": "callisto_iridium_speck",
+   "drops": "raw_iridium",
+   "host": "callisto_annal_stone",
+   "y": [
+    -64,
+    0
+   ],
+   "vein": 1,
+   "per_chunk": 1,
+   "tool": "netherite_or_drill",
+   "look": "Uma única linha arco-íris entre as listras."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "patient_colossus",
+   "name": "Paciente",
+   "look": "Gigante de quatro pernas e 12 blocos de altura, coberto de pó, com crateras pequenas nas costas. Parece colina até você ver o joelho.",
+   "size": [
+    7.0,
+    12.0
+   ],
+   "hp": 400,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Dá um passo a cada 5 minutos, sempre para o centro de Valhalla. Dá para morar em cima. Quando pisa, o chão descobre gelo antigo.",
+   "spawn": "Mar de Crateras, 1 a cada 200 chunks",
+   "drops": [
+    {
+     "item": "ancient_ice",
+     "count": [
+      4,
+      8
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Um passo leva 40 s: o pó escorre das costas em cascatas antes de o pé subir."
+  },
+  {
+   "id": "echo_moth",
+   "name": "Traça-Eco",
+   "look": "Mariposa branca de papel, asas com desenho de onda sonora.",
+   "size": [
+    0.5,
+    0.5
+   ],
+   "hp": 4,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pousa em quem faz silêncio. Guarda o último som que ouviu e repete quando se assusta: às vezes é um som de alguém que passou aqui há muito tempo.",
+   "spawn": "Floresta de Agulhas, 2 a 6",
+   "drops": [
+    {
+     "item": "echo_scale",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Bate asas sem ritmo; ao repetir um som, o desenho das asas vibra."
+  },
+  {
+   "id": "settler_frost",
+   "name": "Assentado",
+   "look": "Figura de geada cinza sem rosto, que cresce em volta de coisas paradas e toma o formato delas.",
+   "size": [
+    0.9,
+    1.9
+   ],
+   "hp": 38,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Só existe onde alguém ficou parado mais de 40 s. Imita sua pose, um pouco atrasado. Movimento constante desfaz; ficar parado alimenta.",
+   "spawn": "Atrás de jogador ou bicho imóvel, 1 a 3",
+   "drops": [
+    {
+     "item": "ancient_ice",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Cresce do chão em 60 ticks sem som; anda quadro a quadro, 4 poses por segundo."
+  },
+  {
+   "id": "crater_monk",
+   "name": "Leitor de Crateras",
+   "look": "Caracol de 3 blocos com casco cheio de riscos, um por impacto que viu.",
+   "size": [
+    2.4,
+    2.0
+   ],
+   "hp": 70,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Os riscos novos apontam para onde caiu o último meteoro. Anda 1 bloco por minuto.",
+   "spawn": "Mar de Crateras, 1",
+   "drops": [
+    {
+     "item": "ancient_ice",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Quase imóvel; o olho vira com você."
+  },
+  {
+   "id": "spire_bat",
+   "name": "Morcego de Agulha",
+   "look": "Morcego de gelo escuro, pendurado como estalactite.",
+   "size": [
+    0.8,
+    0.7
+   ],
+   "hp": 12,
+   "damage": 4,
+   "temper": "hostil",
+   "behavior": "Som o acorda: andar agachado passa. Um grito acorda todos.",
+   "spawn": "Floresta de Agulhas, 4 a 8",
+   "drops": [
+    {
+     "item": "echo_scale",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Solta-se reto, abre as asas no último bloco."
+  },
+  {
+   "id": "crater_roller",
+   "name": "Rodelo de Cratera",
+   "look": "Placas em arco que fecham em bola perfeita; aberto, é um bicho baixo de quatro patas. Pele de pedra, mármore; anel de olhos.",
+   "size": [
+    2.6,
+    4.5
+   ],
+   "hp": 14,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Desce a parede da cratera rolando e sobe devagar, o dia inteiro.",
+   "spawn": "Mar de crateras, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Fecha em 8 ticks, rola de verdade (giro igual à distância) e abre derrapando.",
+   "build": {
+    "body": "roller",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "marble",
+    "behavior": "startle_wave",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "shard_walker",
+   "name": "Andarilho de Cacos",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, mármore; fenda sem olhos, antenas.",
+   "size": [
+    2.5,
+    4.8
+   ],
+   "hp": 34,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "Se remonta com o gelo que você quebra perto dele.",
+   "spawn": "Agulhas, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "blind_slit",
+    "back": "long_antennae",
+    "skin": "ice",
+    "pattern": "marble",
+    "behavior": "hold_ground",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "old_shell",
+   "name": "Casa-Velha",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, borda de placa; testa-escudo, antenas.",
+   "size": [
+    3.4,
+    6.1
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Anda 1 bloco por minuto há mil anos; o rastro dele é uma estrada lisa.",
+   "spawn": "Valhalla, 1",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "giant",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "long_antennae",
+    "skin": "stone",
+    "pattern": "plate_edges",
+    "behavior": "gentle_drift",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "frost_mite",
+   "name": "Miúdo de Geada",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de cristal, rachaduras; luz no peito, cristais.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Marcha em fila até qualquer calor e rói o isolamento.",
+   "spawn": "Agulhas, 6 a 14",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "crystal",
+    "pattern": "cracks",
+    "behavior": "file_march",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "stillness",
+   "name": "Quietude",
+   "trigger": "Ficar parado fora de abrigo por 40 s",
+   "effect": "Geada prende as pernas, o ar do traje esfria e Assentados aparecem.",
+   "warning": "O som do coração some aos poucos e a geada sobe no visor a partir dos 25 s.",
+   "counter": "Andar, usar cama ou cadeira dentro de sala fechada, manter fonte de calor perto."
+  },
+  {
+   "id": "spire_fall",
+   "name": "Agulha caindo",
+   "trigger": "Barulho alto ou passar correndo entre as pontas",
+   "effect": "Uma ponta de até 40 blocos tomba em câmera lenta, e uma pode derrubar outra; 12 de dano.",
+   "warning": "Pó escorre do pé da agulha e a sombra começa a se mover 6 s antes.",
+   "counter": "Andar agachado, sair para o lado da sombra, derrubar de longe de propósito."
+  }
+ ],
+ "structures": [
+  {
+   "id": "rest_station",
+   "name": "Estação do Descanso",
+   "look": "Base de pesquisa intacta: mesa posta, camas feitas, luzes acesas. Quatro cadeiras com contorno de geada sentado.",
+   "rarity": "1 a cada 350 chunks",
+   "loot": [
+    "oxygen_canister",
+    "minecraft:clock",
+    "mission_log_callisto"
+   ]
+  },
+  {
+   "id": "annal_well",
+   "name": "Poço dos Anais",
+   "look": "Escada em espiral de 100 blocos por dentro das listras; em cada volta, um nicho com um objeto mais velho que o anterior.",
+   "rarity": "1 a cada 500 chunks",
+   "loot": [
+    "ancient_ice",
+    "signal_recorder",
+    "star_chart_fragment"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "primordial_amber",
+  "where": "No bloco mais fundo dos poços naturais, abaixo do y -50, só exposto depois que um Paciente pisa perto; cerca de 1 a cada 450 chunks.",
+  "use": "Cápsula de hibernação: dormir em viagens longas sem gastar ar nem comida.",
+  "look": "Âmbar escuro com uma bolha e, dentro dela, um grão de poeira mais velho que o Sol."
+ },
+ "music": "Silêncio de propósito; uma nota de violoncelo a cada 4 minutos.",
+ "disc": {
+  "item": "music_disc_callisto",
+  "structure": "annal_well",
+  "where": "No bloco mais fundo do poço dos anais, onde ninguém falou por eras."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "crater_chain",
+   "ice_spikes"
+  ],
+  "minerals": [
+   "ancient_ice",
+   "raw_iridium",
+   "raw_nickel"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}
