@@ -1,0 +1,615 @@
+{
+ "id": "triton",
+ "name": {
+  "pt": "Tritão",
+  "en": "Triton"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "neptune",
+ "tier": 4,
+ "theme": "Lua rosa que anda ao contrário e cospe colunas pretas no céu.",
+ "wow": "O chão rosa racha embaixo da sua bota, um jato preto joga você 120 blocos para cima e lá no alto o vento fino dobra a coluna de lado, com Netuno azul esperando atrás.",
+ "orbit": {
+  "radius_u": 2000,
+  "period_days": 6,
+  "body_radius_u": 100,
+  "tilt_deg": 0,
+  "retrograde": true,
+  "inclination_deg": 157,
+  "parking_u": 160
+ },
+ "gravity": 0.08,
+ "day_ticks": 141000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1e-05,
+  "wind": 0.15,
+  "sound": "Chiado de gás passando pelo chão; o jato se ouve pela sola da bota.",
+  "gases": {
+   "N2": 99.9
+  }
+ },
+ "temperature": {
+  "day": -235,
+  "night": -237,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#070713",
+  "horizon": "#241C36",
+  "fog": "#1A1528",
+  "fog_end_chunks": 26,
+  "stars_by_day": true,
+  "sun_scale": 0.07,
+  "bodies": [
+   {
+    "id": "neptune",
+    "scale": 9,
+    "note": "Azul e parado, ilumina o gelo rosa de violeta."
+   }
+  ],
+  "note": "Linha de névoa muito fina no horizonte. Sol e estrelas nascem no oeste."
+ },
+ "descent": "Metade da lua é rosa-claro com riscos pretos soprados, metade parece casca de melão. A nave chega de ré, porque aqui tudo gira para o outro lado.",
+ "palette": [
+  "#2A2030",
+  "#6B4A5E",
+  "#B07F8E",
+  "#DDA9A8",
+  "#F3CFC4",
+  "#A8C7C4"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 110,
+  "amplitude": 22,
+  "recipe": "Terreno cantalupo: covas ovais de 18 a 30 blocos, 5 a 8 de fundo, quase do mesmo tamanho, coladas umas nas outras com cristas estreitas (Voronoi com borda arredondada). Riscos longos de crista dupla cruzam tudo. Na calota, gelo liso com manchas escuras em leque, sempre apontando para o mesmo lado.",
+  "caves": "Bolsões de gás sob gelo transparente, 6 a 15 blocos abaixo, ligados por canos estreitos até as bocas de gêiser.",
+  "movement": "Gêiseres são elevadores: 60 a 120 blocos de subida, depois o vento leva de 40 a 80 para nordeste. Dá para cruzar a calota pulando de um em outro."
+ },
+ "biomes": [
+  {
+   "id": "triton_cantaloupe",
+   "name": "Casca de Melão",
+   "share": 0.45,
+   "surface": "triton_rind",
+   "under": "triton_bedrock_ice",
+   "features": [
+    "covas ovais",
+    "cristas"
+   ],
+   "mood": "estranho e fofo"
+  },
+  {
+   "id": "triton_pink_cap",
+   "name": "Calota Rosa",
+   "share": 0.35,
+   "surface": "triton_pink_frost",
+   "under": "triton_clear_nitrogen",
+   "features": [
+    "gêiseres",
+    "leques pretos"
+   ],
+   "mood": "rosa, tenso"
+  },
+  {
+   "id": "triton_frozen_lakes",
+   "name": "Lagos de Gelo",
+   "share": 0.2,
+   "surface": "triton_bedrock_ice",
+   "under": "triton_bedrock_ice",
+   "features": [
+    "bacias em degraus lisas como espelho",
+    "reflexo de Netuno"
+   ],
+   "mood": "parado, azul-esverdeado"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "triton_rind",
+   "name": "Casca de Tritão",
+   "kind": "stone",
+   "colors": [
+    "#A8C7C4",
+    "#8FB0AE",
+    "#DDA9A8",
+    "#6F8E90"
+   ],
+   "look": "Rede de linhas claras sobre fundo verde-acinzentado, como casca de melão.",
+   "hardness": 1.6,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "triton_pink_frost",
+   "name": "Geada Rosa",
+   "kind": "soft",
+   "colors": [
+    "#F3CFC4",
+    "#E8BCB4",
+    "#FBE2DA",
+    "#DDA9A8"
+   ],
+   "look": "Pó rosado com pontinhos brancos; some em vapor perto de calor.",
+   "hardness": 0.4
+  },
+  {
+   "id": "triton_clear_nitrogen",
+   "name": "Nitrogênio Vidrado",
+   "kind": "glass",
+   "colors": [
+    "#E9C9D2",
+    "#D7AEBE",
+    "#F6E4E8",
+    "#C493A8"
+   ],
+   "look": "Transparente e rosado; dá para ver bolhas escuras se mexendo embaixo. Bolha grande quer dizer gêiser perto.",
+   "hardness": 0.5
+  },
+  {
+   "id": "triton_soot",
+   "name": "Fuligem de Gêiser",
+   "kind": "falling_soft",
+   "colors": [
+    "#2A2030",
+    "#3A2C40",
+    "#1C1522",
+    "#4C3A50"
+   ],
+   "look": "Pó preto-arroxeado em riscos diagonais.",
+   "hardness": 0.4
+  },
+  {
+   "id": "triton_bedrock_ice",
+   "name": "Gelo de Pedra",
+   "kind": "ice",
+   "colors": [
+    "#6F8E90",
+    "#5D7A7E",
+    "#86A5A5",
+    "#4A6368"
+   ],
+   "look": "Gelo de água tão frio que parece rocha, com brilho só na borda.",
+   "hardness": 2.4,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "triton_nitrogen_ore",
+   "drops": "nitrogen_ice",
+   "host": "triton_clear_nitrogen",
+   "y": [
+    70,
+    125
+   ],
+   "vein": 9,
+   "per_chunk": 10,
+   "tool": "iron",
+   "look": "Cristais leitosos em leque dentro do gelo claro."
+  },
+  {
+   "block": "triton_tholin_ore",
+   "drops": "tholin",
+   "host": "triton_rind",
+   "y": [
+    60,
+    120
+   ],
+   "vein": 5,
+   "per_chunk": 4,
+   "tool": "iron",
+   "look": "Pelotas marrom-rosadas no fundo das covas."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "rind_roller",
+   "name": "Rola-Casca",
+   "look": "Tatu-bola do tamanho de um porco com casca de rede igual ao chão, focinho rosa.",
+   "size": [
+    0.9,
+    0.8
+   ],
+   "hp": 22,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Enrola e usa as covas como pista, pegando impulso de uma para outra. Um grupo parado numa cova marca chão firme.",
+   "spawn": "Casca de Melão, 3 a 6",
+   "drops": [
+    {
+     "item": "net_shell",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Fecha em 5 ticks, rola com peso, abre girando para parar."
+  },
+  {
+   "id": "plume_kite",
+   "name": "Pipa de Fuligem",
+   "look": "Losango preto de tecido fino com rabiola rosa de 4 blocos.",
+   "size": [
+    1.6,
+    0.3
+   ],
+   "hp": 9,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Dorme colada no gelo sobre bolhas e decola 5 s antes do jato. Bando no ar mostra para onde o vento vai.",
+   "spawn": "Calota Rosa, 4 a 10",
+   "drops": [
+    {
+     "item": "soot_silk",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Descola pela ponta, sobe em espiral; a rabiola copia o caminho com atraso."
+  },
+  {
+   "id": "vent_gulper",
+   "name": "Tampa-Jato",
+   "look": "Sapo largo e chato de gelo rosa, bochechas transparentes cheias de gás preto, sem pescoço.",
+   "size": [
+    2.2,
+    1.2
+   ],
+   "hp": 64,
+   "damage": 7,
+   "temper": "hostil",
+   "behavior": "Senta na boca do gêiser e guarda o gás. Cospe jatos que empurram 15 blocos. Quando incha demais, estoura para o alto e deixa a boca livre.",
+   "spawn": "Bocas de gêiser, 1",
+   "drops": [
+    {
+     "item": "nitrogen_ice",
+     "count": [
+      3,
+      6
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "gulper_bladder",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Bochechas enchem em 3 estágios, recuo do corpo no disparo."
+  },
+  {
+   "id": "pink_penguin",
+   "name": "Pinguim de Nitrogênio",
+   "look": "Pinguim rosado e redondo de bico azul.",
+   "size": [
+    0.7,
+    1.0
+   ],
+   "hp": 12,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Marcha de trás para a frente, no sentido em que Tritão gira. Deslize com eles e chegue ao próximo gêiser.",
+   "spawn": "Calota Rosa, 6 a 14",
+   "drops": [
+    {
+     "item": "nitrogen_ice",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.7
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Passo de costas, escorrega de barriga."
+  },
+  {
+   "id": "melon_mole",
+   "name": "Bicho-do-Melão",
+   "look": "Bola verde-rosada com boca de um lado e broca do outro.",
+   "size": [
+    1.0,
+    0.9
+   ],
+   "hp": 22,
+   "damage": 4,
+   "temper": "territorial",
+   "behavior": "Cada cova é a casa de um. Atravessar pela crista não incomoda; entrar na cova, sim.",
+   "spawn": "Casca de Melão, 1 por cova",
+   "drops": [
+    {
+     "item": "nitrogen_ice",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Tampa a cova girando."
+  },
+  {
+   "id": "pink_sidler",
+   "name": "Lateral Rosado",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, rachaduras; focinho macio, bolsa de filhotes.",
+   "size": [
+    2.9,
+    2.9
+   ],
+   "hp": 10,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Empilha gelo rosa em torres.",
+   "spawn": "Capa Rosa, 1 a 4",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "egg_pouch",
+    "skin": "crystal",
+    "pattern": "cracks",
+    "behavior": "clean_wrecks",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "nitrogen_shell",
+   "name": "Casa de Nitrogênio",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de gelo, linhas acesas; tromba, anel de pedrinhas.",
+   "size": [
+    0.8,
+    1.7
+   ],
+   "hp": 6,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Evapora um pouco cada dia e se refaz à noite.",
+   "spawn": "Lagos Congelados, 2 a 6",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "pebble_ring",
+    "skin": "ice",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "plume_mite",
+   "name": "Miúdo de Jato",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de vidro, rachaduras; luz no peito, cristais.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Pega carona no gêiser preto.",
+   "spawn": "Capa Rosa, 6 a 14",
+   "drops": [
+    {
+     "item": "flex_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "glass",
+    "pattern": "cracks",
+    "behavior": "cloud_defend",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "retro_golem",
+   "name": "Bloco Errado",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, linhas acesas; testa-escudo.",
+   "size": [
+    4.1,
+    8.1
+   ],
+   "hp": 53,
+   "damage": 9,
+   "temper": "territorial",
+   "behavior": "Anda de costas, como a lua.",
+   "spawn": "Casca de Melão, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "ice",
+    "pattern": "glow_lines",
+    "behavior": "test_guest",
+    "attack": "ram",
+    "main_tint": "accent"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "nitrogen_burst",
+   "name": "Gêiser de nitrogênio",
+   "trigger": "Na calota, cada boca a cada 3 a 6 minutos, por 20 s",
+   "effect": "Lança 60 a 120 blocos para cima; fuligem cobre o visor por 15 s; a queda cai longe da nave.",
+   "warning": "Bolha escura cresce sob o gelo e as Pipas decolam 5 s antes.",
+   "counter": "Sair do gelo transparente, ou abrir a asa e aproveitar."
+  },
+  {
+   "id": "warm_boot",
+   "name": "Chão que ferve",
+   "trigger": "Motor ligado, tocha elétrica ou base aquecida sobre nitrogênio",
+   "effect": "O gelo vira gás e abre um buraco de 3 a 8 blocos embaixo da nave.",
+   "warning": "Vapor rosa em volta das pernas de pouso 10 s antes.",
+   "counter": "Pousar em Gelo de Pedra ou usar base com isolamento."
+  }
+ ],
+ "structures": [
+  {
+   "id": "plume_station",
+   "name": "Estação do Jato",
+   "look": "Balão de medição preso por cabo em cima de um gêiser, sobe e desce com ele há anos.",
+   "rarity": "1 a cada 200 chunks de calota",
+   "loot": [
+    "signal_recorder",
+    "nitrogen_ice",
+    "mission_log_triton"
+   ]
+  },
+  {
+   "id": "backward_clock",
+   "name": "Relógio ao Contrário",
+   "look": "Torre de pedra polida com um relógio que anda para trás; os quartos em volta foram construídos do telhado para o chão.",
+   "rarity": "1 a cada 600 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "minecraft:clock",
+    "basic_circuit"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "retrograde_stone",
+  "where": "No fundo de gêiser já morto, uma pedra que rola sozinha para cima pela parede do cano. Precisa cercar as saídas antes de tocar nela. Cerca de 1 a cada 350 chunks.",
+  "use": "Giroscópio de reversão: a nave inverte o sentido sem gastar combustível de freio.",
+  "look": "Seixo rosa e preto em espiral; a espiral gira devagar para o lado errado."
+ },
+ "music": "Caixinha de música tocada de trás para a frente.",
+ "disc": {
+  "item": "music_disc_triton",
+  "structure": "backward_clock",
+  "where": "Dentro do relógio que anda para trás; sai tocando ao contrário."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "sinkholes",
+   "cryovolcano"
+  ],
+  "minerals": [
+   "nitrogen_ice",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

@@ -1,0 +1,955 @@
+{
+ "id": "toi_700d",
+ "name": {
+  "pt": "TOI-700 d",
+  "en": "TOI-700 d"
+ },
+ "system": "toi_700",
+ "kind": "planet",
+ "parent": "toi_700_star",
+ "tier": 6,
+ "theme": "O mundo do vento: um lado sempre dia, outro sempre noite, e o ar correndo entre os dois sem parar.",
+ "wow": "A pradaria inteira está deitada, apontando para o mesmo lado. Você abre a porta da nave e o vento segura você em pé.",
+ "orbit": {
+  "radius_u": 6100,
+  "period_days": 37,
+  "body_radius_u": 308,
+  "tilt_deg": 0,
+  "parking_u": 400
+ },
+ "gravity": 1.15,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1.1,
+  "wind": 0.95,
+  "sound": "Vento. Sempre, em tudo, com notas que mudam com o relevo.",
+  "gases": {
+   "N2": 75,
+   "O2": 21,
+   "CO2": 3,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 31,
+  "night": -18,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#5870A0",
+  "horizon": "#F0B890",
+  "fog": "#D8A890",
+  "fog_end_chunks": 30,
+  "sunset": [
+   "#F0B890",
+   "#C87860"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 1.7,
+  "bodies": [],
+  "note": "O sol não se move. Anda-se para o entardecer."
+ },
+ "descent": "Uma faixa verde entre um deserto claro e um gelo escuro; as nuvens correm como trilhos.",
+ "palette": [
+  "#3A3A44",
+  "#6A6A4C",
+  "#A0A058",
+  "#D8C088",
+  "#E8D8B0",
+  "#7088B0"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 72,
+  "amplitude": 44,
+  "recipe": "Tudo alinhado com o vento: cristas compridas e baixas (yardangs) de 8 a 25 blocos, lombadas em gota atrás de cada pedra, dunas retas no lado quente e campos de sastrugi no lado frio. Cânions que servem de abrigo cortam a pradaria de lado.",
+  "caves": "Cavernas de sotavento, sempre com a boca do lado sem vento."
+ },
+ "biomes": [
+  {
+   "id": "t700_bent_prairie",
+   "name": "Pradaria Deitada",
+   "share": 0.4,
+   "surface": "t700_bent_grass",
+   "under": "t700_silt",
+   "features": [
+    "capim deitado",
+    "lombadas em gota",
+    "moinhos naturais"
+   ],
+   "mood": "movimento sem fim"
+  },
+  {
+   "id": "t700_yardang_fields",
+   "name": "Quilhas de Pedra",
+   "share": 0.25,
+   "surface": "t700_wind_stone",
+   "under": "t700_wind_stone",
+   "features": [
+    "cristas compridas",
+    "furos que cantam"
+   ],
+   "mood": "esculpido"
+  },
+  {
+   "id": "t700_noon_dunes",
+   "name": "Dunas do Meio-Dia",
+   "share": 0.18,
+   "surface": "t700_noon_sand",
+   "under": "t700_wind_stone",
+   "features": [
+    "dunas retas",
+    "miragem"
+   ],
+   "mood": "quente e claro",
+   "temperature": {
+    "day": 54,
+    "night": 54
+   }
+  },
+  {
+   "id": "t700_dusk_ice",
+   "name": "Gelo do Fim de Tarde",
+   "share": 0.17,
+   "surface": "t700_blown_ice",
+   "under": "t700_silt",
+   "features": [
+    "sastrugi",
+    "aurora",
+    "neve deitada"
+   ],
+   "mood": "escuro com luz na borda",
+   "temperature": {
+    "day": -38,
+    "night": -38
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "t700_bent_grass",
+   "name": "Capim Deitado",
+   "kind": "grass",
+   "colors": [
+    "#A0A058",
+    "#90904C",
+    "#B2B268",
+    "#7C7C40"
+   ],
+   "look": "Capim todo para o mesmo lado, com pontas claras.",
+   "hardness": 0.6
+  },
+  {
+   "id": "t700_silt",
+   "name": "Silte",
+   "kind": "soft",
+   "colors": [
+    "#8A7450",
+    "#7C6846",
+    "#9A8460",
+    "#6A583A"
+   ],
+   "look": "Terra fina e clara, em ondinhas.",
+   "hardness": 0.5
+  },
+  {
+   "id": "t700_wind_stone",
+   "name": "Pedra de Vento",
+   "kind": "stone",
+   "colors": [
+    "#C8A878",
+    "#B89868",
+    "#D8BA8C",
+    "#A08454"
+   ],
+   "look": "Listras compridas na direção do vento, furinhos.",
+   "hardness": 1.6,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "t700_noon_sand",
+   "name": "Areia do Meio-Dia",
+   "kind": "falling",
+   "colors": [
+    "#F0DCA8",
+    "#E4CE98",
+    "#F8E8BC",
+    "#D4BC84"
+   ],
+   "look": "Areia muito clara, em linhas.",
+   "hardness": 0.5
+  },
+  {
+   "id": "t700_blown_ice",
+   "name": "Gelo Soprado",
+   "kind": "ice",
+   "colors": [
+    "#A8B8C8",
+    "#98A8BA",
+    "#BCCAD8",
+    "#8494A8"
+   ],
+   "look": "Gelo com cristas afiadas para um lado.",
+   "hardness": 0.6
+  },
+  {
+   "id": "t700_anchor_log",
+   "name": "Tronco-Âncora",
+   "kind": "wood",
+   "colors": [
+    "#8C7050",
+    "#7C6244",
+    "#9C8060",
+    "#6A5238"
+   ],
+   "look": "Madeira torcida como corda.",
+   "hardness": 2.5,
+   "family": [
+    "planks",
+    "stairs",
+    "slab",
+    "fence",
+    "door",
+    "trapdoor",
+    "sign"
+   ]
+  },
+  {
+   "id": "t700_flag_leaves",
+   "name": "Folha-Bandeira",
+   "kind": "leaves",
+   "colors": [
+    "#8C9C48",
+    "#7C8C3C",
+    "#A0B05C",
+    "#687830"
+   ],
+   "look": "Folhas em tira, todas voando para o mesmo lado.",
+   "hardness": 0.2
+  }
+ ],
+ "plants": [
+  {
+   "id": "t700_anchor_tree",
+   "name": "Árvore-Âncora",
+   "look": "Tronco torcido e curvado até quase o chão, copa só do lado sem vento.",
+   "use": "Madeira flexível para asa e vela."
+  },
+  {
+   "id": "t700_spinner",
+   "name": "Cata-Vento",
+   "look": "Flor de quatro pétalas que gira de verdade.",
+   "use": "Plantada perto de um eixo do Create, gira a 4 RPM."
+  },
+  {
+   "id": "t700_whistle_reed",
+   "name": "Junco-Apito",
+   "look": "Junco furado que apita conforme o vento.",
+   "use": "Avisa rajada; vira flauta."
+  },
+  {
+   "id": "t700_drag_wheat",
+   "name": "Trigo de Arrasto",
+   "look": "Espiga que cresce deitada, presa por raiz funda.",
+   "use": "Pão."
+  }
+ ],
+ "ores": [
+  {
+   "block": "gen_coal_ore",
+   "drops": "minecraft:coal",
+   "host": "t700_wind_stone",
+   "y": [
+    0,
+    140
+   ],
+   "vein": 14,
+   "per_chunk": 14,
+   "tool": "wood",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "t700_wind_stone",
+   "y": [
+    -64,
+    100
+   ],
+   "vein": 9,
+   "per_chunk": 14,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_copper_ore",
+   "drops": "minecraft:raw_copper",
+   "host": "t700_wind_stone",
+   "y": [
+    0,
+    110
+   ],
+   "vein": 10,
+   "per_chunk": 3,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é raro."
+  },
+  {
+   "block": "gen_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "t700_wind_stone",
+   "y": [
+    -40,
+    80
+   ],
+   "vein": 10,
+   "per_chunk": 16,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "t700_wind_stone",
+   "y": [
+    -64,
+    30
+   ],
+   "vein": 8,
+   "per_chunk": 4,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_redstone_ore",
+   "drops": "minecraft:redstone",
+   "host": "t700_wind_stone",
+   "y": [
+    -64,
+    15
+   ],
+   "vein": 7,
+   "per_chunk": 12,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_lapis_ore",
+   "drops": "minecraft:lapis_lazuli",
+   "host": "t700_wind_stone",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "t700_wind_stone",
+   "y": [
+    -64,
+    14
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_bauxite_ore",
+   "drops": "raw_bauxite",
+   "host": "t700_wind_stone",
+   "y": [
+    -20,
+    120
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "t700_prow_bison",
+   "name": "Bisão de Proa",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, olhos falsos; testa-escudo.",
+   "size": [
+    1.8,
+    1.5
+   ],
+   "hp": 26,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cabeça em cunha; atrás dele não venta.",
+   "spawn": "Pradaria Deitada, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "carry_seeds",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "t700_kite_hawk",
+   "name": "Pipa-Falcão",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, faixas; fenda sem olhos.",
+   "size": [
+    2.4,
+    0.5
+   ],
+   "hp": 52,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Parada no ar sem bater asa; mergulha em quem corre.",
+   "spawn": "Quilhas de Pedra, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "predator",
+    "medium": "air",
+    "head": "blind_slit",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "bands",
+    "behavior": "circle_hunt",
+    "attack": "echo_cry",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "t700_tumbler",
+   "name": "Rolador de Vento",
+   "look": "Placas em arco que fecham em bola perfeita; aberto, é um bicho baixo de quatro patas. Pele de casca, olhos falsos; luz no peito.",
+   "size": [
+    1.6,
+    1.4
+   ],
+   "hp": 49,
+   "damage": 12,
+   "temper": "neutro",
+   "behavior": "Fecha em bola e o vento leva; volta a pé.",
+   "spawn": "Pradaria Deitada, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Fecha em 8 ticks, rola de verdade (giro igual à distância) e abre derrapando.",
+   "build": {
+    "body": "roller",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "steal_run",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "t700_arrow_swift",
+   "name": "Andorinha-Seta",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, olhos falsos; bico longo.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 11,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Dorme voando.",
+   "spawn": "Pradaria Deitada, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "carry_seeds",
+    "attack": "dive",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "t700_lee_lizard",
+   "name": "Lagarto de Sotavento",
+   "look": "Dez a catorze segmentos que diminuem, sem pernas, barriga lisa. Pele de couro, linhas acesas; mandíbula partida.",
+   "size": [
+    1.0,
+    0.6
+   ],
+   "hp": 51,
+   "damage": 14,
+   "temper": "hostil",
+   "behavior": "Mora na única sombra do vento, onde você quer acampar.",
+   "spawn": "Quilhas de Pedra, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Cada segmento repete o anterior com 2 ticks de atraso; bote em S de 8 ticks.",
+   "build": {
+    "body": "serpent",
+    "niche": "predator",
+    "medium": "ground",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "circle_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "t700_staked_crab",
+   "name": "Lateral Fincado",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de casca, linhas acesas; coroa de chifres, vela.",
+   "size": [
+    2.2,
+    1.2
+   ],
+   "hp": 50,
+   "damage": 12,
+   "temper": "territorial",
+   "behavior": "Finca as patas e segura até um carro.",
+   "spawn": "Dunas do Meio-Dia, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "sail",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "hold_ground",
+    "attack": "ram",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "t700_dune_borer",
+   "name": "Verme de Duna Reta",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de casca, olhos falsos; coroa de chifres, cauda-martelo.",
+   "size": [
+    3.1,
+    2.5
+   ],
+   "hp": 101,
+   "damage": 20,
+   "temper": "hostil",
+   "behavior": "Só anda a favor do vento.",
+   "spawn": "Dunas do Meio-Dia, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "horn_crown",
+    "back": "club_tail",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "circle_hunt",
+    "attack": "burst_up",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "t700_whistle_marmot",
+   "name": "Marmota-Apito",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, pintas; testa-escudo.",
+   "size": [
+    0.6,
+    0.7
+   ],
+   "hp": 15,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Apita antes da rajada, todas juntas.",
+   "spawn": "Pradaria Deitada, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "spots",
+    "behavior": "follow_light",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "t700_thread_mite",
+   "name": "Miúdo de Fio",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, faixas; sem cabeça.",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "hp": 8,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Voa preso num fio de seda, aos milhares.",
+   "spawn": "Pradaria Deitada, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "bands",
+    "behavior": "cloud_defend",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "t700_keel_snail",
+   "name": "Casa-Quilha",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, linhas acesas; tromba, bolsa de filhotes.",
+   "size": [
+    1.6,
+    1.4
+   ],
+   "hp": 26,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Concha em forma de barco virado.",
+   "spawn": "Quilhas de Pedra, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "egg_pouch",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "carry_seeds",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "t700_blown_seal",
+   "name": "Foca de Gelo Soprado",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, olhos falsos; focinho macio.",
+   "size": [
+    1.4,
+    0.8
+   ],
+   "hp": 37,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Desliza de barriga, empurrada.",
+   "spawn": "Gelo do Fim de Tarde, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "t700_great_gust",
+   "name": "Rajada Grande",
+   "trigger": "A cada 8 a 14 minutos, por 40 s",
+   "effect": "Empurra 4 blocos por segundo; arranca tocha e planta alta.",
+   "warning": "O junco-apito sobe de nota e as marmotas somem, 15 s antes.",
+   "counter": "Atrás de crista, agachado, ou com `tether_reel`."
+  },
+  {
+   "id": "t700_sand_wall",
+   "name": "Lixa",
+   "trigger": "Nas dunas, com a Rajada",
+   "effect": "1 de dano por segundo e armadura gastando.",
+   "warning": "A linha da duna some.",
+   "counter": "Cavar 2 blocos ou capacete fechado."
+  }
+ ],
+ "structures": [
+  {
+   "id": "t700_mill_town",
+   "name": "Vila dos Moinhos",
+   "look": "Sete moinhos de pedra ainda girando, engrenagens de madeira e nenhuma pessoa.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "create:andesite_alloy",
+    "create:cogwheel",
+    "star_chart_fragment"
+   ],
+   "biome": "t700_bent_prairie"
+  },
+  {
+   "id": "t700_singing_wall",
+   "name": "Muro que Canta",
+   "look": "Muro de 60 blocos cheio de furos. Tapando os certos, ele toca uma melodia.",
+   "rarity": "1 a cada 400 chunks",
+   "loot": [
+    "minecraft:redstone",
+    "star_chart_fragment"
+   ],
+   "biome": "t700_yardang_fields"
+  }
+ ],
+ "rare": {
+  "item": "still_feather",
+  "where": "No ninho da Pipa-Falcão, na ponta da crista mais alta; 1 a cada 200 chunks.",
+  "use": "Na mão, corta o vento em volta e deixa planar 60 blocos sem élitro.",
+  "look": "Pena cinza que não se mexe nunca, nem na mão."
+ },
+ "facts": "Real: 1,14 vez o raio da Terra, ano de 37 dias, a uns 101 anos-luz, provavelmente com uma face sempre virada para a estrela. Ar, vento e vida são inventados.",
+ "music": "Uma nota longa de órgão de vento que nunca acaba, e a melodia por cima.",
+ "disc": {
+  "item": "music_disc_toi_700d",
+  "structure": "t700_singing_wall",
+  "where": "O Muro solta o disco quando a melodia toca certa."
+ },
+ "home": true,
+ "conditions": {
+  "magnetic_field": 0.6,
+  "sea": false,
+  "formations": [
+   "yardangs",
+   "dune_field",
+   "canyons"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "heavy",
+   "mild",
+   "windy",
+   "dim_star"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_10"
+ ]
+}

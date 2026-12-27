@@ -1,0 +1,604 @@
+{
+ "id": "tarval",
+ "name": {
+  "pt": "Tarval",
+  "en": "Tarval"
+ },
+ "system": "wow_signal",
+ "kind": "planet",
+ "parent": "wow_star",
+ "tier": 6,
+ "theme": "Um planeta inteiro em forma de ouvido: vales em concha, cidades de cobre e ninguém fala.",
+ "wow": "Você pousa, desliga o motor, e as torres de cobre no horizonte viram todas, devagar, para o lugar onde você está.",
+ "orbit": {
+  "radius_u": 7600,
+  "period_days": 60,
+  "body_radius_u": 300,
+  "tilt_deg": 11,
+  "parking_u": 390
+ },
+ "gravity": 1.15,
+ "day_ticks": 36000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1.4,
+  "wind": 0.25,
+  "sound": "Tudo ecoa três vezes. Quando o eco para de vir, alguém está escutando.",
+  "gases": {
+   "N2": 77,
+   "CO2": 20,
+   "Ar": 3
+  }
+ },
+ "temperature": {
+  "day": 52,
+  "night": -34,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#3A2440",
+  "horizon": "#C88A4A",
+  "fog": "#A8704A",
+  "fog_end_chunks": 16,
+  "sunset": [
+   "#E8A040",
+   "#5C3058"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 1.0,
+  "bodies": []
+ },
+ "descent": "Nuvens cor de ameixa se abrem sobre vales em espiral; o rádio, que chiava desde a órbita, fica mudo de uma vez.",
+ "palette": [
+  "#24142A",
+  "#4A2A48",
+  "#7A4A5C",
+  "#4C8C78",
+  "#C88A4A",
+  "#F0C070"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 80,
+  "amplitude": 65,
+  "recipe": "Vales em concha: espirais de 200 a 400 blocos com degraus lisos que descem até um fundo redondo. Entre eles, planaltos com torres naturais de cobre. No fundo das conchas o som chega de longe: o que se quebra na borda se ouve no centro.",
+  "caves": "Galerias em caracol ligando o fundo das conchas, sem nenhuma quina."
+ },
+ "biomes": [
+  {
+   "id": "tarval_shell_valley",
+   "name": "Vale em Concha",
+   "share": 0.45,
+   "surface": "tarval_plum_soil",
+   "under": "tarval_shell_stone",
+   "features": [
+    "degraus em espiral",
+    "fundo que ecoa"
+   ],
+   "mood": "tenso, bonito"
+  },
+  {
+   "id": "tarval_copper_steppe",
+   "name": "Estepe de Cobre",
+   "share": 0.35,
+   "surface": "tarval_verdigris_grass",
+   "under": "tarval_shell_stone",
+   "features": [
+    "capim de fio de cobre",
+    "torres"
+   ],
+   "mood": "aberto, exposto"
+  },
+  {
+   "id": "tarval_mute_forest",
+   "name": "Mata Muda",
+   "share": 0.2,
+   "surface": "tarval_felt_moss",
+   "under": "tarval_plum_soil",
+   "features": [
+    "musgo que engole som",
+    "troncos ocos"
+   ],
+   "mood": "o único lugar seguro",
+   "temperature": {
+    "day": 24,
+    "night": -10
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "tarval_plum_soil",
+   "name": "Terra de Ameixa",
+   "kind": "soft",
+   "colors": [
+    "#4A2A48",
+    "#3E223E",
+    "#583450",
+    "#321A34"
+   ],
+   "look": "Terra roxa com riscos curvos finos.",
+   "hardness": 0.6
+  },
+  {
+   "id": "tarval_shell_stone",
+   "name": "Pedra-Concha",
+   "kind": "stone",
+   "colors": [
+    "#7A4A5C",
+    "#6A3E50",
+    "#8C586A",
+    "#583044"
+   ],
+   "look": "Linhas de crescimento como as de uma concha, que ligam de um bloco ao outro.",
+   "hardness": 2.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "tarval_verdigris_grass",
+   "name": "Capim de Azinhavre",
+   "kind": "soft",
+   "colors": [
+    "#4C8C78",
+    "#3C7464",
+    "#64A890",
+    "#C88A4A"
+   ],
+   "look": "Topo de fiapos verdes com pontas de cobre; lado mostra a terra roxa.",
+   "hardness": 0.6
+  },
+  {
+   "id": "tarval_felt_moss",
+   "name": "Musgo de Feltro",
+   "kind": "soft",
+   "colors": [
+    "#6A5470",
+    "#5C4862",
+    "#7C6684",
+    "#4C3A54"
+   ],
+   "look": "Fofo, sem brilho. Passo não faz som e o rádio não sai dali.",
+   "hardness": 0.4
+  },
+  {
+   "id": "tarval_listening_copper",
+   "name": "Cobre Escutador",
+   "kind": "metal",
+   "colors": [
+    "#4C8C78",
+    "#C88A4A",
+    "#346454",
+    "#E8B070"
+   ],
+   "look": "Placa curva com furos em fileira; vira 1 pixel para o lado do barulho.",
+   "hardness": 3.0,
+   "family": [
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "tarval_copper_ore",
+   "drops": "resonant_copper",
+   "host": "tarval_shell_stone",
+   "y": [
+    -40,
+    120
+   ],
+   "vein": 7,
+   "per_chunk": 8,
+   "tool": "iron",
+   "look": "Cobre verde em anéis; minerar faz ele tocar uma nota."
+  },
+  {
+   "block": "tarval_silver_ore",
+   "drops": "hush_silver",
+   "host": "tarval_shell_stone",
+   "y": [
+    -64,
+    20
+   ],
+   "vein": 4,
+   "per_chunk": 3,
+   "tool": "diamond",
+   "look": "Manchas cinza que apagam o brilho em volta."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "shell_grazer",
+   "name": "Come-Eco",
+   "look": "Bicho redondo de casca espiral, sem olhos, com quatro pés de almofada.",
+   "size": [
+    1.4,
+    1.2
+   ],
+   "hp": 36,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pasta no fundo das conchas, onde o som se junta. Quando todos levantam a casca ao mesmo tempo, uma patrulha está chegando.",
+   "spawn": "Vale em Concha, 3 a 7",
+   "drops": [
+    {
+     "item": "alien_meat",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "A casca abre um dedo a cada eco e fecha devagar."
+  },
+  {
+   "id": "copper_cricket",
+   "name": "Grilo de Cobre",
+   "look": "Grilo verde do tamanho de um gato, pernas de mola, asas de fio.",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "O canto dele esconde o seu passo. Se você correr, ele se cala, e o silêncio denuncia você.",
+   "spawn": "Estepe de Cobre, 6 a 12",
+   "drops": [
+    {
+     "item": "resonant_copper",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Raspa as asas em três batidas; para no meio."
+  },
+  {
+   "id": "muffle_moth",
+   "name": "Mariposa de Feltro",
+   "look": "Mariposa gorda cor de musgo, asas grossas como cobertor.",
+   "size": [
+    1.0,
+    0.7
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pousa em coisa que faz barulho e abafa: máquina com uma em cima deixa de dar sinal. Gosta de lã.",
+   "spawn": "Mata Muda, 2 a 5",
+   "drops": [
+    {
+     "item": "felt_dust",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Bate asas sem som nenhum; abraça o que toca."
+  },
+  {
+   "id": "hollow_stalker",
+   "name": "Tronco que Anda",
+   "look": "Tronco oco de três pernas, com um buraco em cima que respira.",
+   "size": [
+    1.2,
+    3.0
+   ],
+   "hp": 54,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Fica entre as árvores da mata. Só anda enquanto você anda, para esconder o próprio passo no seu.",
+   "spawn": "Mata Muda, 1",
+   "drops": [
+    {
+     "item": "hush_silver",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Um passo dele para cada passo seu, com 2 ticks de atraso."
+  },
+  {
+   "id": "bell_ray",
+   "name": "Sino do Alto",
+   "look": "Arraia de 5 blocos em forma de sino, borda de cobre.",
+   "size": [
+    5.0,
+    2.2
+   ],
+   "hp": 70,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Plana sobre as torres. Uma flecha nela toca um sino que todo o vale ouve: serve de isca para tirar guardas do lugar.",
+   "spawn": "Estepe de Cobre, 1 a 2",
+   "drops": [
+    {
+     "item": "resonant_copper",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Balança como sino de igreja, 5 s por ida e volta."
+  },
+  {
+   "id": "mute_bird",
+   "name": "Pássaro Mudo",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, linhas acesas; pente de filtro, antenas.",
+   "size": [
+    0.4,
+    0.3
+   ],
+   "hp": 13,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Abre a boca e nada sai; se sair som, corra.",
+   "spawn": "Mata Muda, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "long_antennae",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "herd_graze",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "copper_plateback",
+   "name": "Placudo de Cobre",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de metal, linhas acesas; pente de filtro, chaminés.",
+   "size": [
+    1.8,
+    1.0
+   ],
+   "hp": 39,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Suas placas batem como pratos quando corre.",
+   "spawn": "Estepe de Cobre, 2 a 6",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "heat_vents",
+    "skin": "metal",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "ear_root",
+   "name": "Raiz-Ouvido",
+   "look": "Base presa no chão, haste flexível e copa que abre em quatro gomos. Pele de couro, mármore; boca de pétalas, bolsa de filhotes.",
+   "size": [
+    1.6,
+    1.9
+   ],
+   "hp": 39,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Abre na direção do seu passo e fecha.",
+   "spawn": "Vale em Concha, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Respira parado; abre em 5 ticks e fecha em 2.",
+   "build": {
+    "body": "sessile",
+    "niche": "ambusher",
+    "medium": "rooted",
+    "head": "petal_mouth",
+    "back": "egg_pouch",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "false_calm",
+    "attack": "snare",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "echo_mite",
+   "name": "Miúdo de Eco",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de metal, borda de placa; sem cabeça, cristais.",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "hp": 7,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Repete o último barulho que ouviu, longe de você.",
+   "spawn": "Vale em Concha, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "crystal_growth",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "listening_hour",
+   "name": "Hora da Escuta",
+   "trigger": "Duas vezes por dia, por 3 minutos",
+   "effect": "As torres param e escutam: correr, minerar ou ligar máquina marca sua posição para as patrulhas.",
+   "warning": "Um tom grave que sobe por 20 s e some.",
+   "counter": "Ficar parado, agachar, ou estar na Mata Muda."
+  },
+  {
+   "id": "echo_slide",
+   "name": "Eco que Derruba",
+   "trigger": "Explosão ou motor no fundo de uma concha",
+   "effect": "O som volta mais forte e solta pedras dos degraus de cima.",
+   "warning": "Três ecos, cada um mais alto.",
+   "counter": "Pousar nos planaltos, nunca no fundo."
+  }
+ ],
+ "structures": [
+  {
+   "id": "tarv_copper_city",
+   "name": "Cidade de Cobre",
+   "look": "Casas em forma de búzio em volta de uma torre com pétalas de cobre. Nenhuma placa, nenhuma janela.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "resonant_copper",
+    "signal_recorder",
+    "star_chart_fragment"
+   ],
+   "biome": "tarval_copper_steppe"
+  },
+  {
+   "id": "tarv_first_tower",
+   "name": "A Primeira Torre",
+   "look": "A maior de todas, no fundo da maior concha. Repete há séculos 72 segundos de um chamado que ninguém respondeu.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "first_answer",
+    "resonant_copper"
+   ],
+   "biome": "tarval_shell_valley"
+  }
+ ],
+ "rare": {
+  "item": "first_answer",
+  "where": "No alto da Primeira Torre, só se solta quando o chamado de 72 segundos termina inteiro sem outro som por perto.",
+  "use": "Fala com os Tarv: uma vez por invasão, manda todos embora sem luta.",
+  "look": "Diapasão de cobre com uma ponta branca que treme sozinha."
+ },
+ "music": "Uma nota só, tocada por muitos instrumentos em lugares diferentes, e a resposta que nunca vem.",
+ "disc": {
+  "item": "music_disc_tarval",
+  "structure": "tarv_first_tower",
+  "where": "Na base da Primeira Torre: a resposta que faltava, 72 segundos."
+ },
+ "heat_haze": {
+  "strength": 0.2,
+  "when": "de dia"
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "sinkholes",
+   "travertine_terraces"
+  ],
+  "minerals": [
+   "hush_silver",
+   "resonant_copper"
+  ],
+  "life": [
+   "heavy"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_14"
+ ]
+}

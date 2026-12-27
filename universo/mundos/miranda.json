@@ -1,0 +1,605 @@
+{
+ "id": "miranda",
+ "name": {
+  "pt": "Miranda",
+  "en": "Miranda"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "uranus",
+ "tier": 4,
+ "theme": "Lua quebrada e colada errado, com penhascos que levam meio minuto para cair.",
+ "wow": "Você dá um passo para fora do paredão de Verona e cai durante 30 segundos em silêncio, com Urano enorme do lado e cristais acendendo na parede quando você passa.",
+ "orbit": {
+  "radius_u": 1500,
+  "period_days": 1,
+  "body_radius_u": 40,
+  "tilt_deg": 4,
+  "parking_u": 100
+ },
+ "gravity": 0.03,
+ "gravity_note": "A real é 0,008; usamos o mínimo do mod. Neste mundo o arrasto vertical da queda é 0,995 em vez de 0,98 (só para baixo): 200 blocos caem em 30 s e a chegada é a 9 blocos por segundo, com cerca de 3 de dano.",
+ "day_ticks": 34000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Nada na queda, só o coração. No chão, estalos fundos pela bota.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -187,
+  "night": -215,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#04070B",
+  "horizon": "#070C12",
+  "fog": "#0A1118",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 0.08,
+  "bodies": [
+   {
+    "id": "uranus",
+    "scale": 26,
+    "note": "Bola lisa cor de menta que ocupa um pedaço enorme do céu, parada, com os anéis vistos de lado como uma linha."
+   }
+  ]
+ },
+ "descent": "Uma lua pequena e remendada: um V gigante riscado no gelo, círculos que não combinam. A nave desce rente ao paredão e o altímetro ainda conta 200 quando a borda já ficou para cima.",
+ "palette": [
+  "#23272E",
+  "#4B535E",
+  "#7C8794",
+  "#A7B2BC",
+  "#D4DDE2",
+  "#B79AD8"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 250,
+  "amplitude": 45,
+  "recipe": "Placas de 80 a 200 blocos com relevos diferentes, encaixadas em emendas retas que não combinam. Entre placas, degraus de 30 a 90. Uma falha grande a cada 40x40 chunks: paredão de Verona, 200 blocos quase a prumo e até 1,5 km de comprimento, com prateleiras a cada 40 a 70 blocos. Coroas: sulcos paralelos em V ou em pista de corrida, 4 de fundo e 6 de largura.",
+  "caves": "Emendas ocas entre as placas: frestas de 2 a 5 de largura e até 120 de fundo.",
+  "movement": "Pular é voar 12 blocos para cima. Descer é escolher a hora de soltar e usar gancho para mirar a prateleira."
+ },
+ "biomes": [
+  {
+   "id": "miranda_old_plains",
+   "name": "Remendo Velho",
+   "share": 0.35,
+   "surface": "miranda_frost",
+   "under": "miranda_patch_ice",
+   "features": [
+    "crateras macias",
+    "degraus"
+   ],
+   "mood": "cinza-claro, gasto"
+  },
+  {
+   "id": "miranda_corona",
+   "name": "Coroas",
+   "share": 0.35,
+   "surface": "miranda_groove_ice",
+   "under": "miranda_patch_ice",
+   "features": [
+    "sulcos em V",
+    "pistas ovais"
+   ],
+   "mood": "gráfico, parece desenhado à régua"
+  },
+  {
+   "id": "miranda_verona",
+   "name": "Paredão de Verona",
+   "share": 0.2,
+   "surface": "miranda_fault_rock",
+   "under": "miranda_fault_rock",
+   "features": [
+    "queda de 200 blocos",
+    "prateleiras",
+    "quartzo à vista"
+   ],
+   "mood": "vertigem lenta"
+  },
+  {
+   "id": "miranda_seams",
+   "name": "Emendas",
+   "share": 0.1,
+   "surface": "miranda_patch_ice",
+   "under": "miranda_fault_rock",
+   "features": [
+    "frestas fundas",
+    "fios de gelo costurando as bordas"
+   ],
+   "mood": "apertado e estranho"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "miranda_frost",
+   "name": "Geada de Miranda",
+   "kind": "soft",
+   "colors": [
+    "#D4DDE2",
+    "#C3CDD4",
+    "#E6EDF0",
+    "#A7B2BC"
+   ],
+   "look": "Pó branco com sombras azuladas; levanta em flocos que demoram 10 s para pousar.",
+   "hardness": 0.4
+  },
+  {
+   "id": "miranda_patch_ice",
+   "name": "Gelo Remendado",
+   "kind": "ice",
+   "colors": [
+    "#A7B2BC",
+    "#93A0AC",
+    "#BAC5CD",
+    "#7C8794"
+   ],
+   "look": "Placas de dois tons com uma linha de emenda torta que liga entre blocos.",
+   "hardness": 1.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "miranda_groove_ice",
+   "name": "Gelo Sulcado",
+   "kind": "ice",
+   "colors": [
+    "#7C8794",
+    "#4B535E",
+    "#A7B2BC",
+    "#69737F"
+   ],
+   "look": "Três sulcos paralelos em diagonal; gira conforme é colocado, para montar desenhos.",
+   "hardness": 1.2
+  },
+  {
+   "id": "miranda_fault_rock",
+   "name": "Rocha da Falha",
+   "kind": "stone",
+   "colors": [
+    "#4B535E",
+    "#3D444E",
+    "#5B6470",
+    "#23272E"
+   ],
+   "look": "Riscos verticais longos, de cima a baixo do bloco, como pedra arranhada.",
+   "hardness": 2.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "fractured_quartz_ore",
+   "drops": "fractured_quartz",
+   "host": "miranda_fault_rock",
+   "y": [
+    60,
+    280
+   ],
+   "vein": 6,
+   "per_chunk": 8,
+   "tool": "iron",
+   "look": "Cristal lilás partido ao meio com as metades desencontradas."
+  },
+  {
+   "block": "miranda_ice_vein",
+   "drops": "minecraft:packed_ice",
+   "host": "miranda_patch_ice",
+   "y": [
+    60,
+    290
+   ],
+   "vein": 10,
+   "per_chunk": 6,
+   "tool": "stone",
+   "look": "Faixa de gelo limpo e azul no meio do cinza."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "seam_tailor",
+   "name": "Costureiro",
+   "look": "Bicho magro de 1 bloco, cabeça de botão, quatro braços em agulha e um carretel de fio de gelo nas costas.",
+   "size": [
+    0.8,
+    1.3
+   ],
+   "hp": 20,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Costura as emendas da lua. Dê quartzo e ele estica uma corda de gelo de até 40 blocos no paredão. Cortar a costura dele irrita o grupo.",
+   "spawn": "Emendas e Coroas, 2 a 4",
+   "drops": [
+    {
+     "item": "frost_thread",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Agulhas em pontos rápidos, puxão longo com o corpo todo."
+  },
+  {
+   "id": "ledge_puff",
+   "name": "Fofo da Prateleira",
+   "look": "Tufo branco redondo com dois pezinhos largos e uma cauda que abre como paraquedas.",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "hp": 6,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Joga-se do paredão por diversão e cai junto com você. O bando sempre pousa numa prateleira segura: siga.",
+   "spawn": "Topo do paredão, 4 a 9",
+   "drops": [
+    {
+     "item": "minecraft:string",
+     "count": [
+      0,
+      2
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Olha para baixo, treme, pula; gira devagar e abre a cauda no fim."
+  },
+  {
+   "id": "wall_shedder",
+   "name": "Descascador",
+   "look": "Lasca fina da rocha da falha, 3 blocos de altura, sem rosto; por dentro é toda quartzo lilás.",
+   "size": [
+    1.8,
+    3.0
+   ],
+   "hp": 44,
+   "damage": 7,
+   "temper": "hostil",
+   "behavior": "Finge ser parede. Solta-se quando alguém cai perto e tenta empurrar para longe das prateleiras. Não consegue mudar de direção no ar.",
+   "spawn": "Paredão, 1 a cada prateleira grande",
+   "drops": [
+    {
+     "item": "fractured_quartz",
+     "count": [
+      1,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Racha na borda por 20 ticks, descola inteira e plana como folha pesada."
+  },
+  {
+   "id": "fall_skink",
+   "name": "Lagarto Paraquedas",
+   "look": "Lagarto cinza com pele extra que abre em X.",
+   "size": [
+    0.8,
+    0.4
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pula do paredão por gosto e cai meio minuto ao seu lado. Sempre pousa onde há prateleira.",
+   "spawn": "Paredão de Verona, 3 a 6",
+   "drops": [
+    {
+     "item": "frost_thread",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Abre os braços, gira devagar, pousa correndo."
+  },
+  {
+   "id": "patch_ox",
+   "name": "Boi-Retalho",
+   "look": "Bicho grande feito de placas de cores diferentes costuradas.",
+   "size": [
+    2.2,
+    2.0
+   ],
+   "hp": 64,
+   "damage": 8,
+   "temper": "neutro",
+   "behavior": "Come a borda das placas. Onde pasta muito tempo abre uma emenda, e a emenda mostra quartzo.",
+   "spawn": "Remendo Velho, 1 a 3",
+   "drops": [
+    {
+     "item": "fractured_quartz",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "As placas se movem um tico fora de tempo."
+  },
+  {
+   "id": "cliff_plug",
+   "name": "Rolha de Penhasco",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de gelo, rachaduras; coroa de chifres.",
+   "size": [
+    2.2,
+    4.0
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Sobe Verona inteira em um mês.",
+   "spawn": "Penhasco Verona, 2 a 6",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "seam_serpent",
+   "name": "Costura Viva",
+   "look": "Corpo chato, seis patas finas dobradas acima do dorso. Pele de gelo, facetas; coroa de chifres, fileira de espinhos.",
+   "size": [
+    2.2,
+    2.2
+   ],
+   "hp": 14,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Passa de um retalho a outro por baixo.",
+   "spawn": "Emendas, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Anda no teto em tremor curto e para de repente; antes de cair acende por 15 ticks.",
+   "build": {
+    "body": "stalker",
+    "niche": "predator",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "spine_row",
+    "skin": "ice",
+    "pattern": "facets",
+    "behavior": "circle_hunt",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "corona_mite",
+   "name": "Miúdo de Coroa",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de cristal, facetas; sem cabeça, bolsa de filhotes.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Desenham as linhas da coroa; mude uma e eles consertam.",
+   "spawn": "Coroa, 6 a 14",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "egg_pouch",
+    "skin": "crystal",
+    "pattern": "facets",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tumble_golem",
+   "name": "Tombo",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, rachaduras; testa-escudo, cristais.",
+   "size": [
+    3.5,
+    6.8
+   ],
+   "hp": 35,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Cai do penhasco, se junta, sobe de novo.",
+   "spawn": "Penhasco Verona, 1 a 4",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "crystal_growth",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "trade_shiny",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "escape_jump",
+   "name": "Pulo sem volta",
+   "trigger": "Usar propulsor para subir mais de 150 blocos do chão",
+   "effect": "A lua não puxa você de volta: fica à deriva em volta de Urano com o ar que tiver.",
+   "warning": "O traje apita aos 90 blocos e mostra a gravidade caindo.",
+   "counter": "Corda, freio do propulsor ou gancho; a nave no automático busca em 60 s se tiver combustível."
+  },
+  {
+   "id": "seam_quake",
+   "name": "Emenda acordando",
+   "trigger": "A cada volta em Urano, por 30 s",
+   "effect": "As placas deslizam 1 a 3 blocos: prateleiras soltam, frestas fecham.",
+   "warning": "Os Costureiros param e correm; fios de gelo arrebentam 15 s antes.",
+   "counter": "Ficar no meio de uma placa ou já estar em queda livre."
+  }
+ ],
+ "structures": [
+  {
+   "id": "verona_balcony",
+   "name": "Balcão de Verona",
+   "look": "Sacada de vidro na beira do paredão, duas cadeiras viradas para Urano e duas canecas congeladas. Só uma tem pegadas voltando.",
+   "rarity": "1 por paredão grande, cerca de 1 a cada 700 chunks",
+   "loot": [
+    "mission_log_miranda",
+    "star_chart_fragment",
+    "minecraft:poppy"
+   ]
+  },
+  {
+   "id": "hanging_camp",
+   "name": "Acampamento Pendurado",
+   "look": "Três barracas presas por cordas no meio da parede, balançando sem vento.",
+   "rarity": "1 a cada 250 chunks de paredão",
+   "loot": [
+    "oxygen_canister",
+    "frost_thread",
+    "fractured_quartz"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "verona_crystal",
+  "where": "Na face do paredão, longe das prateleiras. Fica apagado e só acende por 2 segundos quando alguém passa em queda livre; é preciso acertar com o gancho no ar. Cerca de 1 a cada 450 chunks.",
+  "use": "Lente dupla do amortecedor de inércia: a nave freia sem jogar ninguém na parede.",
+  "look": "Dois cristais lilás gêmeos crescendo um para o outro, sem se tocar."
+ },
+ "music": "Violoncelo com uma nota só que desce por 30 segundos.",
+ "disc": {
+  "item": "music_disc_miranda",
+  "structure": "verona_balcony",
+  "where": "Entre as duas cadeiras da sacada."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "rift_valley",
+   "fold_ridges",
+   "canyons"
+  ],
+  "minerals": [
+   "fractured_quartz",
+   "minecraft:packed_ice"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
+ }
+}

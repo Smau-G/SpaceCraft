@@ -1,0 +1,464 @@
+{
+ "id": "hd_189733_b",
+ "name": {
+  "pt": "Vendaval de Vidro (HD 189733 b)",
+  "en": "Glassgale (HD 189733 b)"
+ },
+ "system": "hd_189733",
+ "kind": "gas_giant",
+ "parent": "hd_189733_a",
+ "tier": 5,
+ "theme": "Céu cobalto sem chão onde o vidro chove de lado.",
+ "wow": "Atrás de uma torre de vitral você vê a chuva passar na horizontal, milhões de riscos de vidro azul, e a luz da estrela atravessa todos ao mesmo tempo.",
+ "orbit": {
+  "radius_u": 3400,
+  "period_days": 2.2,
+  "body_radius_u": 900,
+  "tilt_deg": 0,
+  "region_radius_u": 320,
+  "parking_u": 1170
+ },
+ "gravity": 2.0,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 8,
+  "wind": 1.0,
+  "sound": "Uivo contínuo com camada de vidro tilintando; atrás de abrigo, silêncio repentino.",
+  "gases": {
+   "H2": 84,
+   "He": 14,
+   "H2O": 1
+  }
+ },
+ "temperature": {
+  "day": 930,
+  "night": 700,
+  "swing_s": 600
+ },
+ "radiation": 2,
+ "sky": {
+  "top": "#081C5A",
+  "horizon": "#4A9AF0",
+  "fog": "#1E50B0",
+  "fog_end_chunks": 12,
+  "stars_by_day": false,
+  "sun_scale": 7.0,
+  "bodies": [
+   {
+    "id": "hd_189733_b_dwarf",
+    "scale": 0.06,
+    "note": "Anã vermelha companheira, pontinho distante."
+   }
+  ]
+ },
+ "descent": "Um globo azul que parece a Terra engana até o último minuto; aí a nave entra no vento, vira de lado e os primeiros riscos brancos cortam a pintura.",
+ "palette": [
+  "#06123A",
+  "#123C96",
+  "#2A6ED8",
+  "#68B4F4",
+  "#C8ECFF",
+  "#FFD9A0"
+ ],
+ "terrain": {
+  "y": [
+   0,
+   320
+  ],
+  "base_y": 190,
+  "amplitude": 110,
+  "recipe": "Sem chão. Recifes flutuantes de pedra-pomes de vidro: gotas deitadas a favor do vento (60 a 140 de comprimento, 20 a 40 de altura), ponta grossa a oeste e cauda de vitrais a leste. Distância de 50 a 90. Abaixo do y 20, esmagamento.",
+  "caves": "Câmaras de fole dentro da gota, sempre abertas do lado protegido."
+ },
+ "biomes": [
+  {
+   "id": "glass_reefs",
+   "name": "Recifes de Vidro",
+   "share": 0.45,
+   "surface": "glass_pumice",
+   "under": "glass_pumice",
+   "features": [
+    "face oeste lisa e polida",
+    "face leste habitável"
+   ],
+   "mood": "violento de um lado, calmo do outro"
+  },
+  {
+   "id": "vitral_tails",
+   "name": "Caudas de Vitral",
+   "share": 0.35,
+   "surface": "vitral_glass",
+   "under": "glass_pumice",
+   "features": [
+    "lâminas verticais de 10 a 30",
+    "luz colorida no chão"
+   ],
+   "mood": "catedral ao vento"
+  },
+  {
+   "id": "cobalt_deep",
+   "name": "Fundo Cobalto",
+   "share": 0.2,
+   "surface": "cobalt_haze_block",
+   "under": "cobalt_haze_block",
+   "features": [
+    "névoa densa entre y 20 e 80",
+    "relâmpago branco"
+   ],
+   "mood": "escuro, pressão alta"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "glass_pumice",
+   "name": "Pomes de Vidro",
+   "kind": "stone",
+   "colors": [
+    "#123C96",
+    "#0E3080",
+    "#1C4CAC",
+    "#3A6CC8"
+   ],
+   "look": "Bolhas esticadas na horizontal com borda clara.",
+   "hardness": 1.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "vitral_glass",
+   "name": "Vitral do Vento",
+   "kind": "glass",
+   "colors": [
+    "#68B4F4",
+    "#2A6ED8",
+    "#C8ECFF",
+    "#FFD9A0"
+   ],
+   "look": "Caquinhos retos soldados, com desenho que continua por 3x3 blocos. Colore a luz que passa.",
+   "hardness": 0.6,
+   "family": [
+    "pane",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "cobalt_haze_block",
+   "name": "Névoa Compacta",
+   "kind": "soft",
+   "colors": [
+    "#06123A",
+    "#0A1C54",
+    "#123070",
+    "#1E50B0"
+   ],
+   "look": "Nuvem opaca azul-escura com pontinhos; afunda devagar.",
+   "hardness": 0.3
+  }
+ ],
+ "ores": [
+  {
+   "block": "pumice_beryllium_ore",
+   "drops": "raw_beryllium",
+   "host": "glass_pumice",
+   "y": [
+    80,
+    300
+   ],
+   "vein": 6,
+   "per_chunk": 7,
+   "tool": "diamond",
+   "look": "Bastões verde-água de seis lados."
+  },
+  {
+   "block": "rain_glass_drift",
+   "drops": "rain_glass",
+   "host": "glass_pumice",
+   "y": [
+    60,
+    300
+   ],
+   "vein": 14,
+   "per_chunk": 10,
+   "tool": "stone",
+   "look": "Leque de cacos fincados, todos para o mesmo lado."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "gale_mantle",
+   "name": "Manto do Vendaval",
+   "look": "Bicho achatado como folha, transparente, borda de vidro, veias azuis.",
+   "size": [
+    2.6,
+    0.3
+   ],
+   "hp": 28,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Fica parado no ar contra o vento. Ataca só quem bloqueia seu lugar. Voar logo atrás dele corta o vento.",
+   "spawn": "Entre recifes, 2 a 6",
+   "drops": [
+    {
+     "item": "mantle_film",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Tremor rápido nas bordas e centro imóvel; vira de fio para sumir."
+  },
+  {
+   "id": "shard_monk",
+   "name": "Vidraceiro",
+   "look": "Criatura alta e curvada, manto de placas de vitral, quatro mãos finas, cabeça de lente.",
+   "size": [
+    1.0,
+    2.6
+   ],
+   "hp": 60,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Conserta as torres com cacos. Troca vidro da chuva por peças prontas. Se o jogador quebra vitral, ele só vai embora.",
+   "spawn": "Caudas de Vitral, 1 a 3",
+   "drops": [],
+   "anim": "Encaixa cada caco em 3 gestos; as placas do manto tilintam ao andar."
+  },
+  {
+   "id": "glass_swallow",
+   "name": "Andorinha de Estilhaço",
+   "look": "Ave feita de três cacos azuis.",
+   "size": [
+    0.6,
+    0.4
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "O bando voa rente à chuva de lado e mostra os buracos nela.",
+   "spawn": "Caudas de Vitral, 6 a 14",
+   "drops": [
+    {
+     "item": "rain_glass",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Os cacos se separam na curva e se juntam."
+  },
+  {
+   "id": "vitral_barnacle",
+   "name": "Craca de Vitral",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de vidro, rachaduras; anel de olhos, chaminés.",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cola no recife e fica mais bonita a cada chuva.",
+   "spawn": "Recifes de Vidro, 2 a 6",
+   "drops": [
+    {
+     "item": "flex_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "heat_vents",
+    "skin": "glass",
+    "pattern": "cracks",
+    "behavior": "startle_wave",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "prism_worm",
+   "name": "Verme-Prisma",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de metal, borda de placa; mandíbula partida, cauda-martelo.",
+   "size": [
+    2.4,
+    1.7
+   ],
+   "hp": 111,
+   "damage": 17,
+   "temper": "hostil",
+   "behavior": "Atravessa o recife e deixa túnel seguro do vento.",
+   "spawn": "Recifes de Vidro, 1 a 2",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "split_jaw",
+    "back": "club_tail",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "cobalt_sidler",
+   "name": "Lateral de Cobalto",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, linhas acesas; luz no peito, chaminés.",
+   "size": [
+    1.9,
+    0.8
+   ],
+   "hp": 40,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Anda contra o vento, de lado, sem nunca voar.",
+   "spawn": "Azul Profundo, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "heat_vents",
+    "skin": "metal",
+    "pattern": "glow_lines",
+    "behavior": "steal_run",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "sideways_glass_rain",
+   "name": "Chuva de vidro deitada",
+   "trigger": "Sempre fora de abrigo; rajada forte a cada 6 minutos por 90 s",
+   "effect": "2 de dano por segundo do lado oeste, 6 na rajada, e empurrão de 5 blocos por segundo para leste.",
+   "warning": "15 s antes a linha do horizonte oeste fica branca e o tilintar sobe de tom.",
+   "counter": "Ficar a leste de qualquer parede: o servidor traça 24 blocos para oeste e, se achar bloco sólido, zera o dano."
+  },
+  {
+   "id": "cobalt_crush",
+   "name": "Queda no fundo",
+   "trigger": "Abaixo do y 60",
+   "effect": "Pressão tira 5% do traje por segundo; abaixo do y 20 é fatal.",
+   "warning": "Vidro do capacete estala e tudo escurece em azul.",
+   "counter": "`grav_anchor`, corda ou jato; jangadas de névoa param a queda por 3 s."
+  }
+ ],
+ "structures": [
+  {
+   "id": "vitral_tower",
+   "name": "Torre dos Vidraceiros",
+   "look": "Agulha de 40 blocos com escada em caracol; cada andar conta em vitral uma viagem de outro povo.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "rain_glass",
+    "mantle_film"
+   ]
+  },
+  {
+   "id": "pinned_probe",
+   "name": "Sonda Espetada",
+   "look": "Sonda moderna atravessada por três lanças de vidro, ainda transmitindo.",
+   "rarity": "1 a cada 180 chunks",
+   "loot": [
+    "basic_circuit",
+    "signal_recorder",
+    "mission_log_hd_189733_b"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "exotic_glass",
+  "where": "Na ponta oeste das gotas maiores, a face que recebe o vento: cresce 1 cristal por recife grande, visível só durante a rajada forte. Cerca de 1 a cada 200 chunks.",
+  "use": "Janelas e casco da nave de nível 6: não racha com maré de buraco negro.",
+  "look": "Lasca azul que mostra atrás dela uma paisagem um pouco diferente da real."
+ },
+ "facts": "Real: 64,5 anos-luz, órbita de 2,2 dias, ventos de até 8700 km/h, cor azul e provável chuva de vidro. Gravidade real 2,2 g, limitada a 2,0. Recifes e vida são inventados.",
+ "gear_note": "Exige `refractory_module` e `exo_legs`.",
+ "music": "Harmônica de vidro, vento afinado em quinta, coro curto quando a luz atravessa a chuva.",
+ "disc": {
+  "item": "music_disc_hd_189733_b",
+  "structure": "vitral_tower",
+  "where": "No vitral mais alto da torre; a chuva de vidro toca a mesma nota."
+ },
+ "heat_haze": {
+  "strength": 1,
+  "when": "sempre"
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "rain_glass",
+   "raw_beryllium"
+  ],
+  "life": [
+   "heavy",
+   "thick",
+   "scorched",
+   "swing",
+   "radiation",
+   "windy"
+  ]
+ }
+}
