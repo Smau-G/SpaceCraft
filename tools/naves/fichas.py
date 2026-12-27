@@ -1,6 +1,6 @@
 """Fichas de voo: escreve ships/ID.json. Medidas em blocos; massa, empuxo e giro relativos ao Pardal = 1; vel. em u/s (cruise) e blocos/s (low_speed)."""
 import json,os
-O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../out/assets/spacecraft/ships/'); R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../out/resources/spacecraft/ships/'); os.makedirs(R,exist_ok=True)
+O='/home/user/ship/out/assets/spacecraft/ships/'; R='/home/user/ship/out/resources/spacecraft/ships/'
 #          larg  alt pivo tripulacao  porao massa empuxo cruise baixa giro  camera  casco tanque gasto combustivel
 SPAN=dict(swallow=12.5,hawk=24.6,macaw=30.4,harpy=47.7,carcara=13.5,beija_flor=13,uirapuru=26)
 L=dict(swallow=12,hawk=19,macaw=31,harpy=45,carcara=15,beija_flor=9,uirapuru=22)

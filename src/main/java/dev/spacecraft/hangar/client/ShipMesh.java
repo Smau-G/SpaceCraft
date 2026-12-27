@@ -53,12 +53,12 @@ public final class ShipMesh {
             // pontos dos jatos sao dados como no vox.py, antes de girar os ossos
             rest.translate(px, py, pz);
             int g = 0;
-            for (int i = 0; i < q.size(); i += 8) if (q.get(i).getAsInt() >= 8) g++;
+            for (int i = 0; i < q.size(); i += 8) if ((q.get(i).getAsInt() & 8) != 0) g++;
             glass = new short[g * 8];
             solid = new short[q.size() - g * 8];
             int a = 0, b = 0;
             for (int i = 0; i < q.size(); i += 8) {
-                boolean gl = q.get(i).getAsInt() >= 8;
+                boolean gl = (q.get(i).getAsInt() & 8) != 0;
                 for (int k = 0; k < 8; k++) {
                     short v = (short) (q.get(i + k).getAsInt() - (k == 0 && gl ? 8 : 0));
                     if (gl) glass[a++] = v; else solid[b++] = v;
@@ -105,7 +105,7 @@ public final class ShipMesh {
         float[] lo = {1e9F, 1e9F, 1e9F}, hi = {-1e9F, -1e9F, -1e9F};
         Vector3f v = new Vector3f();
         for (ShipMesh m : all) for (Bone b : m.bones.values()) if (b.shown) for (short[] f : new short[][] {b.solid, b.glass}) for (int i = 0; i < f.length; i += 8) {
-            float[] d = FACE[f[i]];
+            float[] d = FACE[f[i] & 7];
             for (int c = 0; c < 2; c++) {
                 b.at.transformPosition(v.set(f[i + 1] / 4F + c * (d[3] * f[i + 4] + d[6] * f[i + 5]), f[i + 2] / 4F + c * (d[4] * f[i + 4] + d[7] * f[i + 5]), f[i + 3] / 4F + c * (d[5] * f[i + 4] + d[8] * f[i + 5])));
                 for (int a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], v.get(a)); hi[a] = Math.max(hi[a], v.get(a)); }
@@ -167,16 +167,20 @@ public final class ShipMesh {
             if (!b.shown || f.length == 0) continue;
             m.set(base.pose()).scale(PX).mul(b.at);
             b.at.getNormalizedRotation(q);
-            float[] nx = new float[6], ny = new float[6], nz = new float[6];
-            for (int i = 0; i < 6; i++) {
-                q.transform(n.set(FACE[i][0], FACE[i][1], FACE[i][2]));
+            // 0 a 5: as faces; de 6 em diante: curvas do casco, onde a luz segue a forma e nao o degrau do pixel
+            float[] nx = new float[6 + 125], ny = new float[nx.length], nz = new float[nx.length];
+            for (int i = 0; i < nx.length; i++) {
+                if (i < 6) n.set(FACE[i][0], FACE[i][1], FACE[i][2]);
+                else if (i == 6 + 62) continue;
+                else n.set((i - 6) / 25 - 2, (i - 6) / 5 % 5 - 2, (i - 6) % 5 - 2).normalize();
+                q.transform(n);
                 base.transformNormal(n, n);
                 nx[i] = n.x; ny[i] = n.y; nz[i] = n.z;
             }
             for (int i = 0; i < f.length; i += 8) {
-                float[] d = FACE[f[i]];
+                float[] d = FACE[f[i] & 7];
                 float x = f[i + 1] / 4F, y = f[i + 2] / 4F, z = f[i + 3] / 4F;
-                int w = f[i + 4], h = f[i + 5], u = f[i + 6], t = f[i + 7], k = f[i];
+                int w = f[i + 4], h = f[i + 5], u = f[i + 6], t = f[i + 7], k = f[i] >= 16 ? (f[i] >> 4) + 5 : f[i];
                 // baixo-esquerda, baixo-direita, cima-direita, cima-esquerda: anti-horario visto de fora
                 for (int c = 0; c < 4; c++) {
                     boolean right = c == 1 || c == 2, down = c < 2;

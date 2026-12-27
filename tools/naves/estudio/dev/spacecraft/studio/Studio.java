@@ -45,7 +45,9 @@ public class Studio {
     });
     bus.addListener((EntityRenderersEvent.RegisterRenderers ev) -> ev.registerEntityRenderer(SHIP.get(), R::new));
     NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Post ev) -> { if (filming) try { film("frame"); } catch (Exception e) { fail(e); } });
-    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post ev) -> drones());
+    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post ev) -> { drones(); Cena.server(); });
+    NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre ev) -> Cena.camera(ev.getPartialTick().getGameTimeDeltaPartialTick(true)));
+    NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles ev) -> { if (Cena.t >= 0) ev.setRoll((float) Cena.roll); });
     NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post ev) -> { try { chase(); tick(); } catch (Exception e) { fail(e); } });
   }
   static class R extends EntityRenderer<StudioShip> {
@@ -67,6 +69,7 @@ public class Studio {
     s.execute(() -> { for (String c : l) s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withPermission(4), c); });
   }
   static dev.spacecraft.ship.ShipEntity near() { Minecraft mc = Minecraft.getInstance(); dev.spacecraft.ship.ShipEntity b = null; for (Entity e : mc.level.entitiesForRendering()) if (e instanceof dev.spacecraft.ship.ShipEntity s && (b == null || s.distanceTo(mc.player) < b.distanceTo(mc.player))) b = s; return b; }
+  static boolean natural() { return Files.exists(DIR.resolve("NATURAL")); }
   static void film(String m, Object... a) throws Exception { for (var q : Class.forName("dev.spacecraft.client.dev.Film").getDeclaredMethods()) if (q.getName().equals(m)) { q.setAccessible(true); q.invoke(null, a); } }
   static boolean filming, track; static KeyMapping tap; static int taps;
   // nave de treino: voa em circulo e, se pedido, atira em quem estiver perto. drone nave raio altura velocidade arma|- partes
@@ -111,6 +114,8 @@ public class Studio {
       case "missile" -> KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(org.lwjgl.glfw.GLFW.GLFW_KEY_R));
       case "drone" -> { var sv = mc.getSingleplayerServer(); sv.execute(() -> drone(sv, w)); }
       case "check" -> { var sv = mc.getSingleplayerServer(); sv.execute(() -> dev.spacecraft.hangar.Checks.run(sv.getPlayerList().getPlayers().get(0))); }
+      case "cena" -> { var sv = mc.getSingleplayerServer(); mc.options.hideGui = true; sv.execute(() -> { try { Cena.start(sv.getPlayerList().getPlayers().get(0).serverLevel(), w[1]); } catch (Exception e) { e.printStackTrace(); } }); if (w.length < 3) { film("start", w[1]); filming = true; } }
+      case "acha" -> { var sv = mc.getSingleplayerServer(); sv.execute(() -> { var pl = sv.getPlayerList().getPlayers().get(0); var q = pl.serverLevel().findClosestBiome3d(h -> h.unwrapKey().get().location().getPath().contains(w[1]), pl.blockPosition(), 6400, 64, 64); try { Files.writeString(DIR.resolve("log.txt"), w[1] + " " + (q == null ? "nada" : q.getFirst().toShortString()) + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND); } catch (Exception e) { e.printStackTrace(); } }); }
       case "track" -> track = w[1].equals("on");
       case "gas" -> dev.spacecraft.client.flight.FlightClient.get().throttle = Double.parseDouble(w[1]);
       case "tap" -> { KeyMapping k = w[1].equals("right") ? mc.options.keyRight : mc.options.keyLeft; tap = k; taps = 0; }
@@ -134,8 +139,10 @@ public class Studio {
     if (mc.level == null) {
       if (mc.screen instanceof TitleScreen && !creating && mc.getOverlay() == null) {
         creating = true; mc.options.renderDistance().set(12); mc.options.pauseOnLostFocus = false; mc.options.tutorialStep = net.minecraft.client.tutorial.TutorialSteps.NONE;
-        mc.createWorldOpenFlows().createFreshLevel("art" + System.currentTimeMillis(), new LevelSettings("art", GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT), new WorldOptions(1L, false, false),
-          r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
+        // o mundo de montanhas fica guardado entre uma partida e outra, ja gerado
+        if (natural() && Files.exists(Path.of("saves/natural/level.dat"))) { mc.createWorldOpenFlows().openWorld("natural", () -> {}); return; }
+        mc.createWorldOpenFlows().createFreshLevel(natural() ? "natural" : "art" + System.currentTimeMillis(), new LevelSettings("art", GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT), new WorldOptions(natural() ? 4417L : 1L, natural(), false),
+          r -> r.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(natural() ? WorldPresets.NORMAL : WorldPresets.FLAT).value().createWorldDimensions(), mc.screen);
       }
       return;
     }

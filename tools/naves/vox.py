@@ -48,7 +48,7 @@ class Bone:
         s.ship,s.name,s.parent,s.pivot,s.rot=ship,name,parent,tuple(map(float,pivot)),tuple(map(float,rot))
         s.lo=np.array(lo); s.n=np.array(hi)-s.lo; assert (s.n>0).all(),(name,lo,hi)
         s.g=np.zeros(s.n,np.uint8); s.k=k; s.cuts=k.get('cuts',{}); s.stamps=[]; s.plain=np.zeros(s.n,bool) if k.get('flat') is None else np.ones(s.n,bool)
-        s.group=k.get('group','corpo')
+        s.group=k.get('group','corpo'); s.nrm=None; s.soft={}
     def _ax(s):
         return [np.arange(s.n[i])+s.lo[i]+.5 for i in range(3)]
     def grid(s,step=(1,1,1),off=(0,0,0)):
@@ -229,7 +229,7 @@ class Ship:
         base=np.array([m[2] for m in MATS]); ln=np.array([0 if m[1] is None else len(m[1]) for m in MATS])
         seg=np.array([m[0] in SEG for m in MATS]); paint=np.array([m[0] in('casco','faixa','detalhe') for m in MATS]); dark=np.array([m[0] in('escuro','ladrilho','borracha') for m in MATS]); glow=np.array([i in GLOW for i in range(len(MATS))])
         cs={}
-        flip=hasattr(b,'twin')
+        flip=hasattr(b,'twin'); soft=getattr(s,'soft',False)
         for a in range(3):
             z=b.k.get('plates',s.plates); lo=int(b.lo[a]); n=int(b.n[a]); cs[a]=(z[0] if a==2 else z[1])
         for f,(n,ti,tj) in FACES.items():
@@ -239,7 +239,17 @@ class Ship:
             I=np.argwhere(exp)
             if not len(I): continue
             m=g[tuple(I.T)].astype(int); at=lambda d,G=g: G[tuple((I+d).T)]
-            k=base[m]+ORI[f]*np.where(m==GLASS,0,1); C=I-P; cx=C+b.lo
+            k=base[m]+ORI[f]*np.where(m==GLASS,0,1)
+            if soft:
+                # normal da curva: gradiente do volume borrado; o tom segue a curva e nao o degrau
+                if b.nrm is None:
+                    v=op.astype(np.float32)
+                    for ax in range(3):
+                        c=np.cumsum(np.pad(v,[(4,3) if q==ax else (0,0) for q in range(3)]),ax,dtype=np.float32); z=op.shape[ax]; v=(np.take(c,range(7,7+z),ax)-np.take(c,range(z),ax))/7
+                    b.nrm=-np.stack(np.gradient(v),-1)
+                N=b.nrm[tuple(I.T)]+b.nrm[tuple((I+n).T)]; N=N/np.maximum(np.linalg.norm(N,axis=1),1e-6)[:,None]; bad=(N@n)<-.1; N[bad]=n; b.soft[f]=(I-P,N)
+                ny=N[:,1]; k=base[m]+np.where(m==GLASS,0,np.round(np.where(ny>0,-ny*1.4,-ny*3)).astype(int))
+            C=I-P; cx=C+b.lo
             if flip: C=C.copy(); C[:,0]=b.n[0]-1-C[:,0]; cx=cx.copy(); cx[:,0]=-1-cx[:,0]
             flat=at(0*n,pl)|~seg[m]
             # ---- chapas irregulares e desencontradas
@@ -262,8 +272,11 @@ class Ship:
             ao=np.zeros(len(I),int); up=np.zeros(len(I),bool); dn=up.copy(); fr=up.copy(); bk=up.copy(); sidee=up.copy()
             for t in(ti,-ti,tj,-tj):
                 a1=op[tuple((I+n+t).T)]; a2=op[tuple((I+n+2*t).T)]; yy=t[1]>0
+                # casco liso: degrau de 1 px faz parte da curva, so parede alta faz sombra
+                if soft: a1=a1&op[tuple((I+2*n+t).T)]; a2=a2&op[tuple((I+2*n+2*t).T)]
                 ao=np.maximum(ao,np.where(a1,2 if yy else 1,0)); ao=np.maximum(ao,np.where(a2&yy,1,0))
                 cv=~full[tuple((I+t).T)]
+                if soft: cv=cv&~full[tuple((I+t-n).T)]&~full[tuple((I+2*t-n).T)]
                 if t[1]>0: up|=cv
                 elif t[1]<0: dn|=cv
                 elif t[2]<0: fr|=cv
@@ -325,7 +338,11 @@ class Ship:
                         A=((M>0)&(((M&255)==GLASS)==gl))
                         if not A.any(): continue
                         for (x,y,w,h) in greedy(A):
-                            q.append((f,int(L),x,y,w,h,gl)); rects.append((len(bones),len(q)-1,M[y:y+h,x:x+w],K[y:y+h,x:x+w]))
+                            d=0
+                            if f in b.soft:
+                                NM=nmap(b,f,ai,aj,si,sj,Wd,Ht,ax,int(L)); c=NM[y:y+h,x:x+w].reshape(-1,3).mean(0); c=np.round(c/max(1e-6,np.abs(c).max())*2).astype(int)
+                                if np.abs(c)@(1-np.abs(n))>0: d=1+(c[0]+2)*25+(c[1]+2)*5+c[2]+2
+                            q.append((f,int(L),x,y,w,h,gl,d)); rects.append((len(bones),len(q)-1,M[y:y+h,x:x+w],K[y:y+h,x:x+w]))
             bones.append((b,q))
         # atlas: iguais compartilham; espelhado nao, para a luz ficar certa
         uniq={}; slot=[]
@@ -338,17 +355,22 @@ class Ship:
         js=dict(texture=[width,H],meta={k:v for k,v in s.meta.items() if k!='fade'},bones=[]); r=0; nq=0
         for b,q in bones:
             Q=[]
-            for (f,L,x,y,w,h,gl) in q:
+            for (f,L,x,y,w,h,gl,d) in q:
                 n,ti,tj=(np.array(v) for v in FACES[f]); ax=int(np.nonzero(n)[0][0]); ai=int(np.nonzero(ti)[0][0]); aj=int(np.nonzero(tj)[0][0])
                 p=np.zeros(3); p[ax]=b.lo[ax]+L+(1 if n[ax]>0 else 0); p[ai]=b.lo[ai]+(x if ti[ai]>0 else b.n[ai]-x); p[aj]=b.lo[aj]+(y if tj[aj]>0 else b.n[aj]-y)
                 p=p-np.array(b.pivot); u,v=pos[slot[r]]; r+=1
-                Q+= [list(FACES).index(f)+(8 if gl else 0)]+[round(float(c)*4) for c in p]+[w,h,u,v]; nq+=1
+                Q+= [list(FACES).index(f)+(8 if gl else 0)+16*int(d)]+[round(float(c)*4) for c in p]+[w,h,u,v]; nq+=1
             pv=np.array(b.pivot)-(np.array(s.bones[b.parent].pivot) if b.parent else 0)
             js['bones'].append(dict(name=b.name,parent=b.parent,group=b.group,pivot=[round(float(c),3) for c in pv],rot=list(b.rot),q=Q))
         os.makedirs(OUT,exist_ok=True); json.dump(js,open(OUT+s.id+'.mesh.json','w'),separators=(',',':')); Image.fromarray(tex).save(OUT+s.id+'.png')
         if pat.any(): Image.fromarray(np.dstack([pat,pat*0,pat*0,pat*0+255])).save(OUT+s.id+'.pattern.png')
         if not quiet: print(s.id,'ossos',len(bones),'faces',nq,'atlas',width,'x',H)
         return tex
+_NM=[None,None]
+def nmap(b,f,ai,aj,si,sj,Wd,Ht,ax,L):
+    if _NM[0]!=(id(b),f,L):
+        I,N=b.soft[f]; q=I[:,ax]==L; J=I[q]; M=np.zeros((Ht,Wd,3)); M[J[:,aj] if sj>0 else Ht-1-J[:,aj],J[:,ai] if si>0 else Wd-1-J[:,ai]]=N[q]; _NM[:]=[(id(b),f,L),M]
+    return _NM[1]
 def greedy(A):
     A=A.copy(); H,W=A.shape; out=[]
     for y in range(H):
