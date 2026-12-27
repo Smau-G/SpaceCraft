@@ -47,7 +47,7 @@ public final class FuelScenes {
     /** Abre cada tutorial do Ponder e fotografa do comeco ao fim. */
     private static final class Tutorials implements Scene {
         private static final String[] IDS = {"pumpjack", "distillation_tower", "chemical_reactor", "cryogenic_plant", "fuel_tower", "combustion_engine"};
-        private static final int EVERY = 50, SHOTS = 11;
+        private static final int EVERY = 50, SHOTS = 13;
         private int n, age;
 
         @Override public boolean tick(int t, Minecraft mc) {

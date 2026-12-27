@@ -21,7 +21,7 @@ def run(OUT,geo,pt,en):
     stage(OUT,geo,'distillation_tower',{(3,1,3):B,(3,2,1):Z,(1,2,3):X,(5,2,3):X,(1,4,3):X,(3,4,5):Z})
     stage(OUT,geo,'chemical_reactor',{(3,1,3):B,(3,5,3):M%'down',(3,2,1):Z,(1,2,3):X,(5,2,3):X})
     stage(OUT,geo,'cryogenic_plant',{(3,1,5):M%'north',(1,2,3):X,(5,2,3):X,(3,1,1):Z})
-    stage(OUT,geo,'fuel_tower',{(3,1,5):M%'north',(1,1,3):X,(5,1,3):X})
+    stage(OUT,geo,'fuel_tower',{(3,1,5):M%'north',(1,1,3):X,(5,1,3):X},10)
     stage(OUT,geo,'combustion_engine',{(3,1,5):'create:shaft[axis=z,waterlogged=false]',(3,1,6):'create:flywheel[axis=z]',(1,1,3):X})
     h=os.path.dirname(os.path.abspath(__file__))
     j=next(p for p in(h+'/../../src/main/java/dev/spacecraft/fuel/ponder/FuelPonder.java',h+'/../java/dev/spacecraft/fuel/ponder/FuelPonder.java',h+'/../w/src/main/java/dev/spacecraft/fuel/ponder/FuelPonder.java') if os.path.exists(p)); s=open(j).read()
