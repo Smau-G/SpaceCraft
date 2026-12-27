@@ -3,8 +3,8 @@
 Lista única, atualizada em 27/12/2026, 15h de Brasília. Quem termina um item risca aqui e na lista do próprio ramo. Cada passo é guardado no repositório na hora.
 
 ## Onde está cada coisa
-- `main`: o mod. Já tem voo, céu, terrenos, universo sem fim, salto entre sistemas, combustíveis, piratas e monstros, bichos, naves e armas, buracos negros e incursões.
-- Ramos por frente: `sobrevivencia`, `nave-habitavel`, `alienigenas` (ainda não juntados na `main`); `naves`, `bichos`, `buracos`, `combustiveis`, `universo`, `arte-e-texturas`, `testes` (juntados em 27/12, continuam recebendo coisa nova).
+- `main`: o mod. Já tem voo, céu, terrenos, universo sem fim, salto entre sistemas, combustíveis, piratas e monstros, bichos, naves e armas, buracos negros e incursões, nave habitável, alienígenas, sobrevivência e máquinas.
+- Ramos por frente: `sobrevivencia`, `nave-habitavel`, `alienigenas`, `naves`, `bichos`, `buracos`, `combustiveis`, `universo`, `arte-e-texturas`, `sons`, `testes`. Todos juntados na `main` em 27/12.
 - `copia-completa`: cópia crua de todas as entregas e fichas, como estavam em 27/12 às 15h. É só reserva, não é para juntar.
 - Como a base funciona: `COMO-FUNCIONA.md`.
 
@@ -16,24 +16,32 @@ Lista única, atualizada em 27/12/2026, 15h de Brasília. Quem termina um item r
 - A mesa de trajetória só acerta o combustível para quem não acelera. Isso é segredo: nenhum texto do jogo pode contar.
 - Um disco por planeta. Morrer no espaço perde os itens e volta ao Overworld; morrer em planeta renasce nele.
 
+## Onde o trabalho parou (27/12, 15h15 de Brasília, a pedido de Uelder)
+- A `main` tem todos os ramos juntos e compila. O último jar montado é o 0.2.0, feito às 15h08, um pouco antes dos dois últimos consertos da `main` (globo pintado por cima de casas em terreno alto, e limite de movimento da nave quando o servidor engasga). Para refazer: `gradle build`.
+- Passou em jogo no código junto: `vida` 25 de 25, `dobra` (salto a um sistema famoso e a um gerado, 261 ticks, sem tela de carregamento), `firme:chao` e `firme:espaco` (voo sem tremor e sem passar do ponto).
+- Não foi testado: o arquivo 0.2.0 aberto fora do ambiente de desenvolvimento; `voo` completo depois da última junção; nave habitável, alienígenas e incursões na `main` final; servidor separado na `main` final.
+- **Primeiro defeito a olhar:** nas fotos de `mundos:4` e `mundos:5`, Proxima b, TRAPPIST-1e, TRAPPIST-1f, Janssen, Draugr e Planeta Nove saíram sem chão (só céu ou tela preta), sem erro no registro. Twinshade e os do Sistema Solar apareceram. Pode ser só a cena, que troca de sistema por comando e não espera o chão chegar, ou o terreno. Conferir com `lugares:proxima_b`.
+- Muitos lugares saíram de noite nas fotos. A cena já foi corrigida para escolher a manhã de cada lugar; falta fotografar de novo e dar nota.
+
 ## Construção, voo e terreno (ordem de prioridade)
-1. [ ] Abrir o jogo com tudo que foi juntado em 27/12 e consertar o que quebrar.
-2. [ ] Voo firme: código pronto na `main` (sem tremor em cruzeiro, curva sem passar do ponto, sem quicar). Falta filmar e dar nota.
-3. [ ] Juntar `sobrevivencia` (o ramo troca o pacote `life` inteiro), `nave-habitavel` e `alienigenas`.
-4. [ ] Mundos gerados: hoje nota 7. Ligar as texturas novas `gen_*` aos modelos (nomes `_0`, `_1`, `_s1`, `_top_s1`), e usar em `GenTerrain` os campos `formations` (26 tipos) e `flora` (28 tipos) do gerador, e `twist`.
-5. [ ] Terrenos dos sistemas famosos: proxima_b, trappist_1e, trappist_1f, farewell, twinshade, janssen, draugr, poltergeist, sirius_mirror, shallows, hardcloud, daybreak, tarval, endless_shelf. Hoje usam um terreno comum.
-6. [ ] Ver e dar nota aos terrenos de Europa, Ceres, Plutão, Mercúrio e Fobos.
-7. [ ] Salto entre sistemas: `warp_ly` nas fichas das naves, registrar os itens `dobra_crystal` e `metallic_hydrogen`, chance de sair no lugar errado com carga incompleta, conferir que o mundo da chegada já aparece pintado, testar no jogo a reutilização de vagas do cosmos.
-8. [ ] Sons e música da última entrega: ligar os que ainda não têm uso.
-9. [ ] Chuva de meteoros e tempestades: criar e avisar antes com `Omens.announce`.
-10. [ ] Telas novas "Latão e ponteiros": voo, carta estelar, mesa de trajetória. O painel de voo não pode ficar embaixo do chat.
-11. [ ] A nave escurece de repente ao entrar no espaço (achado dos testes).
-12. [ ] Decolagem pesada: 126 a 189 ms por quadro na máquina de testes, que não tem placa de vídeo.
-13. [ ] Ondas de calor no horizonte: deixar mais leve e com opção de desligar.
-14. [ ] Nave na água, borda quadrada do buraco negro, mares da Lua vistos do espaço, pouso bloqueado em planeta destruído, gigantes gasosos.
-15. [ ] Depois da incursão, o novo mundo de partida segue a lista `earth_cousins`.
-16. [ ] Pasta própria no repositório Create-Hemomancia, sem tocar em nenhum arquivo dele. Espera a autorização de Uelder no cartão.
-17. [ ] No fim: diagnóstico geral e consertos, arquivo `.jar` novo para jogar, trailer do mod e trailer do modpack.
+1. [ ] Mundos famosos sem chão nas fotos (acima).
+2. [ ] Refazer o jar com os últimos consertos e testar fora do ambiente de desenvolvimento.
+3. [x] Juntar todos os ramos na `main`.
+4. [x] Voo firme. Vídeo entregue, falta a opinião de Uelder.
+5. [ ] Mundos gerados: hoje nota 7. Ligar as texturas novas `gen_*` aos modelos (nomes `_0`, `_1`, `_s1`, `_top_s1`), e usar em `GenTerrain` os campos `formations` (26 tipos), `flora` (28 tipos) e `twist` do gerador. O plano: uma classe nova ao lado de `GenTerrain`, chamada em `features()`, com `scatter` e `Shapes`. Conferir o mar dos três temas novos (`sister_continents`, `sister_islands`, `sister_highlands`).
+6. [ ] Dar nota aos 28 terrenos novos (`mundos:0` a `mundos:7`). Já vistos: Europa 8,8, Plutão 8,5, Ceres 8, Fobos 8 (os dois últimos precisam de mais contraste). Mercúrio: a foto saiu colada numa parede.
+7. [ ] `endless_shelf` ainda usa terreno comum.
+8. [ ] Salto entre sistemas: `warp_ly` nas fichas das naves, registrar os itens `dobra_crystal` e `metallic_hydrogen`, chance de sair no lugar errado com carga incompleta, chegar sempre do lado de dia (em TRAPPIST-1 chegou pelo lado escuro), testar a reutilização de vagas do cosmos.
+9. [ ] Mundos sem chão (cinturões, gigantes gasosos): criar asteroides e plataformas onde pousar, e avisar o fio dos bichos.
+10. [ ] Chuva de meteoros e tempestades: criar e avisar antes com `Omens.announce`.
+11. [ ] Telas novas "Latão e ponteiros": voo, carta estelar, mesa de trajetória. O painel de voo não pode ficar embaixo do chat.
+12. [ ] A nave escurece de repente ao entrar no espaço.
+13. [ ] Decolagem pesada: 126 a 189 ms por quadro na máquina de testes, que não tem placa de vídeo.
+14. [ ] Ondas de calor no horizonte: deixar mais leve e com opção de desligar.
+15. [ ] Nave na água, borda quadrada do buraco negro, mares da Lua vistos do espaço, pouso bloqueado em planeta destruído.
+16. [ ] Depois da incursão, o novo mundo de partida segue a lista `earth_cousins`.
+17. [ ] Pasta própria no repositório Create-Hemomancia, sem tocar em nenhum arquivo dele. Espera a autorização de Uelder no cartão.
+18. [ ] No fim: diagnóstico geral e consertos, trailer do mod e trailer do modpack.
 
 ## Piratas, naves perdidas e monstros do espaço
 - [ ] Ver em jogo sobre a `main` nova. O código está em `peril`; o que cada cena filma está em `client/dev`.

@@ -102,6 +102,9 @@ public class ShipEntity extends Entity implements Vessel {
     void setCruise(Vec3 at) { cruise = at; entityData.set(CRUISE, at == null ? BlockPos.ZERO : BlockPos.containing(at)); }
     public boolean cruising() { return !entityData.get(CRUISE).equals(BlockPos.ZERO); }
     /** Onde a nave esta de verdade; difere de position() so em voo muito rapido. */
+    /** Relogio do servidor no ultimo movimento aceito do piloto. */
+    long heard = net.minecraft.Util.getMillis();
+
     public Vec3 at() { return !cruising() ? position() : cruise != null ? cruise : Vec3.atBottomCenterOf(entityData.get(CRUISE)); }
     public void burn(double mb) { if (mb > 0) setTank(tank - mb); }
     @Override public int fuel() { return (int) Math.ceil(tank()); }

@@ -411,7 +411,14 @@ public final class SkyRenderer {
     /** Depois do chao solido e antes de criaturas e naves: a borda dos chunks se desfaz no globo pintado. */
     static void dissolve(SkyView v, Matrix4f modelView, Matrix4f projection, Camera camera, float renderDistance) {
         if (copy == null || !dissolves(v)) return;
-        double end = (renderDistance - 14) * (1 - Noise3.step(380, 1080, v.altitude())), in = v.overworld() ? Noise3.step(150, 300, v.altitude()) : Noise3.step(24, 60, v.altitude());
+        // conta do chao de verdade: num planalto a altitude do mundo ja passa de 24 com os pes no chao, e o globo cobria casas e bichos
+        double above = v.altitude();
+        if (!v.overworld() && dev.spacecraft.core.Surface.of(v.ground()) instanceof dev.spacecraft.core.terrain.Terrain g) {
+            var c = camera.getPosition();
+            above = Math.min(above, c.y - g.height(c.x - v.ground().originX(), c.z - v.ground().originZ()));
+        }
+        double end = (renderDistance - 14) * (1 - Noise3.step(380, 1080, above)), in = v.overworld() ? Noise3.step(150, 300, above) : Noise3.step(24, 60, above);
+        if (in <= 0) return;
         int depth = solidDepth();
         begin();
         RenderSystem.enableDepthTest();

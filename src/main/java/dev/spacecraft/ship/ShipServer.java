@@ -40,12 +40,15 @@ public final class ShipServer {
         if (s == null || !finite(m.pos()) || !finite(m.vel()) || !m.rot().isFinite()) return;
         Vec3 from = s.at();
         double step = from.distanceTo(m.pos());
-        if (step > Math.max(MAX_STEP, s.spec().highSpeed() * 0.15) && !(m.jumped() && plausibleJump(s, m.pos()))) {
+        // o servidor pode ter engasgado: o passo permitido cresce com o tempo desde o ultimo movimento aceito
+        double quiet = Math.min(5, (net.minecraft.Util.getMillis() - s.heard) / 1000.0);
+        if (step > Math.max(MAX_STEP, s.spec().highSpeed() * Math.max(0.15, quiet * 1.5)) && !(m.jumped() && plausibleJump(s, m.pos()))) {
             if (Warp.settling(s)) return;
             LOG.warn("Movimento de nave recusado para {}: {} blocos num tick", p.getScoreboardName(), (int) step);
             PacketDistributor.sendToPlayer(p, new Net.Correct(from));
             return;
         }
+        s.heard = net.minecraft.Util.getMillis();
         if (s.phase() == ShipEntity.Phase.PARKED && m.phase() == ShipEntity.Phase.IGNITION.ordinal() && s.level().dimension() == Level.OVERWORLD) EarthPainter.send(p);
         if (!m.jumped() && !p.getAbilities().instabuild) {
             Fuel.Ship sheet = s.sheet();
