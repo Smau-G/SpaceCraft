@@ -105,7 +105,7 @@ public final class FlightScenes {
             if (t < 80) return false;
             if (f == null) { System.out.println("CENA: sem controle em t=" + t); return true; }
             f.controls = in;
-            if (t == 80) { f.aim.set(new Quaterniond().rotateY(-Math.PI / 2)); at = t; }
+            if (t == 80) { f.phase = ShipEntity.Phase.FLIGHT; f.aim.set(new Quaterniond().rotateY(-Math.PI / 2)); at = t; }
             int age = t - at;
             if (stage == 0) {
                 f.throttle = 1;

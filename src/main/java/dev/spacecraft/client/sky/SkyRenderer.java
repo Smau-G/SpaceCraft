@@ -117,6 +117,9 @@ public final class SkyRenderer {
         ShaderInstance s = SkyShaders.background;
         s.setSampler("Map", sky.id());
         s.safeGetUniform("MapN").set((float) sky.activeSize());
+        // embaixo de nuvem grossa, como a de Venus, nao se ve estrela nem planeta, nem de noite
+        double open = v.ground() != null && v.ground().pressure() > 10 ? Noise3.step(250, 700, v.altitude()) : 1;
+        s.safeGetUniform("Open").set((float) open);
         cube(s, mat);
 
         List<Seen> all = new ArrayList<>();
@@ -140,6 +143,7 @@ public final class SkyRenderer {
         double inside = host == null ? 0 : 1 - Noise3.step(200, 900, AirLook.altitudeBlocks(host.body, host.dist));
         s.safeGetUniform("Twinkle").set((float) (0.45 * inside));
         s.safeGetUniform("Behind").set(0F);
+        s.safeGetUniform("Open").set((float) open);
         s.apply();
         StarField.stars().bind();
         StarField.stars().draw();
@@ -151,7 +155,7 @@ public final class SkyRenderer {
         for (Seen q : all) if (q.body.kind == Body.Kind.BLACK_HOLE) blackHole(v, mat, q);
         if (host != null) body(v, mat, host, null);
         for (Seen q : all) {
-            if (q == host || q.body.kind == Body.Kind.BLACK_HOLE) continue;
+            if (q == host || q.body.kind == Body.Kind.BLACK_HOLE || open < 0.5 && q.body.kind != Body.Kind.STAR) continue;
             Seen before = host != null && q.dist > host.dist ? host : null;
             if (q.body.kind == Body.Kind.STAR) sun(v, mat, q, before);
             else {
