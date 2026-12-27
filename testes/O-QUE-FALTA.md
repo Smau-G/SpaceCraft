@@ -3,6 +3,8 @@
 Atualizado em 27/12/2026, 18h10 UTC. Testado sobre a fonte de 27/12 03h02 UTC, a não ser onde diz outra coisa.
 A máquina de testes não tem placa de vídeo nem som: tempo de quadro não vale como o de um PC real, e som só foi medido.
 
+**Parado em 27/12 às 18h14 UTC a pedido de Uelder. Só recomeçar quando Uelder pedir.**
+
 ## Passou
 - Voo Terra-Lua, volta da Lua, descida em Vênus e em Europa, sem tela de carregamento.
 - Gravidade medida pelo pulo: Lua, Marte, Vênus, Europa. Nave largada no ar desce sozinha.
@@ -15,15 +17,20 @@ A máquina de testes não tem placa de vídeo nem som: tempo de quadro não vale
 - Versão do main de 27/12 17h43: `vida` 26 de 26, `combustivel` 15 de 15, 13 cenas `perigos:*` sem travar.
 - Ramo `bichos`: elefante tonto na parede, cabra escalando, mímico lutando. Bichos nascem sozinhos em Titã, Europa, Io e num planeta sorteado.
 - Blocos dos outros mundos vistos em jogo: nota geral 8,7.
+- Main 6b46755e (27/12 18h07 UTC): `morte` 16 de 16 já com o Create, `create` 13 de 13 (dínamo, motor, montador, refinaria, receitas).
+- Mesma versão: `hab:prova` foi da Lua a Marte e pousou sem cair. Fotos em `fotos/nave-habitavel-prova.jpg`, ainda sem nota.
+- Servidor com dois jogadores na main das 18h03: funciona, com o defeito abaixo.
 
 ## Falhou e ainda não vi consertado
+- Servidor engasgou 2,5 s em voo e recusou o movimento da nave ("89 blocos num tick"). A nave ficou uns 180 blocos longe entre o piloto e o servidor. Visto uma vez. Enviado a quem constrói o mod.
+- `hab:prova`: vários avisos de travada no desenho da nave (ShipSmoke, HabitatMesh) e 9,4 s para os chunks do lugar novo. Falta medir; a máquina não tem placa de vídeo. Não enviado ainda.
+- Blockstates com erro de variante: k452_heavy_wheat, t700_drag_wheat, tee_peat_rice, lean_log, pulse_maple_log. Vistos com a minha bancada, que registra blocos provisórios: conferir no mod puro. Não enviado ainda.
 - A nave escurece de repente ao entrar no espaço.
 - Decolagem pesada (126 a 189 ms por quadro aqui, contra 31 no espaço).
 - O chat cobre o painel de voo.
 - Cartela roxa (item sem textura) no holograma do vehicle_assembler.
 - "NO SUIT" aparece no criativo.
-- `triton_nitrogen_ore_1.png` está vazio (0 byte): metade dos blocos mostra outra textura.
-- Marte aparece como disco laranja liso na aproximação (cena `perigos:chamado`).
+- Marte aparece como disco laranja liso na aproximação (cena `perigos:chamado`). Dizem que foi consertado; a cena rodou de novo sem cair, mas não olhei as fotos.
 - A linha "signal at N m" cobre o nome do item na mão.
 - Uma Gralha atravessa a nave do jogador na cena `perigos:ripper`.
 - O mímico anda com os pés 0,24 bloco acima do chão. A raposa não roubou nada e a cabra não deu marrada nas cenas.
@@ -34,7 +41,7 @@ A máquina de testes não tem placa de vídeo nem som: tempo de quadro não vale
 - Bichos: raposa roubando item, marrada da cabra, Rastejador perto do Espreitador, e o resto dos mundos.
 - Dano e roubo dos piratas com o casco definitivo.
 - Troncos e plantas dos mundos primos: o meu teste não registra o eixo, precisam entrar no mod antes.
-- Buracos negros e incursões, nave habitável, alienígenas, armas das naves.
+- Buracos negros e incursões (`rift:maquinas`), alienígenas (`alien:...`), armas das naves. Eram os próximos da fila.
 - Máquinas no comportamento do Create: eixo, força, óculos, chave.
 - Casos à mão da sobrevivência: cano e cabo quebrados no meio, sala com mais de 4096 blocos, duas salas com escotilha, sair e voltar com máquina trabalhando, frio e calor até o fim, radiação, módulos.
 - Naves: aparência suspensa, estão sendo refeitas.
