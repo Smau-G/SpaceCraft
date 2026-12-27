@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_bottom_top", "textures": {"top": "spacecraft:block/t700_bent_grass_top", "side": "spacecraft:block/t700_bent_grass_side", "bottom": "spacecraft:block/t700_silt"}}
