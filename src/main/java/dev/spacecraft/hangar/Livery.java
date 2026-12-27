@@ -24,7 +24,7 @@ public record Livery(Color hull, Color stripe, Color detail, Color.Light light, 
             "hawk", new Livery(Color.GRAY, Color.NAVY, Color.GOLD, Color.Light.CYAN, Pattern.PLAIN),
             "macaw", new Livery(Color.WHITE, Color.RED, Color.BLUE, Color.Light.AMBER, Pattern.PLAIN),
             "harpy", new Livery(Color.BLACK, Color.GRAY, Color.GOLD, Color.Light.WHITE, Pattern.PLAIN),
-            "carcara", new Livery(Color.BROWN, Color.WHITE, Color.ORANGE, Color.Light.RED, Pattern.PLAIN),
+            "carcara", new Livery(Color.GRAY, Color.NAVY, Color.WHITE, Color.Light.CYAN, Pattern.PLAIN),
             "beija_flor", new Livery(Color.GREEN, Color.PURPLE, Color.GOLD, Color.Light.PINK, Pattern.PLAIN),
             "uirapuru", new Livery(Color.BLACK, Color.RED, Color.GOLD, Color.Light.AMBER, Pattern.PLAIN));
     public static final Livery NONE = new Livery(null, null, null, null, Pattern.PLAIN);
