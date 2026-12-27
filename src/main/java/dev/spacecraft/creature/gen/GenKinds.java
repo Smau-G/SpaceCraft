@@ -79,7 +79,11 @@ public final class GenKinds {
     static double girth(String body, double w, double h) { return body.equals("serpent") ? Math.min(w, h * 1.3) : w; }
 
     /** Agua-viva nao tem focinho: o pente de filtrar dela ja sao os tentaculos. */
-    static String face(String body, String head) { return body.equals("floater") && head.equals("filter_comb") ? "bare" : head; }
+    static String face(String body, String head) {
+        if (body.equals("floater") && head.equals("filter_comb")) return "bare";
+        // sem cabeca, uma cobra vira um cano
+        return body.equals("serpent") && head.equals("bare") ? "soft_muzzle" : head;
+    }
 
     private static Skin.Colors colors(JsonArray a) { return new Skin.Colors(hex(a, 0), hex(a, 1), hex(a, 2), hex(a, 3)); }
     private static int hex(JsonArray a, int i) { return Integer.parseInt(a.get(i).getAsString(), 16); }
