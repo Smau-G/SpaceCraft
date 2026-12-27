@@ -23,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Poeira fofa abafa até a sua respiração."
+  "sound": "Poeira fofa abafa até a sua respiração.",
+  "gases": {}
  },
  "temperature": {
   "day": -5,
@@ -238,6 +239,149 @@
     }
    ],
    "anim": "Respira enchendo e murchando; vira de lado."
+  },
+  {
+   "id": "pebble_mite",
+   "name": "Pedrisco",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, olhos falsos; sem cabeça, bolsas de luz.",
+   "size": [
+    0.5,
+    0.6
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Um susto e o bando inteiro flutua por um minuto.",
+   "spawn": "Dunas Macias, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "cloud_defend",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "dust_plug",
+   "name": "Rolha",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, mármore; testa-escudo, antenas.",
+   "size": [
+    0.7,
+    1.6
+   ],
+   "hp": 4,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Tapa buracos; tapa também a sua porta.",
+   "spawn": "Baixada, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "long_antennae",
+    "skin": "stone",
+    "pattern": "marble",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "cold_wisp",
+   "name": "Redemoinho Frio",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de pedra, borda de placa; luz no peito.",
+   "size": [
+    1.2,
+    3.1
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "territorial",
+   "behavior": "Gira em volta da pedra mais clara da lua.",
+   "spawn": "Crista Clara, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "guardian",
+    "medium": "hover",
+    "head": "core_light",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "plate_edges",
+    "behavior": "test_guest",
+    "attack": "shard_shot",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -293,5 +437,21 @@
   "item": "music_disc_deimos",
   "structure": "sunset_chair",
   "where": "Embaixo da cadeira do pôr do sol."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "dune_field"
+  ],
+  "minerals": [
+   "carbon_dust",
+   "minecraft:clay_ball"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold"
+  ]
  }
 }

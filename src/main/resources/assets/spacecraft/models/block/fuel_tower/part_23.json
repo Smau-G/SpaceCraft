@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"render_type":"minecraft:cutout_mipped","textures":{"0":"create:block/fluid_tank_connected","particle":"create:block/fluid_tank_connected"},"elements":[{"from":[1.0,-2,-4],"to":[2.0,14,6.0],"faces":{"east":{"uv":[4.0,0.0,6.5,4.0],"texture":"#0"}}}]}

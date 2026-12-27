@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/neptune_deuterium_ore"
-   },
-   {
-    "model": "spacecraft:block/neptune_deuterium_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/neptune_deuterium_ore"}, {"model": "spacecraft:block/neptune_deuterium_ore_1"}]}}

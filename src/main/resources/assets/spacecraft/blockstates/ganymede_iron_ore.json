@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/ganymede_iron_ore"
-   },
-   {
-    "model": "spacecraft:block/ganymede_iron_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/ganymede_iron_ore"}, {"model": "spacecraft:block/ganymede_iron_ore_1"}]}}

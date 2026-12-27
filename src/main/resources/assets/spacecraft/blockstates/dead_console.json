@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "spacecraft:block/dead_console"
+  },
+  "facing=south": {
+   "model": "spacecraft:block/dead_console",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "spacecraft:block/dead_console",
+   "y": 270
+  },
+  "facing=east": {
+   "model": "spacecraft:block/dead_console",
+   "y": 90
+  },
+  "facing=up": {
+   "model": "spacecraft:block/dead_console",
+   "x": 270
+  },
+  "facing=down": {
+   "model": "spacecraft:block/dead_console",
+   "x": 90
+  }
+ }
+}

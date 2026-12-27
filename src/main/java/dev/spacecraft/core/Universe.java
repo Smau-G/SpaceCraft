@@ -25,11 +25,11 @@ public final class Universe {
     private static final int[][] SCENERY = {{0x2A2220, 0x5A4238, 0x8E6A54}, {0x5A2A1E, 0x9A4C34, 0xD08A62}, {0x7A6A50, 0xC0AC84, 0xF0E4C8}, {0x8AA8BC, 0xC8DCE8, 0xF6FAFC}, {0x6E8496, 0xB4C8D4, 0xEAF2F6}};
     private static final int[][] GAS = {{0x8A6A44, 0xD0B080, 0xF2E2C0}, {0x6A4A34, 0xA87C58, 0xDCC0A0}, {0x4E5660, 0x8C96A0, 0xC8D0D6}};
 
-    /** Lugares a partir daqui sao dos sistemas sorteados, na ordem em que cada um foi visitado; os de antes sao dos escritos a mao. */
+    /** Lugares a partir daqui sao dos sistemas gerados, na ordem em que cada um foi visitado; os de antes sao dos escritos a mao. */
     public static final int FIRST_GENERATED = 256;
 
     private static final java.util.List<StarSystem> SYSTEMS = new java.util.concurrent.CopyOnWriteArrayList<>();
-    private static volatile java.util.List<StarSystem> visited = java.util.List.of();
+    private static volatile Slots visited = new Slots(java.util.List.of(), java.util.Map.of(), new java.util.concurrent.atomic.AtomicReferenceArray<>(0));
     public static final StarSystem SOL = sol();
 
     private Universe() {}
@@ -52,28 +52,48 @@ public final class Universe {
         return s != null && i < s.bodies.size() && s.bodies.get(i).landable() && !s.bodies.get(i).isEarth() ? s.bodies.get(i) : null;
     }
 
-    public static StarSystem system(int index) {
-        if (index >= FIRST_GENERATED) { var v = visited; return index - FIRST_GENERATED < v.size() ? v.get(index - FIRST_GENERATED) : null; }
-        return index >= 0 && index < SYSTEMS.size() ? SYSTEMS.get(index) : null;
-    }
-    public static StarSystem system(String id) { for (StarSystem s : systems()) if (s.id.equals(id)) return s; return null; }
-    /** Os escritos a mao e depois os sorteados ja visitados neste mundo salvo. */
-    public static java.util.List<StarSystem> systems() {
-        var v = visited;
-        if (v.isEmpty()) return java.util.Collections.unmodifiableList(SYSTEMS);
-        var all = new java.util.ArrayList<>(SYSTEMS);
-        all.addAll(v);
-        return all;
+    /** Quantos sistemas gerados cabem abertos ao mesmo tempo num mundo salvo. O universo em si nao tem fim: Home reaproveita os lugares. */
+    public static final int GENERATED_ROOM = ACROSS * DEEP - FIRST_GENERATED;
+
+    /** Lugares dados aos sistemas gerados. Cada um so e montado quando alguem precisa dele, para mil visitas nao pesarem na entrada. */
+    private record Slots(java.util.List<String> ids, java.util.Map<String, Integer> at, java.util.concurrent.atomic.AtomicReferenceArray<StarSystem> made) {
+        StarSystem get(int i) {
+            if (i < 0 || i >= ids.size()) return null;
+            StarSystem s = made.get(i);
+            if (s != null) return s;
+            synchronized (this) {
+                s = made.get(i);
+                if (s == null) made.set(i, s = Generated.build(ids.get(i), FIRST_GENERATED + i, center(FIRST_GENERATED + i)));
+                return s;
+            }
+        }
     }
 
-    /** Monta os sistemas sorteados deste mundo salvo. Os que ja estavam montados com a mesma semente continuam os mesmos objetos. */
+    public static StarSystem system(int index) {
+        if (index >= FIRST_GENERATED) return visited.get(index - FIRST_GENERATED);
+        return index >= 0 && index < SYSTEMS.size() ? SYSTEMS.get(index) : null;
+    }
+    public static StarSystem system(String id) {
+        if (id.startsWith("gen/")) { Slots v = visited; Integer i = v.at.get(id); return i == null ? null : v.get(i); }
+        for (StarSystem s : SYSTEMS) if (s.id.equals(id)) return s;
+        return null;
+    }
+    /** So os escritos a mao; os gerados se acham pelo id ou pelo lugar. */
+    public static java.util.List<StarSystem> systems() { return java.util.Collections.unmodifiableList(SYSTEMS); }
+
+    /** Os sistemas gerados abertos neste mundo salvo. Os que nao mudaram de lugar continuam os mesmos objetos. */
     public static synchronized void generate(long seed, java.util.List<String> ids) {
-        if (seed != generatedSeed) { visited = java.util.List.of(); Generated.seed(seed); generatedSeed = seed; }
-        var old = visited;
-        if (old.size() == ids.size()) return;
-        var out = new java.util.ArrayList<StarSystem>();
-        for (int i = 0; i < ids.size(); i++) out.add(i < old.size() && old.get(i).id.equals(ids.get(i)) ? old.get(i) : Generated.build(ids.get(i), FIRST_GENERATED + i, center(FIRST_GENERATED + i)));
-        visited = java.util.List.copyOf(out);
+        Slots old = visited;
+        boolean same = seed == generatedSeed;
+        if (!same) { Generated.seed(seed); generatedSeed = seed; }
+        else if (old.ids.equals(ids)) return;
+        var at = new java.util.HashMap<String, Integer>();
+        var made = new java.util.concurrent.atomic.AtomicReferenceArray<StarSystem>(ids.size());
+        for (int i = 0; i < ids.size(); i++) {
+            at.put(ids.get(i), i);
+            if (same && i < old.ids.size() && old.ids.get(i).equals(ids.get(i))) made.set(i, old.made.get(i));
+        }
+        visited = new Slots(java.util.List.copyOf(ids), at, made);
     }
     private static long generatedSeed;
 
@@ -81,7 +101,12 @@ public final class Universe {
 
     /** Corpo pelo id em qualquer sistema conhecido. */
     public static Body body(String id) {
-        for (StarSystem s : systems()) { Body b = s.body(id); if (b != null) return b; }
+        if (id.startsWith("gen/")) {
+            String[] p = id.split("/", 4);
+            StarSystem s = p.length < 3 ? null : system(p[0] + "/" + p[1] + "/" + p[2]);
+            return s == null ? null : s.body(id);
+        }
+        for (StarSystem s : SYSTEMS) { Body b = s.body(id); if (b != null) return b; }
         return null;
     }
 
@@ -212,6 +237,10 @@ public final class Universe {
                 String id = o.get("id").getAsString();
                 StarSystem t = id.equals("sol") ? s : new StarSystem(SYSTEMS.size(), id, center(SYSTEMS.size()));
                 fill(t, o);
+                JsonObject n = o.getAsJsonObject("name");
+                t.name = n.get("pt").getAsString();
+                t.nameEn = n.get("en").getAsString();
+                if (o.has("map_xyz")) for (int i = 0; i < 3; i++) t.positionLy[i] = o.getAsJsonArray("map_xyz").get(i).getAsDouble();
                 SYSTEMS.add(t);
             }
         } catch (java.io.IOException x) { throw new java.io.UncheckedIOException(x); }

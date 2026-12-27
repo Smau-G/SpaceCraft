@@ -23,7 +23,12 @@
   "breathable": false,
   "pressure": 1.6,
   "wind": 0.4,
-  "sound": "Água batendo em madeira oca, estalos de cipó esticando."
+  "sound": "Água batendo em madeira oca, estalos de cipó esticando.",
+  "gases": {
+   "N2": 74,
+   "CO2": 18,
+   "O2": 7
+  }
  },
  "temperature": {
   "day": 12,
@@ -383,6 +388,178 @@
     }
    ],
    "anim": "Morde, gira o corpo, solta."
+  },
+  {
+   "id": "green_shoal",
+   "name": "Peixe-Verde",
+   "look": "Folha fina com nadadeira em volta toda; sempre em cardume. Pele de couro, pintas; sem cabeça.",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "hp": 5,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "O cardume copia a forma do que nada perto.",
+   "spawn": "Raiz Funda, 6 a 14",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Cardume vira junto com 2 a 5 ticks de atraso entre vizinhos.",
+   "build": {
+    "body": "shoal_fish",
+    "niche": "swarm",
+    "medium": "water",
+    "head": "bare",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "spots",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tide_dart",
+   "name": "Dardo-Maré",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de couro, linhas acesas; coroa de chifres, chaminés.",
+   "size": [
+    2.3,
+    1.7
+   ],
+   "hp": 28,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Só chega às ilhas na maré alta.",
+   "spawn": "Arquipélago, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "predator",
+    "medium": "water",
+    "head": "horn_crown",
+    "back": "heat_vents",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "mat_squat",
+   "name": "Sapo de Tapete",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, olhos falsos; focinho macio, fileira de espinhos.",
+   "size": [
+    0.8,
+    0.6
+   ],
+   "hp": 12,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Todo o bando afunda junto quando a maré vira.",
+   "spawn": "Arquipélago, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "spine_row",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "herd_graze",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "slime_shell",
+   "name": "Casa-Limo",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, faixas; testa-escudo, cristais.",
+   "size": [
+    0.7,
+    0.8
+   ],
+   "hp": 17,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Leva um jardim nas costas.",
+   "spawn": "Grandes Troncos, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "crystal_growth",
+    "skin": "shell",
+    "pattern": "bands",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -450,5 +627,21 @@
   "item": "music_disc_trappist_1f",
   "structure": "drift_village",
   "where": "Na última casa da vila que boia."
+ },
+ "conditions": {
+  "magnetic_field": 0.4,
+  "sea": true,
+  "formations": [
+   "reef_wall"
+  ],
+  "minerals": [
+   "raw_lithium",
+   "raw_zinc"
+  ],
+  "life": [
+   "mild",
+   "dim_star",
+   "sea"
+  ]
  }
 }

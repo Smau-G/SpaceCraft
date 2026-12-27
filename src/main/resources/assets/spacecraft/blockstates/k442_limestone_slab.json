@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/k442_limestone_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/k442_limestone_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/k442_limestone"
+  }
+ }
+}

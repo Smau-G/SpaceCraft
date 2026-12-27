@@ -21,7 +21,7 @@ import org.joml.Vector3d;
 
 /** Liga o gerador de sistemas (que nao conhece o jogo) aos corpos e fichas daqui. Servidor e cliente montam o mesmo sistema so com a semente e o id. */
 public final class Generated {
-    /** Blocos dos mundos sorteados, na ordem do arquivo de texturas: id e papel de cor de cada camada. */
+    /** Blocos dos mundos gerados, na ordem do arquivo de texturas: id e papel de cor de cada camada. */
     public record Tint(String id, String shape, String kind, int variants, int light, String[] roles, double[] mean) {}
 
     public static final Map<String, Tint> TINTS = tints();
@@ -63,7 +63,7 @@ public final class Generated {
         return m;
     }
 
-    /** Sistemas sorteados mais perto de um ponto da galaxia, do mais perto ao mais longe. */
+    /** Sistemas gerados mais perto de um ponto da galaxia, do mais perto ao mais longe. */
     public static List<Model.StarSystem> near(double[] ly, int sectors, int most) {
         double size = catalog().sector.num("size_ly");
         int x = (int) Math.floor(ly[0] / size), y = (int) Math.floor(ly[1] / size), z = (int) Math.floor(ly[2] / size);
@@ -75,6 +75,14 @@ public final class Generated {
                 out.put(Math.sqrt((p[0] - ly[0]) * (p[0] - ly[0]) + (p[1] - ly[1]) * (p[1] - ly[1]) + (p[2] - ly[2]) * (p[2] - ly[2])), s);
             }
         return new ArrayList<>(out.values()).subList(0, Math.min(most, out.size()));
+    }
+
+    /** Sistema gerado pelo id, ou null se ele nao existir neste universo. */
+    public static Model.StarSystem find(String id) {
+        try {
+            var b = dev.spacecraft.universe.BodyId.parse(id);
+            return b.planet() != 0 || b.belt() != 0 || b.system() < 0 || b.system() >= generator().systemCount(b.x(), b.y(), b.z()) ? null : generator().system(b.x(), b.y(), b.z(), b.system());
+        } catch (IllegalArgumentException e) { return null; }
     }
 
     static StarSystem build(String id, int slot, Vector3d center) {
@@ -116,7 +124,7 @@ public final class Generated {
         return b;
     }
 
-    /** Poe a ficha sorteada no formato das fichas escritas a mao. */
+    /** Poe a ficha gerada no formato das fichas escritas a mao. */
     private static JsonObject sheet(Model.Planet m) {
         JsonObject w = new Gson().toJsonTree(Export.world(m, catalog())).getAsJsonObject(), tints = w.getAsJsonObject("tints");
         JsonObject o = w.deepCopy();
@@ -203,7 +211,7 @@ public final class Generated {
         return b;
     }
 
-    /** Cor de um papel (ground, plant...) neste mundo; -1 se ele nao for sorteado. */
+    /** Cor de um papel (ground, plant...) neste mundo; -1 se ele nao for gerado. */
     public static int color(Body b, String role) {
         if (b == null || b.def == null || !b.def.json.has("tints")) return -1;
         JsonObject t = b.def.json.getAsJsonObject("tints");

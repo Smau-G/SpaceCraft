@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/jupiter_cream_cloud"
-   },
-   {
-    "model": "spacecraft:block/jupiter_cream_cloud_1"
-   },
-   {
-    "model": "spacecraft:block/jupiter_cream_cloud_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/jupiter_cream_cloud"}, {"model": "spacecraft:block/jupiter_cream_cloud_1"}, {"model": "spacecraft:block/jupiter_cream_cloud_2"}, {"model": "spacecraft:block/jupiter_cream_cloud_3"}]}}

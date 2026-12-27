@@ -64,7 +64,7 @@ final class PaletteMaker {
         return Color.lightnessGap(seen(texture, colors), sky);
     }
 
-    /** Cor média do bloco como o jogador vê. Papéis ainda não sorteados (planta, realce) usam o chão no lugar. */
+    /** Cor média do bloco como o jogador vê. Papéis ainda não gerados (planta, realce) usam o chão no lugar. */
     private int seen(String texture, Map<String, Color> colors) {
         Catalog.Slot slot = catalog.textures.get(texture).get(0);
         Color c = colors.getOrDefault(slot.role(), colors.get("ground"));
@@ -97,7 +97,7 @@ final class PaletteMaker {
         return r.relative() ? new Color(h, base.s() * s, base.v() * v) : new Color(h, s, v);
     }
 
-    /** A cor mais próxima da sorteada, no mesmo matiz, que atinge a diferença pedida. Sem solução: a melhor que existir. */
+    /** A cor mais próxima da gerada, no mesmo matiz, que atinge a diferença pedida. Sem solução: a melhor que existir. */
     private static Color fit(Color wanted, IntToDoubleFunction gap, double need) {
         if (gap.applyAsDouble(wanted.rgb()) >= need) return wanted;
         Color best = wanted;

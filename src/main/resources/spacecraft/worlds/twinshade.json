@@ -23,7 +23,11 @@
   "breathable": false,
   "pressure": 0.45,
   "wind": 0.3,
-  "sound": "Sal estalando sob a bota, sinos de vento longe."
+  "sound": "Sal estalando sob a bota, sinos de vento longe.",
+  "gases": {
+   "N2": 88,
+   "CO2": 10
+  }
  },
  "temperature": {
   "day": 44,
@@ -366,6 +370,186 @@
     }
    ],
    "anim": "Sai inteira, cobre o alvo com areia, afunda."
+  },
+  {
+   "id": "salt_hare",
+   "name": "Lebre de Sal",
+   "look": "Corpo em gota, duas pernas de três juntas dobradas para trás, cauda curta de equilíbrio. Pele de pelo, barriga clara; bico longo, cauda-martelo.",
+   "size": [
+    0.7,
+    1.1
+   ],
+   "hp": 9,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Tem duas sombras e se esconde na mais escura.",
+   "spawn": "Planícies de Sal, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Encolhe 6 ticks, estica no ar com pernas abertas, pousa e a cauda corrige 4 ticks depois. O tempo no ar segue a gravidade.",
+   "build": {
+    "body": "hopper",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "long_beak",
+    "back": "club_tail",
+    "skin": "fur",
+    "pattern": "belly_fade",
+    "behavior": "startle_wave",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "dune_sidler",
+   "name": "Lateral de Duna",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de casca, linhas acesas; testa-escudo, chaminés.",
+   "size": [
+    0.5,
+    0.5
+   ],
+   "hp": 14,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Escreve duas trilhas, uma por sol.",
+   "spawn": "Dunas de Estrela, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "heat_vents",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "trade_shiny",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "fin_ray",
+   "name": "Raia-Barbatana",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, olhos falsos; focinho macio, cristais.",
+   "size": [
+    5.4,
+    1.6
+   ],
+   "hp": 28,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Contorna a serra na hora fresca.",
+   "spawn": "Serra das Barbatanas, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "soft_muzzle",
+    "back": "crystal_growth",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "follow_light",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "dusk_worm",
+   "name": "Verme do Poente",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de casca, olhos falsos; coroa de chifres, chaminés.",
+   "size": [
+    2.1,
+    2.3
+   ],
+   "hp": 51,
+   "damage": 15,
+   "temper": "hostil",
+   "behavior": "Sobe quando o primeiro sol some.",
+   "spawn": "Dunas de Estrela, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "horn_crown",
+    "back": "heat_vents",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "circle_hunt",
+    "attack": "burst_up",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -443,5 +627,21 @@
   "item": "music_disc_twinshade",
   "structure": "dew_farm",
   "where": "Ao lado da cadeira, no fim do pôr dos dois sóis."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "salt_polygons",
+   "dune_field",
+   "spires"
+  ],
+  "minerals": [
+   "raw_thorium",
+   "twin_salt"
+  ],
+  "life": [
+   "thin"
+  ]
  }
 }

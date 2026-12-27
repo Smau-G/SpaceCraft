@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Blocos dos mundos sorteados (gen_*): texturas cinza que o jogo pinta com a paleta de cada planeta, modelos com tintindex,
+"""Blocos dos mundos gerados (gen_*): texturas cinza que o jogo pinta com a paleta de cada planeta, modelos com tintindex,
 blockstates, loot, tags, biomas por tema e nomes. Textura e modelo que ja existem nao sao tocados (a frente de texturas manda neles)."""
 import json, os, random
 from PIL import Image

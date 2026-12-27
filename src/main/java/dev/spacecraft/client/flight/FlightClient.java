@@ -164,6 +164,7 @@ public final class FlightClient {
         FlightClient f = instance;
         instance = null;
         f.sound.end();
+        WarpClient.stop();
         f.mc.options.setCameraType(f.cameraBefore);
         if (f.mc.player != null) {
             Vector3d d = f.aim.transform(new Vector3d(0, 0, -1));
@@ -182,6 +183,7 @@ public final class FlightClient {
         p.setXRot(0); p.xRotO = 0;
         if (s == null) return;
         if (rider) { s.positionRider(p); return; }
+        while (Keys.STAR_CHART.consumeClick()) if (mc.screen == null && !WarpClient.busy()) mc.setScreen(new StarChart());
         apply(s);
         s.positionRider(p);
         PacketDistributor.sendToServer(new Net.State(shipId, new Vec3(pos.x, pos.y, pos.z), new Quaternionf(rot), new Vec3(vel.x, vel.y, vel.z),
@@ -252,9 +254,11 @@ public final class FlightClient {
         dt = Math.min(dt, 0.12);
         seconds += dt;
         tickClock(dt);
+        WarpClient.frame(dt);
         ShipEntity s = shipEntity();
         rider = s != null ? s.pilot() != mc.player : rider;
         if (rider) follow(s, dt);
+        else if (WarpClient.holds()) glide(dt);
         else {
             controls.read(mc);
             int n = Math.max(1, (int) Math.ceil(dt / 0.034));
@@ -263,6 +267,30 @@ public final class FlightClient {
         fadeEarth();
         camera(dt);
         choreography(dt);
+    }
+
+    /** Na dobra a nave vai em frente sozinha; quem corre e o tunel. */
+    private void glide(double dt) {
+        while (Keys.STAR_CHART.consumeClick()) { }
+        vel.mul(Math.exp(-dt * (WarpClient.inside() ? 3 : 0.4)));
+        slowVel.set(vel);
+        aim.set(rot);
+        main += (1 - main) * Math.min(1, dt * 3);
+        camRot.slerp(rot, 1 - Math.exp(-dt * 3));
+        move(dt);
+    }
+
+    /** Chegada da dobra, com o tunel ainda fechado. */
+    void arrive(Vector3d p, Vector3d look) {
+        pos.set(p).sub(0, spec.pivot(), 0);
+        Quaterniond q = new Quaterniond().lookAlong(look, new Vector3d(0, 1, 0)).conjugate();
+        Quaterniond d = new Quaterniond(q).mul(rot.conjugate(new Quaterniond()));
+        camRot.premul(d); enterRot.premul(d);
+        rot.set(q); aim.set(q);
+        rot.transform(vel.set(0, 0, -16));
+        slowVel.set(vel);
+        throttle = 0.35;
+        jumped = true;
     }
 
     /** Passageiro: a nave vem do servidor e aqui so se assiste. */

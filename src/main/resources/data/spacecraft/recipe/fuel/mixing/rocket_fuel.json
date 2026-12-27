@@ -1,0 +1,21 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "type": "neoforge:single",
+   "amount": 175,
+   "fluid": "spacecraft:rp1"
+  },
+  {
+   "type": "neoforge:single",
+   "amount": 325,
+   "fluid": "spacecraft:liquid_oxygen"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:rocket_fuel",
+   "amount": 500
+  }
+ ]
+}

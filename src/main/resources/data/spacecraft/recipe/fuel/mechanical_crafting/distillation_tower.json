@@ -1,0 +1,41 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "T": {
+   "item": "create:fluid_tank"
+  },
+  "V": {
+   "item": "create:fluid_valve"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "S": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "G": {
+   "item": "create:metal_girder"
+  }
+ },
+ "pattern": [
+  " P ",
+  "TVT",
+  "TBT",
+  "TVT",
+  "CSC",
+  "G G"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:distillation_tower"
+ },
+ "show_notification": false
+}

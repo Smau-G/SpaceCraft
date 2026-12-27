@@ -25,7 +25,12 @@
   "breathable": false,
   "pressure": 2,
   "wind": 0.35,
-  "sound": "Quase silêncio. Tinidos de vidro perto da chuva de diamante. Sem filtro no traje, o rádio brinca: cheiro de ovo podre."
+  "sound": "Quase silêncio. Tinidos de vidro perto da chuva de diamante. Sem filtro no traje, o rádio brinca: cheiro de ovo podre.",
+  "gases": {
+   "H2": 83,
+   "He": 15,
+   "CH4": 2
+  }
  },
  "temperature": {
   "day": -197,
@@ -356,6 +361,178 @@
     }
    ],
    "anim": "Espia, estica uma pata, muda de casa em 2 s."
+  },
+  {
+   "id": "mint_floater",
+   "name": "Balão de Menta",
+   "look": "Bolsa de gás com gomos, oito fios pendurados, sem ossos. Pele de pele transparente, barriga clara; anel de olhos, véu.",
+   "size": [
+    2.9,
+    4.2
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cheio de metano: não leve fogo.",
+   "spawn": "Balsas de Menta, 2 a 6",
+   "drops": [
+    {
+     "item": "clear_membrane",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Pulso de 3 s; os fios seguem com atraso em cadeia. Inclina na direção do vento.",
+   "build": {
+    "body": "floater",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "eye_ring",
+    "back": "veil",
+    "skin": "translucent",
+    "pattern": "belly_fade",
+    "behavior": "herd_graze",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "sideways_ray",
+   "name": "Raia Deitada",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, linhas acesas; anel de olhos, fileira de espinhos.",
+   "size": [
+    5.8,
+    1.4
+   ],
+   "hp": 30,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Voa de lado, como tudo aqui.",
+   "spawn": "Floresta Deitada, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "eye_ring",
+    "back": "spine_row",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "carry_seeds",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "gem_sidler",
+   "name": "Lateral-Joia",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, facetas; testa-escudo, chaminés.",
+   "size": [
+    2.5,
+    1.4
+   ],
+   "hp": 37,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "O casco é diamante de chuva.",
+   "spawn": "Chuva de Diamante, 1 a 2",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "heat_vents",
+    "skin": "crystal",
+    "pattern": "facets",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "yellow_mite",
+   "name": "Miúdo Amarelo",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, borda de placa; sem cabeça, chaminés.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Cheira mal e avisa onde a bruma pega.",
+   "spawn": "Bruma de Enxofre, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "heat_vents",
+    "skin": "shell",
+    "pattern": "plate_edges",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -411,5 +588,18 @@
   "item": "music_disc_uranus",
   "structure": "lying_tower",
   "where": "Na torre deitada, encaixado de lado."
+ },
+ "conditions": {
+  "magnetic_field": 0.9,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "pressed_diamond",
+   "sulfur"
+  ],
+  "life": [
+   "thick",
+   "frozen"
+  ]
  }
 }

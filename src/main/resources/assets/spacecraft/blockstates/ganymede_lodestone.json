@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/ganymede_lodestone"
-  }
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/ganymede_lodestone"}]}}

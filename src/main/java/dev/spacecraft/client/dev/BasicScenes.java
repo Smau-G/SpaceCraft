@@ -32,13 +32,13 @@ public final class BasicScenes {
         });
         // -Pcena=chao:moon  fotos do chao em varias horas do dia
         for (Body b : Universe.SOL.bodies) if (b.landable() && !b.isEarth()) Scenes.ALL.put("chao:" + b.id, () -> new Ground(b));
-        // seis temas de mundo sorteado por vez: temas:0 a temas:5
+        // seis temas de mundo gerado por vez: temas:0 a temas:5
         for (int i = 0; i < 6; i++) { int g = i; Scenes.ALL.put("temas:" + g, () -> new Themes(g * 6)); }
         // um tema so, de perto e do alto: tema:hollow_world
         for (var t : dev.spacecraft.core.Generated.catalog().themes) Scenes.ALL.put("tema:" + t.id(), () -> new Theme(t.id()));
     }
 
-    /** Leva ate o mundo sorteado mais perto do Sol com aquele tema; devolve o corpo quando o cliente ja o conhece. */
+    /** Leva ate o mundo gerado mais perto do Sol com aquele tema; devolve o corpo quando o cliente ja o conhece. */
     private static java.util.List<dev.spacecraft.universe.Model.StarSystem> near;
     static Body visit(Minecraft mc, String theme) {
         if (near == null) near = dev.spacecraft.core.Generated.near(new double[3], 3, 600);

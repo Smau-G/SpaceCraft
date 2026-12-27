@@ -1,0 +1,13 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "cryogenic_plant",
+ "ticks": 20,
+ "heat": "none",
+ "air": "hydrogen",
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:liquid_hydrogen",
+   "amount": 40
+  }
+ ]
+}

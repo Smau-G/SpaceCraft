@@ -1,0 +1,1005 @@
+{
+ "id": "kepler_452b",
+ "name": {
+  "pt": "Kepler-452 b",
+  "en": "Kepler-452 b"
+ },
+ "system": "kepler_452",
+ "kind": "planet",
+ "parent": "kepler_452_star",
+ "tier": 6,
+ "theme": "A Terra mais velha: a mesma luz amarela, árvores baixas e grossas, bichos pequenos e muito fortes.",
+ "wow": "O sol é da cor certa. A grama é quase verde. Você corre para a primeira árvore, e ela tem a altura do seu peito e a largura de uma casa.",
+ "orbit": {
+  "radius_u": 8100,
+  "period_days": 385,
+  "body_radius_u": 320,
+  "tilt_deg": 19,
+  "parking_u": 416
+ },
+ "gravity": 1.25,
+ "day_ticks": 28000,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 1.5,
+  "wind": 0.25,
+  "sound": "Vento grosso e baixo; o canto dos pássaros chega de muito longe.",
+  "gases": {
+   "N2": 74,
+   "O2": 22,
+   "CO2": 3,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 29,
+  "night": 11,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#4E86C8",
+  "horizon": "#D8E4E0",
+  "fog": "#C8D8D4",
+  "fog_end_chunks": 26,
+  "sunset": [
+   "#F0A050",
+   "#C06868"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 1.1,
+  "bodies": [],
+  "note": "O sol parece 10% maior e um pouco mais amarelo que o de casa."
+ },
+ "descent": "Oceano azul, continentes verde-oliva e nuvens baixas e chatas, achatadas pelo peso.",
+ "palette": [
+  "#2E3A24",
+  "#5C6B34",
+  "#8A9650",
+  "#A88A5C",
+  "#C8B88A",
+  "#5C92C0"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 68,
+  "amplitude": 46,
+  "recipe": "Continentes velhos e gastos: morros largos e redondos, nenhum pico agudo, serras de no máximo 60 blocos porque o peso as achatou. Rios largos em curva. Mar raso no y 63 em um terço do mundo. Vales com terraços de rio.",
+  "caves": "Cavernas baixas e largas, com teto de no máximo 6 blocos e pilares grossos."
+ },
+ "biomes": [
+  {
+   "id": "k452_olive_meadow",
+   "name": "Prado Oliva",
+   "share": 0.3,
+   "surface": "k452_olive_turf",
+   "under": "k452_loam",
+   "features": [
+    "capim grosso",
+    "flores rasteiras",
+    "rebanhos"
+   ],
+   "mood": "quase em casa"
+  },
+  {
+   "id": "k452_broadwood",
+   "name": "Mata Larga",
+   "share": 0.25,
+   "surface": "k452_olive_turf",
+   "under": "k452_loam",
+   "features": [
+    "troncos de 5 blocos de largura",
+    "copas em mesa",
+    "raízes de escora"
+   ],
+   "mood": "acolhedor e pesado"
+  },
+  {
+   "id": "k452_worn_range",
+   "name": "Serra Gasta",
+   "share": 0.15,
+   "surface": "k452_old_granite",
+   "under": "k452_old_granite",
+   "features": [
+    "matacões redondos",
+    "musgo laranja",
+    "mirantes baixos"
+   ],
+   "mood": "antigo"
+  },
+  {
+   "id": "k452_warm_sea",
+   "name": "Mar Raso Morno",
+   "share": 0.18,
+   "surface": "k452_shell_sand",
+   "under": "k452_old_granite",
+   "features": [
+    "recifes baixos",
+    "areia de concha",
+    "piscinas"
+   ],
+   "mood": "férias",
+   "water_y": 63
+  },
+  {
+   "id": "k452_red_steppe",
+   "name": "Estepe Ferrugem",
+   "share": 0.12,
+   "surface": "k452_iron_loam",
+   "under": "k452_old_granite",
+   "features": [
+    "terra vermelha",
+    "cupinzeiros largos",
+    "arbustos em almofada"
+   ],
+   "mood": "seco e aberto"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "k452_olive_turf",
+   "name": "Relva Oliva",
+   "kind": "grass",
+   "colors": [
+    "#8A9650",
+    "#7A8644",
+    "#9CA862",
+    "#6A7438"
+   ],
+   "look": "Topo de capim curto e deitado; lado de terra escura com raízes grossas.",
+   "hardness": 0.6
+  },
+  {
+   "id": "k452_loam",
+   "name": "Terra Gorda",
+   "kind": "soft",
+   "colors": [
+    "#5A4630",
+    "#4E3C28",
+    "#66523A",
+    "#423220"
+   ],
+   "look": "Terra escura com grumos e pedrinhas claras.",
+   "hardness": 0.5
+  },
+  {
+   "id": "k452_iron_loam",
+   "name": "Terra Ferrugem",
+   "kind": "soft",
+   "colors": [
+    "#9A5634",
+    "#8A4A2C",
+    "#AC6640",
+    "#743C24"
+   ],
+   "look": "Terra vermelha seca com riscos.",
+   "hardness": 0.5
+  },
+  {
+   "id": "k452_old_granite",
+   "name": "Granito Velho",
+   "kind": "stone",
+   "colors": [
+    "#A89A8C",
+    "#9A8C7E",
+    "#B8AA9C",
+    "#847668"
+   ],
+   "look": "Granito claro de grão grande e cantos gastos.",
+   "hardness": 2.0,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "k452_shell_sand",
+   "name": "Areia de Concha",
+   "kind": "falling",
+   "colors": [
+    "#E4D8BC",
+    "#D8CAAC",
+    "#F0E6CE",
+    "#C8B898"
+   ],
+   "look": "Areia creme com cacos de concha rosa.",
+   "hardness": 0.5
+  },
+  {
+   "id": "k452_barrel_log",
+   "name": "Tronco-Barril",
+   "kind": "wood",
+   "colors": [
+    "#6E5236",
+    "#604630",
+    "#7E6042",
+    "#503A26"
+   ],
+   "look": "Casca em anéis grossos, como barril; topo com anéis muito juntos.",
+   "hardness": 2.5,
+   "family": [
+    "planks",
+    "stairs",
+    "slab",
+    "fence",
+    "door",
+    "trapdoor",
+    "sign"
+   ]
+  },
+  {
+   "id": "k452_table_leaves",
+   "name": "Folha de Mesa",
+   "kind": "leaves",
+   "colors": [
+    "#6C7C34",
+    "#5E6E2C",
+    "#7E8E42",
+    "#505E24"
+   ],
+   "look": "Folha pequena e dura, em camadas horizontais.",
+   "hardness": 0.3
+  }
+ ],
+ "plants": [
+  {
+   "id": "k452_barrel_tree",
+   "name": "Árvore-Barril",
+   "look": "Tronco de 2 a 5 blocos de largura e 4 a 7 de altura, copa chata em mesa.",
+   "use": "Madeira; uma árvore rende três da Terra."
+  },
+  {
+   "id": "k452_cushion_bush",
+   "name": "Arbusto-Almofada",
+   "look": "Meia-esfera de folhinha dura, flores amarelas.",
+   "use": "Frutinha comestível; amortece queda."
+  },
+  {
+   "id": "k452_heavy_wheat",
+   "name": "Trigo Pesado",
+   "look": "Espiga curta e gorda, quase encostada no chão.",
+   "use": "Pão que enche mais; demora mais a crescer."
+  },
+  {
+   "id": "k452_creeper_lily",
+   "name": "Lírio Rasteiro",
+   "look": "Flor azul de cinco pétalas colada no chão.",
+   "use": "Tinta azul; fecha antes da chuva."
+  },
+  {
+   "id": "k452_prop_fern",
+   "name": "Samambaia-Escora",
+   "look": "Folha dobrada apoiada na própria ponta.",
+   "use": "Fibra e corda."
+  }
+ ],
+ "ores": [
+  {
+   "block": "gen_coal_ore",
+   "drops": "minecraft:coal",
+   "host": "k452_old_granite",
+   "y": [
+    0,
+    140
+   ],
+   "vein": 14,
+   "per_chunk": 28,
+   "tool": "wood",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "k452_old_granite",
+   "y": [
+    -64,
+    100
+   ],
+   "vein": 9,
+   "per_chunk": 28,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_copper_ore",
+   "drops": "minecraft:raw_copper",
+   "host": "k452_old_granite",
+   "y": [
+    0,
+    110
+   ],
+   "vein": 10,
+   "per_chunk": 10,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "k452_old_granite",
+   "y": [
+    -40,
+    80
+   ],
+   "vein": 10,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "k452_old_granite",
+   "y": [
+    -64,
+    30
+   ],
+   "vein": 8,
+   "per_chunk": 1,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é raro."
+  },
+  {
+   "block": "gen_redstone_ore",
+   "drops": "minecraft:redstone",
+   "host": "k452_old_granite",
+   "y": [
+    -64,
+    15
+   ],
+   "vein": 7,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_lapis_ore",
+   "drops": "minecraft:lapis_lazuli",
+   "host": "k452_old_granite",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "k452_old_granite",
+   "y": [
+    -64,
+    14
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_bauxite_ore",
+   "drops": "raw_bauxite",
+   "host": "k452_old_granite",
+   "y": [
+    -20,
+    120
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "k452_brick_ox",
+   "name": "Boi-Tijolo",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, olhos falsos; coroa de chifres.",
+   "size": [
+    1.1,
+    0.7
+   ],
+   "hp": 42,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Da altura do seu joelho e pesa como um touro. Dá leite, couro e carne.",
+   "spawn": "Prado Oliva, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "herd_graze",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_anvil_pig",
+   "name": "Porco-Bigorna",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de casca, líquen; testa-escudo.",
+   "size": [
+    1.0,
+    0.7
+   ],
+   "hp": 52,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Fuça e desenterra raiz; empurra pedra que você não consegue.",
+   "spawn": "Mata Larga, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "lichen",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_ground_fowl",
+   "name": "Galo de Chão",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, barriga clara; anel de olhos.",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "hp": 20,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Põe ovo, não voa, corre em zigue-zague.",
+   "spawn": "Prado Oliva, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "belly_fade",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_barrel_pecker",
+   "name": "Pica-Barril",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, olhos falsos; bico longo.",
+   "size": [
+    0.9,
+    0.5
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "O único pássaro comum: asas enormes para o corpo.",
+   "spawn": "Mata Larga, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "long_beak",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_short_wolf",
+   "name": "Lobo Curto",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, barriga clara; mandíbula partida.",
+   "size": [
+    1.0,
+    0.7
+   ],
+   "hp": 30,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Baixo, largo, em dupla. Dá para domar com osso.",
+   "spawn": "Estepe Ferrugem, 1 a 2",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "predator",
+    "medium": "ground",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "belly_fade",
+    "behavior": "circle_hunt",
+    "attack": "bite",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k452_roll_armadillo",
+   "name": "Tatu de Rolo",
+   "look": "Placas em arco que fecham em bola perfeita; aberto, é um bicho baixo de quatro patas. Pele de casca, olhos falsos; testa-escudo.",
+   "size": [
+    0.8,
+    0.6
+   ],
+   "hp": 46,
+   "damage": 12,
+   "temper": "neutro",
+   "behavior": "Desce o morro rolando e derruba o que estiver no caminho.",
+   "spawn": "Serra Gasta, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Fecha em 8 ticks, rola de verdade (giro igual à distância) e abre derrapando.",
+   "build": {
+    "body": "roller",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "clean_wrecks",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_range_warden",
+   "name": "Guarda da Serra",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de pedra, líquen; testa-escudo, antenas.",
+   "size": [
+    2.8,
+    2.7
+   ],
+   "hp": 177,
+   "damage": 20,
+   "temper": "territorial",
+   "behavior": "Matacão que se levanta se você minerar perto demais do ninho.",
+   "spawn": "Serra Gasta, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "long_antennae",
+    "skin": "stone",
+    "pattern": "lichen",
+    "behavior": "hold_ground",
+    "attack": "slam",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k452_plate_fish",
+   "name": "Peixe-Prato",
+   "look": "Folha fina com nadadeira em volta toda; sempre em cardume. Pele de couro, faixas; sem cabeça.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Cardume chato e prateado.",
+   "spawn": "Mar Raso Morno, 6 a 14",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Cardume vira junto com 2 a 5 ticks de atraso entre vizinhos.",
+   "build": {
+    "body": "shoal_fish",
+    "niche": "swarm",
+    "medium": "water",
+    "head": "bare",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "bands",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_broad_pike",
+   "name": "Barracuda Larga",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de couro, olhos falsos; mandíbula partida.",
+   "size": [
+    1.3,
+    0.6
+   ],
+   "hp": 34,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Caça na beira do recife.",
+   "spawn": "Mar Raso Morno, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "predator",
+    "medium": "water",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k452_press_crab",
+   "name": "Caranguejo-Prensa",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de casca, borda de placa; testa-escudo.",
+   "size": [
+    1.0,
+    0.6
+   ],
+   "hp": 36,
+   "damage": 10,
+   "temper": "neutro",
+   "behavior": "Quebra concha, noz e balde com a mesma pinça.",
+   "spawn": "Mar Raso Morno, 1 a 4",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "plate_edges",
+    "behavior": "steal_run",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_mound_mite",
+   "name": "Cupim de Torre",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, linhas acesas; sem cabeça.",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "hp": 11,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Faz cupinzeiro largo como casa; dentro é fresco.",
+   "spawn": "Estepe Ferrugem, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "plain",
+    "skin": "shell",
+    "pattern": "glow_lines",
+    "behavior": "cloud_defend",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k452_river_snail",
+   "name": "Caracol de Rio",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, borda de placa; anel de olhos, jardim nas costas.",
+   "size": [
+    0.5,
+    0.5
+   ],
+   "hp": 21,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "A concha serve de tigela e de vaso.",
+   "spawn": "Prado Oliva, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "back_garden",
+    "skin": "shell",
+    "pattern": "plate_edges",
+    "behavior": "follow_light",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "k452_heavy_rain",
+   "name": "Chuva Pesada",
+   "trigger": "A cada 3 a 6 dias, por 5 minutos",
+   "effect": "Gotas grandes e rápidas: 1 de dano a cada 4 s sem teto e plantação deitada.",
+   "warning": "Flores fecham e as nuvens descem até o y 140, 60 s antes.",
+   "counter": "Qualquer teto, capacete ou copa de árvore-barril."
+  },
+  {
+   "id": "k452_long_fall",
+   "name": "Queda Curta",
+   "trigger": "Sempre",
+   "effect": "O dano de queda começa em 2 blocos e meio.",
+   "warning": "Pedrinhas chutadas batem no chão com som seco.",
+   "counter": "Descer por degrau; arbusto-almofada anula a queda."
+  }
+ ],
+ "structures": [
+  {
+   "id": "k452_second_house",
+   "name": "A Segunda Casa",
+   "look": "Casa de tronco-barril igual a uma casa de vila, com porta baixa e cama feita. Ninguém mora.",
+   "rarity": "1 garantida perto do ponto de renascer, depois 1 a cada 200 chunks",
+   "loot": [
+    "minecraft:bread",
+    "minecraft:iron_pickaxe",
+    "star_chart_fragment"
+   ],
+   "biome": "k452_olive_meadow"
+  },
+  {
+   "id": "k452_old_ring",
+   "name": "Anel dos Velhos",
+   "look": "Círculo de nove pedras tão gastas que parecem ovos. Marcam 385 dias.",
+   "rarity": "1 a cada 350 chunks",
+   "loot": [
+    "minecraft:gold_ingot",
+    "star_chart_fragment"
+   ],
+   "biome": "k452_worn_range"
+  }
+ ],
+ "rare": {
+  "item": "elder_acorn",
+  "where": "Na maior árvore-barril de cada floresta, no galho do meio; 1 a cada 200 chunks.",
+  "use": "Plantada em qualquer mundo com ar, cresce uma árvore-barril que nunca morre e marca o ponto de renascer daquele mundo.",
+  "look": "Noz marrom larga com um anel dourado na ponta."
+ },
+ "facts": "Real: estrela G2 quase igual ao Sol, ano de 385 dias, 1,63 vez o raio da Terra, a uns 1800 anos-luz; o planeta ainda não é dado como confirmado. A gravidade de verdade seria perto de 1,9; aqui é 1,25 para dar para pular um bloco. Ar, mar e vida são inventados.",
+ "music": "Uma canção de ninar conhecida tocada meio tom abaixo, em violoncelo e madeira.",
+ "disc": {
+  "item": "music_disc_kepler_452b",
+  "structure": "k452_old_ring",
+  "where": "Enterrado no centro do Anel dos Velhos."
+ },
+ "home": true,
+ "conditions": {
+  "magnetic_field": 1.3,
+  "sea": true,
+  "formations": [
+   "mesas",
+   "boulder_field",
+   "reef_wall"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "heavy",
+   "mild",
+   "sea"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_07"
+ ]
+}

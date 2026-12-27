@@ -1,0 +1,29 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 80,
+ "heat": "none",
+ "item_inputs": [
+  {
+   "tag": "spacecraft:oxidizers",
+   "count": 2
+  },
+  {
+   "item": "spacecraft:aluminum_dust",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:polymer",
+   "count": 1
+  }
+ ],
+ "item_outputs": [
+  {
+   "item": {
+    "id": "spacecraft:solid_propellant",
+    "count": 2
+   },
+   "chance": 1
+  }
+ ]
+}

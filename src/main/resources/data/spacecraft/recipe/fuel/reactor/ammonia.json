@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 40,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:liquid_nitrogen",
+   "amount": 50
+  },
+  {
+   "fluid": "spacecraft:hydrogen",
+   "amount": 150
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:ammonia",
+   "amount": 100
+  }
+ ]
+}

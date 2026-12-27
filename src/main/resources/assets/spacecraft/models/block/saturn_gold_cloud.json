@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/saturn_gold_cloud"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/saturn_gold_cloud"}}

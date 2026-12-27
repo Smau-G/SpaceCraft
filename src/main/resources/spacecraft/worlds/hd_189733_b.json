@@ -24,7 +24,12 @@
   "breathable": false,
   "pressure": 8,
   "wind": 1.0,
-  "sound": "Uivo contínuo com camada de vidro tilintando; atrás de abrigo, silêncio repentino."
+  "sound": "Uivo contínuo com camada de vidro tilintando; atrás de abrigo, silêncio repentino.",
+  "gases": {
+   "H2": 84,
+   "He": 14,
+   "H2O": 1
+  }
  },
  "temperature": {
   "day": 930,
@@ -250,6 +255,133 @@
     }
    ],
    "anim": "Os cacos se separam na curva e se juntam."
+  },
+  {
+   "id": "vitral_barnacle",
+   "name": "Craca de Vitral",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de vidro, rachaduras; anel de olhos, chaminés.",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cola no recife e fica mais bonita a cada chuva.",
+   "spawn": "Recifes de Vidro, 2 a 6",
+   "drops": [
+    {
+     "item": "flex_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "heat_vents",
+    "skin": "glass",
+    "pattern": "cracks",
+    "behavior": "startle_wave",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "prism_worm",
+   "name": "Verme-Prisma",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de metal, borda de placa; mandíbula partida, cauda-martelo.",
+   "size": [
+    2.4,
+    1.7
+   ],
+   "hp": 111,
+   "damage": 17,
+   "temper": "hostil",
+   "behavior": "Atravessa o recife e deixa túnel seguro do vento.",
+   "spawn": "Recifes de Vidro, 1 a 2",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "split_jaw",
+    "back": "club_tail",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "cobalt_sidler",
+   "name": "Lateral de Cobalto",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, linhas acesas; luz no peito, chaminés.",
+   "size": [
+    1.9,
+    0.8
+   ],
+   "hp": 40,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Anda contra o vento, de lado, sem nunca voar.",
+   "spawn": "Azul Profundo, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "heat_vents",
+    "skin": "metal",
+    "pattern": "glow_lines",
+    "behavior": "steal_run",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -311,5 +443,22 @@
  "heat_haze": {
   "strength": 1,
   "when": "sempre"
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "rain_glass",
+   "raw_beryllium"
+  ],
+  "life": [
+   "heavy",
+   "thick",
+   "scorched",
+   "swing",
+   "radiation",
+   "windy"
+  ]
  }
 }

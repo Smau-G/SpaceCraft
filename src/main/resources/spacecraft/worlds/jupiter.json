@@ -24,7 +24,11 @@
   "breathable": false,
   "pressure": 1,
   "wind": 1.0,
-  "sound": "Rugido grave sem pausa; trovões que chegam primeiro no peito e depois no ouvido."
+  "sound": "Rugido grave sem pausa; trovões que chegam primeiro no peito e depois no ouvido.",
+  "gases": {
+   "H2": 90,
+   "He": 10
+  }
  },
  "temperature": {
   "day": -108,
@@ -359,6 +363,178 @@
     }
    ],
    "anim": "Passos longos sobre nuvem, o corpo refaz a forma a cada um."
+  },
+  {
+   "id": "cloud_krill",
+   "name": "Plâncton de Nuvem",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de vidro, mármore; sem cabeça, chaminés.",
+   "size": [
+    0.5,
+    0.3
+   ],
+   "hp": 9,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Chove de baixo para cima quando vem tempestade.",
+   "spawn": "Zona Creme, 6 a 14",
+   "drops": [
+    {
+     "item": "flex_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "heat_vents",
+    "skin": "glass",
+    "pattern": "marble",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "platform_snail",
+   "name": "Craca-Plataforma",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, líquen; coroa de chifres, fileira de espinhos.",
+   "size": [
+    1.6,
+    1.2
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cola na sua plataforma e tapa os furos.",
+   "spawn": "Zona Creme, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "spine_row",
+    "skin": "shell",
+    "pattern": "lichen",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "spot_worm",
+   "name": "Verme da Mancha",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de couro, olhos falsos; pente de filtro, bolsas de luz.",
+   "size": [
+    4.0,
+    2
+   ],
+   "hp": 139,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Nada em círculo no olho da Mancha, nunca sai.",
+   "spawn": "Grande Mancha, 1",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "giant",
+    "medium": "sand",
+    "head": "filter_comb",
+    "back": "light_sacs",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "carry_seeds",
+    "attack": "burst_up",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "ballast_sidler",
+   "name": "Lateral de Lastro",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, linhas acesas; tromba.",
+   "size": [
+    1.1,
+    0.5
+   ],
+   "hp": 25,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Vive pendurado; seu peso baixa a plataforma um bloco.",
+   "spawn": "Cinturão Ferrugem, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "plain",
+    "skin": "metal",
+    "pattern": "glow_lines",
+    "behavior": "clean_wrecks",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -424,5 +600,20 @@
   "item": "music_disc_jupiter",
   "structure": "sunken_probe_balloon",
   "where": "Na sonda que ainda bipa, abaixo das nuvens de água."
+ },
+ "conditions": {
+  "magnetic_field": 20,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "deuterium_canister",
+   "helium3_dust"
+  ],
+  "life": [
+   "heavy",
+   "frozen",
+   "radiation",
+   "windy"
+  ]
  }
 }

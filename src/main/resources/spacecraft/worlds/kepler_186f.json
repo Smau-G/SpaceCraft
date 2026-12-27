@@ -1,0 +1,968 @@
+{
+ "id": "kepler_186f",
+ "name": {
+  "pt": "Kepler-186 f",
+  "en": "Kepler-186 f"
+ },
+ "system": "kepler_186",
+ "kind": "planet",
+ "parent": "kepler_186_star",
+ "tier": 6,
+ "theme": "Quase do tamanho exato da Terra, debaixo de um sol fraco: florestas pretas e neve cor-de-rosa.",
+ "wow": "O meio-dia tem a luz de uma lareira. Uma manada preta atravessa a neve rosa em silêncio, e as árvores viram as folhas para seguir o sol.",
+ "orbit": {
+  "radius_u": 9000,
+  "period_days": 130,
+  "body_radius_u": 300,
+  "tilt_deg": 14,
+  "parking_u": 390
+ },
+ "gravity": 1.0,
+ "day_ticks": 40000,
+ "atmosphere": {
+  "breathable": true,
+  "pressure": 0.75,
+  "wind": 0.35,
+  "sound": "Vento em agulhas, neve que range, um uivo comprido.",
+  "gases": {
+   "N2": 80,
+   "O2": 18,
+   "CO2": 1,
+   "Ar": 1
+  }
+ },
+ "temperature": {
+  "day": 6,
+  "night": -24,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#3C3450",
+  "horizon": "#E09080",
+  "fog": "#B88088",
+  "fog_end_chunks": 28,
+  "sunset": [
+   "#E05838",
+   "#703048"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 1.2,
+  "bodies": [],
+  "note": "Anã vermelha: disco laranja-escuro que dá para olhar."
+ },
+ "descent": "Metade branca, metade negra; o branco fica rosa quando a luz bate.",
+ "palette": [
+  "#14101A",
+  "#2C2234",
+  "#5A3C50",
+  "#C88C94",
+  "#E8C4C4",
+  "#E07848"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 74,
+  "amplitude": 70,
+  "recipe": "Montanhas jovens e agudas com geleiras descendo em língua até lagos escuros. Vales em U. Taiga preta nos fundos de vale. Planície gelada com blocos soltos deixados pelo gelo.",
+  "caves": "Túneis azuis dentro das geleiras e fontes quentes sob a taiga."
+ },
+ "biomes": [
+  {
+   "id": "k186_black_taiga",
+   "name": "Taiga Negra",
+   "share": 0.38,
+   "surface": "k186_needle_floor",
+   "under": "k186_dark_shale",
+   "features": [
+    "árvores de folha preta",
+    "tocas",
+    "fumaça de fonte quente"
+   ],
+   "mood": "abrigo"
+  },
+  {
+   "id": "k186_rose_snow",
+   "name": "Neve Rosa",
+   "share": 0.27,
+   "surface": "k186_rose_snow_block",
+   "under": "k186_dark_shale",
+   "features": [
+    "campos lisos",
+    "matacões soltos",
+    "manadas"
+   ],
+   "mood": "enorme e calado"
+  },
+  {
+   "id": "k186_glacier_tongue",
+   "name": "Língua de Gelo",
+   "share": 0.2,
+   "surface": "k186_glacier_ice",
+   "under": "k186_glacier_ice",
+   "features": [
+    "fendas azuis",
+    "morenas",
+    "túneis"
+   ],
+   "mood": "lento e perigoso"
+  },
+  {
+   "id": "k186_hot_springs",
+   "name": "Fontes de Brasa",
+   "share": 0.15,
+   "surface": "k186_mineral_crust",
+   "under": "k186_dark_shale",
+   "features": [
+    "piscinas quentes",
+    "terraços minerais",
+    "vapor"
+   ],
+   "mood": "o único lugar para tirar o casaco",
+   "temperature": {
+    "day": 24,
+    "night": 16
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "k186_needle_floor",
+   "name": "Chão de Agulha",
+   "kind": "grass",
+   "colors": [
+    "#2C2234",
+    "#241C2C",
+    "#382C42",
+    "#C88C94"
+   ],
+   "look": "Agulhas pretas com pontas rosadas de geada.",
+   "hardness": 0.6
+  },
+  {
+   "id": "k186_rose_snow_block",
+   "name": "Neve Rosa",
+   "kind": "soft",
+   "colors": [
+    "#E8C4C4",
+    "#DCB4B6",
+    "#F2D4D2",
+    "#CC9CA2"
+   ],
+   "look": "Neve com brilho rosado nos relevos.",
+   "hardness": 0.2
+  },
+  {
+   "id": "k186_glacier_ice",
+   "name": "Gelo de Geleira",
+   "kind": "ice",
+   "colors": [
+    "#8CA8C4",
+    "#7C98B4",
+    "#A0BAD2",
+    "#6884A0"
+   ],
+   "look": "Gelo azul com bolhas em linhas.",
+   "hardness": 0.8
+  },
+  {
+   "id": "k186_mineral_crust",
+   "name": "Crosta de Fonte",
+   "kind": "stone",
+   "colors": [
+    "#E07848",
+    "#D06A3C",
+    "#EE8C5C",
+    "#B45830"
+   ],
+   "look": "Camadas laranja em degraus finos.",
+   "hardness": 1.0
+  },
+  {
+   "id": "k186_dark_shale",
+   "name": "Xisto Escuro",
+   "kind": "stone",
+   "colors": [
+    "#4A4050",
+    "#3E3644",
+    "#584C5E",
+    "#302A36"
+   ],
+   "look": "Pedra em folhas finas, roxo-escura.",
+   "hardness": 1.8,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "k186_black_log",
+   "name": "Tronco Negro",
+   "kind": "wood",
+   "colors": [
+    "#241C24",
+    "#1C161C",
+    "#30262E",
+    "#C88C94"
+   ],
+   "look": "Casca preta com rachaduras rosadas.",
+   "hardness": 2.0,
+   "family": [
+    "planks",
+    "stairs",
+    "slab",
+    "fence",
+    "door",
+    "trapdoor",
+    "sign"
+   ]
+  },
+  {
+   "id": "k186_black_needles",
+   "name": "Agulha Negra",
+   "kind": "leaves",
+   "colors": [
+    "#1E1828",
+    "#181220",
+    "#2A2234",
+    "#3C3048"
+   ],
+   "look": "Folha em agulha, preta com reflexo roxo.",
+   "hardness": 0.2
+  }
+ ],
+ "plants": [
+  {
+   "id": "k186_sun_turner",
+   "name": "Vira-Sol Negro",
+   "look": "Pinheiro preto cujas placas de agulha giram seguindo o sol.",
+   "use": "Madeira escura; indica as horas."
+  },
+  {
+   "id": "k186_ember_berry",
+   "name": "Fruta-Brasa",
+   "look": "Arbusto baixo com frutas laranja mornas.",
+   "use": "Comida que esquenta por 2 minutos."
+  },
+  {
+   "id": "k186_snow_root",
+   "name": "Raiz de Neve",
+   "look": "Só uma folha preta fora da neve.",
+   "use": "Batata do lugar; cresce no frio."
+  },
+  {
+   "id": "k186_spring_mat",
+   "name": "Tapete de Fonte",
+   "look": "Tapete vermelho em volta da água quente.",
+   "use": "Tinta e adubo."
+  }
+ ],
+ "ores": [
+  {
+   "block": "gen_coal_ore",
+   "drops": "minecraft:coal",
+   "host": "k186_dark_shale",
+   "y": [
+    0,
+    140
+   ],
+   "vein": 14,
+   "per_chunk": 14,
+   "tool": "wood",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "k186_dark_shale",
+   "y": [
+    -64,
+    100
+   ],
+   "vein": 9,
+   "per_chunk": 14,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_copper_ore",
+   "drops": "minecraft:raw_copper",
+   "host": "k186_dark_shale",
+   "y": [
+    0,
+    110
+   ],
+   "vein": 10,
+   "per_chunk": 20,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "k186_dark_shale",
+   "y": [
+    -40,
+    80
+   ],
+   "vein": 10,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "k186_dark_shale",
+   "y": [
+    -64,
+    30
+   ],
+   "vein": 8,
+   "per_chunk": 4,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_redstone_ore",
+   "drops": "minecraft:redstone",
+   "host": "k186_dark_shale",
+   "y": [
+    -64,
+    15
+   ],
+   "vein": 7,
+   "per_chunk": 2,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é raro."
+  },
+  {
+   "block": "gen_lapis_ore",
+   "drops": "minecraft:lapis_lazuli",
+   "host": "k186_dark_shale",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 3,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  },
+  {
+   "block": "gen_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "k186_dark_shale",
+   "y": [
+    -64,
+    14
+   ],
+   "vein": 6,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo. Aqui é farto."
+  },
+  {
+   "block": "gen_bauxite_ore",
+   "drops": "raw_bauxite",
+   "host": "k186_dark_shale",
+   "y": [
+    -20,
+    120
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Desenho comum de minério, pintado sobre a pedra deste mundo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "k186_coal_reindeer",
+   "name": "Rena de Carvão",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, líquen; coroa de chifres.",
+   "size": [
+    1.3,
+    1.8
+   ],
+   "hp": 26,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pelo preto para beber luz fraca; a manada abre caminho na neve.",
+   "spawn": "Neve Rosa, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "lichen",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k186_spring_bear",
+   "name": "Urso de Fonte",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, faixas; testa-escudo.",
+   "size": [
+    1.8,
+    1.9
+   ],
+   "hp": 38,
+   "damage": 8,
+   "temper": "territorial",
+   "behavior": "Dono da piscina quente; troca o lugar por peixe.",
+   "spawn": "Fontes de Brasa, 1 a 2",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "hold_ground",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k186_rose_wolf",
+   "name": "Lobo Rosado",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, pintas; mandíbula partida.",
+   "size": [
+    1.0,
+    1.0
+   ],
+   "hp": 27,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Da cor da neve; só os olhos aparecem.",
+   "spawn": "Neve Rosa, 1 a 2",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "predator",
+    "medium": "ground",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "spots",
+    "behavior": "sound_hunt",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "k186_dish_owl",
+   "name": "Coruja-Prato",
+   "look": "Corpo de ovo, duas asas dobráveis, duas pernas finas, cauda em leque. Pele de pelo, olhos falsos; focinho macio.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 11,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Olhos enormes para luz fraca; traz coisas brilhantes.",
+   "spawn": "Taiga Negra, 1 a 4",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Três batidas e um planeio; no chão salta com os dois pés e inclina a cabeça.",
+   "build": {
+    "body": "bird",
+    "niche": "scavenger",
+    "medium": "air",
+    "head": "soft_muzzle",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "trade_shiny",
+    "attack": "dive",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k186_trunk_marten",
+   "name": "Marta de Tronco",
+   "look": "Corpo chato, seis patas finas dobradas acima do dorso. Pele de couro, linhas acesas; mandíbula partida.",
+   "size": [
+    1.0,
+    0.6
+   ],
+   "hp": 49,
+   "damage": 18,
+   "temper": "hostil",
+   "behavior": "Espera enrolada no tronco e cai em silêncio.",
+   "spawn": "Taiga Negra, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Anda no teto em tremor curto e para de repente; antes de cair acende por 15 ticks.",
+   "build": {
+    "body": "stalker",
+    "niche": "ambusher",
+    "medium": "ceiling",
+    "head": "split_jaw",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "wait_still",
+    "attack": "drop",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "k186_shade_hare",
+   "name": "Lebre-Sombra",
+   "look": "Três pernas iguais em volta de um corpo redondo, gira sem ter frente. Pele de pelo, olhos falsos; anel de olhos.",
+   "size": [
+    0.8,
+    1.4
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Três pernas, três pegadas; some na taiga.",
+   "spawn": "Taiga Negra, 2 a 6",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Cai para a frente e se apoia na perna seguinte; gira 120 graus a cada passo.",
+   "build": {
+    "body": "tripod",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "fur",
+    "pattern": "false_eyes",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k186_moraine_mole",
+   "name": "Toupeira de Morena",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de couro, linhas acesas; focinho macio, bolsas de luz.",
+   "size": [
+    2.5,
+    2.2
+   ],
+   "hp": 81,
+   "damage": 16,
+   "temper": "neutro",
+   "behavior": "Desenterra o que a geleira trouxe de longe.",
+   "spawn": "Língua de Gelo, 1 a 4",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "scavenger",
+    "medium": "sand",
+    "head": "soft_muzzle",
+    "back": "light_sacs",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "trade_shiny",
+    "attack": "burst_up",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k186_ice_salmon",
+   "name": "Salmão de Gelo",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de couro, olhos falsos; testa-escudo.",
+   "size": [
+    0.8,
+    0.5
+   ],
+   "hp": 25,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Sobe por dentro da geleira.",
+   "spawn": "Língua de Gelo, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "grazer",
+    "medium": "water",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "skin",
+    "pattern": "false_eyes",
+    "behavior": "carry_seeds",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k186_snow_mite",
+   "name": "Ácaro de Neve",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, pintas; sem cabeça, chaminés.",
+   "size": [
+    0.4,
+    0.3
+   ],
+   "hp": 8,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "É ele que pinta a neve de rosa.",
+   "spawn": "Neve Rosa, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "heat_vents",
+    "skin": "shell",
+    "pattern": "spots",
+    "behavior": "cloud_defend",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k186_crust_snail",
+   "name": "Casa de Crosta",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, líquen; coroa de chifres, bolsas de luz.",
+   "size": [
+    0.9,
+    1.0
+   ],
+   "hp": 21,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Faz a concha com o mineral da fonte.",
+   "spawn": "Fontes de Brasa, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "light_sacs",
+    "skin": "stone",
+    "pattern": "lichen",
+    "behavior": "startle_wave",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "k186_erratic",
+   "name": "Bloco Errante",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de pedra, líquen; testa-escudo.",
+   "size": [
+    2.4,
+    2.2
+   ],
+   "hp": 135,
+   "damage": 20,
+   "temper": "territorial",
+   "behavior": "Matacão que a geleira largou e que não gostou do lugar.",
+   "spawn": "Neve Rosa, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "lichen",
+    "behavior": "test_guest",
+    "attack": "slam",
+    "main_tint": "accent"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "k186_red_flare",
+   "name": "Clarão da Anã",
+   "trigger": "A cada 5 a 9 dias",
+   "effect": "30 s de luz branca: 1 de dano por segundo sem teto e bússola louca.",
+   "warning": "As árvores fecham as placas todas juntas, 15 s antes.",
+   "counter": "Qualquer teto, copa da taiga ou túnel de gelo."
+  },
+  {
+   "id": "k186_calving",
+   "name": "Parto da Geleira",
+   "trigger": "Perto da ponta da língua",
+   "effect": "Um pedaço de 20 blocos cai no lago e levanta onda.",
+   "warning": "Três estalos fundos, cada um mais perto.",
+   "counter": "Subir a morena."
+  }
+ ],
+ "structures": [
+  {
+   "id": "k186_warm_lodge",
+   "name": "Pouso Quente",
+   "look": "Casa comprida de tronco negro em cima de uma fonte, com bancos para vinte.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "minecraft:cooked_salmon",
+    "minecraft:campfire",
+    "star_chart_fragment"
+   ],
+   "biome": "k186_hot_springs"
+  },
+  {
+   "id": "k186_ice_ship",
+   "name": "Barco no Gelo",
+   "look": "Barco de madeira inteiro dentro da geleira, andando 1 bloco por dia.",
+   "rarity": "1 a cada 400 chunks",
+   "loot": [
+    "minecraft:compass",
+    "minecraft:diamond",
+    "star_chart_fragment"
+   ],
+   "biome": "k186_glacier_tongue"
+  }
+ ],
+ "rare": {
+  "item": "hearth_pearl",
+  "where": "No fundo da piscina quente mais funda, debaixo do urso; 1 a cada 250 chunks.",
+  "use": "No bolso, mantém você em temperatura boa em qualquer mundo de -150 a 60 °C, sem gastar bateria.",
+  "look": "Pérola laranja com brasa girando dentro."
+ },
+ "facts": "Real: primeiro planeta do tamanho da Terra achado na zona habitável de outra estrela, 1,17 vez o raio da Terra, ano de 130 dias, a uns 580 anos-luz. Recebe só um terço da luz que a Terra recebe. Folha preta é uma hipótese para plantas sob luz vermelha.",
+ "music": "Coro grave sem palavras, sinos pequenos e passos na neve.",
+ "disc": {
+  "item": "music_disc_kepler_186f",
+  "structure": "k186_ice_ship",
+  "where": "Na cabine do Barco no Gelo."
+ },
+ "home": true,
+ "conditions": {
+  "magnetic_field": 0.8,
+  "sea": false,
+  "formations": [
+   "glacier_tongues",
+   "travertine_terraces",
+   "spires"
+  ],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:coal",
+   "minecraft:diamond",
+   "minecraft:lapis_lazuli",
+   "minecraft:raw_copper",
+   "minecraft:raw_gold",
+   "minecraft:raw_iron",
+   "minecraft:redstone",
+   "raw_bauxite"
+  ],
+  "life": [
+   "cold",
+   "dim_star"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_09"
+ ]
+}

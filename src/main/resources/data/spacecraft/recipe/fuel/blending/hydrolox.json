@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "fuel_tower",
+ "ticks": 10,
+ "heat": "none",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:liquid_hydrogen",
+   "amount": 70
+  },
+  {
+   "fluid": "spacecraft:liquid_oxygen",
+   "amount": 30
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:hydrolox",
+   "amount": 100
+  }
+ ]
+}

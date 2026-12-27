@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/deimos_dust_2"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/deimos_dust_2"}}

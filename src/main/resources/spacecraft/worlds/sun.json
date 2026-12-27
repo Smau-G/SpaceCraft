@@ -25,7 +25,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0.8,
-  "sound": "O casco canta: um zumbido grave de verdade, convertido das ondas do Sol pelo rádio. O vento é solar e empurra velas, não o traje."
+  "sound": "O casco canta: um zumbido grave de verdade, convertido das ondas do Sol pelo rádio. O vento é solar e empurra velas, não o traje.",
+  "gases": {}
  },
  "temperature": {
   "day": 900,
@@ -289,31 +290,6 @@
  ],
  "creatures": [
   {
-   "id": "sail_mite",
-   "name": "Traça da Vela",
-   "look": "Mariposa de folha dourada, asas triangulares amassadas, olhos de solda.",
-   "size": [
-    0.5,
-    0.4
-   ],
-   "hp": 6,
-   "damage": 1,
-   "temper": "neutro",
-   "behavior": "Rói a folha da vela e abre furos por onde o Sol entra na sombra. Lâmpada de Plasma atrai todas para longe.",
-   "spawn": "Plataforma da Vela, 3 a 8",
-   "drops": [
-    {
-     "item": "minecraft:gold_nugget",
-     "count": [
-      1,
-      3
-     ],
-     "chance": 1.0
-    }
-   ],
-   "anim": "Asas abrem e fecham em clarões; anda de lado nos cabos."
-  },
-  {
    "id": "arc_serpent",
    "name": "Serpente do Arco",
    "look": "Corrente de luz de 40 blocos com cabeça em forma de chama aberta, mais desenho do que carne.",
@@ -353,6 +329,104 @@
     }
    ],
    "anim": "Salto de 3 s deixando fio de luz."
+  },
+  {
+   "id": "sail_mite",
+   "name": "Miúdo da Vela",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de metal, rachaduras; sem cabeça, antenas.",
+   "size": [
+    0.8,
+    1.0
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Remenda a vela com fio de luz.",
+   "spawn": "Sombra da Vela, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "long_antennae",
+    "skin": "metal",
+    "pattern": "cracks",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "slag_sidler",
+   "name": "Lateral-Escória",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, rachaduras; focinho macio, bolsas de luz.",
+   "size": [
+    0.7,
+    0.9
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Só anda na sombra das placas.",
+   "spawn": "Convés em Brasa, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "light_sacs",
+    "skin": "metal",
+    "pattern": "cracks",
+    "behavior": "clean_wrecks",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -412,5 +486,15 @@
  "heat_haze": {
   "strength": 1,
   "when": "de dia"
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "corona_thread",
+   "solar_plasma"
+  ],
+  "life": []
  }
 }

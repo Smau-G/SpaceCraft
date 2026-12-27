@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "fuel_tower",
+ "ticks": 10,
+ "heat": "none",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:rp1",
+   "amount": 35
+  },
+  {
+   "fluid": "spacecraft:liquid_oxygen",
+   "amount": 65
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:rocket_fuel",
+   "amount": 100
+  }
+ ]
+}

@@ -23,7 +23,11 @@
   "breathable": false,
   "pressure": 1e-05,
   "wind": 0.1,
-  "sound": "Quase nada. A cada 40 s, no coração, uma batida grave pelo chão."
+  "sound": "Quase nada. A cada 40 s, no coração, uma batida grave pelo chão.",
+  "gases": {
+   "N2": 99,
+   "CH4": 0.5
+  }
  },
  "temperature": {
   "day": -223,
@@ -353,6 +357,186 @@
     }
    ],
    "anim": "Vira de perfil num quadro; passos sem som."
+  },
+  {
+   "id": "heart_roller",
+   "name": "Rolador do Coração",
+   "look": "Placas em arco que fecham em bola perfeita; aberto, é um bicho baixo de quatro patas. Pele de gelo, rachaduras; anel de olhos.",
+   "size": [
+    2.5,
+    4.2
+   ],
+   "hp": 16,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Desliza de célula em célula, sempre para o centro.",
+   "spawn": "Geleira do Coração, 2 a 6",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Fecha em 8 ticks, rola de verdade (giro igual à distância) e abre derrapando.",
+   "build": {
+    "body": "roller",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "ice",
+    "pattern": "cracks",
+    "behavior": "startle_wave",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "blade_sidler",
+   "name": "Lateral de Lâmina",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, linhas acesas; anel de olhos, anel de pedrinhas.",
+   "size": [
+    3.3,
+    3.3
+   ],
+   "hp": 15,
+   "damage": 3,
+   "temper": "territorial",
+   "behavior": "Fica nas passagens estreitas, com as pinças abertas.",
+   "spawn": "Lâminas, 1 a 2",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "pebble_ring",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "small_mountain",
+   "name": "Montanha Pequena",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, facetas; anel de olhos, bolsas de luz.",
+   "size": [
+    2.6,
+    4.9
+   ],
+   "hp": 40,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "Boia na geleira como as grandes, e abre os olhos.",
+   "spawn": "Montanhas que Boiam, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "light_sacs",
+    "skin": "ice",
+    "pattern": "facets",
+    "behavior": "hold_ground",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "tar_mite",
+   "name": "Miúdo de Piche",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, olhos falsos; sem cabeça, antenas.",
+   "size": [
+    0.4,
+    0.5
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Gruda na bota e atrasa o passo.",
+   "spawn": "Faixa Escura, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "long_antennae",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "cloud_defend",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -408,5 +592,23 @@
   "item": "music_disc_pluto",
   "structure": "ninth_postbox",
   "where": "Na caixa de correio, endereçado a você."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "salt_polygons",
+   "ice_spikes",
+   "glacier_tongues"
+  ],
+  "minerals": [
+   "nitrogen_ice",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
  }
 }

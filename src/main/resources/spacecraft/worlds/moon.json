@@ -23,7 +23,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Só passos abafados, respiração e rádio."
+  "sound": "Só passos abafados, respiração e rádio.",
+  "gases": {}
  },
  "temperature": {
   "day": 120,
@@ -600,5 +601,29 @@
  "heat_haze": {
   "strength": 0.38,
   "when": "de dia"
- }
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "crater_chain",
+   "lava_tubes",
+   "boulder_field"
+  ],
+  "minerals": [
+   "helium3_dust",
+   "ilmenite",
+   "lunar_ice",
+   "minecraft:raw_iron"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "scorched",
+   "swing"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_01"
+ ]
 }

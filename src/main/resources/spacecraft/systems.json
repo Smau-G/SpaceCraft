@@ -695,6 +695,236 @@
    "easter_eggs": [
     "O sinal real de 1977 é chamado de sinal Wow!. A estrela é uma candidata proposta por um astrônomo, não uma origem confirmada; Tarval e seu povo são inventados."
    ]
+  },
+  {
+   "id": "kepler_452",
+   "name": {
+    "pt": "Kepler-452",
+    "en": "Kepler-452"
+   },
+   "kind": "single",
+   "distance_ly": 1800,
+   "map_xyz": [
+    372.68,
+    312.17,
+    1733.11
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_452_star",
+     "name": "Kepler-452",
+     "spectral": "G2V",
+     "temperature_k": 5757,
+     "color": "#FFF0C8",
+     "radius_u": 1260,
+     "look": "O nosso Sol, um pouco mais velho e mais aceso."
+    }
+   ],
+   "worlds": [
+    "kepler_452b"
+   ],
+   "scenery_bodies": [],
+   "hook": "Outra Terra, 1,5 bilhão de anos adiantada.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "kepler_442",
+   "name": {
+    "pt": "Kepler-442",
+    "en": "Kepler-442"
+   },
+   "kind": "single",
+   "distance_ly": 1196,
+   "map_xyz": [
+    399.88,
+    309.22,
+    1083.93
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_442_star",
+     "name": "Kepler-442",
+     "spectral": "K5V",
+     "temperature_k": 4402,
+     "color": "#FFC078",
+     "radius_u": 900,
+     "look": "Laranja de fim de tarde."
+    }
+   ],
+   "worlds": [
+    "kepler_442b"
+   ],
+   "scenery_bodies": [],
+   "hook": "Talvez melhor para a vida do que a nossa casa.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "kepler_186",
+   "name": {
+    "pt": "Kepler-186",
+    "en": "Kepler-186"
+   },
+   "kind": "single",
+   "distance_ly": 579,
+   "map_xyz": [
+    114.07,
+    82.29,
+    561.66
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_186_star",
+     "name": "Kepler-186",
+     "spectral": "M1V",
+     "temperature_k": 3755,
+     "color": "#FF8858",
+     "radius_u": 720,
+     "look": "Laranja-escuro, dá para olhar direto."
+    }
+   ],
+   "worlds": [
+    "kepler_186f"
+   ],
+   "scenery_bodies": [],
+   "hook": "O primeiro do tamanho certo, com a luz errada.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "toi_700",
+   "name": {
+    "pt": "TOI-700",
+    "en": "TOI-700"
+   },
+   "kind": "single",
+   "distance_ly": 101.6,
+   "map_xyz": [
+    8.64,
+    -45.94,
+    -90.21
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "toi_700_star",
+     "name": "TOI-700",
+     "spectral": "M2V",
+     "temperature_k": 3480,
+     "color": "#FF9464",
+     "radius_u": 620,
+     "look": "Vermelho calmo, quase sem clarões."
+    }
+   ],
+   "worlds": [
+    "toi_700d"
+   ],
+   "scenery_bodies": [],
+   "hook": "Um planeta com o cabelo sempre para o mesmo lado.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "teegarden",
+   "name": {
+    "pt": "Estrela de Teegarden",
+    "en": "Teegarden's Star"
+   },
+   "kind": "single",
+   "distance_ly": 12.5,
+   "map_xyz": [
+    -9.39,
+    -7.53,
+    3.37
+   ],
+   "tier": 5,
+   "stars": [
+    {
+     "id": "teegarden_star",
+     "name": "Estrela de Teegarden",
+     "spectral": "M7V",
+     "temperature_k": 3034,
+     "color": "#D8482C",
+     "radius_u": 420,
+     "look": "Brasa coberta. Some do céu a poucos anos-luz."
+    }
+   ],
+   "worlds": [
+    "teegarden_b"
+   ],
+   "scenery_bodies": [],
+   "hook": "Tão perto, e ninguém tinha visto até 2003.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
+  },
+  {
+   "id": "kepler_62",
+   "name": {
+    "pt": "Kepler-62",
+    "en": "Kepler-62"
+   },
+   "kind": "single",
+   "distance_ly": 981,
+   "map_xyz": [
+    239.91,
+    314.44,
+    897.74
+   ],
+   "tier": 6,
+   "stars": [
+    {
+     "id": "kepler_62_star",
+     "name": "Kepler-62",
+     "spectral": "K2V",
+     "temperature_k": 4925,
+     "color": "#FFD49C",
+     "radius_u": 960,
+     "look": "Pequena e pálida."
+    }
+   ],
+   "worlds": [
+    "kepler_62f"
+   ],
+   "scenery_bodies": [],
+   "hook": "Mar até onde a vista alcança.",
+   "nav_note": "Aparece no mapa quando um `long_eye` ou telescópio aponta para ele, ou depois que ele vira o novo mundo de partida.",
+   "easter_eggs": []
   }
- ]
+ ],
+ "earth_cousins": {
+  "note": "Planetas primos da Terra, do mais parecido ao menos. Quando o Overworld é destruído por uma incursão, o primeiro desta lista que ainda existir vira o novo mundo de partida: quem morre no espaço ou sem cama nasce nele. Se todos sumirem, vale o refúgio gerado mais perto do Sol.",
+  "order": [
+   {
+    "world": "kepler_452b",
+    "arrival": "Ao lado da Segunda Casa, no Prado Oliva, em chão plano de dia."
+   },
+   {
+    "world": "kepler_442b",
+    "arrival": "Numa clareira da Mata de Cobre."
+   },
+   {
+    "world": "kepler_186f",
+    "arrival": "Ao lado de um Pouso Quente, nas Fontes de Brasa."
+   },
+   {
+    "world": "toi_700d",
+    "arrival": "Atrás de uma crista, na Pradaria Deitada, sem vento."
+   },
+   {
+    "world": "teegarden_b",
+    "arrival": "Numa Vila de Palafita."
+   }
+  ],
+  "rules": [
+   "O mundo de partida precisa de ar respirável, madeira, comida e todos os minérios comuns do jogo, mais zinco e bauxita: dá para recomeçar do zero até a primeira nave.",
+   "Vale para o servidor inteiro, uma vez decidido; fica salvo.",
+   "Portal do Nether aceso no novo mundo de partida funciona como no Overworld e volta para lá.",
+   "No lugar da Terra fica um buraco negro pequeno, de 60 u de raio. A Lua continua no lugar e segue pousável.",
+   "A bússola comum e o `home_beacon` sem cama passam a apontar para o ponto de partida novo."
+  ]
+ }
 }

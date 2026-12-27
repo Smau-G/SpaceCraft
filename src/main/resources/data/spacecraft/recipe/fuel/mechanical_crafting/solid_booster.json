@@ -1,0 +1,32 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "P": {
+   "item": "spacecraft:solid_propellant"
+  },
+  "N": {
+   "item": "spacecraft:rocket_nozzle"
+  }
+ },
+ "pattern": [
+  "A",
+  "S",
+  "P",
+  "P",
+  "P",
+  "N"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:solid_booster"
+ },
+ "show_notification": false
+}

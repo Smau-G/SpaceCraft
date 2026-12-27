@@ -1,6 +1,1 @@
-{
- "parent": "block/cube_all",
- "textures": {
-  "all": "spacecraft:block/saturn_helium_rain_1"
- }
-}
+{"parent": "minecraft:block/cube_all", "textures": {"all": "spacecraft:block/saturn_helium_rain_1"}}

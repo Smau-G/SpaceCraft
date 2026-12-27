@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/iapetus_dark_crust"
-   },
-   {
-    "model": "spacecraft:block/iapetus_dark_crust_1"
-   },
-   {
-    "model": "spacecraft:block/iapetus_dark_crust_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/iapetus_dark_crust"}, {"model": "spacecraft:block/iapetus_dark_crust_1"}, {"model": "spacecraft:block/iapetus_dark_crust_2"}, {"model": "spacecraft:block/iapetus_dark_crust_3"}]}}

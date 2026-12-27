@@ -23,7 +23,12 @@
   "breathable": false,
   "pressure": 1.4,
   "wind": 0.25,
-  "sound": "Tudo ecoa três vezes. Quando o eco para de vir, alguém está escutando."
+  "sound": "Tudo ecoa três vezes. Quando o eco para de vir, alguém está escutando.",
+  "gases": {
+   "N2": 77,
+   "CO2": 20,
+   "Ar": 3
+  }
  },
  "temperature": {
   "day": 52,
@@ -337,6 +342,186 @@
     }
    ],
    "anim": "Balança como sino de igreja, 5 s por ida e volta."
+  },
+  {
+   "id": "mute_bird",
+   "name": "Pássaro Mudo",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, linhas acesas; pente de filtro, antenas.",
+   "size": [
+    0.4,
+    0.3
+   ],
+   "hp": 13,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Abre a boca e nada sai; se sair som, corra.",
+   "spawn": "Mata Muda, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "long_antennae",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "herd_graze",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "copper_plateback",
+   "name": "Placudo de Cobre",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de metal, linhas acesas; pente de filtro, chaminés.",
+   "size": [
+    1.8,
+    1.0
+   ],
+   "hp": 39,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Suas placas batem como pratos quando corre.",
+   "spawn": "Estepe de Cobre, 2 a 6",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "filter_comb",
+    "back": "heat_vents",
+    "skin": "metal",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "ear_root",
+   "name": "Raiz-Ouvido",
+   "look": "Base presa no chão, haste flexível e copa que abre em quatro gomos. Pele de couro, mármore; boca de pétalas, bolsa de filhotes.",
+   "size": [
+    1.6,
+    1.9
+   ],
+   "hp": 39,
+   "damage": 10,
+   "temper": "hostil",
+   "behavior": "Abre na direção do seu passo e fecha.",
+   "spawn": "Vale em Concha, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Respira parado; abre em 5 ticks e fecha em 2.",
+   "build": {
+    "body": "sessile",
+    "niche": "ambusher",
+    "medium": "rooted",
+    "head": "petal_mouth",
+    "back": "egg_pouch",
+    "skin": "skin",
+    "pattern": "marble",
+    "behavior": "false_calm",
+    "attack": "snare",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "echo_mite",
+   "name": "Miúdo de Eco",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de metal, borda de placa; sem cabeça, cristais.",
+   "size": [
+    0.3,
+    0.2
+   ],
+   "hp": 7,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Repete o último barulho que ouviu, longe de você.",
+   "spawn": "Vale em Concha, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "crystal_growth",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -397,5 +582,23 @@
  "heat_haze": {
   "strength": 0.2,
   "when": "de dia"
- }
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "sinkholes",
+   "travertine_terraces"
+  ],
+  "minerals": [
+   "hush_silver",
+   "resonant_copper"
+  ],
+  "life": [
+   "heavy"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_14"
+ ]
 }

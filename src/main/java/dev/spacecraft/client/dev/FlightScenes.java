@@ -33,6 +33,7 @@ public final class FlightScenes {
             Scenes.ALL.put("volta", () -> new Trip("moon", "earth"));
             Scenes.ALL.put("nave", Parked::new);
             Scenes.ALL.put("rapido", Fast::new);
+            Scenes.ALL.put("dobra", Jump::new);
             Scenes.ALL.put("seco:ar", () -> new Dry(false));
             Scenes.ALL.put("seco:espaco", () -> new Dry(true));
             Scenes.ALL.put("filme:decolagem", () -> new Trip("earth", "moon").film("decolagem"));
@@ -123,6 +124,44 @@ public final class FlightScenes {
                         ship == null ? null : ship.blockPosition().toShortString(), ship instanceof ShipEntity s && s.cruising());
             }
             return t > 5000;
+        }
+    }
+
+    /** Carta estelar, salto ate um sistema famoso e depois ate um gerado. */
+    static final class Jump implements Scene {
+        final Script in = new Script();
+        int leg, at, arrived = -1;
+        String to;
+        @Override public boolean tick(int t, Minecraft mc) {
+            Vector3d p = new Vector3d(Universe.SOL.body("moon").pos).add(0, 0, -900);
+            if (t == 3) { Scene.command("gamemode creative"); Scene.command("execute in spacecraft:cosmos run tp @s " + (int) p.x + " " + (int) p.y + " " + (int) p.z); }
+            if (t == 4) mc.player.getAbilities().flying = true;
+            if (t == 60) Scene.command("execute in spacecraft:cosmos run summon spacecraft:sparrow " + (int) p.x + " " + (int) p.y + " " + (int) p.z + " {Phase:3b}");
+            if (t == 80) mount();
+            FlightClient f = FlightClient.get();
+            if (t < 110) return false;
+            if (f == null) { System.out.println("CENA: sem controle em t=" + t); return true; }
+            f.controls = in;
+            if (at == 0) at = t;
+            int age = t - at;
+            if (age == 5) mc.setScreen(new dev.spacecraft.client.flight.StarChart());
+            if (mc.screen instanceof dev.spacecraft.client.flight.StarChart c) {
+                if (age == 130) {
+                    Scene.shot("dobra_carta_" + leg + "a");
+                    to = leg == 0 ? "trappist_1" : dev.spacecraft.core.Generated.near(Universe.systemAt(f.pos.x, f.pos.z).positionLy, 1, 1).getFirst().id();
+                    System.out.println("CENA: escolher " + to + " " + c.choose(to));
+                }
+                if (age == 140) Scene.shot("dobra_carta_" + leg + "b");
+                if (age == 145) { c.onClose(); net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.spacecraft.net.Net.WarpAsk(to)); }
+            }
+            if (age == 220 || age == 243 || age == 249 || age == 255 || age == 262 || age == 300 || age == 380) Scene.shot("dobra_" + leg + "_" + age);
+            if (age > 200 && arrived < 0 && Universe.systemAt(f.pos.x, f.pos.z).id.equals(to)) { arrived = t; System.out.println("CENA: chegou em " + to + " depois de " + (age - 145) + " ticks"); }
+            if (arrived > 0) {
+                int k = t - arrived;
+                if (k == 2 || k == 12 || k == 22 || k == 30 || k == 38 || k == 90) Scene.shot("dobra_" + leg + "_chegada_" + k);
+                if (k == 200) { System.out.println("CENA: nave " + (mc.player.getVehicle() != null) + " pos " + f.pos + " vel " + f.vel.length()); if (leg++ == 1) return true; at = t; arrived = -1; }
+            }
+            return age > 1500;
         }
     }
 

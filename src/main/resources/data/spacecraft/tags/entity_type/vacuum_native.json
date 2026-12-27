@@ -47,6 +47,13 @@
   {
    "id": "spacecraft:under_ice_hunter",
    "required": false
-  }
+  },
+  "spacecraft:hull_ripper",
+  "spacecraft:star_eater",
+  "spacecraft:wreck_stowaway",
+  "spacecraft:raider",
+  "spacecraft:raider_captain",
+  "spacecraft:raider_skiff",
+  "spacecraft:castaway"
  ]
 }

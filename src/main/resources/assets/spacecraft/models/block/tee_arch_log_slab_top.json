@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab_top",
+ "textures": {
+  "bottom": "spacecraft:block/tee_arch_log",
+  "top": "spacecraft:block/tee_arch_log",
+  "side": "spacecraft:block/tee_arch_log"
+ }
+}

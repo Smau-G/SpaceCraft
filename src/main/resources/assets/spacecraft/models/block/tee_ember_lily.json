@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "ambientocclusion": false, "render_type": "minecraft:cutout", "textures": {"t": "spacecraft:block/tee_ember_lily", "particle": "spacecraft:block/tee_ember_lily"}, "elements": [{"from": [-16, 0.25, -16], "to": [32, 0.25, 32], "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#t"}, "down": {"uv": [0, 16, 16, 0], "texture": "#t"}}}]}

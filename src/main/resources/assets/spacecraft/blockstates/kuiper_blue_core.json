@@ -1,15 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/kuiper_blue_core"
-   },
-   {
-    "model": "spacecraft:block/kuiper_blue_core_1"
-   },
-   {
-    "model": "spacecraft:block/kuiper_blue_core_2"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/kuiper_blue_core"}, {"model": "spacecraft:block/kuiper_blue_core_1"}]}}

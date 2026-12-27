@@ -1,0 +1,44 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "M": {
+   "item": "create:mechanical_mixer"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "V": {
+   "item": "create:item_vault"
+  },
+  "E": {
+   "item": "create:electron_tube"
+  },
+  "S": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "A": {
+   "item": "create:andesite_casing"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "G": {
+   "item": "create:metal_girder"
+  }
+ },
+ "pattern": [
+  " M ",
+  "PVP",
+  "VEV",
+  "VSV",
+  "ACA",
+  "G G"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:chemical_reactor"
+ },
+ "show_notification": false
+}

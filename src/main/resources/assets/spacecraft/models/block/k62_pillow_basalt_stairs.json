@@ -1,0 +1,8 @@
+{
+ "parent": "block/stairs",
+ "textures": {
+  "bottom": "spacecraft:block/k62_pillow_basalt",
+  "top": "spacecraft:block/k62_pillow_basalt",
+  "side": "spacecraft:block/k62_pillow_basalt"
+ }
+}

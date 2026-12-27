@@ -22,7 +22,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Respiração, estalos do traje, batidas pelo casco."
+  "sound": "Respiração, estalos do traje, batidas pelo casco.",
+  "gases": {}
  },
  "temperature": {
   "day": -60,
@@ -394,6 +395,149 @@
     }
    ],
    "anim": "Curva de 20 s; poeira escorre do dorso."
+  },
+  {
+   "id": "nickel_shell",
+   "name": "Casa-Níquel",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, rachaduras; coroa de chifres, cristais.",
+   "size": [
+    1.7,
+    3.2
+   ],
+   "hp": 6,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Come minério; quebre a concha vazia e ache o que sobrou.",
+   "spawn": "Rochas de metal, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "horn_crown",
+    "back": "crystal_growth",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "impact_wisp",
+   "name": "Lasca de Colisão",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de pedra, rachaduras; sem cabeça.",
+   "size": [
+    1.5,
+    3.8
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Sobra de uma batida que ainda gira.",
+   "spawn": "Rochas claras, 6 a 14",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "swarm",
+    "medium": "hover",
+    "head": "bare",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "file_march",
+    "attack": "shard_shot",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "prospector_sidler",
+   "name": "Lateral de Garimpo",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, borda de placa; anel de olhos.",
+   "size": [
+    1.1,
+    1.2
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Troca uma pepita por um parafuso.",
+   "spawn": "Rochas escuras, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "plain",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -460,5 +604,24 @@
   "item": "music_disc_asteroid_belt",
   "structure": "hollow_asteroid",
   "where": "Na janela que dá para o vazio, no asteroide habitado."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "create:raw_zinc",
+   "minecraft:ice",
+   "raw_iridium",
+   "raw_nickel",
+   "raw_platinum"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "cold",
+   "radiation"
+  ]
  }
 }

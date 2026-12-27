@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/diamond_hail_cluster"
-   },
-   {
-    "model": "spacecraft:block/diamond_hail_cluster_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/diamond_hail_cluster"}, {"model": "spacecraft:block/diamond_hail_cluster_1"}]}}

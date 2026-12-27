@@ -22,22 +22,33 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** Pinta os blocos dos mundos sorteados com a paleta do planeta onde eles estao. */
+/** Pinta os blocos dos mundos gerados com a paleta do planeta onde eles estao. */
 @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 final class GenColors {
-    /** Fora de um mundo sorteado (na mao, na Terra, numa nave) valem estas. */
+    /** Fora de um mundo gerado (na mao, na Terra, numa nave) valem estas. */
     private static final Map<String, Integer> PLAIN = Map.of("ground", 0xC8B8A0, "under", 0xA89A8C, "rock", 0x8C8890, "plant", 0x6FC08A, "accent", 0xE8A0D0, "glow", 0xFFE08A, "fluid", 0x5AA8E0);
     /** Cores ja lidas do planeta, por papel. */
     private static final Map<Body, Map<String, Integer>> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
 
     static int color(BlockPos p, String role) {
         Body b = p == null ? null : Universe.surfaceAt(p.getX(), p.getZ());
+        if (b != null && b.planet == null && b.def != null && role.equals("under")) return 0xFF000000 | rock(b);
         if (b == null || b.planet == null) return 0xFF000000 | PLAIN.getOrDefault(role, 0xFFFFFF);
         return CACHE.computeIfAbsent(b, q -> {
             Map<String, Integer> m = new HashMap<>();
             for (String r : PLAIN.keySet()) { int c = Generated.color(q, r); m.put(r, 0xFF000000 | (c < 0 ? PLAIN.get(r) : c)); }
             return Map.copyOf(m);
         }).getOrDefault(role, -1);
+    }
+
+    /** Nos mundos escritos a mao o minerio comum tem a cor da rocha da ficha. */
+    private static final Map<Body, Integer> ROCK = new java.util.concurrent.ConcurrentHashMap<>();
+    private static int rock(Body b) {
+        return ROCK.computeIfAbsent(b, q -> {
+            for (var e : q.def.json.getAsJsonArray("blocks")) if (e.getAsJsonObject().get("kind").getAsString().equals("rock"))
+                return dev.spacecraft.core.WorldDef.hex(e.getAsJsonObject().getAsJsonArray("colors").get(1).getAsString());
+            return PLAIN.get("under");
+        });
     }
 
     @SubscribeEvent static void blocks(RegisterColorHandlersEvent.Block e) {
@@ -70,8 +81,8 @@ final class GenColors {
             e.registerFluidType(new IClientFluidTypeExtensions() {
                 @Override public ResourceLocation getStillTexture() { return still; }
                 @Override public ResourceLocation getFlowingTexture() { return flow; }
-                @Override public int getTintColor() { return color(null, "fluid"); }
-                @Override public int getTintColor(FluidState f, BlockAndTintGetter l, BlockPos p) { return color(p, "fluid"); }
+                @Override public int getTintColor() { return s.color() != -1 ? s.color() : color(null, "fluid"); }
+                @Override public int getTintColor(FluidState f, BlockAndTintGetter l, BlockPos p) { return s.color() != -1 ? s.color() : color(p, "fluid"); }
             }, s.type().get());
         });
     }

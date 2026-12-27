@@ -24,7 +24,8 @@
   "breathable": false,
   "pressure": 0,
   "wind": 0,
-  "sound": "Casco gemendo em notas graves; perto da borda, só o coração do jogador."
+  "sound": "Casco gemendo em notas graves; perto da borda, só o coração do jogador.",
+  "gases": {}
  },
  "temperature": {
   "day": 120,
@@ -273,6 +274,112 @@
     }
    ],
    "anim": "A ave passa; a imagem segue atrás."
+  },
+  {
+   "id": "disk_barnacle",
+   "name": "Craca do Disco",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de metal, borda de placa; sem cabeça, cristais.",
+   "size": [
+    0.6,
+    0.7
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Vive agarrada no lado frio das rochas.",
+   "spawn": "Bancos de Fora, 6 a 14",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "crystal_growth",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "file_march",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "slow_stone",
+   "name": "Pedra Lenta",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de cristal, linhas acesas; testa-escudo, bolsas de luz.",
+   "size": [
+    3.7,
+    7.2
+   ],
+   "hp": 62,
+   "damage": 11,
+   "temper": "territorial",
+   "behavior": "Para você ela não se mexe; para quem está longe, corre.",
+   "spawn": "Última Beirada, 1 a 2",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "light_sacs",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "test_guest",
+    "attack": "slam",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -351,7 +458,7 @@
    "Borda: imagem do universo atrás fecha num círculo que encolhe por 20 s.",
    "Com a nave: ela se desfaz em linhas de luz em 8 s. O que estava no porão vai para `lost_hold`, recuperável perto do buraco de minhoca, com o custo de 1 singularity_shard.",
    "Com `singularity_shard` no traje e `grav_anchor` ligado: o jogador acorda na Estante Sem Fim, com inventário intacto.",
-   "Sem os dois: morte normal, com o túmulo flutuando na Zona Média. A mensagem de morte diz quantos dias se passaram em casa."
+   "Sem os dois: morte no espaço. Itens perdidos, renascer no Overworld (ou no mundo que o substituiu). A mensagem diz quantos dias se passaram em casa."
   ],
   "no_softlock": "O primeiro singularity_shard se colhe na Última Beirada, sem precisar cair."
  },
@@ -405,5 +512,22 @@
  "heat_haze": {
   "strength": 0.38,
   "when": "de dia"
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "event_dust",
+   "raw_iridium"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "scorched",
+   "swing",
+   "radiation",
+   "dim_star"
+  ]
  }
 }

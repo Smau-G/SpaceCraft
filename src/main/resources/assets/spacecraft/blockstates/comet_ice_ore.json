@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/comet_ice_ore"
-   },
-   {
-    "model": "spacecraft:block/comet_ice_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/comet_ice_ore"}, {"model": "spacecraft:block/comet_ice_ore_1"}]}}

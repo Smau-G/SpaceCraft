@@ -23,7 +23,11 @@
   "breathable": false,
   "pressure": 90,
   "wind": 0.3,
-  "sound": "Tudo grave e abafado, como debaixo d'água; trovões longos."
+  "sound": "Tudo grave e abafado, como debaixo d'água; trovões longos.",
+  "gases": {
+   "CO2": 96.5,
+   "N2": 3.5
+  }
  },
  "temperature": {
   "day": 464,
@@ -379,6 +383,149 @@
     }
    ],
    "anim": "Sacode-se e as agulhas tilintam em onda."
+  },
+  {
+   "id": "lead_plate",
+   "name": "Placudo de Chumbo",
+   "look": "Baixo e largo, seis pernas curtas, costas em três placas que abrem. Pele de metal, rachaduras; testa-escudo, bolsa de filhotes.",
+   "size": [
+    2.5,
+    1.4
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Lambe a neve metálica dos picos.",
+   "spawn": "Picos de Neve Metálica, 2 a 6",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Seis patas em onda de trás para frente; as placas sobem 1 pixel ao respirar.",
+   "build": {
+    "body": "plated_crawler",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "egg_pouch",
+    "skin": "metal",
+    "pattern": "cracks",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "tessera_worm",
+   "name": "Verme da Tessela",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de pedra, rachaduras; coroa de chifres, bolsas de luz.",
+   "size": [
+    3.5,
+    3.1
+   ],
+   "hp": 54,
+   "damage": 12,
+   "temper": "hostil",
+   "behavior": "Percorre a grade por baixo; ouça as cristas estalarem.",
+   "spawn": "Tesselas, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "horn_crown",
+    "back": "light_sacs",
+    "skin": "stone",
+    "pattern": "cracks",
+    "behavior": "circle_hunt",
+    "attack": "burst_up",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "soft_iron_sidler",
+   "name": "Lateral de Ferro Mole",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de metal, borda de placa; testa-escudo, cristais.",
+   "size": [
+    1.8,
+    1.0
+   ],
+   "hp": 16,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Anda deformando; bata e ele muda de forma.",
+   "spawn": "Domos-Panqueca, 1 a 4",
+   "drops": [
+    {
+     "item": "bio_metal_scale",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "crystal_growth",
+    "skin": "metal",
+    "pattern": "plate_edges",
+    "behavior": "steal_run",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -449,5 +596,25 @@
  "heat_haze": {
   "strength": 1,
   "when": "sempre"
- }
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "fold_ridges",
+   "lava_tubes",
+   "shield_volcano"
+  ],
+  "minerals": [
+   "raw_tungsten",
+   "sulfur"
+  ],
+  "life": [
+   "crushing",
+   "scorched"
+  ]
+ },
+ "magic_slots": [
+  "arcane_slot_03"
+ ]
 }

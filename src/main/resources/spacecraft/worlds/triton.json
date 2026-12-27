@@ -25,7 +25,10 @@
   "breathable": false,
   "pressure": 1e-05,
   "wind": 0.15,
-  "sound": "Chiado de gás passando pelo chão; o jato se ouve pela sola da bota."
+  "sound": "Chiado de gás passando pelo chão; o jato se ouve pela sola da bota.",
+  "gases": {
+   "N2": 99.9
+  }
  },
  "temperature": {
   "day": -235,
@@ -356,6 +359,186 @@
     }
    ],
    "anim": "Tampa a cova girando."
+  },
+  {
+   "id": "pink_sidler",
+   "name": "Lateral Rosado",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, rachaduras; focinho macio, bolsa de filhotes.",
+   "size": [
+    2.9,
+    2.9
+   ],
+   "hp": 10,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Empilha gelo rosa em torres.",
+   "spawn": "Capa Rosa, 1 a 4",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "egg_pouch",
+    "skin": "crystal",
+    "pattern": "cracks",
+    "behavior": "clean_wrecks",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "nitrogen_shell",
+   "name": "Casa de Nitrogênio",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de gelo, linhas acesas; tromba, anel de pedrinhas.",
+   "size": [
+    0.8,
+    1.7
+   ],
+   "hp": 6,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Evapora um pouco cada dia e se refaz à noite.",
+   "spawn": "Lagos Congelados, 2 a 6",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "trunk_face",
+    "back": "pebble_ring",
+    "skin": "ice",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "plume_mite",
+   "name": "Miúdo de Jato",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de vidro, rachaduras; luz no peito, cristais.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Pega carona no gêiser preto.",
+   "spawn": "Capa Rosa, 6 a 14",
+   "drops": [
+    {
+     "item": "flex_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "glass",
+    "pattern": "cracks",
+    "behavior": "cloud_defend",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "retro_golem",
+   "name": "Bloco Errado",
+   "look": "Blocos soltos de pedra presos por luz no meio, dois braços, sem pescoço. Pele de gelo, linhas acesas; testa-escudo.",
+   "size": [
+    4.1,
+    8.1
+   ],
+   "hp": 53,
+   "damage": 9,
+   "temper": "territorial",
+   "behavior": "Anda de costas, como a lua.",
+   "spawn": "Casca de Melão, 1 a 2",
+   "drops": [
+    {
+     "item": "never_ice_chip",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Peças chegam em ordem: pé, corpo, braço. Impacto tem 10 ticks de preparo e poeira em anel.",
+   "build": {
+    "body": "golem",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "plain",
+    "skin": "ice",
+    "pattern": "glow_lines",
+    "behavior": "test_guest",
+    "attack": "ram",
+    "main_tint": "accent"
+   }
   }
  ],
  "hazards": [
@@ -411,5 +594,22 @@
   "item": "music_disc_triton",
   "structure": "backward_clock",
   "where": "Dentro do relógio que anda para trás; sai tocando ao contrário."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "sinkholes",
+   "cryovolcano"
+  ],
+  "minerals": [
+   "nitrogen_ice",
+   "tholin"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen"
+  ]
  }
 }

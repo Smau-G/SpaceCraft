@@ -1,7 +1,1 @@
-{
- "variants": {
-  "": {
-   "model": "spacecraft:block/machine_casing"
-  }
- }
-}
+{"variants": {"": {"model": "spacecraft:block/machine_casing"}}}

@@ -1,12 +1,1 @@
-{
- "variants": {
-  "": [
-   {
-    "model": "spacecraft:block/iapetus_dark_dust_ore"
-   },
-   {
-    "model": "spacecraft:block/iapetus_dark_dust_ore_1"
-   }
-  ]
- }
-}
+{"variants": {"": [{"model": "spacecraft:block/iapetus_dark_dust_ore"}, {"model": "spacecraft:block/iapetus_dark_dust_ore_1"}]}}

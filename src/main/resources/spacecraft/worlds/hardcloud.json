@@ -23,7 +23,12 @@
   "breathable": false,
   "pressure": 0.5,
   "wind": 0.45,
-  "sound": "Gelo oco sob os pés, neve seca, estalo longo que corre pela nuvem."
+  "sound": "Gelo oco sob os pés, neve seca, estalo longo que corre pela nuvem.",
+  "gases": {
+   "N2": 70,
+   "NH3": 22,
+   "CH4": 7
+  }
  },
  "temperature": {
   "day": -35,
@@ -303,6 +308,194 @@
     }
    ],
    "anim": "Desce de cabeça por um fio de água que congela."
+  },
+  {
+   "id": "hail_ray",
+   "name": "Raia de Granizo",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, barriga clara; coroa de chifres, jardim nas costas.",
+   "size": [
+    7.8,
+    1.9
+   ],
+   "hp": 40,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Plana entre as camadas e traz gelo novo nas costas.",
+   "spawn": "Prateleira de Nuvem, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "horn_crown",
+    "back": "back_garden",
+    "skin": "skin",
+    "pattern": "belly_fade",
+    "behavior": "startle_wave",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "rime_squat",
+   "name": "Sapo de Geada",
+   "look": "Corpo achatado, boca de orelha a orelha, pernas de trás dobradas, papo que infla. Pele de couro, faixas; fenda sem olhos, antenas.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 9,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Da cor da nuvem; a língua alcança 6 blocos.",
+   "spawn": "Quedas Congeladas, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Papo enche e esvazia; pulo sem aviso, com as pernas esticadas para trás.",
+   "build": {
+    "body": "squat",
+    "niche": "ambusher",
+    "medium": "ground",
+    "head": "blind_slit",
+    "back": "long_antennae",
+    "skin": "skin",
+    "pattern": "bands",
+    "behavior": "false_calm",
+    "attack": "claw",
+    "main_tint": "ground"
+   }
+  },
+  {
+   "id": "cloud_ram",
+   "name": "Coice-Branco",
+   "look": "Quatro patas, tronco de barril, pescoço forte: do porco ao boi, do lobo ao urso, conforme a cabeça. Pele de pelo, faixas; fenda sem olhos, vela.",
+   "size": [
+    1.6,
+    1.9
+   ],
+   "hp": 35,
+   "damage": 5,
+   "temper": "territorial",
+   "behavior": "Defende a ponte de nuvem mais estreita.",
+   "spawn": "Prateleira de Nuvem, 1 a 2",
+   "drops": [
+    {
+     "item": "woven_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Passo em X; na corrida o tronco dobra no meio e as orelhas atrasam 2 ticks.",
+   "build": {
+    "body": "quadruped",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "blind_slit",
+    "back": "sail",
+    "skin": "fur",
+    "pattern": "bands",
+    "behavior": "hold_ground",
+    "attack": "echo_cry",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "crystal_midge",
+   "name": "Moscardo de Cristal",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de cristal, linhas acesas; luz no peito, cristais.",
+   "size": [
+    0.7,
+    0.5
+   ],
+   "hp": 8,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Mora nos ocos e tilinta quando há chão fino.",
+   "spawn": "Ocos Amargos, 6 a 14",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "crystal_growth",
+    "skin": "crystal",
+    "pattern": "glow_lines",
+    "behavior": "startle_wave",
+    "attack": "swarm_nip",
+    "main_tint": "plant"
+   }
   }
  ],
  "hazards": [
@@ -359,5 +552,21 @@
   "item": "music_disc_hardcloud",
   "structure": "liar_outpost",
   "where": "No Posto do Relatório Bonito, atrás do relatório."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "glacier_tongues",
+   "natural_bridge"
+  ],
+  "minerals": [
+   "ammonia_ice",
+   "minecraft:quartz"
+  ],
+  "life": [
+   "thin",
+   "cold"
+  ]
  }
 }

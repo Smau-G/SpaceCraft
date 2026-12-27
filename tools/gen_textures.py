@@ -343,7 +343,7 @@ PEROLA = ["................", "................", "................", "......ddd
 
 # ---- mundos sem desenho proprio: o tipo do bloco escolhe o traco, o nome escolhe entre os que servem
 def generico(b):
-    por = {"soft": po, "falling_soft": po, "falling": ondas, "ice": gelo, "glass": vidro, "metal": metal, "grass": po, "cloud": flocos, "crystal": cristais,
+    por = {"soft": po, "falling_soft": po, "falling": ondas, "ice": gelo, "glass": vidro, "metal": metal, "grass": po, "leaves": po, "cloud": flocos, "crystal": cristais,
            "wood": lambda k, r: faixas(k, r, [2, 1, 2, 2, 1, 0, 2, 2, 1, 2, 3, 1, 0, 2, 1, 1])}
     fn = por.get(b["kind"]) or (brasa if b.get("light", 0) >= 3 else [pedra, lascas, impacto, bolhas, granulada][semente("gen", b["id"]).randrange(5)])
     return (lambda k, r, v: fn(k, r)), 1 if b["kind"] in ("glass", "metal") else 3

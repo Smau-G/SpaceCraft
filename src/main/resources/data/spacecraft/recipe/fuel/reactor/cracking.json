@@ -1,0 +1,26 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 40,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:heavy_oil",
+   "amount": 100
+  },
+  {
+   "fluid": "spacecraft:hydrogen",
+   "amount": 40
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:kerosene",
+   "amount": 80
+  },
+  {
+   "id": "spacecraft:naphtha",
+   "amount": 30
+  }
+ ]
+}

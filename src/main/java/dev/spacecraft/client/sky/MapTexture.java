@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.TextureUtil;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Textura de uma esfera em 6 faces de cubo (atlas 3x2) com niveis menores. Pintada fora da thread de desenho; ate ficar pronta usa
@@ -16,7 +15,10 @@ final class MapTexture {
         int argb(double x, double y, double z);
     }
 
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(r -> {
+    private static final ExecutorService WORKER = new java.util.concurrent.ThreadPoolExecutor(1, 1, 0, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.LinkedBlockingDeque<>() {
+        // o pedido mais novo vai na frente: quem chega a um sistema quer ver os mundos dele, nao os que ficaram para tras
+        @Override public boolean offer(Runnable r) { return offerFirst(r); }
+    }, r -> {
         Thread t = new Thread(r, "SpaceCraft mapas do ceu");
         t.setDaemon(true);
         t.setPriority(Thread.MIN_PRIORITY);
