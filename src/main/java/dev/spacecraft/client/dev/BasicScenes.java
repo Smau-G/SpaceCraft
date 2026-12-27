@@ -32,6 +32,10 @@ public final class BasicScenes {
         });
         // -Pcena=chao:moon  fotos do chao em varias horas do dia
         for (Body b : Universe.SOL.bodies) if (b.landable() && !b.isEarth()) Scenes.ALL.put("chao:" + b.id, () -> new Ground(b));
+        // cinco mundos escritos a mao por vez, dois lugares bonitos de cada: mundos:0, mundos:1... ou so um: lugares:titan
+        java.util.List<Body> solid = Universe.systems().stream().flatMap(y -> y.bodies.stream()).filter(b -> b.landable() && !b.isEarth()).toList();
+        for (int i = 0; i * 5 < solid.size(); i++) { var five = solid.subList(i * 5, Math.min(solid.size(), i * 5 + 5)); Scenes.ALL.put("mundos:" + i, () -> new Worlds(five, 2)); }
+        for (Body b : solid) Scenes.ALL.put("lugares:" + b.id, () -> new Worlds(java.util.List.of(b), 6));
         // seis temas de mundo gerado por vez: temas:0 a temas:5
         for (int i = 0; i < 6; i++) { int g = i; Scenes.ALL.put("temas:" + g, () -> new Themes(g * 6)); }
         // um tema so, de perto e do alto: tema:hollow_world
@@ -73,6 +77,38 @@ public final class BasicScenes {
             }
             if (t - since == 230) { Scene.shot("tema_" + ids.get(at)); }
             if (t - since > 236) { body = null; at++; }
+            return false;
+        }
+    }
+
+    static final class Worlds implements Scene {
+        private record Stop(Body b, String name, double[] at) {}
+        private final java.util.ArrayDeque<Stop> stops = new java.util.ArrayDeque<>();
+        private Stop now;
+        private int since;
+        Worlds(java.util.List<Body> worlds, int each) {
+            for (Body b : worlds) {
+                // um lugar de cada tipo antes de repetir tipo
+                var kinds = new java.util.LinkedHashMap<String, java.util.List<java.util.Map.Entry<String, double[]>>>();
+                for (var e : (dev.spacecraft.core.Surface.of(b) instanceof dev.spacecraft.core.terrain.Terrain g ? g.landmarks() : java.util.Map.<String, double[]>of()).entrySet()) kinds.computeIfAbsent(e.getKey().replaceAll("[0-9]+$", ""), k -> new java.util.ArrayList<>()).add(e);
+                var picked = new java.util.ArrayList<Stop>();
+                for (int round = 0; picked.size() < each && round < 6; round++) for (var l : kinds.values()) if (l.size() > round && picked.size() < each) picked.add(new Stop(b, l.get(round).getKey(), l.get(round).getValue()));
+                if (picked.isEmpty()) picked.add(new Stop(b, "origem", new double[2]));
+                stops.addAll(picked);
+            }
+        }
+        @Override public boolean tick(int t, Minecraft mc) {
+            if (t == 5) { Scene.command("gamemode spectator"); mc.options.hideGui = true; }
+            if (t < 10) return false;
+            if (now == null) {
+                if ((now = stops.poll()) == null) return true;
+                since = t;
+                System.out.println("CENA: " + now.b.id + " " + now.name);
+                Scene.command("time set " + (long) (now.b.dayTicks() * 0.17));
+                place(now.b, (int) now.at[0] + 30, (int) now.at[1] + 30, 16, 135, 14);
+            }
+            if (t - since == 210) Scene.shot("mundo_" + now.b.id + "_" + now.name);
+            if (t - since > 214) now = null;
             return false;
         }
     }
