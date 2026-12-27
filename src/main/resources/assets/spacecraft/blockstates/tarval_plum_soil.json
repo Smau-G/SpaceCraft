@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/tarval_plum_soil"
+   },
+   {
+    "model": "spacecraft:block/tarval_plum_soil_1"
+   },
+   {
+    "model": "spacecraft:block/tarval_plum_soil_2"
+   }
+  ]
+ }
+}

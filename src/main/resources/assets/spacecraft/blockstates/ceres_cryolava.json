@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/ceres_cryolava"
+   },
+   {
+    "model": "spacecraft:block/ceres_cryolava_1"
+   },
+   {
+    "model": "spacecraft:block/ceres_cryolava_2"
+   }
+  ]
+ }
+}

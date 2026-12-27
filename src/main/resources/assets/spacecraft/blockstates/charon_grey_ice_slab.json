@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/charon_grey_ice_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/charon_grey_ice_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/charon_grey_ice"
+  }
+ }
+}

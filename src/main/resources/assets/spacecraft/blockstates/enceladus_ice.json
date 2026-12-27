@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/enceladus_ice"
+   },
+   {
+    "model": "spacecraft:block/enceladus_ice_1"
+   },
+   {
+    "model": "spacecraft:block/enceladus_ice_2"
+   }
+  ]
+ }
+}

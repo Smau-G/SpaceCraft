@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/methane_slush"
+   },
+   {
+    "model": "spacecraft:block/methane_slush_1"
+   },
+   {
+    "model": "spacecraft:block/methane_slush_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/callisto_meteor_nickel_ore"
+   },
+   {
+    "model": "spacecraft:block/callisto_meteor_nickel_ore_1"
+   }
+  ]
+ }
+}

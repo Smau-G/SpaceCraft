@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/mirror_rhodium_ore"
+   },
+   {
+    "model": "spacecraft:block/mirror_rhodium_ore_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/jupiter_helium_drizzle"
+   },
+   {
+    "model": "spacecraft:block/jupiter_helium_drizzle_1"
+   }
+  ]
+ }
+}

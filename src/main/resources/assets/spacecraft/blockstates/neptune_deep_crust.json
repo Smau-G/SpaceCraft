@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/neptune_deep_crust"
+   },
+   {
+    "model": "spacecraft:block/neptune_deep_crust_1"
+   },
+   {
+    "model": "spacecraft:block/neptune_deep_crust_2"
+   }
+  ]
+ }
+}

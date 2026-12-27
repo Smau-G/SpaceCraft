@@ -1,0 +1,8 @@
+{
+ "parent": "block/outer_stairs",
+ "textures": {
+  "bottom": "spacecraft:block/saturn_ring_ice_block",
+  "top": "spacecraft:block/saturn_ring_ice_block",
+  "side": "spacecraft:block/saturn_ring_ice_block"
+ }
+}

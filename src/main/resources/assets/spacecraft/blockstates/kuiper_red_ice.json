@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/kuiper_red_ice"
+   },
+   {
+    "model": "spacecraft:block/kuiper_red_ice_1"
+   },
+   {
+    "model": "spacecraft:block/kuiper_red_ice_2"
+   }
+  ]
+ }
+}

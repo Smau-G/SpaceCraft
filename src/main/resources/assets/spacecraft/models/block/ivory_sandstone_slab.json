@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/ivory_sandstone",
+  "top": "spacecraft:block/ivory_sandstone",
+  "side": "spacecraft:block/ivory_sandstone"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/ceres_ammonia_clay"
+   },
+   {
+    "model": "spacecraft:block/ceres_ammonia_clay_1"
+   }
+  ]
+ }
+}

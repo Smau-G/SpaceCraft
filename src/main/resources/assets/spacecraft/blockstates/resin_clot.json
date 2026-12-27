@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/resin_clot"
+   },
+   {
+    "model": "spacecraft:block/resin_clot_1"
+   }
+  ]
+ }
+}

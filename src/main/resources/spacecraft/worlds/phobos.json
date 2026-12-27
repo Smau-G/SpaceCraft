@@ -1,0 +1,338 @@
+{
+ "id": "phobos",
+ "name": {
+  "pt": "Fobos",
+  "en": "Phobos"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "mars",
+ "tier": 2,
+ "theme": "Uma batata de pedra arranhada, caindo devagar em Marte, com uma coisa que não devia estar ali.",
+ "wow": "Você pula com força, dá meia-volta no mundo inteiro flutuando com Marte ocupando meio céu, e no horizonte surge uma laje negra perfeita de 36 blocos.",
+ "orbit": {
+  "radius_u": 500,
+  "period_days": 0.32,
+  "body_radius_u": 20,
+  "tilt_deg": 1,
+  "parking_u": 80
+ },
+ "gravity": 0.03,
+ "day_ticks": 7650,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Só o traje; perto da laje, uma nota grave que chega pelos ossos."
+ },
+ "temperature": {
+  "day": -4,
+  "night": -112,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#050304",
+  "horizon": "#120807",
+  "fog": "#0A0505",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 0.65,
+  "bodies": [
+   {
+    "id": "mars",
+    "scale": 40,
+    "note": "Um teto vermelho parado que mostra tempestades e cânions; a luz dele tinge a noite de ferrugem."
+   },
+   {
+    "id": "deimos",
+    "scale": 0.3,
+    "note": "Pedrinha clara que passa devagar."
+   }
+  ]
+ },
+ "descent": "Não há descida, há encontro: a nave encosta de lado numa rocha riscada enquanto Marte corre por baixo.",
+ "palette": [
+  "#17110F",
+  "#2C211D",
+  "#46352E",
+  "#66503F",
+  "#8E7058",
+  "#B5472A"
+ ],
+ "terrain": {
+  "y": [
+   0,
+   320
+  ],
+  "base_y": 190,
+  "amplitude": 60,
+  "recipe": "Corpo solto no vazio, elipsoide de 340 x 280 x 230 blocos. Uma cratera enorme (raio 65, funda 40) numa ponta e sulcos paralelos de 6 a 12 de largura saindo dela e cobrindo tudo. A gravidade aponta para o centro; se o código não puder, usar só a metade de cima com a borda curva. Cair para fora é possível: passou de 300 blocos do centro, a órbita leva para Marte.",
+  "caves": "Fissuras por baixo dos sulcos, com 20 a 60 de fundo, que se abrem mais a cada ano porque a lua está sendo esticada."
+ },
+ "biomes": [
+  {
+   "id": "phobos_grooves",
+   "name": "Sulcos",
+   "share": 0.55,
+   "surface": "phobos_regolith",
+   "under": "phobos_rock",
+   "features": [
+    "trincheiras paralelas",
+    "rampas naturais para saltar"
+   ],
+   "mood": "arranhado, veloz"
+  },
+  {
+   "id": "phobos_big_crater",
+   "name": "Cratera Stickney",
+   "share": 0.3,
+   "surface": "phobos_blue_regolith",
+   "under": "phobos_rock",
+   "features": [
+    "poeira azulada",
+    "deslizes que duram minutos"
+   ],
+   "mood": "tigela enorme e quieta"
+  },
+  {
+   "id": "phobos_monolith_field",
+   "name": "Campo da Laje",
+   "share": 0.15,
+   "surface": "phobos_regolith",
+   "under": "phobos_rock",
+   "features": [
+    "chão sem nenhuma pedra num raio de 40",
+    "a laje no centro"
+   ],
+   "mood": "limpo demais, errado"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "phobos_regolith",
+   "name": "Regolito de Fobos",
+   "kind": "falling_soft",
+   "colors": [
+    "#46352E",
+    "#3C2D27",
+    "#523F36",
+    "#66503F"
+   ],
+   "look": "Pó marrom-escuro fofo; a pisada solta grãos que ficam 10 s no ar.",
+   "hardness": 0.4
+  },
+  {
+   "id": "phobos_blue_regolith",
+   "name": "Regolito Azulado",
+   "kind": "falling_soft",
+   "colors": [
+    "#4A5058",
+    "#3E444C",
+    "#5A616A",
+    "#6E767F"
+   ],
+   "look": "Pó cinza-azulado com riscos escorridos.",
+   "hardness": 0.4
+  },
+  {
+   "id": "phobos_rock",
+   "name": "Rocha de Fobos",
+   "kind": "stone",
+   "colors": [
+    "#2C211D",
+    "#362924",
+    "#221917",
+    "#46352E"
+   ],
+   "look": "Pedra escura com arranhões paralelos que ligam entre blocos.",
+   "hardness": 1.4,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "phobos_slab_stone",
+   "name": "Pedra da Laje",
+   "kind": "stone",
+   "colors": [
+    "#050506",
+    "#08080A",
+    "#0B0B0E",
+    "#020203"
+   ],
+   "look": "Preto liso sem borda entre blocos; reflete as estrelas em 1 pixel ou 2. Não quebra.",
+   "hardness": -1
+  }
+ ],
+ "ores": [
+  {
+   "block": "phobos_carbon_ore",
+   "drops": "carbon_dust",
+   "host": "phobos_rock",
+   "y": [
+    60,
+    320
+   ],
+   "vein": 12,
+   "per_chunk": 14,
+   "tool": "stone",
+   "look": "Bolsões de pó preto com brilho de grafite."
+  },
+  {
+   "block": "phobos_nickel_ore",
+   "drops": "raw_nickel",
+   "host": "phobos_rock",
+   "y": [
+    120,
+    260
+   ],
+   "vein": 4,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Gotas amarelo-prata alinhadas nos arranhões."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "groove_roller",
+   "name": "Rolador",
+   "look": "Tatu de pedra marrom que vira uma bola riscada, com um anel de juntas vermelhas.",
+   "size": [
+    1.1,
+    1.1
+   ],
+   "hp": 22,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Dispara pelos sulcos e salta na ponta deles. Quem sobe nele em movimento é lançado na mesma direção: é o trem da lua. Batido, volta rolando em cima de você.",
+   "spawn": "Sulcos, 1 a 3",
+   "drops": [
+    {
+     "item": "roller_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "carbon_dust",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Fecha em 8 ticks, gira cada vez mais rápido, abre no ar com as patas esticadas."
+  },
+  {
+   "id": "slab_monk",
+   "name": "Rezador da Laje",
+   "look": "Figura baixa de pedra com um capuz de pó, sem rosto, mãos juntas.",
+   "size": [
+    0.8,
+    1.2
+   ],
+   "hp": 30,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Fica em fila voltado para a laje. Quando ela vai cantar, todos se levantam 1 minuto antes. Nunca reage a golpe: só muda de lugar.",
+   "spawn": "Campo da Laje, 3 a 7",
+   "drops": [
+    {
+     "item": "carbon_dust",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Imóvel; inclina a cabeça a cada 9 s, um depois do outro."
+  },
+  {
+   "id": "pebble_flea",
+   "name": "Pulga de Cascalho",
+   "look": "Pontinho cinza com uma mola comprida embaixo.",
+   "size": [
+    0.4,
+    0.4
+   ],
+   "hp": 3,
+   "damage": 1,
+   "temper": "pacífico",
+   "behavior": "Um pulo dela dá a volta inteira em Fobos e cai no mesmo lugar. Se 3 passam por você, a quarta também vai passar.",
+   "spawn": "Sulcos e Cratera Stickney, 3 a 8",
+   "drops": [
+    {
+     "item": "carbon_dust",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Encolhe até sumir, dispara, volta 40 s depois."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "overjump",
+   "name": "Pulo sem volta",
+   "trigger": "Salto com corrida, explosão ou Rolador",
+   "effect": "Você passa da velocidade de escape e cai em direção a Marte; sem nave, são 4 minutos até queimar no ar.",
+   "warning": "O traje pisca \"órbita aberta\" a 120 blocos do chão e mostra a curva da queda.",
+   "counter": "Corda, mochila a jato, atirar no sentido contrário para ser empurrado de volta."
+  },
+  {
+   "id": "tidal_crack",
+   "name": "Lua que racha",
+   "trigger": "A cada 3 a 6 voltas em Marte",
+   "effect": "Um sulco abre 2 a 4 blocos e joga pedras para cima por 40 s.",
+   "warning": "Linha de poeira sobe reta ao longo do sulco 12 s antes e o chão treme.",
+   "counter": "Subir para o espaço entre dois sulcos ou ficar na cratera."
+  }
+ ],
+ "structures": [
+  {
+   "id": "phobos_monolith",
+   "name": "Laje de Fobos",
+   "look": "Retângulo negro de 4 por 16 por 36 blocos, em pé, com um canto faltando. Uma vez por volta, Sol e Marte se alinham e ela canta uma nota.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "star_chart_fragment"
+   ]
+  },
+  {
+   "id": "tethered_camp",
+   "name": "Acampamento Amarrado",
+   "look": "Três barracas infladas presas por cordas, uma delas solta girando no alto, café ainda flutuando em bolha.",
+   "rarity": "2 por mundo",
+   "loot": [
+    "oxygen_canister",
+    "basic_circuit",
+    "signal_recorder",
+    "mission_log_phobos"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "monolith_shard",
+  "where": "É o canto que falta na laje. Durante o alinhamento a sombra dela aponta um lugar do outro lado da lua; ali, 12 blocos abaixo do chão, há um pedaço. Aparece outro, em outro lugar, a cada 30 dias.",
+  "use": "Chave que faz o rádio de longo alcance ouvir o sinal do buraco de minhoca.",
+  "look": "Lasca preta que não reflete a luz da sala, e sim a de outro céu."
+ },
+ "music": "Vozes em bloco, muito baixas, subindo meio tom por minuto perto da laje.",
+ "disc": {
+  "item": "music_disc_phobos",
+  "structure": "phobos_monolith",
+  "where": "Aparece aos pés da laje negra só quando ela canta, no alinhamento."
+ }
+}

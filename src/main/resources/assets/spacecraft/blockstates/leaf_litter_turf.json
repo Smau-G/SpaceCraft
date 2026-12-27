@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/leaf_litter_turf"
+   },
+   {
+    "model": "spacecraft:block/leaf_litter_turf_1"
+   },
+   {
+    "model": "spacecraft:block/leaf_litter_turf_2"
+   }
+  ]
+ }
+}

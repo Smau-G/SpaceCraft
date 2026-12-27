@@ -1,0 +1,8 @@
+{
+ "parent": "block/stairs",
+ "textures": {
+  "bottom": "spacecraft:block/enceladus_stripe_ice",
+  "top": "spacecraft:block/enceladus_stripe_ice",
+  "side": "spacecraft:block/enceladus_stripe_ice"
+ }
+}

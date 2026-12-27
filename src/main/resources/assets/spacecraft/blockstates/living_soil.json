@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/living_soil"
+   },
+   {
+    "model": "spacecraft:block/living_soil_1"
+   },
+   {
+    "model": "spacecraft:block/living_soil_2"
+   }
+  ]
+ }
+}

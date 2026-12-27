@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab_top",
+ "textures": {
+  "bottom": "spacecraft:block/blank_page_block",
+  "top": "spacecraft:block/blank_page_block",
+  "side": "spacecraft:block/blank_page_block"
+ }
+}

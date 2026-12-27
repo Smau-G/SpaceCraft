@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/charon_ammonia_glaze"
+   },
+   {
+    "model": "spacecraft:block/charon_ammonia_glaze_1"
+   },
+   {
+    "model": "spacecraft:block/charon_ammonia_glaze_2"
+   }
+  ]
+ }
+}

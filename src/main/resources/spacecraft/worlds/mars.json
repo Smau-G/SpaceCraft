@@ -14,7 +14,8 @@
   "radius_u": 12500,
   "period_days": 96,
   "body_radius_u": 240,
-  "tilt_deg": 25
+  "tilt_deg": 25,
+  "parking_u": 312
  },
  "gravity": 0.38,
  "day_ticks": 24660,
@@ -317,6 +318,19 @@
    "per_chunk": 5,
    "tool": "stone",
    "look": "Lente de gelo suja de vermelho."
+  },
+  {
+   "block": "mars_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "mars_rock",
+   "y": [
+    -30,
+    90
+   ],
+   "vein": 9,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Pintas verde-água claras, como o zinco do Create, sobre a pedra vermelha."
   }
  ],
  "creatures": [

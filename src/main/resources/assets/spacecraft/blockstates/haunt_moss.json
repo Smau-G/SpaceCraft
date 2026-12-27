@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/haunt_moss"
+   },
+   {
+    "model": "spacecraft:block/haunt_moss_1"
+   },
+   {
+    "model": "spacecraft:block/haunt_moss_2"
+   }
+  ]
+ }
+}

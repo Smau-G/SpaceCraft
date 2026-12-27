@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/enceladus_silica_ore"
+   },
+   {
+    "model": "spacecraft:block/enceladus_silica_ore_1"
+   }
+  ]
+ }
+}

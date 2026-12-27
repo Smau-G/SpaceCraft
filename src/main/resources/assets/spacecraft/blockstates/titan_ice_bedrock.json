@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/titan_ice_bedrock"
+   },
+   {
+    "model": "spacecraft:block/titan_ice_bedrock_1"
+   },
+   {
+    "model": "spacecraft:block/titan_ice_bedrock_2"
+   }
+  ]
+ }
+}

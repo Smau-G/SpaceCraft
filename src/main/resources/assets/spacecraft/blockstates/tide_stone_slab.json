@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/tide_stone_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/tide_stone_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/tide_stone"
+  }
+ }
+}

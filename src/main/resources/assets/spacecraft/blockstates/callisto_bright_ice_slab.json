@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/callisto_bright_ice_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/callisto_bright_ice_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/callisto_bright_ice"
+  }
+ }
+}

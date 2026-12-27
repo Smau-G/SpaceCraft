@@ -205,6 +205,19 @@
    "per_chunk": 6,
    "tool": "stone",
    "look": "Gelo sujo."
+  },
+  {
+   "block": "asteroid_zinc_ore",
+   "drops": "create:raw_zinc",
+   "host": "asteroid_metal",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 8,
+   "per_chunk": 6,
+   "tool": "stone",
+   "look": "Pintas verde-água em pedra clara."
   }
  ],
  "creatures": [
@@ -423,6 +436,17 @@
     "raw_iridium",
     "oxygen_canister"
    ]
+  },
+  {
+   "id": "tchip_scrap_nest",
+   "name": "Ninho de Sucata Tchip",
+   "look": "Bola de pedaços de nave amarrados com cabo, cheia de portinholas de tamanho errado.",
+   "rarity": "1 a cada 200 chunks",
+   "loot": [
+    "basic_circuit",
+    "minecraft:iron_nugget"
+   ],
+   "biome": "belt_metal"
   }
  ],
  "rare": {

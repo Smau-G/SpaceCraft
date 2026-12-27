@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/pluto_tar_dust"
+   },
+   {
+    "model": "spacecraft:block/pluto_tar_dust_1"
+   },
+   {
+    "model": "spacecraft:block/pluto_tar_dust_2"
+   }
+  ]
+ }
+}

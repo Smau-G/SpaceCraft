@@ -1,0 +1,379 @@
+{
+ "id": "poltergeist",
+ "name": {
+  "pt": "Poltergeist",
+  "en": "Poltergeist"
+ },
+ "system": "psr_b1257_12",
+ "kind": "planet",
+ "parent": "lich",
+ "tier": 6,
+ "theme": "Mundo ímã onde as coisas saem do lugar sozinhas e casas inteiras flutuam.",
+ "wow": "A gravidade falha por meio minuto: pedras, móveis de uma casa abandonada e você sobem juntos, giram devagar no violeta e depois tudo despenca.",
+ "orbit": {
+  "radius_u": 7800,
+  "period_days": 66,
+  "body_radius_u": 320,
+  "tilt_deg": 31,
+  "parking_u": 416
+ },
+ "gravity": 1.4,
+ "day_ticks": 60000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.3,
+  "wind": 0.2,
+  "sound": "Batidas dentro das paredes, porta rangendo onde não há porta, zumbido de transformador."
+ },
+ "temperature": {
+  "day": -15,
+  "night": -110,
+  "swing_s": 90
+ },
+ "radiation": 3,
+ "sky": {
+  "top": "#160A26",
+  "horizon": "#5A3A88",
+  "fog": "#38225C",
+  "fog_end_chunks": 15,
+  "stars_by_day": true,
+  "sun_scale": 0.1,
+  "bodies": [
+   {
+    "id": "lich",
+    "scale": 0.1,
+    "note": "Farol verde distante."
+   },
+   {
+    "id": "draugr",
+    "scale": 0.15,
+    "note": "Disco escuro que cruza rápido."
+   },
+   {
+    "id": "phobetor",
+    "scale": 0.9,
+    "note": "Disco cinza com manchas em forma de rosto."
+   }
+  ],
+  "note": "Aurora violeta em anéis fechados, perto do chão."
+ },
+ "descent": "Os instrumentos mentem: a bússola gira, o altímetro sobe quando você desce; ferramentas soltas na cabine flutuam para o teto antes do toque.",
+ "palette": [
+  "#140C1E",
+  "#34204E",
+  "#624088",
+  "#9A70C0",
+  "#D8B8F0",
+  "#F0E04A"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 80,
+  "amplitude": 55,
+  "recipe": "Chão ondulado de rocha em colunas; 15% das colinas foram arrancadas e ficam de 20 a 60 blocos acima do próprio buraco, com raízes de pedra penduradas. Fendas em zigue-zague.",
+  "caves": "Salas de ímã: teto e chão iguais, itens caem para o lado mais próximo."
+ },
+ "biomes": [
+  {
+   "id": "polter_lifted_hills",
+   "name": "Morros Arrancados",
+   "share": 0.4,
+   "surface": "haunt_moss",
+   "under": "lodestone_slate",
+   "features": [
+    "colinas suspensas",
+    "buracos do mesmo formato embaixo"
+   ],
+   "mood": "impossível, silencioso"
+  },
+  {
+   "id": "polter_ferro_spikes",
+   "name": "Bosque de Limalha",
+   "share": 0.35,
+   "surface": "iron_filing_sand",
+   "under": "lodestone_slate",
+   "features": [
+    "espinhos de areia magnética que mudam de direção",
+    "arcos"
+   ],
+   "mood": "arrepiado"
+  },
+  {
+   "id": "polter_moved_town",
+   "name": "Vizinhança Trocada",
+   "share": 0.25,
+   "surface": "haunt_moss",
+   "under": "lodestone_slate",
+   "features": [
+    "casas viradas",
+    "ruas no ar"
+   ],
+   "mood": "familiar e errado"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "haunt_moss",
+   "name": "Musgo Assombrado",
+   "kind": "grass",
+   "colors": [
+    "#624088",
+    "#523474",
+    "#74509C",
+    "#9A70C0"
+   ],
+   "look": "Tufo roxo com fios em pé, puxados para cima.",
+   "hardness": 0.6
+  },
+  {
+   "id": "lodestone_slate",
+   "name": "Ardósia Ímã",
+   "kind": "stone",
+   "colors": [
+    "#34204E",
+    "#2A1840",
+    "#40285E",
+    "#54387A"
+   ],
+   "look": "Lâminas com linhas curvas de campo magnético que ligam entre blocos.",
+   "hardness": 2.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "iron_filing_sand",
+   "name": "Limalha",
+   "kind": "falling",
+   "colors": [
+    "#4A4654",
+    "#5E5A6A",
+    "#363240",
+    "#8A8698"
+   ],
+   "look": "Pelinhos metálicos que apontam para o jogador (4 variantes por direção).",
+   "hardness": 0.5
+  },
+  {
+   "id": "hovering_brick",
+   "name": "Tijolo Suspenso",
+   "kind": "stone",
+   "colors": [
+    "#9A8AA8",
+    "#86769A",
+    "#B0A0BC",
+    "#F0E04A"
+   ],
+   "look": "Tijolo pálido com rejunte amarelo elétrico; sobe 1 pixel e desce.",
+   "hardness": 1.6,
+   "family": [
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "polter_gadolinium_ore",
+   "drops": "raw_gadolinium",
+   "host": "lodestone_slate",
+   "y": [
+    -64,
+    90
+   ],
+   "vein": 6,
+   "per_chunk": 7,
+   "tool": "netherite_or_drill",
+   "look": "Agulhas prata que se viram devagar para o norte."
+  },
+  {
+   "block": "polter_static_ore",
+   "drops": "static_dust",
+   "host": "lodestone_slate",
+   "y": [
+    0,
+    120
+   ],
+   "vein": 7,
+   "per_chunk": 8,
+   "tool": "iron",
+   "look": "Faísca amarela presa na pedra."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "mover",
+   "name": "Mudador",
+   "look": "Ninguém o vê: só uma cadeira, um balde e três pedras girando em volta de um vazio com contorno violeta.",
+   "size": [
+    1.4,
+    2.0
+   ],
+   "hp": 44,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "Pega 1 item solto por vez e coloca em outro lugar a até 20 blocos. Nunca abre baú nem quebra bloco de jogador. Com raiva, joga os móveis. Limalha jogada nele revela o corpo.",
+   "spawn": "Vizinhança Trocada, 1 a 2",
+   "drops": [
+    {
+     "item": "restless_thread",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Objetos em órbita com velocidades diferentes; param todos 6 ticks antes do ataque."
+  },
+  {
+   "id": "static_cat",
+   "name": "Gato-Estática",
+   "look": "Felino magro de pelo todo em pé, feito de riscos amarelos e roxos, olhos redondos.",
+   "size": [
+    0.7,
+    0.8
+   ],
+   "hp": 16,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Anda em parede e teto. Domado com pó estático, dorme em cima da bateria e a carrega. Ouriça 20 s antes do soluço da gravidade.",
+   "spawn": "Bosque de Limalha, 1 a 3",
+   "drops": [
+    {
+     "item": "static_dust",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Passo normal com pulos de 2 quadros faltando; espreguiça soltando faísca."
+  },
+  {
+   "id": "chair_herd",
+   "name": "Manada de Cadeiras",
+   "look": "Cadeiras que andam juntas em trote.",
+   "size": [
+    0.8,
+    1.1
+   ],
+   "hp": 10,
+   "damage": 1,
+   "temper": "pacífico",
+   "behavior": "Sentar numa leva você ao Quarto Quieto, devagar e pelo caminho mais longo.",
+   "spawn": "Vizinhança Trocada, 4 a 9",
+   "drops": [
+    {
+     "item": "static_dust",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Trote de quatro pernas de madeira, param fingindo."
+  },
+  {
+   "id": "spike_shaman",
+   "name": "Penteador de Limalha",
+   "look": "Vulto de pontas de metal que mudam de desenho.",
+   "size": [
+    1.2,
+    2.0
+   ],
+   "hp": 42,
+   "damage": 7,
+   "temper": "hostil",
+   "behavior": "As pontas apontam para onde vai a próxima mudança de gravidade.",
+   "spawn": "Bosque de Limalha, 1 a 2",
+   "drops": [
+    {
+     "item": "raw_gadolinium",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Todas as pontas viram juntas com um estalo."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "gravity_hiccup",
+   "name": "Soluço de gravidade",
+   "trigger": "A cada 8 a 15 minutos, dura 30 s",
+   "effect": "Gravidade vai a 0,05 e volta a 1,4 de uma vez. Quem estiver alto cai com força.",
+   "warning": "Itens soltos tremem e o Gato-Estática ouriça, 20 s antes; tom que sobe 5 s antes da volta.",
+   "counter": "Teto baixo, corda, `grav_anchor`, ou descer nos últimos 5 s."
+  },
+  {
+   "id": "magnet_storm",
+   "name": "Tempestade de ímã",
+   "trigger": "1 vez a cada 2 dias, por 3 minutos",
+   "effect": "Bússola e mapa falham; itens de ferro no chão voam 10 blocos; armadura de ferro puxa para as fendas.",
+   "warning": "Espinhos de limalha viram todos para o mesmo lado por 45 s.",
+   "counter": "Armadura sem ferro, ou bloco de ardósia ímã no chão da base."
+  }
+ ],
+ "structures": [
+  {
+   "id": "upside_house",
+   "name": "Casa do Avesso",
+   "look": "Casa de dois andares de cabeça para baixo, a 15 blocos do chão, mesa posta no teto.",
+   "rarity": "1 a cada 160 chunks",
+   "loot": [
+    "mission_log_poltergeist",
+    "basic_circuit",
+    "minecraft:ender_pearl"
+   ]
+  },
+  {
+   "id": "quiet_room",
+   "name": "Sala Quieta",
+   "look": "Cubo de tijolo suspenso onde nada se mexe; no centro, uma única cama arrumada.",
+   "rarity": "1 a cada 400 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "restless_thread",
+    "battery_cell"
+   ]
+  },
+  {
+   "id": "miral_wrong_house",
+   "name": "A Casa Errada",
+   "look": "Uma casa igual à sua, com a porta do lado errado. Quem abre é você.",
+   "rarity": "1 a cada 500 chunks",
+   "loot": [
+    "minecraft:clock",
+    "restless_thread"
+   ],
+   "biome": "polter_moved_town"
+  }
+ ],
+ "rare": {
+  "item": "restless_core",
+  "where": "No miolo de um morro arrancado, 1 em cada 12 morros; só fica parado para ser colhido durante um soluço de gravidade.",
+  "use": "Gera gravidade artificial em nave e estação num raio de 24 blocos.",
+  "look": "Esfera violeta que nunca toca na mão: flutua 2 pixels acima do espaço do inventário."
+ },
+ "facts": "Real: 4,3 massas da Terra, órbita de 66,5 dias. É um dos dois primeiros planetas confirmados fora do Sistema Solar (1992). Soluços de gravidade e casas são inventados.",
+ "music": "Caixinha de música tocada ao contrário, pausas onde se espera a próxima nota.",
+ "disc": {
+  "item": "music_disc_poltergeist",
+  "structure": "quiet_room",
+  "where": "No Quarto Quieto, o único lugar onde nada se mexe."
+ }
+}

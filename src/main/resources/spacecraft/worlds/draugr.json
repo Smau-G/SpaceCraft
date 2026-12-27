@@ -1,0 +1,391 @@
+{
+ "id": "draugr",
+ "name": {
+  "pt": "Draugr",
+  "en": "Draugr"
+ },
+ "system": "psr_b1257_12",
+ "kind": "planet",
+ "parent": "lich",
+ "tier": 6,
+ "theme": "Cemitério de um mundo morto que levanta cada vez que o farol do pulsar passa.",
+ "wow": "O feixe verde do pulsar varre a planície e, na linha de luz, milhares de lápides de pedra projetam sombras de pessoas que não estão lá.",
+ "orbit": {
+  "radius_u": 3600,
+  "period_days": 25,
+  "body_radius_u": 100,
+  "tilt_deg": 12,
+  "parking_u": 160
+ },
+ "gravity": 0.25,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Nada no ar; pelo chão, uma batida seca a cada passagem do feixe."
+ },
+ "temperature": {
+  "day": -40,
+  "night": -190,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "sky": {
+  "top": "#030605",
+  "horizon": "#07100C",
+  "fog": "#0A1612",
+  "fog_end_chunks": 26,
+  "stars_by_day": true,
+  "sun_scale": 0.15,
+  "bodies": [
+   {
+    "id": "lich",
+    "scale": 0.15,
+    "note": "Ponto branco com dois feixes verdes que giram como farol, uma volta a cada 12 s."
+   },
+   {
+    "id": "poltergeist",
+    "scale": 0.5,
+    "note": "Disco violeta."
+   },
+   {
+    "id": "phobetor",
+    "scale": 0.3,
+    "note": "Disco cinza com manchas que lembram um rosto diferente a cada noite."
+   }
+  ],
+  "note": "O pulsar real gira 161 vezes por segundo. No jogo o feixe leva 12 s, com transição suave de 1 s, sem piscar: seguro para quem é sensível a luz."
+ },
+ "descent": "A nave ajusta a queda ao feixe: 11 s de escuridão total, 1 s de paisagem verde inteira. Cada passagem mostra o chão mais perto.",
+ "palette": [
+  "#0A0E0C",
+  "#1E2824",
+  "#3E4C46",
+  "#74827A",
+  "#B4C0B4",
+  "#6AF0A0"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   256
+  ],
+  "base_y": 70,
+  "amplitude": 38,
+  "recipe": "Crosta quebrada em lajes inclinadas de 12 a 30. Fileiras de menires de 2 a 6 blocos seguem curvas concêntricas (distância ao centro da região dividida por 14). Montes funerários de raio 15 a 25 com câmara dentro.",
+  "caves": "Criptas naturais ligadas: corredores de 3 de largura, teto em lasca, camadas de cinza."
+ },
+ "biomes": [
+  {
+   "id": "draugr_menhir_field",
+   "name": "Campo dos Menires",
+   "share": 0.5,
+   "surface": "grave_dust",
+   "under": "revenant_rock",
+   "features": [
+    "fileiras de pedra",
+    "sombras do feixe"
+   ],
+   "mood": "solene"
+  },
+  {
+   "id": "draugr_barrows",
+   "name": "Montes",
+   "share": 0.3,
+   "surface": "pale_ash_turf",
+   "under": "revenant_rock",
+   "features": [
+    "câmaras fechadas",
+    "portas de laje"
+   ],
+   "mood": "tentador e perigoso"
+  },
+  {
+   "id": "draugr_beam_scar",
+   "name": "Cicatriz do Feixe",
+   "share": 0.2,
+   "surface": "fused_bone_glass",
+   "under": "revenant_rock",
+   "features": [
+    "vale reto vitrificado",
+    "brilho verde"
+   ],
+   "mood": "queimado, elétrico"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "grave_dust",
+   "name": "Pó de Sepultura",
+   "kind": "falling_soft",
+   "colors": [
+    "#3E4C46",
+    "#4A5852",
+    "#323E3A",
+    "#5C6A62"
+   ],
+   "look": "Pó cinza-esverdeado com riscos de arrasto.",
+   "hardness": 0.5
+  },
+  {
+   "id": "revenant_rock",
+   "name": "Rocha do Retorno",
+   "kind": "stone",
+   "colors": [
+    "#1E2824",
+    "#28342E",
+    "#161E1A",
+    "#34423C"
+   ],
+   "look": "Pedra escura com fibras claras que lembram osso.",
+   "hardness": 2.6,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "pale_ash_turf",
+   "name": "Cinza Pálida",
+   "kind": "soft",
+   "colors": [
+    "#B4C0B4",
+    "#A2AEA2",
+    "#C6D0C4",
+    "#8C988C"
+   ],
+   "look": "Camada clara com tufos secos.",
+   "hardness": 0.6
+  },
+  {
+   "id": "fused_bone_glass",
+   "name": "Vidro de Ossada",
+   "kind": "glass",
+   "colors": [
+    "#74A08A",
+    "#5A8872",
+    "#8EC0A4",
+    "#6AF0A0"
+   ],
+   "look": "Vidro verde com silhuetas presas; acende por 1 s quando o feixe passa.",
+   "hardness": 1.0,
+   "light": 6
+  }
+ ],
+ "ores": [
+  {
+   "block": "draugr_osmium_ore",
+   "drops": "raw_osmium",
+   "host": "revenant_rock",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 5,
+   "per_chunk": 6,
+   "tool": "netherite_or_drill",
+   "look": "Grãos azul-aço muito compactos."
+  },
+  {
+   "block": "draugr_bone_ore",
+   "drops": "minecraft:bone",
+   "host": "revenant_rock",
+   "y": [
+    20,
+    90
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "stone",
+   "look": "Ossos claros em corte."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "beam_risen",
+   "name": "Levantado",
+   "look": "Traje espacial antigo cheio de pó, sem ninguém dentro; no visor, luz verde.",
+   "size": [
+    0.8,
+    2.0
+   ],
+   "hp": 50,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Só anda enquanto o feixe o ilumina e por 3 s depois; no escuro congela. Quem conta 12 s escapa. Se desmonta, volta na 5ª passagem, a menos que o pó seja varrido.",
+   "spawn": "Campo dos Menires, 2 a 5",
+   "drops": [
+    {
+     "item": "hollow_visor",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    },
+    {
+     "item": "minecraft:bone_meal",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Levanta puxado pelo peito, membros atrasados; para no meio do passo quando a luz acaba."
+  },
+  {
+   "id": "grave_lantern",
+   "name": "Vela-de-Cova",
+   "look": "Chama verde dentro de caixinha de osso com quatro pernas de aranha.",
+   "size": [
+    0.5,
+    0.6
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Segue quem anda devagar e clareia o caminho. Aponta para a cripta que ainda tem tesouro.",
+   "spawn": "Montes, 1 a 2",
+   "drops": [
+    {
+     "item": "pale_wick",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Passinhos de ponta de pé; a chama inclina para onde quer ir."
+  },
+  {
+   "id": "bone_piper",
+   "name": "Flautista do Pulso",
+   "look": "Esqueleto estranho de quatro braços com uma flauta de menir.",
+   "size": [
+    0.9,
+    2.2
+   ],
+   "hp": 40,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Toca no compasso do pulsar e acelera os Levantados. Acertar no silêncio entre as notas causa o dobro.",
+   "spawn": "Montes, 1",
+   "drops": [
+    {
+     "item": "pale_wick",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    },
+    {
+     "item": "raw_osmium",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.2
+    }
+   ],
+   "anim": "Dedos dos quatro braços alternam; para no feixe."
+  },
+  {
+   "id": "crypt_hound",
+   "name": "Sabujo do Monte",
+   "look": "Cão de pedra com luz de vela no peito.",
+   "size": [
+    1.2,
+    1.1
+   ],
+   "hp": 32,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Guarda um túmulo só. Devolva o item do altar e ele deita; depois disso, acompanha você até a borda do campo.",
+   "spawn": "Campo dos Menires, 1",
+   "drops": [
+    {
+     "item": "pale_wick",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "A vela apaga quando ele fareja."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "pulsar_beam",
+   "name": "Feixe do pulsar",
+   "trigger": "Uma volta a cada 12 s; na Cicatriz, passa em cheio",
+   "effect": "Na Cicatriz: 8 de dano e bateria sobrecarregada. Fora dela: só radiação e Levantados.",
+   "warning": "Linha verde no horizonte 4 s antes e três batidas no chão.",
+   "counter": "Encostar em menir: a sombra dele protege. `radiation_module` sempre."
+  },
+  {
+   "id": "barrow_seal",
+   "name": "Porta que fecha",
+   "trigger": "Tirar o objeto do altar de um Monte",
+   "effect": "Laje fecha por 60 s e 4 Levantados acordam com luz própria.",
+   "warning": "As velas se apagam uma a uma, em 6 s.",
+   "counter": "Deixar algo de valor no lugar, ou calçar a porta com bloco."
+  }
+ ],
+ "structures": [
+  {
+   "id": "pulsar_barrow",
+   "name": "Monte do Rei Sem Nome",
+   "look": "Morro redondo, corredor de 12 blocos, sala com navio de pedra no centro.",
+   "rarity": "1 a cada 180 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "hollow_visor",
+    "minecraft:golden_apple"
+   ]
+  },
+  {
+   "id": "timing_station",
+   "name": "Posto do Cronometrista",
+   "look": "Antena caída e parede coberta de tracinhos em grupos de doze.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "basic_circuit",
+    "signal_recorder",
+    "mission_log_draugr"
+   ]
+  },
+  {
+   "id": "tessar_tribunal",
+   "name": "Tribunal Vazio",
+   "look": "Bancos de pedra para mil pessoas e um Juiz sozinho, esperando a próxima audiência.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "star_chart_fragment",
+    "signal_recorder"
+   ],
+   "biome": "draugr_barrows"
+  }
+ ],
+ "rare": {
+  "item": "neutron_matter",
+  "where": "No fundo da Cicatriz do Feixe, preso em gaiolas naturais de vidro abaixo do y 0; 1 a cada 300 chunks. Pesa: quem carrega anda 30% mais devagar por unidade, até 3, sem `grav_anchor`.",
+  "use": "Contrapeso do motor profundo da Ciranda (melhoria depois de pronta) e placas de casco que não amassam.",
+  "look": "Conta cinza menor que uma ervilha, com o ar entortado em volta."
+ },
+ "facts": "Real: planeta de 0,02 massa da Terra, órbita de 25,3 dias, a cerca de 2300 anos-luz. Nome oficial tirado dos mortos-vivos nórdicos. Gravidade estimada pelo jogo.",
+ "music": "Tambor a cada 12 s no compasso do feixe, viola de roda desafinada.",
+ "disc": {
+  "item": "music_disc_draugr",
+  "structure": "timing_station",
+  "where": "Na parede dos tracinhos, no compasso do pulsar."
+ }
+}

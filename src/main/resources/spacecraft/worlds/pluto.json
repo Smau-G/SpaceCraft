@@ -1,0 +1,412 @@
+{
+ "id": "pluto",
+ "name": {
+  "pt": "Plutão",
+  "en": "Pluto"
+ },
+ "system": "sol",
+ "kind": "dwarf_planet",
+ "parent": "sun",
+ "tier": 4,
+ "theme": "O pequeno esquecido que tem um coração de gelo e ele ainda bate.",
+ "wow": "Você patina sozinho no coração branco, o Sol some atrás das montanhas e o céu acende em mais de dez anéis finos de névoa azul, um em cima do outro.",
+ "orbit": {
+  "radius_u": 165000,
+  "period_days": 12578,
+  "body_radius_u": 90,
+  "tilt_deg": 120,
+  "parking_u": 150
+ },
+ "gravity": 0.063,
+ "day_ticks": 153300,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1e-05,
+  "wind": 0.1,
+  "sound": "Quase nada. A cada 40 s, no coração, uma batida grave pelo chão."
+ },
+ "temperature": {
+  "day": -223,
+  "night": -238,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#05070F",
+  "horizon": "#2C4E86",
+  "fog": "#101A30",
+  "fog_end_chunks": 28,
+  "sunset": [
+   "#3E7BC8",
+   "#A9D0F5"
+  ],
+  "stars_by_day": true,
+  "sun_scale": 0.05,
+  "bodies": [
+   {
+    "id": "charon",
+    "scale": 4.5,
+    "note": "Nunca sai do lugar no céu. Cinza com a cabeça vermelha. Só se vê do lado oposto ao coração: na Geleira do Coração ele não aparece."
+   }
+  ],
+  "note": "O Sol é uma estrela muito forte; ao meio-dia a luz lembra o fim de tarde."
+ },
+ "descent": "A luz do Sol já parece de estrela. O disco bege vira, e o coração claro aparece inteiro. A nave desce sobre ele e o vidro ganha riscos azuis de névoa.",
+ "palette": [
+  "#2B1712",
+  "#6E3B26",
+  "#B98A66",
+  "#DEC6A4",
+  "#F5ECDC",
+  "#6FA3DC"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 100,
+  "amplitude": 70,
+  "recipe": "O coração: planície quase lisa de nitrogênio dividida em células de 40 a 70 blocos (Voronoi) com valetas de 2 de fundo entre elas. Borda oeste com montanhas de gelo de água de até 130 blocos, em blocos soltos e tombados que boiam na geleira. Sul com lâminas de gelo de metano: paredes de 2 a 4 de espessura e 20 a 45 de altura, lado a lado. Faixa escura no equador, crateras velhas.",
+  "caves": "Dentro das montanhas flutuantes: salões de gelo com chão de nitrogênio que se mexe.",
+  "movement": "Patinar: na geleira não há atrito quase nenhum; um empurrão leva 60 blocos. Trenó puxado pelo Fiel cruza o coração em 3 minutos."
+ },
+ "biomes": [
+  {
+   "id": "pluto_heart_glacier",
+   "name": "Geleira do Coração",
+   "share": 0.35,
+   "surface": "pluto_glacier_ice",
+   "under": "pluto_glacier_ice",
+   "features": [
+    "células que se mexem",
+    "valetas",
+    "montanhas flutuando"
+   ],
+   "mood": "branco, sozinho, bonito"
+  },
+  {
+   "id": "pluto_float_mountains",
+   "name": "Montanhas que Boiam",
+   "share": 0.2,
+   "surface": "pluto_water_ice",
+   "under": "pluto_water_ice",
+   "features": [
+    "picos tombados",
+    "neve de metano no topo"
+   ],
+   "mood": "grandioso"
+  },
+  {
+   "id": "pluto_blades",
+   "name": "Lâminas",
+   "share": 0.2,
+   "surface": "pluto_blade_ice",
+   "under": "pluto_blade_ice",
+   "features": [
+    "corredores estreitos",
+    "sombras compridas"
+   ],
+   "mood": "labirinto cor de creme"
+  },
+  {
+   "id": "pluto_dark_belt",
+   "name": "Faixa Escura",
+   "share": 0.25,
+   "surface": "pluto_tar_dust",
+   "under": "pluto_water_ice",
+   "features": [
+    "crateras",
+    "poças de piche seco"
+   ],
+   "mood": "marrom-escuro, abandonado"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "pluto_glacier_ice",
+   "name": "Gelo da Geleira",
+   "kind": "ice",
+   "colors": [
+    "#F5ECDC",
+    "#EADFCB",
+    "#FFFFFF",
+    "#DEC6A4"
+   ],
+   "look": "Creme quase branco com uma curva suave que liga entre blocos. Muito escorregadio.",
+   "hardness": 0.5
+  },
+  {
+   "id": "pluto_water_ice",
+   "name": "Gelo-Montanha",
+   "kind": "ice",
+   "colors": [
+    "#B9C4CE",
+    "#A3B0BC",
+    "#CFD8DF",
+    "#8593A1"
+   ],
+   "look": "Facetas grandes em ângulo, cinza-azulado.",
+   "hardness": 2.4,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "pluto_blade_ice",
+   "name": "Gelo de Lâmina",
+   "kind": "ice",
+   "colors": [
+    "#DEC6A4",
+    "#CDB28E",
+    "#ECD9BC",
+    "#B98A66"
+   ],
+   "look": "Riscos verticais finos com topo serrilhado de 3 pixels.",
+   "hardness": 1.0
+  },
+  {
+   "id": "pluto_tar_dust",
+   "name": "Pó de Piche",
+   "kind": "soft",
+   "colors": [
+    "#6E3B26",
+    "#5A2E1D",
+    "#824A32",
+    "#2B1712"
+   ],
+   "look": "Marrom-avermelhado, grumos arredondados.",
+   "hardness": 0.5
+  }
+ ],
+ "ores": [
+  {
+   "block": "pluto_nitrogen_ore",
+   "drops": "nitrogen_ice",
+   "host": "pluto_glacier_ice",
+   "y": [
+    40,
+    105
+   ],
+   "vein": 14,
+   "per_chunk": 14,
+   "tool": "iron",
+   "look": "Flores de cristal leitoso, a maior reserva do sistema."
+  },
+  {
+   "block": "pluto_tholin_ore",
+   "drops": "tholin",
+   "host": "pluto_water_ice",
+   "y": [
+    20,
+    110
+   ],
+   "vein": 7,
+   "per_chunk": 5,
+   "tool": "iron",
+   "only_biome": "pluto_dark_belt",
+   "look": "Camada marrom brilhante presa no gelo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "loyal_sledder",
+   "name": "Fiel",
+   "look": "Animal peludo cor de creme, seis patas largas, orelhas caídas e uma mancha escura no peito, cada um com um formato.",
+   "size": [
+    1.3,
+    1.4
+   ],
+   "hp": 40,
+   "damage": 4,
+   "temper": "neutro",
+   "behavior": "Domado com carne cozida. Puxa trenó, avisa de fenda parando e volta sempre ao dono. Se você morrer aqui, ele fica deitado ao lado das suas coisas até você voltar.",
+   "spawn": "Borda do coração, 2 a 5",
+   "drops": [
+    {
+     "item": "cream_fur",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Galope de seis patas em duas ondas; escorrega nas curvas e se sacode ao parar."
+  },
+  {
+   "id": "haze_ribbon",
+   "name": "Fita da Névoa",
+   "look": "Fita azul quase transparente de 6 blocos, fina como papel, com borda brilhante.",
+   "size": [
+    0.4,
+    0.4
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Só aparece no pôr do sol, em camadas, e desce para dançar em volta de quem fica parado. Deixa luz por onde passa por 10 s.",
+   "spawn": "Qualquer lugar ao pôr do sol, 6 a 12",
+   "drops": [
+    {
+     "item": "haze_wisp",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Onda longa do começo ao fim em 5 s, camadas em ritmos diferentes."
+  },
+  {
+   "id": "tar_wanderer",
+   "name": "Piche Errante",
+   "look": "Monte marrom brilhante que anda arrastando, com pedaços de sondas e ossos de gelo presos na massa.",
+   "size": [
+    1.7,
+    1.5
+   ],
+   "hp": 70,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Lento. Cada golpe prende o pé por 2 s. Com muito frio endurece e quebra: atraia para o gelo de nitrogênio.",
+   "spawn": "Faixa Escura, à noite, 1 a 2",
+   "drops": [
+    {
+     "item": "tholin",
+     "count": [
+      2,
+      5
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "minecraft:iron_nugget",
+     "count": [
+      2,
+      6
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Escorre para a frente e puxa o resto; fica opaco e trinca ao congelar."
+  },
+  {
+   "id": "heart_seal",
+   "name": "Foca do Coração",
+   "look": "Foca creme com mancha em forma de folha no peito.",
+   "size": [
+    1.4,
+    0.8
+   ],
+   "hp": 22,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Bate no gelo no ritmo da geleira. Com três juntas, a batida derrete um buraco e mostra o que caiu ali.",
+   "spawn": "Geleira do Coração, 3 a 7",
+   "drops": [
+    {
+     "item": "cream_fur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Bate a nadadeira, espera, responde."
+  },
+  {
+   "id": "blade_runner_bird",
+   "name": "Corredor das Lâminas",
+   "look": "Ave fina de perfil, quase sumindo de frente.",
+   "size": [
+    0.4,
+    1.6
+   ],
+   "hp": 14,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Corre entre lâminas de gelo e só ataca de frente, quando quase não se vê. De lado é fácil.",
+   "spawn": "Lâminas, 1 a 3",
+   "drops": [
+    {
+     "item": "haze_wisp",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Vira de perfil num quadro; passos sem som."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "glacier_swallow",
+   "name": "O coração engole",
+   "trigger": "Ficar parado mais de 90 s numa valeta entre células",
+   "effect": "O gelo vira devagar: puxa para baixo 1 bloco a cada 10 s, junto com máquinas e naves.",
+   "warning": "A batida do chão acelera e o gelo em volta faz uma ruga.",
+   "counter": "Andar, ou construir no centro das células, onde o gelo sobe."
+  },
+  {
+   "id": "falling_sky",
+   "name": "O céu que neva",
+   "trigger": "A cada 15 a 25 dias da Terra, por 10 minutos",
+   "effect": "O ar congela e cai inteiro: visão de 6 blocos, 3 de neve no chão, motores a gás param.",
+   "warning": "Os anéis azuis descem até o horizonte e as estrelas ficam nítidas de repente 60 s antes.",
+   "counter": "Trenó com o Fiel, que sabe o caminho da base; ou abrir abrigo na neve."
+  }
+ ],
+ "structures": [
+  {
+   "id": "ninth_postbox",
+   "name": "Caixa de Correio do Nono",
+   "look": "Caixa de correio vermelha sozinha no gelo, cheia de cartas de crianças pedindo para ele ser planeta de novo.",
+   "rarity": "1 por mundo, no centro do coração",
+   "loot": [
+    "minecraft:paper",
+    "star_chart_fragment",
+    "minecraft:cookie"
+   ]
+  },
+  {
+   "id": "glacier_ship",
+   "name": "Nave Encalhada",
+   "look": "Nave de pesquisa em pé, metade engolida pela geleira; o corredor desce e a porta de baixo abre no gelo que se mexe.",
+   "rarity": "1 a cada 350 chunks de geleira",
+   "loot": [
+    "battery_cell",
+    "oxygen_canister",
+    "mission_log_pluto"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "pluto_heart",
+  "where": "40 blocos abaixo do centro da célula maior da geleira, dentro do gelo que sobe. Siga a batida: ela fica mais forte e mais rápida perto. Cerca de 1 a cada 500 chunks de geleira.",
+  "use": "Farol de casa: presente dentro da nave, aponta sempre para a última cama em que você dormiu, mesmo com o mapa morto.",
+  "look": "Coração irregular de gelo creme com luz quente que pulsa no centro."
+ },
+ "music": "Piano de brinquedo e cordas baixinhas; entra no ritmo da batida do chão.",
+ "disc": {
+  "item": "music_disc_pluto",
+  "structure": "ninth_postbox",
+  "where": "Na caixa de correio, endereçado a você."
+ }
+}

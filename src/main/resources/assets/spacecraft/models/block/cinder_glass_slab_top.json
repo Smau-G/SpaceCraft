@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab_top",
+ "textures": {
+  "bottom": "spacecraft:block/cinder_glass",
+  "top": "spacecraft:block/cinder_glass",
+  "side": "spacecraft:block/cinder_glass"
+ }
+}

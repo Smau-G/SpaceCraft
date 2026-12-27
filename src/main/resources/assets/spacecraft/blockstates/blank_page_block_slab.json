@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/blank_page_block_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/blank_page_block_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/blank_page_block"
+  }
+ }
+}

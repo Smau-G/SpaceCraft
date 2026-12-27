@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/hope_dust"
+   },
+   {
+    "model": "spacecraft:block/hope_dust_1"
+   },
+   {
+    "model": "spacecraft:block/hope_dust_2"
+   }
+  ]
+ }
+}

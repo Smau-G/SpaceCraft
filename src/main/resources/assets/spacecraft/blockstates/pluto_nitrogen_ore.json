@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/pluto_nitrogen_ore"
+   },
+   {
+    "model": "spacecraft:block/pluto_nitrogen_ore_1"
+   }
+  ]
+ }
+}

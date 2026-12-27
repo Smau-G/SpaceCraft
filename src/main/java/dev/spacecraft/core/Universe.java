@@ -1,10 +1,13 @@
 package dev.spacecraft.core;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import org.joml.Vector3d;
 
 /**
  * Onde cada coisa fica dentro da dimensao spacecraft:cosmos.
- * z negativo: espaco, um sistema estelar por celula de 400 mil blocos.
+ * z negativo: espaco, um sistema estelar por celula de {@link #PITCH} blocos.
  * z positivo: superficies, um corpo por celula de 16384 blocos.
  */
 public final class Universe {
@@ -14,6 +17,11 @@ public final class Universe {
     private static final int CELLS_ACROSS = 3_400;
     private static final int BODIES_PER_SYSTEM = 32;
 
+    /** Distancia entre centros de sistemas vizinhos; o maior tem estrela companheira a 200 mil u do centro. */
+    public static final double PITCH = 500_000;
+    private static final int ACROSS = 113, DEEP = 58;
+
+    private static final java.util.List<StarSystem> SYSTEMS = new java.util.concurrent.CopyOnWriteArrayList<>();
     public static final StarSystem SOL = sol();
 
     private Universe() {}
@@ -36,9 +44,24 @@ public final class Universe {
         return s != null && i < s.bodies.size() && s.bodies.get(i).landable() && !s.bodies.get(i).isEarth() ? s.bodies.get(i) : null;
     }
 
-    public static StarSystem system(int index) { return index == 0 ? SOL : null; }
+    public static StarSystem system(int index) { return index >= 0 && index < SYSTEMS.size() ? SYSTEMS.get(index) : null; }
+    public static StarSystem system(String id) { for (StarSystem s : SYSTEMS) if (s.id.equals(id)) return s; return null; }
+    public static java.util.List<StarSystem> systems() { return java.util.Collections.unmodifiableList(SYSTEMS); }
 
-    public static StarSystem systemAt(double x, double z) { return SOL; }
+    /** Corpo pelo id em qualquer sistema conhecido. */
+    public static Body body(String id) {
+        for (StarSystem s : SYSTEMS) { Body b = s.body(id); if (b != null) return b; }
+        return null;
+    }
+
+    private static Vector3d center(int index) { return new Vector3d(column(index % ACROSS) * PITCH, PLANE_Y, -SYSTEM_CELL - index / ACROSS * PITCH); }
+
+    /** Sistema dono deste ponto do espaco; onde nao ha nenhum vale o Sol, para o ceu nunca ficar sem estrela. */
+    public static StarSystem systemAt(double x, double z) {
+        int col = (int) Math.round(x / PITCH), row = (int) Math.round((-z - SYSTEM_CELL) / PITCH), c = col >= 0 ? col * 2 : -col * 2 - 1;
+        StarSystem s = row < 0 || row >= DEEP || c >= ACROSS ? null : system(row * ACROSS + c);
+        return s == null ? SOL : s;
+    }
 
     /** Corpo mais proximo pela superficie, em unidades espaciais. */
     public static Body nearest(Vector3d p) {
@@ -75,6 +98,70 @@ public final class Universe {
         return b;
     }
 
+    /** O resto de spacecraft/systems.json: estrelas companheiras, mundos com ficha e os que so se veem. */
+    private static void fill(StarSystem s, JsonObject o) {
+        for (JsonElement e : o.getAsJsonArray("stars")) {
+            JsonObject t = e.getAsJsonObject();
+            String id = t.get("id").getAsString();
+            if (s.body(id) != null) continue;
+            int c = WorldDef.hex(t.get("color").getAsString());
+            Body b = add(s, id, WorldDef.get(id) != null && s.bodies.isEmpty() ? kind(WorldDef.get(id)) : Body.Kind.STAR, null, 0, 0, WorldDef.num(t, "radius_u", 800), 0, 0, shade(c, 0.62), c, shade(c, 1.5));
+            if (t.has("name")) b.name = t.get("name").getAsString();
+            if (t.has("offset_u")) { var v = t.getAsJsonArray("offset_u"); b.pos.add(v.get(0).getAsDouble(), v.get(1).getAsDouble(), -v.get(2).getAsDouble()); b.base.set(b.pos); }
+        }
+        var ids = new java.util.ArrayList<String>();
+        for (JsonElement e : o.getAsJsonArray("worlds")) ids.add(e.getAsString());
+        // quem orbita um corpo que so se ve entra depois dele
+        for (JsonElement e : o.getAsJsonArray("scenery_bodies")) {
+            JsonObject t = e.getAsJsonObject();
+            JsonObject r = t.getAsJsonObject("orbit");
+            String id = t.get("id").getAsString();
+            double radius = WorldDef.num(r, "body_radius_u", 300);
+            boolean gas = radius >= 400;
+            int i = Math.floorMod(id.hashCode(), SCENERY.length);
+            Body b = add(s, id, gas ? Body.Kind.GAS_GIANT : Body.Kind.PLANET, s.body(t.get("parent").getAsString()), WorldDef.num(r, "radius_u", 9000), angle(s), radius,
+                    id.equals("kepler_16b") ? 1.4 : 0, id.equals("kepler_16b") ? 2 : 0, gas ? GAS[i % GAS.length] : SCENERY[i]);
+            b.name = t.get("name").getAsString();
+        }
+        for (String id : ids) {
+            WorldDef d = WorldDef.get(id);
+            if (d == null || s.body(id) != null || d.json.get("kind").getAsString().equals("black_hole_interior")) continue;
+            Body parent = d.json.has("parent") ? s.body(d.json.get("parent").getAsString()) : null;
+            add(s, id, kind(d), parent == null ? s.star() : parent, 0, angle(s), 100, 0, 0);
+        }
+    }
+
+    /** Poe cada corpo no lugar de origem mais o deslocamento dele e o de quem ele orbita. */
+    public static void arrange(java.util.Map<String, Vector3d> shifts) {
+        for (StarSystem s : SYSTEMS) for (Body b : s.bodies) {
+            Vector3d p = new Vector3d(b.base);
+            for (Body q = b; q != null; q = q.parent) { Vector3d d = shifts.get(q.id); if (d != null) p.add(d); }
+            b.pos.set(p);
+        }
+    }
+
+    private static final int[][] SCENERY = {{0x2A2220, 0x5A4238, 0x8E6A54}, {0x5A2A1E, 0x9A4C34, 0xD08A62}, {0x7A6A50, 0xC0AC84, 0xF0E4C8}, {0x8AA8BC, 0xC8DCE8, 0xF6FAFC}, {0x6E8496, 0xB4C8D4, 0xEAF2F6}};
+    private static final int[][] GAS = {{0x8A6A44, 0xD0B080, 0xF2E2C0}, {0x6A4A34, 0xA87C58, 0xDCC0A0}, {0x4E5660, 0x8C96A0, 0xC8D0D6}};
+
+    /** Angulo dourado: corpos seguidos nunca ficam alinhados. */
+    private static double angle(StarSystem s) { return (s.bodies.size() * 137.508 + s.index * 53) % 360; }
+
+    private static int shade(int c, double k) {
+        int r = (int) Math.min(255, (c >> 16 & 255) * k), g = (int) Math.min(255, (c >> 8 & 255) * k), b = (int) Math.min(255, (c & 255) * k);
+        return r << 16 | g << 8 | b;
+    }
+
+    private static Body.Kind kind(WorldDef d) {
+        return switch (d.json.get("kind").getAsString()) {
+            case "star" -> Body.Kind.STAR;
+            case "moon" -> Body.Kind.MOON;
+            case "gas_giant", "ice_giant" -> Body.Kind.GAS_GIANT;
+            case "asteroid_field" -> Body.Kind.BELT;
+            case "black_hole" -> Body.Kind.BLACK_HOLE;
+            default -> Body.Kind.PLANET;
+        };
+    }
+
     private static StarSystem sol() {
         StarSystem s = new StarSystem(0, "sol", new Vector3d(0, PLANE_Y, -SYSTEM_CELL));
         Body sun = add(s, "sun", Body.Kind.STAR, null, 0, 0, 900, 0, 0, 0xE8701A, 0xFFC93C, 0xFFF3B0);
@@ -90,6 +177,16 @@ public final class Universe {
         add(s, "uranus", Body.Kind.GAS_GIANT, sun, 65000, 235, 520, 1.6, 1.75, 0x4A9AA8, 0x8AD4DC, 0xC8F0F0);
         add(s, "neptune", Body.Kind.GAS_GIANT, sun, 85000, 285, 500, 0, 0, 0x1A3A9A, 0x3A6AE0, 0x8AB4F8);
         add(s, "pluto", Body.Kind.PLANET, sun, 100000, 330, 90, 0, 0, 0x5A3A2A, 0xB89878, 0xF0E4D4);
+        // a ordem de cima ja esta em mundos salvos: quem chega novo entra depois dela
+        try (var in = new java.io.InputStreamReader(Universe.class.getResourceAsStream("/spacecraft/systems.json"), java.nio.charset.StandardCharsets.UTF_8)) {
+            for (JsonElement q : JsonParser.parseReader(in).getAsJsonObject().getAsJsonArray("systems")) {
+                JsonObject o = q.getAsJsonObject();
+                String id = o.get("id").getAsString();
+                StarSystem t = id.equals("sol") ? s : new StarSystem(SYSTEMS.size(), id, center(SYSTEMS.size()));
+                fill(t, o);
+                SYSTEMS.add(t);
+            }
+        } catch (java.io.IOException x) { throw new java.io.UncheckedIOException(x); }
         return s;
     }
 }

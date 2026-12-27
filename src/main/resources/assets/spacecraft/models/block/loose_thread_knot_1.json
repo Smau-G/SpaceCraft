@@ -1,0 +1,6 @@
+{
+ "parent": "block/cube_all",
+ "textures": {
+  "all": "spacecraft:block/loose_thread_knot_1"
+ }
+}

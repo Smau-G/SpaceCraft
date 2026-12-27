@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/triton_rind_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/triton_rind_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/triton_rind"
+  }
+ }
+}

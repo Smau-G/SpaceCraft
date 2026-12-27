@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/iapetus_white_ice",
+  "top": "spacecraft:block/iapetus_white_ice",
+  "side": "spacecraft:block/iapetus_white_ice"
+ }
+}

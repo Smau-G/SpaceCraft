@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/disk_slag_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/disk_slag_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/disk_slag"
+  }
+ }
+}

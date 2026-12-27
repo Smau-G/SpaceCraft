@@ -38,7 +38,7 @@ public final class ShipServer {
         ServerPlayer p = (ServerPlayer) c.player();
         ShipEntity s = shipOf(p, m.ship());
         if (s == null || !finite(m.pos()) || !finite(m.vel()) || !m.rot().isFinite()) return;
-        Vec3 from = s.position();
+        Vec3 from = s.at();
         double step = from.distanceTo(m.pos());
         if (step > Math.max(MAX_STEP, s.spec().highSpeed() * 0.15) && !(m.jumped() && plausibleJump(s, m.pos()))) {
             LOG.warn("Movimento de nave recusado para {}: {} blocos num tick", p.getScoreboardName(), (int) step);
@@ -50,6 +50,7 @@ public final class ShipServer {
             Fuel.Ship sheet = s.sheet();
             if (sheet != null) s.burn(Fuel.burn(sheet, s.level(), from, m.pos(), Math.clamp(m.main(), 0, 1), Math.clamp(m.vertical(), 0, 1)) * s.spec().mass());
         }
+        if (cruise(s, m)) return;
         s.setPos(m.pos());
         s.setRot(m.rot());
         s.setDeltaMovement(m.vel().scale(0.05));
@@ -60,6 +61,44 @@ public final class ShipServer {
         p.fallDistance = 0;
         p.serverLevel().getChunkSource().move(p);
         if (s.tickCount % 10 == 0 || m.jumped()) prepare(s);
+    }
+
+    /** Acima disto o chao que se ve e o pintado, entao nada precisa carregar embaixo. */
+    private static final double CRUISE_Y = 560, CRUISE_SPEED = 110;
+
+    /**
+     * Nenhum servidor gera chunks a mil blocos por segundo. Alto e rapido, a entidade fica parada onde estava e so a posicao anda;
+     * quando a nave freia ou desce, os chunks do lugar novo sao preparados e ela vai para la de uma vez, sem ninguem ver.
+     */
+    private static boolean cruise(ShipEntity s, Net.State m) {
+        boolean fast = s.level().dimension() == Level.OVERWORLD && m.pos().y > CRUISE_Y && Math.hypot(m.vel().x, m.vel().z) > CRUISE_SPEED && Math.abs(m.pos().x) < 2.99e7 && Math.abs(m.pos().z) < 2.99e7;
+        if (!fast && !s.cruising()) return false;
+        if (!fast && ((ServerLevel) s.level()).isPositionEntityTicking(BlockPos.containing(m.pos()))) { s.setCruise(null); return false; }
+        s.setCruise(m.pos());
+        s.setRot(m.rot());
+        s.setDeltaMovement(m.vel().scale(0.05));
+        s.setPhase(ShipEntity.Phase.FLIGHT);
+        s.setEngine(m.main(), m.vertical(), m.gear());
+        if (s.tickCount % 10 == 0) { if (!fast) hold((ServerLevel) s.level(), m.pos().x, m.pos().z, 3); prepare(s); }
+        return true;
+    }
+
+    /** Sair do jogo em voo rapido salva a nave onde ela estava de verdade. */
+    public static void loggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
+        if (e.getEntity().getVehicle() instanceof ShipEntity s && s.cruising()) { Vec3 at = s.at(); s.setCruise(null); s.setPos(at); s.positionRider(e.getEntity()); }
+    }
+
+    /** Leva a nave para outro ponto do cosmos sem tela. Falso enquanto os chunks de la nao estao prontos: chame de novo no tick seguinte. */
+    public static boolean jump(ShipEntity s, Vec3 dest) {
+        ServerLevel l = (ServerLevel) s.level();
+        if (l.dimension() != ModWorld.COSMOS) return false;
+        if (!l.isPositionEntityTicking(BlockPos.containing(dest))) { hold(l, dest.x, dest.z, 3); return false; }
+        s.setPos(dest);
+        for (var e : s.getPassengers()) {
+            s.positionRider(e);
+            if (e instanceof ServerPlayer p) { l.getChunkSource().move(p); PacketDistributor.sendToPlayer(p, new Net.Correct(dest)); }
+        }
+        return true;
     }
 
     public static void leave(Net.Leave m, IPayloadContext c) {
@@ -106,7 +145,7 @@ public final class ShipServer {
         ServerLevel l = (ServerLevel) s.level();
         double t = l.getDayTime();
         if (l.dimension() == Level.OVERWORLD) {
-            if (s.getY() > PREPARE_UP) {
+            if (s.at().y > PREPARE_UP) {
                 Vector3d e = Frames.toSpace(earth(), 0, earth().baseY() + Frames.SWAP_ALTITUDE, 0, t).pos();
                 hold(l.getServer().getLevel(ModWorld.COSMOS), e.x, e.z, 3);
             }
@@ -140,13 +179,13 @@ public final class ShipServer {
         BlockPos anchor;
         if (m.toSpace()) {
             to = from.getServer().getLevel(ModWorld.COSMOS);
-            if (to == null || from.dimension() != Level.OVERWORLD || s.getY() < earth.baseY() + Frames.SWAP_ALTITUDE - 200) return;
+            if (to == null || from.dimension() != Level.OVERWORLD || s.at().y < earth.baseY() + Frames.SWAP_ALTITUDE - 200) return;
             anchor = new BlockPos(m.anchorX(), 0, m.anchorZ());
-            Vector3d e = Frames.toSpace(earth, s.getX() - anchor.getX(), s.getY() + s.spec().pivot(), s.getZ() - anchor.getZ(), t).pos();
+            Vector3d e = Frames.toSpace(earth, s.at().x - anchor.getX(), s.at().y + s.spec().pivot(), s.at().z - anchor.getZ(), t).pos();
             dest = new Vec3(e.x, e.y - s.spec().pivot(), e.z);
         } else {
             to = from.getServer().overworld();
-            if (!s.inSpace()) return;
+            if (!s.inSpace() || dev.spacecraft.world.Home.destroyed(from.getServer(), "earth")) return;
             anchor = s.anchor();
             Vector3d e = Frames.toSurface(earth, new Vector3d(s.getX(), s.getY() + s.spec().pivot(), s.getZ()), t);
             if (e.y > earth.baseY() + Frames.SWAP_ALTITUDE + 200) return;
@@ -158,6 +197,7 @@ public final class ShipServer {
             return;
         }
         s.setAnchor(anchor);
+        s.setCruise(null);
         for (var e : s.getPassengers()) if (e instanceof ServerPlayer q) PacketDistributor.sendToPlayer(q, new Net.Arm(m.toSpace(), anchor.getX(), anchor.getZ()));
         s.swapping = true;
         s.changeDimension(new DimensionTransition(to, dest, Vec3.ZERO, p.getYRot(), p.getXRot(), DimensionTransition.DO_NOTHING));

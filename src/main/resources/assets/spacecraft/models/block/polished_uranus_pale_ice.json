@@ -1,0 +1,6 @@
+{
+ "parent": "block/cube_all",
+ "textures": {
+  "all": "spacecraft:block/polished_uranus_pale_ice"
+ }
+}

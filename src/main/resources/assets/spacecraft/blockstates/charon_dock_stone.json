@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/charon_dock_stone"
+   },
+   {
+    "model": "spacecraft:block/charon_dock_stone_1"
+   },
+   {
+    "model": "spacecraft:block/charon_dock_stone_2"
+   }
+  ]
+ }
+}

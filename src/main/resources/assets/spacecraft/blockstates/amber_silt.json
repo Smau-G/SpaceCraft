@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/amber_silt"
+   },
+   {
+    "model": "spacecraft:block/amber_silt_1"
+   },
+   {
+    "model": "spacecraft:block/amber_silt_2"
+   }
+  ]
+ }
+}

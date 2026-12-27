@@ -14,7 +14,8 @@
   "radius_u": 5000,
   "period_days": 31,
   "body_radius_u": 320,
-  "tilt_deg": 177
+  "tilt_deg": 177,
+  "parking_u": 416
  },
  "gravity": 0.9,
  "day_ticks": 480000,
@@ -420,6 +421,17 @@
     "acid_bucket",
     "buoyant_membrane"
    ]
+  },
+  {
+   "id": "okrun_forge",
+   "name": "Forja Okrun",
+   "look": "Bacia de pedra preta com lajes flutuando em roda sobre um poço de lava.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "acid_bucket",
+    "minecraft:magma_block"
+   ],
+   "biome": "venus_tessera"
   }
  ],
  "rare": {

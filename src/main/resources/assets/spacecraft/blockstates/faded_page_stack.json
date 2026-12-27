@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/faded_page_stack"
+   },
+   {
+    "model": "spacecraft:block/faded_page_stack_1"
+   }
+  ]
+ }
+}

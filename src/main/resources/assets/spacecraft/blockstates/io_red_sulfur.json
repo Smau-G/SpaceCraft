@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/io_red_sulfur"
+   },
+   {
+    "model": "spacecraft:block/io_red_sulfur_1"
+   },
+   {
+    "model": "spacecraft:block/io_red_sulfur_2"
+   }
+  ]
+ }
+}

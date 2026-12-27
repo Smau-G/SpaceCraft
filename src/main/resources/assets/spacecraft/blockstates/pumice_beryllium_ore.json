@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/pumice_beryllium_ore"
+   },
+   {
+    "model": "spacecraft:block/pumice_beryllium_ore_1"
+   }
+  ]
+ }
+}

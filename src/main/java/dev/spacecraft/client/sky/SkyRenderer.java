@@ -159,6 +159,8 @@ public final class SkyRenderer {
                 if (q.angle() < 0.0045) dot(v, mat, q, before);
             }
         }
+        SkyExtras.paint(v, mat);
+        RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
     }
 

@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab_top",
+ "textures": {
+  "bottom": "spacecraft:block/mirror_metal",
+  "top": "spacecraft:block/mirror_metal",
+  "side": "spacecraft:block/mirror_metal"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/charon_grey_ice"
+   },
+   {
+    "model": "spacecraft:block/charon_grey_ice_1"
+   },
+   {
+    "model": "spacecraft:block/charon_grey_ice_2"
+   }
+  ]
+ }
+}

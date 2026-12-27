@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/nine_ember_rock"
+   },
+   {
+    "model": "spacecraft:block/nine_ember_rock_1"
+   },
+   {
+    "model": "spacecraft:block/nine_ember_rock_2"
+   }
+  ]
+ }
+}

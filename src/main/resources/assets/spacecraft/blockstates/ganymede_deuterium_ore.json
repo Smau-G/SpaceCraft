@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/ganymede_deuterium_ore"
+   },
+   {
+    "model": "spacecraft:block/ganymede_deuterium_ore_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/charon_red_sand"
+   },
+   {
+    "model": "spacecraft:block/charon_red_sand_1"
+   },
+   {
+    "model": "spacecraft:block/charon_red_sand_2"
+   }
+  ]
+ }
+}

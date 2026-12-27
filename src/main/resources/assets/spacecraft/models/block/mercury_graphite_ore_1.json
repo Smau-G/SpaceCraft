@@ -1,0 +1,6 @@
+{
+ "parent": "block/cube_all",
+ "textures": {
+  "all": "spacecraft:block/mercury_graphite_ore_1"
+ }
+}

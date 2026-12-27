@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/callisto_ancient_ice_ore"
+   },
+   {
+    "model": "spacecraft:block/callisto_ancient_ice_ore_1"
+   }
+  ]
+ }
+}

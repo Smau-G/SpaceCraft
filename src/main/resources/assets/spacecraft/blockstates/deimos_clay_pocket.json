@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/deimos_clay_pocket"
+   },
+   {
+    "model": "spacecraft:block/deimos_clay_pocket_1"
+   }
+  ]
+ }
+}

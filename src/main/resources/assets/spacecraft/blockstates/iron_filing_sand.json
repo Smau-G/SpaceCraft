@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/iron_filing_sand"
+   },
+   {
+    "model": "spacecraft:block/iron_filing_sand_1"
+   },
+   {
+    "model": "spacecraft:block/iron_filing_sand_2"
+   }
+  ]
+ }
+}

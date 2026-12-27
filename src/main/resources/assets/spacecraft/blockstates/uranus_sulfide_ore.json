@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/uranus_sulfide_ore"
+   },
+   {
+    "model": "spacecraft:block/uranus_sulfide_ore_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/tarval_shell_stone"
+   },
+   {
+    "model": "spacecraft:block/tarval_shell_stone_1"
+   },
+   {
+    "model": "spacecraft:block/tarval_shell_stone_2"
+   }
+  ]
+ }
+}

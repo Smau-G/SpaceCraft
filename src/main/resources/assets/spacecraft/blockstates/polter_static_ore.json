@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/polter_static_ore"
+   },
+   {
+    "model": "spacecraft:block/polter_static_ore_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/vitral_glass_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/vitral_glass_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/vitral_glass"
+  }
+ }
+}

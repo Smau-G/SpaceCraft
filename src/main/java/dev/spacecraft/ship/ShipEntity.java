@@ -51,6 +51,8 @@ public class ShipEntity extends Entity implements Vessel {
 
     /** Pecas, pintura e avarias; o conteudo e de quem monta as naves. */
     private static final EntityDataAccessor<CompoundTag> PARTS = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    /** Voo muito rapido e alto no Overworld: a entidade espera parada num chunk vivo e a nave de verdade esta aqui. Zero = nao esta. */
+    private static final EntityDataAccessor<BlockPos> CRUISE = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Float> FUEL = SynchedEntityData.defineId(ShipEntity.class, EntityDataSerializers.FLOAT);
 
     public final Quaternionf rotO = new Quaternionf();
@@ -75,6 +77,7 @@ public class ShipEntity extends Entity implements Vessel {
         b.define(ANCHOR, BlockPos.ZERO);
         b.define(PARTS, new CompoundTag());
         b.define(FUEL, 0F);
+        b.define(CRUISE, BlockPos.ZERO);
     }
 
     public String shipId() { return BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath(); }
@@ -95,6 +98,11 @@ public class ShipEntity extends Entity implements Vessel {
         tank = Math.clamp(mb, 0, spec().fuel());
         if (Math.abs(entityData.get(FUEL) - tank) >= 1 || tank == 0) entityData.set(FUEL, (float) tank);
     }
+    private Vec3 cruise;
+    void setCruise(Vec3 at) { cruise = at; entityData.set(CRUISE, at == null ? BlockPos.ZERO : BlockPos.containing(at)); }
+    public boolean cruising() { return !entityData.get(CRUISE).equals(BlockPos.ZERO); }
+    /** Onde a nave esta de verdade; difere de position() so em voo muito rapido. */
+    public Vec3 at() { return !cruising() ? position() : cruise != null ? cruise : Vec3.atBottomCenterOf(entityData.get(CRUISE)); }
     public void burn(double mb) { if (mb > 0) setTank(tank - mb); }
     @Override public int fuel() { return (int) Math.ceil(tank()); }
     @Override public void setFuel(int mb) { setTank(mb); }

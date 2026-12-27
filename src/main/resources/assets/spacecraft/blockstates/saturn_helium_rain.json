@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/saturn_helium_rain"
+   },
+   {
+    "model": "spacecraft:block/saturn_helium_rain_1"
+   }
+  ]
+ }
+}

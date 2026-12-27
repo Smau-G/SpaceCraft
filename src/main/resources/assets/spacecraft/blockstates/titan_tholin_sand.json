@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/titan_tholin_sand"
+   },
+   {
+    "model": "spacecraft:block/titan_tholin_sand_1"
+   },
+   {
+    "model": "spacecraft:block/titan_tholin_sand_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/iapetus_eye_tile"
+   },
+   {
+    "model": "spacecraft:block/iapetus_eye_tile_1"
+   },
+   {
+    "model": "spacecraft:block/iapetus_eye_tile_2"
+   }
+  ]
+ }
+}

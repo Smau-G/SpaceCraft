@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/proxima_soil"
+   },
+   {
+    "model": "spacecraft:block/proxima_soil_1"
+   },
+   {
+    "model": "spacecraft:block/proxima_soil_2"
+   }
+  ]
+ }
+}

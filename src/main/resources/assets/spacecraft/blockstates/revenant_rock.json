@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/revenant_rock"
+   },
+   {
+    "model": "spacecraft:block/revenant_rock_1"
+   },
+   {
+    "model": "spacecraft:block/revenant_rock_2"
+   }
+  ]
+ }
+}

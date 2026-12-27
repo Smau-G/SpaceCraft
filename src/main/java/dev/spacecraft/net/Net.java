@@ -85,6 +85,19 @@ public final class Net {
         }
     }
 
+    /** Corpos fora do lugar e corpos destruidos. */
+    public record Cosmos(java.util.Map<String, org.joml.Vector3d> shifts, java.util.Set<String> destroyed) implements CustomPacketPayload {
+        public static final Type<Cosmos> TYPE = new Type<>(SpaceCraft.id("cosmos_state"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Cosmos> CODEC = StreamCodec.of((b, c) -> {
+            b.writeMap(c.shifts, (o, k) -> o.writeUtf(k), (o, v) -> { o.writeDouble(v.x); o.writeDouble(v.y); o.writeDouble(v.z); });
+            b.writeCollection(c.destroyed, (o, v) -> o.writeUtf(v));
+        }, b -> new Cosmos(b.readMap(o -> o.readUtf(), o -> new org.joml.Vector3d(o.readDouble(), o.readDouble(), o.readDouble())), b.readCollection(java.util.HashSet::new, o -> o.readUtf())));
+        @Override public Type<Cosmos> type() { return TYPE; }
+    }
+
+    /** Destruidos, como o cliente sabe. */
+    public static volatile java.util.Set<String> destroyed = java.util.Set.of();
+
     /** Preenchidos so no cliente. */
     public static java.util.function.Consumer<Earth> onEarth = m -> {};
     public static java.util.function.Consumer<Arm> onArm = a -> {};
@@ -97,6 +110,7 @@ public final class Net {
         r.playToServer(Leave.TYPE, Leave.CODEC, ShipServer::leave);
         r.playToServer(SwapRequest.TYPE, SwapRequest.CODEC, ShipServer::swap);
         r.playToClient(Earth.TYPE, Earth.CODEC, (p, c) -> onEarth.accept(p));
+        r.playToClient(Cosmos.TYPE, Cosmos.CODEC, (p, c) -> { destroyed = p.destroyed(); dev.spacecraft.core.Universe.arrange(p.shifts()); });
         r.playToClient(Arm.TYPE, Arm.CODEC, (p, c) -> onArm.accept(p));
         r.playToClient(Correct.TYPE, Correct.CODEC, (p, c) -> onCorrect.accept(p));
     }

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/miranda_fault_rock"
+   },
+   {
+    "model": "spacecraft:block/miranda_fault_rock_1"
+   },
+   {
+    "model": "spacecraft:block/miranda_fault_rock_2"
+   }
+  ]
+ }
+}

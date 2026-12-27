@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/io_yellow_sulfur_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/io_yellow_sulfur_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/io_yellow_sulfur"
+  }
+ }
+}

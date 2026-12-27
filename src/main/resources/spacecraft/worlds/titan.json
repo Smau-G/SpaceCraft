@@ -1,0 +1,433 @@
+{
+ "id": "titan",
+ "name": {
+  "pt": "Titã",
+  "en": "Titan"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "saturn",
+ "tier": 3,
+ "theme": "Um quase-lar cor de laranja, com chuva, rios e mares de metano, onde um par de asas basta para voar.",
+ "wow": "Você pula de um penhasco, bate as asas duas vezes e já está planando na névoa laranja, enquanto gotas do tamanho de um punho caem devagar ao seu lado no mar negro.",
+ "orbit": {
+  "radius_u": 3000,
+  "period_days": 16,
+  "body_radius_u": 162,
+  "tilt_deg": 0,
+  "parking_u": 222
+ },
+ "gravity": 0.14,
+ "day_ticks": 382700,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1.45,
+  "wind": 0.25,
+  "sound": "Som cheio e grave, viaja longe; chuva em pingos espaçados, quase tambor."
+ },
+ "temperature": {
+  "day": -179,
+  "night": -181,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#B0651E",
+  "horizon": "#E09A3C",
+  "fog": "#C67C2A",
+  "fog_end_chunks": 10,
+  "stars_by_day": false,
+  "sun_scale": 0.13,
+  "bodies": [],
+  "note": "O Sol é uma mancha clara sem borda. Acima do y 300 a névoa acaba, vira uma casca azul fina, e Saturno aparece deitado no horizonte."
+ },
+ "descent": "Duas horas de paraquedas em um minuto: azul, laranja, marrom. A névoa só abre nos últimos 80 blocos e mostra rios ramificados correndo para um mar escuro.",
+ "palette": [
+  "#1E130C",
+  "#4A2A14",
+  "#8A4E1C",
+  "#C67C2A",
+  "#E9B04E",
+  "#3E6E74"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 70,
+  "amplitude": 48,
+  "recipe": "Dunas negras retas e paralelas (15 a 25 de altura, 60 de distância) no equador; planaltos de gelo cortados por rios ramificados; mares e lagos de metano no y 62, alguns com borda erguida como panela. Seixos de gelo redondos nos leitos. Ar denso: velocidade de queda máxima de 6 blocos por segundo, sem dano de queda. Élitro aqui bate asas: apertar pulo no ar dá um impulso de 3 blocos, sem foguete, gastando fome.",
+  "caves": "Grutas de gelo dissolvido com colunas marrons, meio cheias de metano."
+ },
+ "biomes": [
+  {
+   "id": "titan_dune_sea",
+   "name": "Dunas de Fuligem",
+   "share": 0.35,
+   "surface": "titan_tholin_sand",
+   "under": "titan_ice_bedrock",
+   "features": [
+    "dunas paralelas",
+    "vento de planar"
+   ],
+   "mood": "longo, escuro, macio"
+  },
+  {
+   "id": "titan_river_lands",
+   "name": "Terra dos Rios",
+   "share": 0.3,
+   "surface": "titan_cobble_ice",
+   "under": "titan_ice_bedrock",
+   "features": [
+    "cânions ramificados",
+    "seixos redondos",
+    "cachoeiras lentas"
+   ],
+   "mood": "familiar e estranho"
+  },
+  {
+   "id": "titan_methane_sea",
+   "name": "Mar do Kraken",
+   "share": 0.25,
+   "surface": "titan_shore_mud",
+   "under": "titan_ice_bedrock",
+   "features": [
+    "mar liso como espelho",
+    "ilhas que somem",
+    "orquídeas na margem"
+   ],
+   "mood": "preto, quieto, fundo"
+  },
+  {
+   "id": "titan_cryo_highland",
+   "name": "Alto Xanadu",
+   "share": 0.1,
+   "surface": "titan_ice_bedrock",
+   "under": "titan_ice_bedrock",
+   "features": [
+    "penhascos para decolar",
+    "vulcões de água gelada"
+   ],
+   "mood": "claro acima da névoa"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "titan_tholin_sand",
+   "name": "Areia de Tolina",
+   "kind": "falling",
+   "colors": [
+    "#4A2A14",
+    "#3D220F",
+    "#5A351B",
+    "#1E130C"
+   ],
+   "look": "Areia café com ondas finas e grude nas bordas.",
+   "hardness": 0.5
+  },
+  {
+   "id": "titan_ice_bedrock",
+   "name": "Rocha de Gelo",
+   "kind": "ice",
+   "colors": [
+    "#B89A74",
+    "#A6875F",
+    "#CDB18C",
+    "#8F7250"
+   ],
+   "look": "Gelo duro como pedra, bege por fora e azulado nas quinas.",
+   "hardness": 2.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "titan_cobble_ice",
+   "name": "Seixos de Gelo",
+   "kind": "stone",
+   "colors": [
+    "#E0C79C",
+    "#C9AC7C",
+    "#A6875F",
+    "#8A4E1C"
+   ],
+   "look": "Bolas de tamanhos variados com sombra laranja embaixo.",
+   "hardness": 1.2
+  },
+  {
+   "id": "titan_shore_mud",
+   "name": "Lama de Margem",
+   "kind": "soft",
+   "colors": [
+    "#2E1C10",
+    "#3A2416",
+    "#24150B",
+    "#3E6E74"
+   ],
+   "look": "Preta e brilhante, com película azul-petróleo em círculos.",
+   "hardness": 0.6
+  }
+ ],
+ "fluids": [
+  {
+   "id": "liquid_methane",
+   "name": "Metano Líquido",
+   "bucket": "methane_bucket",
+   "colors": [
+    "#1F2E30",
+    "#2E4A4E",
+    "#3E6E74"
+   ],
+   "where": "Mares, lagos, rios e chuva.",
+   "effect": "Mais leve que a água: você afunda em vez de boiar e nada mais rápido. O traje perde calor rápido. Não pega fogo sem oxigênio; perto de vazamento de ar, explode."
+  }
+ ],
+ "plants": [
+  {
+   "id": "tar_reed",
+   "name": "Junco-Piche",
+   "look": "Hastes pretas ocas de 3 a 6 blocos com pluma laranja na ponta, que estalam com o vento.",
+   "use": "Cana leve para andaimes; queimada em forno com ar, dá carvão."
+  },
+  {
+   "id": "cryo_orchid_plant",
+   "name": "Orquídea de Gelo",
+   "look": "Caule torto escuro; a flor só abre na chuva de metano.",
+   "use": "Dá `cryo_orchid` colhida aberta; fechada, não dá nada.",
+   "light": 5
+  }
+ ],
+ "ores": [
+  {
+   "block": "titan_tholin_seam",
+   "drops": "tholin",
+   "host": "titan_ice_bedrock",
+   "y": [
+    20,
+    120
+   ],
+   "vein": 12,
+   "per_chunk": 10,
+   "tool": "stone",
+   "look": "Camada grossa cor de caramelo queimado, pegajosa."
+  },
+  {
+   "block": "titan_salt_ore",
+   "drops": "sodium_salt",
+   "host": "titan_ice_bedrock",
+   "y": [
+    -40,
+    50
+   ],
+   "vein": 6,
+   "per_chunk": 4,
+   "tool": "stone",
+   "look": "Cubos brancos presos no gelo bege."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "haze_glider",
+   "name": "Planador da Névoa",
+   "look": "Mamífero-pipa laranja e fofo, de braços longos ligados por pele fina, cara de lêmure e cauda em leque.",
+   "size": [
+    1.2,
+    0.9
+   ],
+   "hp": 16,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Curioso: voa em formação com você e mostra correntes de ar que sobem. Dorme pendurado nos juncos. Dá seda quando escovado.",
+   "spawn": "Terra dos Rios e penhascos, 3 a 6",
+   "drops": [
+    {
+     "item": "haze_silk",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Três batidas largas e um planeio longo; a cauda abre como freio no pouso."
+  },
+  {
+   "id": "shore_strider",
+   "name": "Palafita",
+   "look": "Corpo pequeno de besouro bege sobre quatro pernas finíssimas de 6 blocos, pés em disco.",
+   "size": [
+    2.5,
+    6.0
+   ],
+   "hp": 34,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Anda em cima do mar sem furar a superfície. Uma corda no corpo e ele puxa barco. Sai correndo da água quando o fundo se mexe.",
+   "spawn": "Mar do Kraken, 2 a 4",
+   "drops": [
+    {
+     "item": "tholin",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.8
+    },
+    {
+     "item": "strider_pad",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Cada pé deixa anel na superfície; corpo quase não balança."
+  },
+  {
+   "id": "slow_leviathan",
+   "name": "Fundo Lento",
+   "look": "Forma negra de 18 blocos, costas de ilha com juncos, oito braços largos como remos e nenhum olho à vista.",
+   "size": [
+    8.0,
+    5.0
+   ],
+   "hp": 260,
+   "damage": 14,
+   "temper": "hostil",
+   "behavior": "Finge ser ilha. Sobe só atrás de luz forte e motor ligado; barco a remo passa livre. Solta o que pegou se sentir oxigênio borbulhando.",
+   "spawn": "Mar fundo, 1 a cada 150 chunks",
+   "drops": [
+    {
+     "item": "leviathan_oil",
+     "count": [
+      3,
+      6
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Braços sobem um a um, devagar, com metano escorrendo em cortina; o puxão leva 30 ticks."
+  },
+  {
+   "id": "tar_hopper",
+   "name": "Rã de Piche",
+   "look": "Rã preta brilhante com barriga laranja.",
+   "size": [
+    0.6,
+    0.5
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Coro na chuva de metano: quando cala, vem onda ou bicho grande. A língua gruda em item caído.",
+   "spawn": "Terra dos Rios, 4 a 9",
+   "drops": [
+    {
+     "item": "tholin",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Papo laranja infla; pulo lento com gotas redondas."
+  },
+  {
+   "id": "dune_strider_spider",
+   "name": "Tecelã da Duna",
+   "look": "Aranha alta de pernas finas com um saco de fuligem.",
+   "size": [
+    1.6,
+    2.2
+   ],
+   "hp": 36,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Estende fios baixos entre dunas. Fio tocado chama; cortado com tesoura vira seda. De élitro, voe acima de 4 blocos.",
+   "spawn": "Dunas de Fuligem, 1 a 2",
+   "drops": [
+    {
+     "item": "haze_silk",
+     "count": [
+      1,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Passo de ponta; puxa o fio com duas pernas."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "methane_flash",
+   "name": "Vazamento de ar",
+   "trigger": "Oxigênio solto (tanque furado, porta aberta) a menos de 6 blocos de metano, com faísca",
+   "effect": "Explosão com força de 2 dinamites.",
+   "warning": "O traje apita \"mistura\" e a chama do fogareiro fica azul por 8 s.",
+   "counter": "Porta dupla na base, apagar tochas, consertar o tanque, usar pedra lisa no lugar de metal que solta faísca."
+  },
+  {
+   "id": "methane_monsoon",
+   "name": "Monção lenta",
+   "trigger": "A cada 4 a 8 dias, dura 10 minutos",
+   "effect": "Gotas grandes derrubam quem voa, rios sobem 6 blocos e levam construções soltas.",
+   "warning": "Nuvens-torre escurecem e os planadores se penduram 60 s antes.",
+   "counter": "Pousar em lugar alto. É também a única hora em que as orquídeas abrem."
+  }
+ ],
+ "structures": [
+  {
+   "id": "parachute_lander",
+   "name": "Pousador da Praia",
+   "look": "Disco pequeno sobre seixos, paraquedas laranja enrolado em juncos, uma luz verde acesa.",
+   "rarity": "1 a cada 250 chunks de rio",
+   "loot": [
+    "basic_circuit",
+    "signal_recorder",
+    "mission_log_titan"
+   ]
+  },
+  {
+   "id": "kraken_lighthouse",
+   "name": "Farol Apagado",
+   "look": "Farol de gelo numa ilha, com a escada arrancada e marcas redondas nas paredes. Alguém pintou \"NÃO ACENDA\".",
+   "rarity": "1 a cada 450 chunks de mar",
+   "loot": [
+    "battery_cell",
+    "oxygen_canister",
+    "star_chart_fragment",
+    "minecraft:trident"
+   ]
+  },
+  {
+   "id": "numi_river_camp",
+   "name": "Tendas do Rio",
+   "look": "Cinco tendas laranja com lanternas em arco, à beira do rio de metano.",
+   "rarity": "1 a cada 350 chunks",
+   "loot": [
+    "methane_bucket",
+    "star_chart_fragment"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "cryo_orchid",
+  "where": "Nas ilhas do mar e nas costas do Fundo Lento, aberta só durante a monção; cerca de 1 planta a cada 300 chunks. Não aceita muda fora de Titã.",
+  "use": "Base do soro de recuperação: salva quem morreria de frio, pressão ou radiação, uma vez.",
+  "look": "Flor de pétalas de vidro alaranjado com miolo azul que solta frio."
+ },
+ "music": "Clarinete baixo, chuva em madeira, harmonia quente.",
+ "disc": {
+  "item": "music_disc_titan",
+  "structure": "parachute_lander",
+  "where": "Dobrado dentro do paraquedas laranja."
+ }
+}

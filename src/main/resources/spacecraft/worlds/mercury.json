@@ -1,0 +1,477 @@
+{
+ "id": "mercury",
+ "name": {
+  "pt": "Mercúrio",
+  "en": "Mercury"
+ },
+ "system": "sol",
+ "kind": "planet",
+ "parent": "sun",
+ "tier": 2,
+ "theme": "Uma fuga a pé: o amanhecer que mata vem andando atrás de você.",
+ "wow": "Você olha para trás e vê a linha do amanhecer vindo pela planície: as pontas das montanhas acendem uma por uma em ouro branco, e a rocha começa a estalar.",
+ "orbit": {
+  "radius_u": 3000,
+  "period_days": 12,
+  "body_radius_u": 190,
+  "tilt_deg": 0,
+  "parking_u": 250
+ },
+ "gravity": 0.38,
+ "day_ticks": 576000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Silêncio e, pelas botas, a rocha estalando quando esquenta ou esfria."
+ },
+ "temperature": {
+  "day": 430,
+  "night": -180,
+  "swing_s": 20
+ },
+ "radiation": 2,
+ "sky": {
+  "top": "#040303",
+  "horizon": "#1A100A",
+  "fog": "#0E0907",
+  "fog_end_chunks": 32,
+  "sunset": [
+   "#FFF3D0",
+   "#F2A23A"
+  ],
+  "stars_by_day": true,
+  "sun_scale": 2.6,
+  "bodies": [
+   {
+    "id": "venus",
+    "scale": 0.1,
+    "note": "A estrela mais forte da noite, creme."
+   },
+   {
+    "id": "earth",
+    "scale": 0.05,
+    "note": "Ponto azul com um pontinho cinza ao lado."
+   }
+  ],
+  "note": "A luz depende da posição leste-oeste do jogador, não só da hora. A coroa do Sol aparece antes do disco, como cabelos brancos no horizonte. Em alguns amanheceres o Sol sobe, para, volta e sobe de novo, como no Mercúrio de verdade."
+ },
+ "descent": "O filtro da janela escurece sozinho; a nave desce pelo lado da noite, seguindo a faixa cor de cobre entre o branco cegante e o preto.",
+ "palette": [
+  "#1C1715",
+  "#3A302B",
+  "#5E4D42",
+  "#8C715C",
+  "#F2A23A",
+  "#9CC7E8"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 72,
+  "amplitude": 50,
+  "recipe": "Planícies de lava antiga cortadas por escarpas: degraus tortos e longos de 25 a 60 blocos, feitos quando o planeta encolheu. Crateras com raios claros de até 200 blocos de comprimento. Poços azuis rasos (4 a 10 de fundo, borda reta) dentro das crateras. A volta ao mundo tem 28.800 blocos e a linha do amanhecer anda 1 bloco por segundo para oeste. A faixa morna, entre o frio e o fogo, tem 900 blocos.",
+  "caves": "Fendas na base das escarpas, altas e estreitas, sempre na sombra: é onde se passa o dia."
+ },
+ "biomes": [
+  {
+   "id": "mercury_scorched_plain",
+   "name": "Planície Tostada",
+   "share": 0.45,
+   "surface": "mercury_dust",
+   "under": "mercury_rock",
+   "features": [
+    "raios de cratera",
+    "campo aberto sem sombra"
+   ],
+   "mood": "exposto, com pressa"
+  },
+  {
+   "id": "mercury_scarps",
+   "name": "Escarpas do Encolhimento",
+   "share": 0.25,
+   "surface": "mercury_rock",
+   "under": "mercury_rock",
+   "features": [
+    "paredões tortos",
+    "fendas de sombra",
+    "cromo à vista"
+   ],
+   "mood": "abrigo e atraso ao mesmo tempo",
+   "temperature": {
+    "day": 380,
+    "night": -175
+   }
+  },
+  {
+   "id": "mercury_hollows",
+   "name": "Poços Azuis",
+   "share": 0.2,
+   "surface": "mercury_hollow_stone",
+   "under": "mercury_graphite_rock",
+   "features": [
+    "buracos claros",
+    "brilho azulado de longe"
+   ],
+   "mood": "delicado, quase vivo",
+   "temperature": {
+    "day": 300,
+    "night": -180
+   }
+  },
+  {
+   "id": "mercury_polar_shadow",
+   "name": "Cratera do Polo",
+   "share": 0.1,
+   "surface": "mercury_graphite_rock",
+   "under": "mercury_rock",
+   "features": [
+    "gelo escondido",
+    "borda sempre acesa, fundo sempre negro"
+   ],
+   "mood": "único descanso do planeta",
+   "temperature": {
+    "day": -170,
+    "night": -180
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mercury_dust",
+   "name": "Pó de Mercúrio",
+   "kind": "falling_soft",
+   "colors": [
+    "#5E4D42",
+    "#54443A",
+    "#6B584B",
+    "#8C715C"
+   ],
+   "look": "Pó marrom-café com grãos claros em diagonal.",
+   "hardness": 0.5
+  },
+  {
+   "id": "mercury_rock",
+   "name": "Rocha de Mercúrio",
+   "kind": "stone",
+   "colors": [
+    "#3A302B",
+    "#443832",
+    "#302723",
+    "#5E4D42"
+   ],
+   "look": "Pedra marrom-escura com dobras curtas, como papel amassado.",
+   "hardness": 2.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "mercury_graphite_rock",
+   "name": "Rocha de Grafite",
+   "kind": "stone",
+   "colors": [
+    "#1C1715",
+    "#26201D",
+    "#141010",
+    "#3A3634"
+   ],
+   "look": "Quase preta, com riscos de lápis brilhantes na horizontal.",
+   "hardness": 1.6,
+   "family": [
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "mercury_hollow_stone",
+   "name": "Pedra Azul Oca",
+   "kind": "stone",
+   "colors": [
+    "#9CC7E8",
+    "#7BA9CE",
+    "#C3E0F2",
+    "#5B86AB"
+   ],
+   "look": "Azul-clara cheia de furinhos, como queijo.",
+   "hardness": 1.0,
+   "family": [
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "mercury_sun_glaze",
+   "name": "Rocha Vitrificada",
+   "kind": "glass",
+   "colors": [
+    "#F2A23A",
+    "#D07F22",
+    "#FFD27A",
+    "#8A4E16"
+   ],
+   "look": "Crosta âmbar com reflexo largo. Só aparece no lado do dia, brilha 3 minutos depois que a sombra chega.",
+   "hardness": 0.8,
+   "light": 4
+  }
+ ],
+ "ores": [
+  {
+   "block": "mercury_chromium_ore",
+   "drops": "raw_chromium",
+   "host": "mercury_rock",
+   "y": [
+    -20,
+    110
+   ],
+   "vein": 6,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Cubinhos prateados espelhados que refletem a cor do céu."
+  },
+  {
+   "block": "mercury_graphite_ore",
+   "drops": "carbon_dust",
+   "host": "mercury_graphite_rock",
+   "y": [
+    -64,
+    90
+   ],
+   "vein": 10,
+   "per_chunk": 7,
+   "tool": "stone",
+   "look": "Lâminas pretas brilhantes empilhadas."
+  },
+  {
+   "block": "mercury_sulfur_ore",
+   "drops": "sulfur",
+   "host": "mercury_hollow_stone",
+   "y": [
+    50,
+    100
+   ],
+   "vein": 5,
+   "per_chunk": 4,
+   "tool": "stone",
+   "look": "Pontos amarelo-pálidos dentro dos furos."
+  },
+  {
+   "block": "mercury_core_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "mercury_rock",
+   "y": [
+    -64,
+    40
+   ],
+   "vein": 14,
+   "per_chunk": 14,
+   "tool": "stone",
+   "look": "Manchas grandes de ferro, mais ricas quanto mais fundo."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "dawn_nomad",
+   "name": "Nômade da Aurora",
+   "look": "Bicho baixo e largo como um besouro do tamanho de um boi, casco espelhado em placas, seis pernas finas, cabeça pequena com viseira escura.",
+   "size": [
+    2.0,
+    1.5
+   ],
+   "hp": 44,
+   "damage": 5,
+   "temper": "neutro",
+   "behavior": "Caravanas andam sem parar na faixa morna, a 1 bloco por segundo. Elas marcam o caminho seguro: se a caravana corre, corra. Deixa pôr carga nas costas em troca de carvão.",
+   "spawn": "Faixa do amanhecer, 5 a 9 em fila",
+   "drops": [
+    {
+     "item": "mirror_scale",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Passo firme em dois grupos de três pernas; as placas inclinam para rebater o Sol."
+  },
+  {
+   "id": "glare_mantis",
+   "name": "Louva-Sol",
+   "look": "Louva-a-deus alto de vidro âmbar, foices finas, um disco polido no peito.",
+   "size": [
+    1.0,
+    2.2
+   ],
+   "hp": 36,
+   "damage": 7,
+   "temper": "hostil",
+   "behavior": "Fica no lado aceso e aponta o disco para focar um raio no jogador. Não entra na sombra. Escudo ou bloco polido devolve o raio.",
+   "spawn": "Lado do dia, 1 a 2",
+   "drops": [
+    {
+     "item": "focus_lens_shell",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Balança devagar como folha; 25 ticks de brilho crescente no peito antes do raio."
+  },
+  {
+   "id": "shade_gecko",
+   "name": "Lagartixa de Sombra",
+   "look": "Lagartixa marrom-escura de cauda larga, dedos redondos, olhos azul-claros.",
+   "size": [
+    0.6,
+    0.3
+   ],
+   "hp": 6,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Mora nas fendas e corre para a sombra mais funda. Segui-la leva ao abrigo mais próximo.",
+   "spawn": "Escarpas e poços, 2 a 4",
+   "drops": [
+    {
+     "item": "carbon_dust",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Corre em S e congela no lugar; levanta duas patas por vez quando o chão está quente."
+  },
+  {
+   "id": "slag_beetle",
+   "name": "Rola-Escória",
+   "look": "Besouro prateado que empurra uma bola de metal derretido.",
+   "size": [
+    0.9,
+    0.8
+   ],
+   "hp": 20,
+   "damage": 4,
+   "temper": "neutro",
+   "behavior": "Rola a bola na frente da linha do dia; ela endurece à noite e vira cromo. Roubar a bola quente queima.",
+   "spawn": "Planície Tostada, 1 a 3",
+   "drops": [
+    {
+     "item": "raw_chromium",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Planta bananeira e empurra com as patas de trás."
+  },
+  {
+   "id": "hollow_bloom",
+   "name": "Medusa dos Poços",
+   "look": "Disco azul-claro que respira dentro dos buracos, com franja de cristal.",
+   "size": [
+    1.4,
+    0.5
+   ],
+   "hp": 16,
+   "damage": 3,
+   "temper": "territorial",
+   "behavior": "Tampa os poços de dia para guardar o frio. Pular em cima dela joga você 12 blocos para o alto.",
+   "spawn": "Poços Azuis, 1 por poço",
+   "drops": [
+    {
+     "item": "sulfur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Incha por 2 s, solta um sopro e murcha."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "chasing_dawn",
+   "name": "Amanhecer mortal",
+   "trigger": "A linha de luz anda 1 bloco por segundo para oeste, sem parar",
+   "effect": "430 °C: traje sem isolamento dura 40 s, baterias e máquinas expostas queimam.",
+   "warning": "Coroa branca no horizonte 3 minutos antes; picos acendem; o traje toca um sino cada vez mais rápido.",
+   "counter": "Andar para oeste, dormir em fenda, ou casa com teto de 3 blocos coberto de `mirror_scale`."
+  },
+  {
+   "id": "mercury_solar_flare",
+   "name": "Erupção solar",
+   "trigger": "A cada 2 a 5 dias, dura 2 minutos",
+   "effect": "Radiação sobe para 3 e o painel solar rende o triplo, mas pode queimar.",
+   "warning": "Alça de fogo sobe da borda do Sol e o rádio chia por 40 s.",
+   "counter": "Ficar atrás de 4 blocos de rocha e desligar os painéis."
+  }
+ ],
+ "structures": [
+  {
+   "id": "walking_refuge",
+   "name": "Refúgio Andante",
+   "look": "Casinha-trator de oito esteiras que parou de fugir do Sol, metade queimada, metade intacta.",
+   "rarity": "1 a cada 220 chunks",
+   "loot": [
+    "basic_circuit",
+    "solar_cell",
+    "battery_cell",
+    "mission_log_mercury"
+   ]
+  },
+  {
+   "id": "mirror_garden",
+   "name": "Jardim de Espelhos",
+   "look": "Doze espelhos de cromo em círculo, apontados para uma torre negra. Acesos pelo amanhecer, abrem a porta da torre por 60 s.",
+   "rarity": "1 a cada 450 chunks",
+   "loot": [
+    "raw_chromium",
+    "star_chart_fragment",
+    "minecraft:diamond"
+   ]
+  },
+  {
+   "id": "okrun_statue_field",
+   "name": "Campo das Estátuas",
+   "look": "Dezenas de Okrun parados em meia caminhada, apagados. Ao nascer do sol, acendem um por um.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "minecraft:obsidian",
+    "basic_circuit"
+   ],
+   "biome": "mercury_scarps"
+  }
+ ],
+ "rare": {
+  "item": "sun_diamond",
+  "where": "Nasce só no lado do dia, no centro de poços azuis de borda vitrificada, nos primeiros 90 s depois que a luz chega; depois racha e some. Cerca de 1 a cada 300 chunks.",
+  "use": "Lente da broca a laser, que corta os minérios mais duros.",
+  "look": "Diamante cor de mel com um sol branco preso no meio."
+ },
+ "music": "Relógio de cordas dedilhadas que acelera quando a luz chega perto.",
+ "disc": {
+  "item": "music_disc_mercury",
+  "structure": "walking_refuge",
+  "where": "No refúgio que anda na frente da luz, na parede do lado da sombra."
+ },
+ "heat_haze": {
+  "strength": 1,
+  "when": "de dia"
+ }
+}

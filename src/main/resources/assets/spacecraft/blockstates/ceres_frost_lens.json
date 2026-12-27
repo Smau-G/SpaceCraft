@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/ceres_frost_lens"
+   },
+   {
+    "model": "spacecraft:block/ceres_frost_lens_1"
+   }
+  ]
+ }
+}

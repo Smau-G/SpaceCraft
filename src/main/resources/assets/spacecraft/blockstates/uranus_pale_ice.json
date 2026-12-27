@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/uranus_pale_ice"
+   },
+   {
+    "model": "spacecraft:block/uranus_pale_ice_1"
+   },
+   {
+    "model": "spacecraft:block/uranus_pale_ice_2"
+   }
+  ]
+ }
+}

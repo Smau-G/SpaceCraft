@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/wave_prismarine_ore"
+   },
+   {
+    "model": "spacecraft:block/wave_prismarine_ore_1"
+   }
+  ]
+ }
+}

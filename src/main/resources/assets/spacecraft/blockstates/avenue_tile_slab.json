@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/avenue_tile_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/avenue_tile_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/avenue_tile"
+  }
+ }
+}

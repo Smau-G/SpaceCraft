@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/callisto_dust"
+   },
+   {
+    "model": "spacecraft:block/callisto_dust_1"
+   },
+   {
+    "model": "spacecraft:block/callisto_dust_2"
+   }
+  ]
+ }
+}

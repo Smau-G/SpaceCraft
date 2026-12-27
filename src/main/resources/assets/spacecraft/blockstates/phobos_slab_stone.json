@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/phobos_slab_stone"
+   },
+   {
+    "model": "spacecraft:block/phobos_slab_stone_1"
+   },
+   {
+    "model": "spacecraft:block/phobos_slab_stone_2"
+   }
+  ]
+ }
+}

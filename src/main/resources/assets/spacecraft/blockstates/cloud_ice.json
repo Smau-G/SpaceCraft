@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/cloud_ice"
+   },
+   {
+    "model": "spacecraft:block/cloud_ice_1"
+   },
+   {
+    "model": "spacecraft:block/cloud_ice_2"
+   }
+  ]
+ }
+}

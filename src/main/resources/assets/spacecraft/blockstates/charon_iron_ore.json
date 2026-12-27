@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/charon_iron_ore"
+   },
+   {
+    "model": "spacecraft:block/charon_iron_ore_1"
+   }
+  ]
+ }
+}

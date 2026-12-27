@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/callisto_annal_stone"
+   },
+   {
+    "model": "spacecraft:block/callisto_annal_stone_1"
+   },
+   {
+    "model": "spacecraft:block/callisto_annal_stone_2"
+   }
+  ]
+ }
+}

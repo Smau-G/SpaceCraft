@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/ceres_salt_crust",
+  "top": "spacecraft:block/ceres_salt_crust",
+  "side": "spacecraft:block/ceres_salt_crust"
+ }
+}

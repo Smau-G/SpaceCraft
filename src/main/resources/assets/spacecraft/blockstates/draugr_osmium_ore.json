@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/draugr_osmium_ore"
+   },
+   {
+    "model": "spacecraft:block/draugr_osmium_ore_1"
+   }
+  ]
+ }
+}

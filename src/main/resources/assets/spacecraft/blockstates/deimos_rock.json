@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/deimos_rock"
+   },
+   {
+    "model": "spacecraft:block/deimos_rock_1"
+   },
+   {
+    "model": "spacecraft:block/deimos_rock_2"
+   }
+  ]
+ }
+}

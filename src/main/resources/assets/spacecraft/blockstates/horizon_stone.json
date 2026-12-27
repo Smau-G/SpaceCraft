@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/horizon_stone"
+   },
+   {
+    "model": "spacecraft:block/horizon_stone_1"
+   },
+   {
+    "model": "spacecraft:block/horizon_stone_2"
+   }
+  ]
+ }
+}

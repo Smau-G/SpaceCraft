@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/phobos_rock"
+   },
+   {
+    "model": "spacecraft:block/phobos_rock_1"
+   },
+   {
+    "model": "spacecraft:block/phobos_rock_2"
+   }
+  ]
+ }
+}

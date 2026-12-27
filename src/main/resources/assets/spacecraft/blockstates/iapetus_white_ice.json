@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/iapetus_white_ice"
+   },
+   {
+    "model": "spacecraft:block/iapetus_white_ice_1"
+   },
+   {
+    "model": "spacecraft:block/iapetus_white_ice_2"
+   }
+  ]
+ }
+}

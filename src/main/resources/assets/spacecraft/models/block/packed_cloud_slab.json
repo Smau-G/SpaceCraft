@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/packed_cloud",
+  "top": "spacecraft:block/packed_cloud",
+  "side": "spacecraft:block/packed_cloud"
+ }
+}

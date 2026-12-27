@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/saturn_ring_rubble"
+   },
+   {
+    "model": "spacecraft:block/saturn_ring_rubble_1"
+   },
+   {
+    "model": "spacecraft:block/saturn_ring_rubble_2"
+   }
+  ]
+ }
+}

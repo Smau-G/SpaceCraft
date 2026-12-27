@@ -53,6 +53,8 @@ public final class CosmosGenerator extends ChunkGenerator {
             for (JsonElement e : t.body.def.json.getAsJsonArray("ores")) {
                 JsonObject o = e.getAsJsonObject();
                 var y = o.getAsJsonArray("y");
+                String on = "spacecraft:" + o.get("host").getAsString();
+                if (!t.body.def.json.getAsJsonArray("blocks").asList().stream().anyMatch(x -> on.endsWith(":" + x.getAsJsonObject().get("id").getAsString()))) continue;
                 BlockState host = parse("spacecraft:" + o.get("host").getAsString());
                 ores.add(new Ore(parse("spacecraft:" + o.get("block").getAsString()), host, y.get(0).getAsInt(), y.get(1).getAsInt(),
                         (int) WorldDef.num(o, "vein", 6), (int) WorldDef.num(o, "per_chunk", 4),

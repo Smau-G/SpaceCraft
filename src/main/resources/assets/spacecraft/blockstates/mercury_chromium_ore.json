@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/mercury_chromium_ore"
+   },
+   {
+    "model": "spacecraft:block/mercury_chromium_ore_1"
+   }
+  ]
+ }
+}

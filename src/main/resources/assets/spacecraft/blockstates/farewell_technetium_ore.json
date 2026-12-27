@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/farewell_technetium_ore"
+   },
+   {
+    "model": "spacecraft:block/farewell_technetium_ore_1"
+   }
+  ]
+ }
+}

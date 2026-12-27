@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/rain_glass_drift"
+   },
+   {
+    "model": "spacecraft:block/rain_glass_drift_1"
+   }
+  ]
+ }
+}

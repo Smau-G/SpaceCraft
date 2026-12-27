@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/fin_thorium_ore"
+   },
+   {
+    "model": "spacecraft:block/fin_thorium_ore_1"
+   }
+  ]
+ }
+}

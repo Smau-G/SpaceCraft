@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/neptune_cirrus"
+   },
+   {
+    "model": "spacecraft:block/neptune_cirrus_1"
+   },
+   {
+    "model": "spacecraft:block/neptune_cirrus_2"
+   }
+  ]
+ }
+}

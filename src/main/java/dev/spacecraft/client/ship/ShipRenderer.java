@@ -17,6 +17,7 @@ public class ShipRenderer extends EntityRenderer<ShipEntity> {
     public ShipRenderer(EntityRendererProvider.Context c) { super(c);  }
 
     @Override public void render(ShipEntity s, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
+        if (s.cruising()) return;
         if (ShipClientHooks.isLocal(s)) return;
         shadowRadius = (float) (s.spec().width() * 0.41);
         ShipPose p = new ShipPose();

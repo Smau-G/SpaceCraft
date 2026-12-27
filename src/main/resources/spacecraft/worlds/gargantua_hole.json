@@ -1,0 +1,409 @@
+{
+ "id": "gargantua_hole",
+ "name": {
+  "pt": "Gargântua",
+  "en": "Gargantua"
+ },
+ "system": "gargantua",
+ "kind": "black_hole",
+ "parent": null,
+ "tier": 6,
+ "theme": "Um buraco no céu com um rio de fogo em volta, onde chegar perto custa anos.",
+ "wow": "O disco dourado passa na frente da sombra e, dobrado pela gravidade, aparece também por cima e por baixo dela; o som some e o relógio da nave começa a correr diferente do relógio de casa.",
+ "orbit": {
+  "radius_u": 0,
+  "period_days": 0,
+  "body_radius_u": 2400,
+  "tilt_deg": 7,
+  "region_radius_u": 320,
+  "parking_u": 3120
+ },
+ "gravity": 0.03,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Casco gemendo em notas graves; perto da borda, só o coração do jogador."
+ },
+ "temperature": {
+  "day": 120,
+  "night": -200,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "sky": {
+  "top": "#020204",
+  "horizon": "#0A0604",
+  "fog": "#050304",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 0,
+  "bodies": [
+   {
+    "id": "milky_way",
+    "scale": 6.0,
+    "note": "A Via Láctea inteira, em espiral. Um pontinho piscante marca o Sol, se o mapa estiver ligado."
+   },
+   {
+    "id": "shallows",
+    "scale": 0.3,
+    "note": "Gota azul-cinza junto do disco."
+   }
+  ]
+ },
+ "descent": "Não há pouso. A nave entra na faixa externa do disco: faíscas douradas, depois poeira, depois rochas em fila que correm todas para o mesmo lado.",
+ "palette": [
+  "#000000",
+  "#1A0C08",
+  "#6A2A12",
+  "#D8782A",
+  "#FFD08A",
+  "#FFF6E4"
+ ],
+ "accretion_disk": {
+  "look": "Disco fino em 24 faixas, branco-creme por dentro, âmbar no meio, marrom fora. O lado que vem na direção do jogador é 30% mais claro. Anel fotônico: linha branca de 1 pixel colada na sombra. Textura desenhada em pixels largos, coerente com o jogo.",
+  "render": "Quadro virado para a câmera com sombreador que curva o raio num único passo por pixel e lê a textura das faixas. Reserva sem sombreador: três malhas (disco, arco de cima, arco de baixo). Meta: menos de 1,5 ms em resolução média.",
+  "motion": "Faixa interna dá volta em 40 s, externa em 6 minutos."
+ },
+ "terrain": {
+  "y": [
+   0,
+   320
+  ],
+  "base_y": 192,
+  "amplitude": 120,
+  "recipe": "Campo de fragmentos dentro da faixa externa do disco: rochas achatadas de 10 a 45 de raio, orientadas ao centro como folhas num ralo. Metade de cada rocha virada para o buraco é vidro derretido.",
+  "caves": "Rachaduras radiais que apontam para o buraco."
+ },
+ "biomes": [
+  {
+   "id": "disk_outer_shoals",
+   "name": "Baixios do Disco",
+   "share": 0.55,
+   "surface": "disk_slag",
+   "under": "disk_slag",
+   "features": [
+    "rochas em fila",
+    "poeira dourada"
+   ],
+   "mood": "rio lento e brilhante"
+  },
+  {
+   "id": "disk_glass_fall",
+   "name": "Queda de Vidro",
+   "share": 0.3,
+   "surface": "stretched_glass",
+   "under": "disk_slag",
+   "features": [
+    "rochas esticadas em fio",
+    "dilatação forte"
+   ],
+   "mood": "tudo puxado para um ponto"
+  },
+  {
+   "id": "disk_last_ledge",
+   "name": "Última Beirada",
+   "share": 0.15,
+   "surface": "horizon_stone",
+   "under": "horizon_stone",
+   "features": [
+    "plataformas pretas estáveis",
+    "singularity_shard"
+   ],
+   "mood": "silêncio e vertigem",
+   "temperature": {
+    "day": 340,
+    "night": -120
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "disk_slag",
+   "name": "Escória do Disco",
+   "kind": "stone",
+   "colors": [
+    "#6A2A12",
+    "#54200E",
+    "#843A1C",
+    "#D8782A"
+   ],
+   "look": "Pedra marrom com riscos dourados, todos na mesma direção.",
+   "hardness": 2.6,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "stretched_glass",
+   "name": "Vidro Esticado",
+   "kind": "glass",
+   "colors": [
+    "#FFD08A",
+    "#E8A050",
+    "#FFF0CC",
+    "#B06828"
+   ],
+   "look": "Gotas âmbar compridas, mais finas de um lado. Desenho próprio para cada face, sem esticar textura.",
+   "hardness": 1.2,
+   "light": 7
+  },
+  {
+   "id": "horizon_stone",
+   "name": "Pedra do Horizonte",
+   "kind": "stone",
+   "colors": [
+    "#050406",
+    "#0E0A10",
+    "#1A141C",
+    "#FFD08A"
+   ],
+   "look": "Preto quase total com borda dourada só na face virada para o disco.",
+   "hardness": 12.0,
+   "family": [
+    "polished",
+    "slab"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "disk_event_ore",
+   "drops": "event_dust",
+   "host": "disk_slag",
+   "y": [
+    60,
+    320
+   ],
+   "vein": 6,
+   "per_chunk": 6,
+   "tool": "netherite_or_drill",
+   "look": "Pó preto que apaga os pixels em volta, com aro âmbar."
+  },
+  {
+   "block": "disk_iridium_ore",
+   "drops": "raw_iridium",
+   "host": "disk_slag",
+   "y": [
+    60,
+    320
+   ],
+   "vein": 3,
+   "per_chunk": 3,
+   "tool": "netherite_or_drill",
+   "look": "Escamas arco-íris em fio."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "disk_drifter",
+   "name": "Contra-Corrente",
+   "look": "Peixe-vela de luz âmbar, 6 blocos, corpo fino como arame e uma vela preta.",
+   "size": [
+    2.0,
+    1.2
+   ],
+   "hp": 90,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Nada sempre para fora. Seguir o cardume é a rota mais segura para escapar da puxada.",
+   "spawn": "Baixios, 4 a 9",
+   "drops": [
+    {
+     "item": "event_dust",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Nado curto e forte contra o rio; a vela vira para pegar luz."
+  },
+  {
+   "id": "stretch_eel",
+   "name": "Espicha",
+   "look": "Enguia clara que fica comprida perto do buraco e curta longe.",
+   "size": [
+    3.0,
+    0.5
+   ],
+   "hp": 36,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "O comprimento dela mede a maré: passou de 20 blocos, volte.",
+   "spawn": "Queda de Vidro, 1 a 3",
+   "drops": [
+    {
+     "item": "event_dust",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Estica e encolhe como elástico lento."
+  },
+  {
+   "id": "late_gull",
+   "name": "Gaivota Atrasada",
+   "look": "Ave escura cuja sombra dourada chega 1 s depois.",
+   "size": [
+    0.9,
+    0.8
+   ],
+   "hp": 12,
+   "damage": 2,
+   "temper": "pacífico",
+   "behavior": "O atraso da sombra cresce onde o tempo corre mais devagar.",
+   "spawn": "Baixios do Disco, 3 a 6",
+   "drops": [
+    {
+     "item": "event_dust",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "A ave passa; a imagem segue atrás."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "tidal_pull",
+   "name": "Maré do buraco",
+   "trigger": "Sempre; cresce por zona",
+   "effect": "Puxa jogador e nave: 1, 3 e 7 blocos por segundo nas zonas média, próxima e borda. Na borda, 4 de dano por segundo sem `grav_anchor`.",
+   "warning": "Poeira da tela vira riscos; o casco geme mais grave a cada zona e o painel mostra se o motor ainda vence.",
+   "counter": "Nave de nível 6 ou `grav_anchor`; usar combustível em tangente, não para fora; seguir Contra-Correntes."
+  },
+  {
+   "id": "disk_flare",
+   "name": "Onda do disco",
+   "trigger": "A cada 12 a 18 minutos",
+   "effect": "Anel claro corre para fora: 10 de dano e motor parado por 5 s.",
+   "warning": "Um ponto branco surge na faixa interna e dá uma volta inteira, 40 s.",
+   "counter": "Atrás de rocha ou acima do plano do disco."
+  }
+ ],
+ "time_dilation": {
+  "zones": [
+   {
+    "id": "outer",
+    "name": "Longe",
+    "distance_u": [
+     9000,
+     30000
+    ],
+    "factor": 1
+   },
+   {
+    "id": "middle",
+    "name": "Média",
+    "distance_u": [
+     6000,
+     9000
+    ],
+    "factor": 4
+   },
+   {
+    "id": "near",
+    "name": "Próxima",
+    "distance_u": [
+     3600,
+     6000
+    ],
+    "factor": 20
+   },
+   {
+    "id": "edge",
+    "name": "Borda",
+    "distance_u": [
+     2400,
+     3600
+    ],
+    "factor": 60
+   }
+  ],
+  "rules": [
+   "O servidor nunca muda o tick. Quem está em zona lenta joga em velocidade normal.",
+   "Cada jogador tem `time_debt` (long, salvo por UUID). A cada segundo em zona: soma 20 x (fator - 1).",
+   "Ao sair da zona, a dívida vira um salto. Teto de 90 dias do jogo (2.160.000 ticks) por visita, configurável.",
+   "O salto só mexe em chunks marcados por `chrono_anchor` do jogador ou da equipe (até 25 por âncora) com a opção Aceitar Salto ligada. Terreno de outros e chunks sem âncora ficam iguais.",
+   "Plantas: tentativas extras de crescimento = salto x randomTickSpeed / 4096 por bloco. Máquinas: rodam o salto em lote e param quando acaba insumo, energia ou espaço. Filhotes crescem; aldeões, monstros e itens no chão ficam fora.",
+   "Se vários da mesma equipe saem juntos, vale o maior salto, nunca a soma.",
+   "A fila processa no máximo 200 blocos por tick e guarda o resto se o servidor desligar. Quem está na base vê tudo crescer em poucos segundos, com aviso antes.",
+   "Calendário: o contador pessoal avança sempre. O contador de dias do mundo só avança com `dilation.world_day=all_agree`: todos os jogadores online aceitam no aviso. Padrão: `personal`. A hora do dia não muda.",
+   "Desconectar dentro da zona pausa a dívida. Morrer nela cobra a dívida normalmente.",
+   "Rádio: mensagens de quem está na zona próxima chegam atrasadas de 5 a 20 s e com voz mais grave para quem está fora. Só enfeite; pode desligar."
+  ],
+  "ui": "Dois relógios no painel: o seu e o de casa. O de casa corre a olhos vistos. Ao sair, a tela mostra quantos dias passaram e o que mudou em cada âncora."
+ },
+ "falling_in": {
+  "steps": [
+   "Borda: imagem do universo atrás fecha num círculo que encolhe por 20 s.",
+   "Com a nave: ela se desfaz em linhas de luz em 8 s. O que estava no porão vai para `lost_hold`, recuperável perto do buraco de minhoca, com o custo de 1 singularity_shard.",
+   "Com `singularity_shard` no traje e `grav_anchor` ligado: o jogador acorda na Estante Sem Fim, com inventário intacto.",
+   "Sem os dois: morte normal, com o túmulo flutuando na Zona Média. A mensagem de morte diz quantos dias se passaram em casa."
+  ],
+  "no_softlock": "O primeiro singularity_shard se colhe na Última Beirada, sem precisar cair."
+ },
+ "structures": [
+  {
+   "id": "long_wait_station",
+   "name": "Estação da Longa Espera",
+   "look": "Roda de doze módulos girando devagar na zona de fora, com um calendário de parede de 23 anos riscado à mão. Referência ao custo do tempo.",
+   "rarity": "1 por sistema, fixa",
+   "loot": [
+    "mission_log_gargantua_hole",
+    "battery_cell",
+    "oxygen_canister"
+   ]
+  },
+  {
+   "id": "stretched_hull",
+   "name": "Casco em Fio",
+   "look": "Nave puxada em espiral, 80 blocos de comprimento e 3 de largura.",
+   "rarity": "1 a cada 300 chunks da Queda",
+   "loot": [
+    "star_chart_fragment",
+    "basic_circuit",
+    "event_dust"
+   ]
+  },
+  {
+   "id": "hael_threshold",
+   "name": "Limiar Hael",
+   "look": "Arco fino na última margem. As pegadas saem dele e encurtam até sumir.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "event_dust"
+   ],
+   "biome": "disk_last_ledge"
+  }
+ ],
+ "rare": {
+  "item": "singularity_shard",
+  "where": "Cresce nas pontas da Última Beirada, na zona de fator 60: 1 a cada 150 chunks. Cada minuto colhendo custa 3 dias em casa.",
+  "use": "Coração do motor profundo da Ciranda (melhoria depois de pronta) e chave da Estante Sem Fim.",
+  "look": "Lasca preta sem brilho; os pixels vizinhos do inventário parecem puxados para ela."
+ },
+ "facts": "Ficção com física de verdade: disco dobrado, lado mais claro e tempo mais lento perto do buraco são efeitos previstos pela relatividade. Fatores e distâncias foram ajustados para o jogo.",
+ "music": "Órgão de tubos original, notas longas que crescem por minutos; na borda, corta para silêncio.",
+ "disc": {
+  "item": "music_disc_gargantua_hole",
+  "structure": "long_wait_station",
+  "where": "Na estação da espera longa, no meio dos recados acumulados."
+ },
+ "heat_haze": {
+  "strength": 0.38,
+  "when": "de dia"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/trunk_wood"
+   },
+   {
+    "model": "spacecraft:block/trunk_wood_1"
+   },
+   {
+    "model": "spacecraft:block/trunk_wood_2"
+   }
+  ]
+ }
+}

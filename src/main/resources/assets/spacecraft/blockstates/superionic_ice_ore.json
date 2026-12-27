@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/superionic_ice_ore"
+   },
+   {
+    "model": "spacecraft:block/superionic_ice_ore_1"
+   }
+  ]
+ }
+}

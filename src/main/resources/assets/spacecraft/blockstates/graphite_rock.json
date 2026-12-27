@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/graphite_rock"
+   },
+   {
+    "model": "spacecraft:block/graphite_rock_1"
+   },
+   {
+    "model": "spacecraft:block/graphite_rock_2"
+   }
+  ]
+ }
+}

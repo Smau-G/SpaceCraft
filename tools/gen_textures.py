@@ -6,7 +6,7 @@ from PIL import Image
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src/main/resources")
 TEX = os.path.join(RAIZ, "assets/spacecraft/textures")
 SO_FALTANTES = "--so-faltantes" in sys.argv
-MUNDOS = ["moon", "mars", "venus", "europa", "asteroid_belt"]
+MUNDOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src/main/resources/spacecraft/worlds.json")))
 
 def rgb(h):
     if not isinstance(h, str): return tuple(h)
@@ -341,6 +341,23 @@ ITENS = {
 BRUTO = ["................", "................", "................", ".....dddd.......", "....dbbacd......", "...dbabbbcdd....", "...dbbbbccbad...", "..ddcbbccbbbcd..", ".dbadcccbbabcd..", ".dbbbdcccbbccd..", ".dcbbbccccccd...", "..dcccccdddd....", "...dddcd........", "......d.........", "................", "................"]
 PEROLA = ["................", "................", "................", "......dddd......", "....ddbbbcdd....", "....dbbbbbcd....", "...dbaabbbccd...", "...dbabbbbccd...", "...dbbbbbcccd...", "...dbbbbccccd...", "....dbbccccd....", "....ddccccdd....", "......dddd......", "................", "................", "................"]
 
+# ---- mundos sem desenho proprio: o tipo do bloco escolhe o traco, o nome escolhe entre os que servem
+def generico(b):
+    por = {"soft": po, "falling_soft": po, "falling": ondas, "ice": gelo, "glass": vidro, "metal": metal, "grass": po, "cloud": flocos, "crystal": cristais,
+           "wood": lambda k, r: faixas(k, r, [2, 1, 2, 2, 1, 0, 2, 2, 1, 2, 3, 1, 0, 2, 1, 1])}
+    fn = por.get(b["kind"]) or (brasa if b.get("light", 0) >= 3 else [pedra, lascas, impacto, bolhas, granulada][semente("gen", b["id"]).randrange(5)])
+    return (lambda k, r, v: fn(k, r)), 1 if b["kind"] in ("glass", "metal") else 3
+CORES_MINERIO = [("ice", ("#EAF6FA", "#A8C4CE", "#6E8892")), ("iron", ("#F0D8C4", "#D8A888", "#9A6A50")), ("gold", ("#FFF6A8", "#F8D038", "#B8861C")), ("copper", ("#FFC09A", "#E07A50", "#4FAB90")),
+    ("sulfur", ("#FFF7A0", "#F0D23A", "#B08A18")), ("nickel", ("#FFFBE0", "#D8D09A", "#9A9060")), ("titan", ("#E8EEF4", "#AEB8C6", "#6C7686")), ("diamond", ("#E8FFFD", "#6CEAE0", "#2AA8A0")), ("zinc", ("#E6F4EC", "#A8C8B8", "#6E9484")),
+    ("cobalt", ("#A8C8FF", "#4A7EF4", "#2852D0")), ("urani", ("#E8FFA0", "#8CE04A", "#4E9A28")), ("ionite", ("#F0D8FF", "#B884F0", "#7A4EC0")), ("carbon", ("#5A5E66", "#34373E", "#1C1E24")), ("salt", ("#FFEFF0", "#F0B8BC", "#C8888E"))]
+def cores_minerio(nome, solta):
+    c = next((c for n, c in CORES_MINERIO if n in nome), None)
+    if c: return c
+    import colorsys
+    q = semente("cor", solta).random()
+    return tuple("#%02X%02X%02X" % tuple(round(x * 255) for x in colorsys.hsv_to_rgb(q, s, v)) for s, v in ((.2, 1), (.6, .92), (.75, .6)))
+def minerio_generico(o): return lambda h, r: minerio(h, r, cores_minerio(o["block"], o["drops"]))
+
 def main():
     fichas = [json.load(open(os.path.join(RAIZ, "spacecraft/worlds", m + ".json"))) for m in MUNDOS]
     base, blocos = {}, {}
@@ -352,7 +369,7 @@ def main():
                     for v in range(3): faixas(Tons(cores), semente(id, i, v), linhas).salva(f"{id}_{i}" + (f"_{v}" if v else ""))
                 faixas(Tons(CAMADAS[1][0]), semente(id), CAMADAS[1][1]).salva(id)
                 continue
-            fn, n = DESENHO[id]
+            fn, n = DESENHO.get(id) or generico(b)
             for v in range(n):
                 t = fn(k, semente(id, v), v); t.salva(nome(id, v))
                 if v == 0: base[id] = t
@@ -363,7 +380,7 @@ def main():
             if "cut" in fam: cortada(k, r).salva("cut_" + id)
             if "chiseled" in fam: cinzelada(k, r).salva("chiseled_" + id)
         for o in f["ores"]:
-            for v in range(2): MINERIO[o["block"]](base[o["host"]], semente(o["block"], v)).salva(nome(o["block"], v))
+            for v in range(2): (MINERIO.get(o["block"]) or minerio_generico(o))(base.get(o["host"]) or list(base.values())[-1], semente(o["block"], v)).salva(nome(o["block"], v))
     lagrima(semente("lagrima")).salva("lunar_tear_ore")
     MINERIO["mars_opal_ore"](base["mars_sandstone"], semente("opala")).salva("mars_opal_ore")
     for id, (cor, des) in ITENS.items():
@@ -373,5 +390,16 @@ def main():
                 q = des[y][x] if x < len(des[y]) else "."
                 t.set(x, y, (0, 0, 0, 0) if q == "." else rgb(cor[q]))
         t.salva(id, "item")
+    # itens das fichas que ainda nao tem desenho
+    for f in fichas:
+        raro = f.get("rare", {}).get("item")
+        for i in [o["drops"] for o in f["ores"]] + ([raro] if raro else []):
+            if ":" in i or i in ITENS: continue
+            c, t = cores_minerio(i, i), Tela("#000000")
+            for y in range(16):
+                for x in range(16):
+                    q = (PEROLA if i == raro else BRUTO)[y][x]
+                    t.set(x, y, (0, 0, 0, 0) if q == "." else mix(c[2], "#000000", .45) if q == "d" else rgb(c["abc".index(q)]))
+            t.salva(i, "item")
 
 if __name__ == "__main__": main()

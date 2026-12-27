@@ -1,0 +1,454 @@
+{
+ "id": "trappist_1f",
+ "name": {
+  "pt": "TRAPPIST-1f",
+  "en": "TRAPPIST-1f"
+ },
+ "system": "trappist_1",
+ "kind": "planet",
+ "parent": "trappist_1_star",
+ "tier": 5,
+ "theme": "Mar verde de ilhas vivas onde os planetas vizinhos mandam na maré.",
+ "wow": "Um planeta vizinho sobe no horizonte e o mar sobe junto: as pontes somem, as ilhas se soltam e começam a boiar com sua base em cima.",
+ "orbit": {
+  "radius_u": 8600,
+  "period_days": 9,
+  "body_radius_u": 320,
+  "tilt_deg": 0,
+  "parking_u": 416
+ },
+ "gravity": 0.95,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1.6,
+  "wind": 0.4,
+  "sound": "Água batendo em madeira oca, estalos de cipó esticando."
+ },
+ "temperature": {
+  "day": 12,
+  "night": -20,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#1E5058",
+  "horizon": "#F0B878",
+  "fog": "#5A9A90",
+  "fog_end_chunks": 20,
+  "stars_by_day": false,
+  "sun_scale": 1.7,
+  "bodies": [
+   {
+    "id": "trappist_1e",
+    "scale": 1.7,
+    "note": "Lilás com borda rosa. Puxa a maré alta."
+   },
+   {
+    "id": "trappist_1g",
+    "scale": 2.1,
+    "note": "Branco-azulado e enorme. Quando alinha com e, maré dupla."
+   },
+   {
+    "id": "trappist_1h",
+    "scale": 0.5,
+    "note": "Bolinha de gelo."
+   }
+  ]
+ },
+ "descent": "Nuvens baixas e grossas, chuva no vidro, e então centenas de discos verdes boiando em água escura; o rastro da nave abre um V no mar.",
+ "palette": [
+  "#0E2E34",
+  "#1E5A5C",
+  "#3E8A78",
+  "#8AC07A",
+  "#E8D890",
+  "#E86A5A"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   256
+  ],
+  "base_y": 60,
+  "amplitude": 30,
+  "recipe": "Oceano com fundo entre y 5 e 45. Ilhas-esteira (discos de raio 8 a 40, 5 de espessura, borda irregular) no nível 63, presas ao fundo por 3 a 8 cabos-raiz. A cada 20x20 chunks, um tronco-ilha fixo de 60 de altura.",
+  "caves": "Bolsões de ar dentro do tronco-ilha, um em cima do outro, ligados por espiral."
+ },
+ "biomes": [
+  {
+   "id": "mat_archipelago",
+   "name": "Arquipélago de Esteiras",
+   "share": 0.5,
+   "surface": "mat_moss",
+   "under": "mat_root",
+   "features": [
+    "ilhas flutuantes",
+    "pontes de cipó",
+    "lagoas no meio"
+   ],
+   "mood": "macio, verde, instável"
+  },
+  {
+   "id": "root_deep",
+   "name": "Mata de Cabos",
+   "share": 0.3,
+   "surface": "tide_silt",
+   "under": "tide_stone",
+   "features": [
+    "cabos-raiz de 40 blocos",
+    "luz em feixes"
+   ],
+   "mood": "catedral submersa"
+  },
+  {
+   "id": "great_trunks",
+   "name": "Troncos-Ilha",
+   "share": 0.2,
+   "surface": "mat_moss",
+   "under": "trunk_wood",
+   "features": [
+    "árvore única de 60 blocos",
+    "varandas de fungo coral"
+   ],
+   "mood": "vertical e seguro"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "mat_moss",
+   "name": "Musgo de Esteira",
+   "kind": "grass",
+   "colors": [
+    "#6AA868",
+    "#8AC07A",
+    "#4E8C5C",
+    "#A8D088"
+   ],
+   "look": "Almofadas redondas com gotas claras; afunda 2 pixels ao pisar.",
+   "hardness": 0.5
+  },
+  {
+   "id": "mat_root",
+   "name": "Raiz Trançada",
+   "kind": "wood",
+   "colors": [
+    "#3E5A48",
+    "#2E4638",
+    "#527058",
+    "#6A8868"
+   ],
+   "look": "Trança larga em X.",
+   "hardness": 1.2,
+   "family": [
+    "slab",
+    "fence"
+   ]
+  },
+  {
+   "id": "tide_silt",
+   "name": "Lodo da Maré",
+   "kind": "falling_soft",
+   "colors": [
+    "#1E5A5C",
+    "#184A4E",
+    "#2A6A68",
+    "#3E8A78"
+   ],
+   "look": "Lodo verde-escuro com ondas finas.",
+   "hardness": 0.5
+  },
+  {
+   "id": "tide_stone",
+   "name": "Pedra da Maré",
+   "kind": "stone",
+   "colors": [
+    "#2A444C",
+    "#345460",
+    "#20363E",
+    "#48686E"
+   ],
+   "look": "Faixas claras, uma por maré, como régua.",
+   "hardness": 1.8,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "trunk_wood",
+   "name": "Madeira do Tronco-Ilha",
+   "kind": "wood",
+   "colors": [
+    "#B88858",
+    "#A07448",
+    "#CC9C6A",
+    "#845C38"
+   ],
+   "look": "Madeira clara com anéis largos.",
+   "hardness": 2.0,
+   "family": [
+    "planks",
+    "stairs",
+    "slab",
+    "fence",
+    "door"
+   ]
+  }
+ ],
+ "plants": [
+  {
+   "id": "coral_shelf",
+   "name": "Prateleira Coral",
+   "look": "Fungo em meia-lua vermelho-coral, serve de degrau.",
+   "use": "Comida e tinta coral.",
+   "light": 5
+  },
+  {
+   "id": "anchor_vine",
+   "name": "Cipó-Âncora",
+   "look": "Corda viva que estica até 24 blocos.",
+   "use": "Prende ilha, barco ou nave contra a maré."
+  }
+ ],
+ "ores": [
+  {
+   "block": "tide_lithium_ore",
+   "drops": "raw_lithium",
+   "host": "tide_stone",
+   "y": [
+    -40,
+    40
+   ],
+   "vein": 8,
+   "per_chunk": 8,
+   "tool": "iron",
+   "look": "Cristais rosa-claro em leque."
+  },
+  {
+   "block": "tide_zinc_ore",
+   "drops": "raw_zinc",
+   "host": "tide_stone",
+   "y": [
+    -64,
+    20
+   ],
+   "vein": 7,
+   "per_chunk": 6,
+   "tool": "iron",
+   "look": "Cubos cor de mel."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "raft_otter",
+   "name": "Jangadeiro",
+   "look": "Bicho comprido de pelo verde-água, seis patas curtas, cauda chata em remo.",
+   "size": [
+    1.4,
+    0.6
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Família dorme de patas dadas. Domado com fungo coral, reboca barco e traz itens que caíram na água.",
+   "spawn": "Esteiras, 3 a 6",
+   "drops": [
+    {
+     "item": "otter_oil",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Nado em parafuso; em terra, trote que ondula o corpo todo."
+  },
+  {
+   "id": "stilt_king",
+   "name": "Rei-Palafita",
+   "look": "Caranguejo de casco pequeno e pernas de 9 blocos, craca e musgo pendurados.",
+   "size": [
+    3.0,
+    9.0
+   ],
+   "hp": 110,
+   "damage": 9,
+   "temper": "neutro",
+   "behavior": "Atravessa o mar andando no fundo. Pisa sem maldade; sobe para ilha quando a maré vai subir.",
+   "spawn": "Mata de Cabos, 1",
+   "drops": [
+    {
+     "item": "stilt_leg",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Uma perna por vez, 1,5 s cada, com respingo e onda circular."
+  },
+  {
+   "id": "snare_blossom",
+   "name": "Flor-Rede",
+   "look": "Flor flutuante amarela de 3 blocos, igual a uma ilhota, com fios coral por baixo.",
+   "size": [
+    3.0,
+    0.8
+   ],
+   "hp": 44,
+   "damage": 5,
+   "temper": "hostil",
+   "behavior": "Finge ser ilha pequena. Pisou, fecha em 15 ticks e afunda. Não tem cabo-raiz: olhar embaixo denuncia.",
+   "spawn": "Mar aberto, 1",
+   "drops": [
+    {
+     "item": "snare_silk",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Pétalas tremem 1 s antes de fechar em espiral."
+  },
+  {
+   "id": "reef_pony",
+   "name": "Potro de Recife",
+   "look": "Cavalo d'água coral com crina de anêmona.",
+   "size": [
+    1.4,
+    1.6
+   ],
+   "hp": 30,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Montável: corre sobre as esteiras e nada na maré. Deita quando a maré vai virar.",
+   "spawn": "Arquipélago de Esteiras, 2 a 5",
+   "drops": [
+    {
+     "item": "otter_oil",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Crina ondula mesmo fora d'água."
+  },
+  {
+   "id": "cable_jaw",
+   "name": "Mordedor de Cabos",
+   "look": "Peixe pesado de mandíbula em alicate.",
+   "size": [
+    2.2,
+    1.6
+   ],
+   "hp": 56,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Corta as raízes que seguram as ilhas. Defender a ilha da vila rende amigos.",
+   "spawn": "Mata de Cabos, 1 a 2",
+   "drops": [
+    {
+     "item": "stilt_leg",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      2,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Morde, gira o corpo, solta."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "planet_tide",
+   "name": "Maré dos vizinhos",
+   "trigger": "A cada passagem de e ou g, 1 por hora; maré dupla a cada 8 h",
+   "effect": "O mar sobe 8 blocos (15 na dupla) por 5 minutos e solta ilhas pequenas. Feita como lâmina d'água virtual: o servidor só guarda a altura, sem trocar blocos.",
+   "warning": "3 minutos antes o vizinho surge no horizonte, os Reis-Palafita sobem e a água recua 2 blocos.",
+   "counter": "Tronco-ilha, base acima do y 80 ou 4 cipós-âncora por ilha."
+  },
+  {
+   "id": "root_whip",
+   "name": "Cabo que arrebenta",
+   "trigger": "Quando a maré estica o cabo-raiz",
+   "effect": "Chicotada de 8 de dano em 10 blocos.",
+   "warning": "Cabo fica reto, range 5 s e solta gotas.",
+   "counter": "Sair da linha do cabo ou cortar antes."
+  }
+ ],
+ "structures": [
+  {
+   "id": "drift_village",
+   "name": "Vila à Deriva",
+   "look": "Doze casas de junco sobre uma esteira só, varais ainda com roupa, nenhum morador. O diário diz que todos subiram para o vizinho.",
+   "rarity": "1 a cada 400 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "otter_oil",
+    "minecraft:fishing_rod"
+   ]
+  },
+  {
+   "id": "tide_gauge",
+   "name": "Marégrafo",
+   "look": "Poste metálico riscado de 0 a 15 com caixa de laboratório no topo.",
+   "rarity": "1 a cada 150 chunks",
+   "loot": [
+    "basic_circuit",
+    "solar_cell",
+    "mission_log_trappist_1f"
+   ]
+  },
+  {
+   "id": "pauru_root_city",
+   "name": "Cidade-Raiz",
+   "look": "Chapéus de cogumelo do tamanho de casas em volta de um tronco, ligados por fios que brilham quando alguém pensa.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "minecraft:brown_mushroom",
+    "minecraft:mycelium"
+   ],
+   "biome": "great_trunks"
+  }
+ ],
+ "rare": {
+  "item": "tide_pearl",
+  "where": "Em fendas do fundo que só abrem durante a maré dupla, abaixo do y 10; 1 a cada 300 chunks.",
+  "use": "Núcleo do amortecedor de inércia: a nave de nível 5 vira sem matar quem está em pé.",
+  "look": "Pérola verde com uma linha de água que sobe e desce dentro."
+ },
+ "facts": "Real: órbita de 9,21 dias, 0,95 g, densidade que permite bastante água. Inventado: mar aberto, vida e marés desse tamanho.",
+ "music": "Marimba molhada, vozes sem palavras, ritmo que acelera com a maré.",
+ "disc": {
+  "item": "music_disc_trappist_1f",
+  "structure": "drift_village",
+  "where": "Na última casa da vila que boia."
+ }
+}

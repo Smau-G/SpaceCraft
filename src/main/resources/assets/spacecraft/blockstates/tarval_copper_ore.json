@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/tarval_copper_ore"
+   },
+   {
+    "model": "spacecraft:block/tarval_copper_ore_1"
+   }
+  ]
+ }
+}

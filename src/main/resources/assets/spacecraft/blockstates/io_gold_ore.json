@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/io_gold_ore"
+   },
+   {
+    "model": "spacecraft:block/io_gold_ore_1"
+   }
+  ]
+ }
+}

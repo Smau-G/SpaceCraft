@@ -1,0 +1,8 @@
+{
+ "parent": "block/outer_stairs",
+ "textures": {
+  "bottom": "spacecraft:block/charon_grey_ice",
+  "top": "spacecraft:block/charon_grey_ice",
+  "side": "spacecraft:block/charon_grey_ice"
+ }
+}

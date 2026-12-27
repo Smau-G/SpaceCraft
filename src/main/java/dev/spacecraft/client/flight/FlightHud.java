@@ -100,6 +100,6 @@ final class FlightHud {
     static Component name(Body b) {
         if (b.def != null && !b.isEarth())
             return Component.literal(Minecraft.getInstance().getLanguageManager().getSelected().startsWith("pt") ? b.def.namePt : b.def.nameEn);
-        return Component.translatable("spacecraft.body." + b.id);
+        return b.name != null ? Component.literal(b.name) : Component.translatable("spacecraft.body." + b.id);
     }
 }

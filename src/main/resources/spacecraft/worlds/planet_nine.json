@@ -1,0 +1,425 @@
+{
+ "id": "planet_nine",
+ "name": {
+  "pt": "Planeta Nove",
+  "en": "Planet Nine"
+ },
+ "system": "sol",
+ "kind": "planet",
+ "parent": "sun",
+ "tier": 5,
+ "theme": "Mundo sem manhã, onde só existe o que a sua luz alcança.",
+ "wow": "Não há planeta na janela, há um círculo sem estrelas. Você pousa, apaga a lanterna com medo, e o chão inteiro acende sozinho em brasas vermelhas até o horizonte.",
+ "orbit": {
+  "radius_u": 188000,
+  "period_days": 375000,
+  "body_radius_u": 320,
+  "tilt_deg": 35,
+  "inclination_deg": 16,
+  "parking_u": 416
+ },
+ "hidden": true,
+ "discovery": {
+  "on_map": false,
+  "steps": [
+   "Achar no Cinturão de Kuiper três cometas de órbita torta (3 em cada 40).",
+   "Pousar ou prender baliza em cada um; o mapa desenha a órbita completa.",
+   "As três linhas se cruzam num ponto vazio. Voar até lá sem mapa, com rumo travado na mão.",
+   "Perto do ponto, nenhum radar responde. Procurar o pedaço do céu onde faltam estrelas."
+  ],
+  "hint_sources": [
+   "Mural do Último Farol",
+   "Bailarinas da Cauda voando de lado",
+   "Cartas em Plutão que falam de um irmão"
+  ],
+  "after_first_landing": "Só ganha nome no mapa de quem pousou. Outros jogadores precisam seguir os cometas."
+ },
+ "gravity": 1.6,
+ "gravity_note": "Planeta hipotético: valor escolhido para uma super-Terra densa. Sem `exo_legs` não se sobe 1 bloco.",
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 4,
+  "wind": 0.05,
+  "sound": "Ar pesado e parado. O próprio passo volta com meio segundo de atraso, às vezes um a mais."
+ },
+ "temperature": {
+  "day": -226,
+  "night": -226,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#000001",
+  "horizon": "#030206",
+  "fog": "#000001",
+  "fog_end_chunks": 5,
+  "stars_by_day": true,
+  "sun_scale": 0.02,
+  "bodies": [],
+  "note": "Luz do céu 0 sempre. Céu cheio de estrelas, sem névoa para cima. O Sol é igual às outras; quem quiser achar precisa de sextante."
+ },
+ "descent": "As estrelas vão se apagando de baixo para cima. O farol da nave não bate em nada, até bater em tudo: chão preto a 30 blocos. Nenhum instrumento avisou.",
+ "palette": [
+  "#020104",
+  "#0C0A14",
+  "#1A1626",
+  "#2E2740",
+  "#8C1F14",
+  "#FF6A2A"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 80,
+  "amplitude": 30,
+  "recipe": "Relevo largo e baixo, esmagado pelo peso: mesas de 5 a 10 de altura com rampas de laje, planícies compridas. Veios de brasa em rede sob a superfície, 1 bloco abaixo, que acendem quando não há luz de jogador num raio de 24 blocos. Uma fenda grande a cada 50x50 chunks, 100 de fundo, com ar morno.",
+  "caves": "Salões baixos de até 5 de altura, muito largos, sustentados por colunas de gelo preto.",
+  "movement": "Pesado: pulo de 0,9 bloco, queda rápida, nada voa. O caminho melhor se vê no escuro e o perigo se vê no claro; o jogador vive trocando um pelo outro."
+ },
+ "biomes": [
+  {
+   "id": "nine_black_plain",
+   "name": "Planície Cega",
+   "share": 0.45,
+   "surface": "nine_dark_ground",
+   "under": "nine_heavy_stone",
+   "features": [
+    "veios que acendem no escuro",
+    "lajes"
+   ],
+   "mood": "breu com brasas"
+  },
+  {
+   "id": "nine_glass_forest",
+   "name": "Mata Sem Folha",
+   "share": 0.25,
+   "surface": "nine_dark_ground",
+   "under": "nine_heavy_stone",
+   "features": [
+    "troncos de vidro preto de 4 blocos",
+    "reflexos da sua própria luz"
+   ],
+   "mood": "parece ter alguém ali"
+  },
+  {
+   "id": "nine_warm_rift",
+   "name": "Fenda Morna",
+   "share": 0.2,
+   "surface": "nine_ember_rock",
+   "under": "nine_ember_rock",
+   "features": [
+    "ar morno",
+    "plantas vivas",
+    "descida em rampa"
+   ],
+   "mood": "vermelho, acolhedor e suspeito",
+   "temperature": {
+    "day": 4,
+    "night": 4
+   }
+  },
+  {
+   "id": "nine_silent_field",
+   "name": "Campo das Lanternas",
+   "share": 0.1,
+   "surface": "nine_heavy_stone",
+   "under": "nine_heavy_stone",
+   "features": [
+    "lanternas de outros viajantes, todas apagadas"
+   ],
+   "mood": "respeito"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "nine_dark_ground",
+   "name": "Chão Cego",
+   "kind": "soft",
+   "colors": [
+    "#0C0A14",
+    "#120F1C",
+    "#07060C",
+    "#1A1626"
+   ],
+   "look": "Quase preto com grãos roxos; a luz que bate nele rende metade.",
+   "hardness": 0.8
+  },
+  {
+   "id": "nine_heavy_stone",
+   "name": "Pedra Pesada",
+   "kind": "stone",
+   "colors": [
+    "#1A1626",
+    "#231E32",
+    "#120F1C",
+    "#2E2740"
+   ],
+   "look": "Camadas finíssimas amassadas, borda de baixo mais clara.",
+   "hardness": 3.5,
+   "family": [
+    "bricks",
+    "polished",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "nine_ember_rock",
+   "name": "Rocha de Brasa Tímida",
+   "kind": "stone",
+   "colors": [
+    "#1A1626",
+    "#8C1F14",
+    "#D8421C",
+    "#FF6A2A"
+   ],
+   "look": "Pedra preta com veios que vão do apagado ao laranja em 6 quadros. Luz 7 no escuro, 0 perto de lanterna.",
+   "hardness": 2.5,
+   "light": 7
+  },
+  {
+   "id": "nine_glass_trunk",
+   "name": "Tronco de Vidro Preto",
+   "kind": "glass",
+   "colors": [
+    "#020104",
+    "#1A1626",
+    "#2E2740",
+    "#4C4168"
+   ],
+   "look": "Vidro escuro com anéis de árvore por cima e um risco de reflexo.",
+   "hardness": 1.2
+  }
+ ],
+ "plants": [
+  {
+   "id": "shy_ember_bloom",
+   "name": "Flor Envergonhada",
+   "look": "Botão preto que abre em cinco pétalas de brasa só quando ninguém ilumina.",
+   "use": "Aquece 4 blocos em volta e vira comida assada.",
+   "light": 10
+  }
+ ],
+ "ores": [
+  {
+   "block": "dark_ice_ore",
+   "drops": "dark_ice",
+   "host": "nine_heavy_stone",
+   "y": [
+    -64,
+    90
+   ],
+   "vein": 6,
+   "per_chunk": 7,
+   "tool": "diamond",
+   "look": "Gelo preto que não reflete nada: no escuro, parece um buraco no veio de brasa."
+  },
+  {
+   "block": "nine_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "nine_heavy_stone",
+   "y": [
+    -64,
+    20
+   ],
+   "vein": 5,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Brilho azul fraco esmagado em lentilhas."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "star_eater",
+   "name": "Come-Estrelas",
+   "look": "Corpo de 7 blocos, baixo e preto absoluto, seis pernas grossas. Não se vê o bicho: se vê a falta das estrelas atrás dele.",
+   "size": [
+    4.0,
+    4.5
+   ],
+   "hp": 180,
+   "damage": 16,
+   "temper": "hostil",
+   "behavior": "Segue a luz mais forte num raio de 60 blocos. Lanterna deixada no chão serve de isca. No escuro, passa ao seu lado sem parar.",
+   "spawn": "Planície Cega, 1 a cada 200 chunks",
+   "drops": [
+    {
+     "item": "starless_hide",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "dark_ice",
+     "count": [
+      2,
+      5
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Passo lento de 3 s que treme o chão; as estrelas piscam na borda do corpo."
+  },
+  {
+   "id": "ember_calf",
+   "name": "Bezerro de Brasa",
+   "look": "Bicho atarracado do tamanho de um porco, couro preto rachado com luz laranja por dentro, sem olhos, orelhas enormes.",
+   "size": [
+    1.0,
+    0.9
+   ],
+   "hp": 26,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Pasta nas flores da fenda e aquece quem dorme junto. Foge de luz e vem quando ouve canto ou bloco musical.",
+   "spawn": "Fenda Morna, 3 a 6",
+   "drops": [
+    {
+     "item": "warm_leather",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Orelhas giram separadas; o brilho sobe e desce com a respiração."
+  },
+  {
+   "id": "echo_walker",
+   "name": "Passo a Mais",
+   "look": "Figura fina de vidro preto da altura do jogador, com um reflexo de lanterna onde seria o rosto.",
+   "size": [
+    0.6,
+    1.9
+   ],
+   "hp": 50,
+   "damage": 9,
+   "temper": "territorial",
+   "behavior": "Copia seus passos com meio segundo de atraso na Mata. Parar de repente revela o passo sobrando. Se você caminha com calma até a saída, ele só acompanha. Se correr, ataca.",
+   "spawn": "Mata Sem Folha, 1",
+   "drops": [
+    {
+     "item": "echo_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Espelha os movimentos do jogador com 10 ticks de atraso; ao atacar, perde o ritmo e estala."
+  },
+  {
+   "id": "lantern_thief",
+   "name": "Ladrão de Lanterna",
+   "look": "Bicho corcunda de braços longos com um saco de luzes apagadas.",
+   "size": [
+    0.9,
+    1.6
+   ],
+   "hp": 28,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Rouba tochas e lâmpadas e leva para a cova. Seguir as luzes acesas leva à cova, com tudo que ele já pegou.",
+   "spawn": "Planície Cega, 1 a 2",
+   "drops": [
+    {
+     "item": "starless_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Anda abaixado; o saco pisca quando rouba."
+  },
+  {
+   "id": "warm_snail",
+   "name": "Lesma-Fogueira",
+   "look": "Lesma grossa com brasa dentro do casco.",
+   "size": [
+    1.2,
+    1.0
+   ],
+   "hp": 30,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Só acende no escuro total. Aquece 5 blocos em volta: uma noite inteira de sobrevivência.",
+   "spawn": "Fenda Morna, 1 a 3",
+   "drops": [
+    {
+     "item": "warm_leather",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "A brasa pulsa no compasso do passo."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "light_drinking",
+   "name": "Chão que bebe luz",
+   "trigger": "Toda luz colocada fora da nave",
+   "effect": "Tochas elétricas e lanternas perdem 1 nível a cada 15 s até apagar; bateria do capacete gasta em dobro.",
+   "warning": "A luz avermelha e encolhe pelas bordas.",
+   "counter": "Andar pelos veios de brasa com a lanterna apagada, ou usar `ninth_ember`, que não perde luz."
+  },
+  {
+   "id": "crushing_weight",
+   "name": "Peso esmagador",
+   "trigger": "Sempre",
+   "effect": "Queda de 3 blocos já fere, itens caem rápido, carregar inventário cheio reduz a velocidade em 30%.",
+   "warning": "Passos afundam e o traje range ao virar.",
+   "counter": "`exo_legs`, rampas de laje e levar pouca coisa."
+  }
+ ],
+ "structures": [
+  {
+   "id": "lantern_cairn",
+   "name": "Roda das Lanternas",
+   "look": "Círculo de lanternas de muitas naves e épocas diferentes, cada uma com um nome riscado. Há um lugar vazio.",
+   "rarity": "1 por mundo, no Campo das Lanternas",
+   "loot": [
+    "mission_log_planet_nine",
+    "star_chart_fragment",
+    "minecraft:soul_lantern"
+   ]
+  },
+  {
+   "id": "fist_vault",
+   "name": "Sala do Punho",
+   "look": "Cofre redondo de pedra pesada em volta de uma esfera preta do tamanho de um punho, com luz torta em anel. Talvez o planeta tenha crescido em volta dela.",
+   "rarity": "1 por mundo, no fundo da maior fenda",
+   "loot": [
+    "dark_ice",
+    "minecraft:echo_shard",
+    "star_chart_fragment"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "ninth_ember",
+  "where": "No fundo da Fenda Morna, dentro da Sala do Punho e em mais 1 a cada 600 chunks de fenda. Só se deixa ver com todas as luzes apagadas por 30 s; acender qualquer coisa faz a brasa fugir para outro veio.",
+  "use": "Coração de base eterna: luz e calor sem combustível em qualquer mundo, para nunca precisar voltar.",
+  "look": "Brasa laranja em forma de noz, com nove rachaduras claras."
+ },
+ "music": "Nenhuma com a luz acesa. No escuro, um coro baixo e quente começa.",
+ "disc": {
+  "item": "music_disc_planet_nine",
+  "structure": "lantern_cairn",
+  "where": "No Campo das Lanternas; só se vê com a sua luz apagada."
+ }
+}

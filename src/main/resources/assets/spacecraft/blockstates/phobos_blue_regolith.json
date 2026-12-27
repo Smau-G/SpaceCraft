@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/phobos_blue_regolith"
+   },
+   {
+    "model": "spacecraft:block/phobos_blue_regolith_1"
+   },
+   {
+    "model": "spacecraft:block/phobos_blue_regolith_2"
+   }
+  ]
+ }
+}

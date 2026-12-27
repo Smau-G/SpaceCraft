@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/farewell_clay"
+   },
+   {
+    "model": "spacecraft:block/farewell_clay_1"
+   },
+   {
+    "model": "spacecraft:block/farewell_clay_2"
+   }
+  ]
+ }
+}

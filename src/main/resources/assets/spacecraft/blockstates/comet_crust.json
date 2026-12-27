@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/comet_crust"
+   },
+   {
+    "model": "spacecraft:block/comet_crust_1"
+   },
+   {
+    "model": "spacecraft:block/comet_crust_2"
+   }
+  ]
+ }
+}

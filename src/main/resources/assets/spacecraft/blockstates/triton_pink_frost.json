@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/triton_pink_frost"
+   },
+   {
+    "model": "spacecraft:block/triton_pink_frost_1"
+   },
+   {
+    "model": "spacecraft:block/triton_pink_frost_2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,414 @@
+{
+ "id": "janssen",
+ "name": {
+  "pt": "Janssen (55 Cancri e)",
+  "en": "Janssen (55 Cancri e)"
+ },
+ "system": "cancri_55",
+ "kind": "planet",
+ "parent": "copernicus",
+ "tier": 5,
+ "theme": "Oceano de lava com icebergs pretos de grafite e chuva de diamante.",
+ "wow": "Um iceberg de grafite do tamanho de um castelo vira devagar no mar de lava e mostra a barriga inteira coberta de diamante.",
+ "orbit": {
+  "radius_u": 3000,
+  "period_days": 0.7,
+  "body_radius_u": 320,
+  "tilt_deg": 0,
+  "parking_u": 416
+ },
+ "gravity": 2.0,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 20,
+  "wind": 0.5,
+  "sound": "Ronco de fornalha, estalo de vidro, cristais batendo no capacete."
+ },
+ "temperature": {
+  "day": 1540,
+  "night": 1100,
+  "swing_s": 600
+ },
+ "radiation": 2,
+ "sky": {
+  "top": "#2A0A08",
+  "horizon": "#FF7A1E",
+  "fog": "#B83A12",
+  "fog_end_chunks": 14,
+  "stars_by_day": false,
+  "sun_scale": 12.0,
+  "bodies": [
+   {
+    "id": "copernicus",
+    "scale": 12.0,
+    "note": "A estrela toma um quarto do céu, com manchas e arcos de fogo lentos."
+   }
+  ],
+  "note": "Na faixa habitável a estrela fica cortada pelo horizonte e não se move."
+ },
+ "descent": "A estrela enche o vidro, o filtro escurece, e a nave mergulha para a sombra; pedrinhas brilhantes riscam o casco com som de unha em taça.",
+ "palette": [
+  "#0C0A0E",
+  "#26222C",
+  "#4A4654",
+  "#D43A10",
+  "#FF9A28",
+  "#E4F6FF"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 64,
+  "amplitude": 70,
+  "recipe": "Mar de lava no y 50. Placas de grafite com bordas facetadas (ruído celular, ângulos de 60 graus), 40 a 120 de largura e até 70 de altura. Só a faixa de sombra, com 600 blocos de largura em cada ilha-continente, tem chão contínuo.",
+  "caves": "Geodos ocos de 10 a 25 de raio, forrados de diamante, com fundo de lava."
+ },
+ "biomes": [
+  {
+   "id": "janssen_graphite_bergs",
+   "name": "Icebergs de Grafite",
+   "share": 0.5,
+   "surface": "graphite_rock",
+   "under": "graphite_rock",
+   "features": [
+    "placas que flutuam",
+    "lava aberta"
+   ],
+   "mood": "negro contra laranja"
+  },
+  {
+   "id": "janssen_facet_shore",
+   "name": "Costa Facetada",
+   "share": 0.3,
+   "surface": "facet_slag",
+   "under": "graphite_rock",
+   "features": [
+    "praias de cristal",
+    "poças de lava"
+   ],
+   "mood": "cortante, brilhante"
+  },
+  {
+   "id": "janssen_shadow_ridge",
+   "name": "Serra da Sombra",
+   "share": 0.2,
+   "surface": "cinder_glass",
+   "under": "graphite_rock",
+   "features": [
+    "único lugar para pousar sem calor direto",
+    "geodos"
+   ],
+   "mood": "refúgio tenso",
+   "temperature": {
+    "day": 1150,
+    "night": 1050
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "graphite_rock",
+   "name": "Rocha de Grafite",
+   "kind": "stone",
+   "colors": [
+    "#26222C",
+    "#1C1820",
+    "#35303C",
+    "#4A4654"
+   ],
+   "look": "Folhas finas com brilho cinza em diagonal.",
+   "hardness": 2.4,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "facet_slag",
+   "name": "Escória Facetada",
+   "kind": "glass",
+   "colors": [
+    "#5A2A22",
+    "#7A3626",
+    "#3A1C1C",
+    "#FF9A28"
+   ],
+   "look": "Triângulos vermelho-escuros, um deles sempre aceso.",
+   "hardness": 1.4,
+   "light": 3
+  },
+  {
+   "id": "cinder_glass",
+   "name": "Vidro de Cinza",
+   "kind": "glass",
+   "colors": [
+    "#6A6470",
+    "#837C8A",
+    "#524C58",
+    "#A49CAA"
+   ],
+   "look": "Vidro fosco cinza com bolhas alongadas.",
+   "hardness": 1.0,
+   "family": [
+    "slab",
+    "pane"
+   ]
+  },
+  {
+   "id": "diamond_lattice",
+   "name": "Treliça de Diamante",
+   "kind": "crystal",
+   "colors": [
+    "#E4F6FF",
+    "#A8DCF0",
+    "#78B8D8",
+    "#FFFFFF"
+   ],
+   "look": "Pontas em pé com reflexo que caminha em 6 quadros. Quebra em nada sem broca.",
+   "hardness": 8.0
+  }
+ ],
+ "ores": [
+  {
+   "block": "janssen_rhenium_ore",
+   "drops": "raw_rhenium",
+   "host": "graphite_rock",
+   "y": [
+    -64,
+    90
+   ],
+   "vein": 4,
+   "per_chunk": 5,
+   "tool": "netherite_or_drill",
+   "look": "Botões prata-quente no grafite."
+  },
+  {
+   "block": "janssen_graphite_vein",
+   "drops": "pure_graphite",
+   "host": "graphite_rock",
+   "y": [
+    -64,
+    120
+   ],
+   "vein": 12,
+   "per_chunk": 12,
+   "tool": "iron",
+   "look": "Faixa preta lisa que reflete a lava."
+  },
+  {
+   "block": "janssen_diamond_ore",
+   "drops": "minecraft:diamond",
+   "host": "graphite_rock",
+   "y": [
+    -64,
+    120
+   ],
+   "vein": 5,
+   "per_chunk": 6,
+   "tool": "diamond",
+   "look": "Octaedros claros, muitos à vista."
+  }
+ ],
+ "fluids": [
+  {
+   "id": "carbon_magma",
+   "name": "Magma de Carbono",
+   "bucket": "carbon_magma_bucket",
+   "colors": [
+    "#D43A10",
+    "#FF9A28",
+    "#FFE07A",
+    "#26222C"
+   ],
+   "where": "Mar inteiro abaixo do y 50.",
+   "effect": "12 de dano por segundo; corre duas vezes mais que a lava comum."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "facet_beetle",
+   "name": "Lapidário",
+   "look": "Besouro baixo de casco facetado transparente, com brasa visível dentro.",
+   "size": [
+    1.0,
+    0.7
+   ],
+   "hp": 40,
+   "damage": 4,
+   "temper": "neutro",
+   "behavior": "Come grafite e deixa trilha de pó de diamante. A brasa apaga perto de lugar oco: ajuda a achar geodo.",
+   "spawn": "Costa, 2 a 4",
+   "drops": [
+    {
+     "item": "facet_shell",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.1
+    }
+   ],
+   "anim": "Passos duros de máquina; o brilho corre pelas facetas."
+  },
+  {
+   "id": "magma_skater",
+   "name": "Patinador",
+   "look": "Inseto de pernas compridas de cerâmica branca, corpo de agulha preta.",
+   "size": [
+    2.4,
+    1.2
+   ],
+   "hp": 52,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Desliza sobre a lava em bando e salta para a margem. A gravidade alta encurta o pulo: 4 blocos da margem bastam.",
+   "spawn": "Mar de lava, 2 a 5",
+   "drops": [
+    {
+     "item": "ceramic_limb",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Impulsos longos de 1 s, com círculos acesos onde pisa."
+  },
+  {
+   "id": "soot_phoenix",
+   "name": "Fênix de Fuligem",
+   "look": "Ave preta de grafite que pega fogo ao voar.",
+   "size": [
+    1.6,
+    1.4
+   ],
+   "hp": 44,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Cai em pó quando perde e volta em 20 s se o pó não for recolhido com balde vazio.",
+   "spawn": "Icebergs de Grafite, 1",
+   "drops": [
+    {
+     "item": "pure_graphite",
+     "count": [
+      2,
+      5
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Pó gira, desenha a ave, acende."
+  },
+  {
+   "id": "gem_hermit",
+   "name": "Eremita Facetado",
+   "look": "Ouriço lento de cristal com um só ponto escuro.",
+   "size": [
+    1.0,
+    1.0
+   ],
+   "hp": 50,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Reflete o calor: atrás dele a temperatura cai pela metade. Empurre-o e ande junto.",
+   "spawn": "Costa Facetada, 1 a 3",
+   "drops": [
+    {
+     "item": "facet_shell",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Gira para pôr a face lisa no sol."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "diamond_hail",
+   "name": "Granizo de diamante",
+   "trigger": "A cada 10 a 20 minutos, por 60 s",
+   "effect": "3 de dano por segundo a céu aberto e desgaste de armadura; 1 em 200 pedras fica no chão como diamante.",
+   "warning": "Nuvem prateada fecha em cima e cristais finos tilintam no capacete por 15 s.",
+   "counter": "Teto de pedra; vidro comum quebra."
+  },
+  {
+   "id": "berg_roll",
+   "name": "Iceberg que vira",
+   "trigger": "Placa de grafite marcada como solta, a cada 30 a 60 minutos",
+   "effect": "Inclina 90 graus em 40 s. Placas soltas são estruturas-entidade, sem construção permitida em cima.",
+   "warning": "Bandeja de lava sobe de um lado, rangido grave e brasas por 30 s.",
+   "counter": "Correr para a borda alta e saltar para a nave, ou ficar em terra firme de cinza-claro."
+  }
+ ],
+ "structures": [
+  {
+   "id": "heat_mirror_array",
+   "name": "Campo de Espelhos",
+   "look": "Trinta espelhos tortos em leque protegendo uma cápsula vazia.",
+   "rarity": "1 a cada 200 chunks da Serra",
+   "loot": [
+    "basic_circuit",
+    "battery_cell",
+    "mission_log_janssen"
+   ]
+  },
+  {
+   "id": "jeweler_vault",
+   "name": "Cofre do Joalheiro",
+   "look": "Geodo fechado por porta redonda, prateleiras com moldes de coroas para cabeças que não são humanas.",
+   "rarity": "1 a cada 500 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "minecraft:diamond",
+    "facet_shell"
+   ]
+  },
+  {
+   "id": "okrun_crucible",
+   "name": "Cadinho do Colosso",
+   "look": "Anel de grafite de 60 blocos com um Colosso dormindo na lava do meio.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "star_chart_fragment",
+    "minecraft:diamond"
+   ],
+   "biome": "janssen_graphite_bergs"
+  }
+ ],
+ "rare": {
+  "item": "star_carbon",
+  "where": "Só na barriga de um iceberg que acabou de virar, por 2 minutos antes de queimar; 1 a cada 6 viradas.",
+  "use": "Ponta da broca de nível 6 e bico do motor estelar.",
+  "look": "Diamante preto com estrela branca de seis pontas que se move com a luz."
+ },
+ "facts": "Real: 41 anos-luz, órbita de 17,7 horas, cerca de 1540 °C no lado do dia medidos pelo Webb, 7,7 massas da Terra. A gravidade real passa de 2,2 g; o jogo limita a 2,0. O interior de diamante é hipótese antiga, usada aqui como fantasia.",
+ "gear_note": "Exige `refractory_module` (módulo de calor de nível 5) e `exo_legs`.",
+ "music": "Metais graves, bigorna distante, sinos de cristal.",
+ "disc": {
+  "item": "music_disc_janssen",
+  "structure": "jeweler_vault",
+  "where": "No cofre do joalheiro, cortado em diamante."
+ },
+ "heat_haze": {
+  "strength": 1,
+  "when": "sempre"
+ }
+}

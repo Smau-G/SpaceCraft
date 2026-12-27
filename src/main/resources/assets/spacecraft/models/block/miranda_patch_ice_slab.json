@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/miranda_patch_ice",
+  "top": "spacecraft:block/miranda_patch_ice",
+  "side": "spacecraft:block/miranda_patch_ice"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/mercury_hollow_stone"
+   },
+   {
+    "model": "spacecraft:block/mercury_hollow_stone_1"
+   },
+   {
+    "model": "spacecraft:block/mercury_hollow_stone_2"
+   }
+  ]
+ }
+}

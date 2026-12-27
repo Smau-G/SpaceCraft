@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/ceres_salt_crust"
+   },
+   {
+    "model": "spacecraft:block/ceres_salt_crust_1"
+   },
+   {
+    "model": "spacecraft:block/ceres_salt_crust_2"
+   }
+  ]
+ }
+}

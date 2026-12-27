@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/packed_cloud"
+   },
+   {
+    "model": "spacecraft:block/packed_cloud_1"
+   },
+   {
+    "model": "spacecraft:block/packed_cloud_2"
+   }
+  ]
+ }
+}

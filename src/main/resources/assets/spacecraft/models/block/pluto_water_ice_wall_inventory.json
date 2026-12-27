@@ -1,0 +1,6 @@
+{
+ "parent": "block/wall_inventory",
+ "textures": {
+  "wall": "spacecraft:block/pluto_water_ice"
+ }
+}

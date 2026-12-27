@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/red_tholin_ore"
+   },
+   {
+    "model": "spacecraft:block/red_tholin_ore_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,444 @@
+{
+ "id": "saturn",
+ "name": {
+  "pt": "Saturno",
+  "en": "Saturn"
+ },
+ "system": "sol",
+ "kind": "gas_giant",
+ "parent": "sun",
+ "tier": 3,
+ "theme": "Um chão de gelo quebrado, fino e infinito, girando em volta de um oceano de nuvens cor de caramelo.",
+ "wow": "Você sobe 10 blocos acima dos anéis e eles viram uma estrada branca que vai até o horizonte e faz a curva por trás do planeta, com a sombra de Saturno cortando tudo ao meio.",
+ "orbit": {
+  "radius_u": 70000,
+  "period_days": 1490,
+  "body_radius_u": 600,
+  "tilt_deg": 27,
+  "region_radius_u": 320,
+  "parking_u": 1550
+ },
+ "gravity": 1.06,
+ "day_ticks": 10660,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 1,
+  "wind": 1.0,
+  "sound": "Nos anéis, tilintar de gelo pelo casco, como taças. Nas nuvens, um assobio grave e macio."
+ },
+ "temperature": {
+  "day": -139,
+  "night": -190,
+  "swing_s": 240
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#0A0D1A",
+  "horizon": "#F0D8A0",
+  "fog": "#DDBB7C",
+  "fog_end_chunks": 16,
+  "stars_by_day": true,
+  "sun_scale": 0.13,
+  "bodies": [
+   {
+    "id": "titan",
+    "scale": 0.6,
+    "note": "Bolinha laranja borrada."
+   },
+   {
+    "id": "enceladus",
+    "scale": 0.3,
+    "note": "Ponto branco com um véu de spray."
+   },
+   {
+    "id": "iapetus",
+    "scale": 0.1,
+    "note": "Some e volta: some quando mostra o lado preto."
+   }
+  ],
+  "note": "Nos anéis o céu é preto, sem névoa, e Saturno ocupa um terço dele. Visto das nuvens, o arco dos anéis corta o céu de lado a lado e faz faixas de sombra no chão de nuvem."
+ },
+ "descent": "A nave entra rente ao plano dos anéis: a linha fina engorda, vira cascalho, vira icebergs. Quem segue para baixo atravessa névoa dourada até as nuvens.",
+ "palette": [
+  "#3A2E28",
+  "#8C6E4A",
+  "#D2AA6A",
+  "#F0D8A0",
+  "#E8EEF2",
+  "#8FB6D6"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 290,
+  "amplitude": 12,
+  "recipe": "Dois andares no mesmo mundo. Anéis (acima do y 270): plano de 12 blocos de espessura no y 290, com blocos de gelo de 1 a 3, icebergs de 6 a 20 e montes de até 25 nas bordas, onde as luas puxam; tudo gira devagar no mesmo sentido. O vão entre y 270 e 200 é vazio, percorrido com a cena de voo. Nuvens (y 20 a 200): colinas largas e macias sem muralha nem raio constante, ilhas de gelo de amônia a cada 100 blocos. No polo norte, a tempestade tem seis lados retos de 300 blocos. A pressão começa a machucar abaixo do y 50.",
+  "caves": "Nos icebergs grandes, bolhas ocas de gelo azul; nas nuvens, o olho do hexágono."
+ },
+ "biomes": [
+  {
+   "id": "saturn_dense_ring",
+   "name": "Anel Largo",
+   "share": 0.4,
+   "surface": "saturn_ring_ice_block",
+   "under": "saturn_ring_ice_block",
+   "features": [
+    "saltos de iceberg em iceberg",
+    "raios escuros que passam como ponteiros"
+   ],
+   "mood": "branco, tilintante",
+   "note": "Gravidade 0,03 e vácuo acima do y 270."
+  },
+  {
+   "id": "saturn_ring_gap",
+   "name": "Vão de Cassini",
+   "share": 0.1,
+   "surface": "saturn_ring_rubble",
+   "under": "saturn_ring_rubble",
+   "features": [
+    "pedras raras",
+    "ondas de gelo de 60 de altura nas beiras"
+   ],
+   "mood": "abismo entre duas estradas",
+   "note": "Gravidade 0,03 e vácuo acima do y 270."
+  },
+  {
+   "id": "saturn_caramel_clouds",
+   "name": "Mar de Caramelo",
+   "share": 0.35,
+   "surface": "saturn_gold_cloud",
+   "under": "saturn_gold_cloud",
+   "features": [
+    "colinas de nuvem",
+    "faixas de sombra dos anéis"
+   ],
+   "mood": "morno na cor, calmo"
+  },
+  {
+   "id": "saturn_hexagon",
+   "name": "Hexágono",
+   "share": 0.15,
+   "surface": "saturn_blue_cloud",
+   "under": "saturn_gold_cloud",
+   "features": [
+    "seis paredes retas",
+    "cantos onde o vento dobra",
+    "olho azul"
+   ],
+   "mood": "geometria viva"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "saturn_ring_ice_block",
+   "name": "Gelo de Anel",
+   "kind": "ice",
+   "colors": [
+    "#E8EEF2",
+    "#D3DEE6",
+    "#FFFFFF",
+    "#B4C6D4"
+   ],
+   "look": "Branco granulado como neve prensada, cantos arredondados, faísca rara.",
+   "hardness": 0.5,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "saturn_ring_rubble",
+   "name": "Cascalho de Anel",
+   "kind": "falling_soft",
+   "colors": [
+    "#A8968A",
+    "#94837A",
+    "#BEACA0",
+    "#7C6C64"
+   ],
+   "look": "Pedrinhas bege-rosadas com gelo no meio.",
+   "hardness": 0.4
+  },
+  {
+   "id": "saturn_gold_cloud",
+   "name": "Nuvem Dourada",
+   "kind": "cloud",
+   "colors": [
+    "#F0D8A0",
+    "#E2C384",
+    "#F8E8C2",
+    "#D2AA6A"
+   ],
+   "look": "Ondas largas e suaves, 2 tons por linha. Segura você por 3 s.",
+   "hardness": 0.1
+  },
+  {
+   "id": "saturn_blue_cloud",
+   "name": "Nuvem do Polo",
+   "kind": "cloud",
+   "colors": [
+    "#8FB6D6",
+    "#7AA2C4",
+    "#A9CAE4",
+    "#5F87AB"
+   ],
+   "look": "Azul com riscos retos que viram 60 graus nos cantos do hexágono.",
+   "hardness": 0.1
+  }
+ ],
+ "ores": [
+  {
+   "block": "saturn_ring_ice_ore",
+   "drops": "ring_ice",
+   "host": "saturn_ring_ice_block",
+   "y": [
+    278,
+    318
+   ],
+   "vein": 8,
+   "per_chunk": 10,
+   "tool": "iron",
+   "look": "Gelo quase puro, transparente, com um arco claro dentro."
+  },
+  {
+   "block": "saturn_ring_iron_ore",
+   "drops": "minecraft:raw_iron",
+   "host": "saturn_ring_rubble",
+   "y": [
+    278,
+    318
+   ],
+   "vein": 5,
+   "per_chunk": 5,
+   "tool": "stone",
+   "look": "Grão de ferrugem que tinge o gelo de rosa."
+  },
+  {
+   "block": "saturn_helium_rain",
+   "drops": "helium3_dust",
+   "host": "saturn_gold_cloud",
+   "y": [
+    20,
+    90
+   ],
+   "vein": 8,
+   "per_chunk": 3,
+   "tool": "atmosphere_collector",
+   "method": "Aparar a chuva de hélio: ligar o `atmosphere_collector` virado para cima em plataforma, por 45 s, só quando a faixa de sombra dos anéis passa.",
+   "look": "Garoa amarelo-clara que brilha contra a sombra."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "ring_herder",
+   "name": "Pastor dos Anéis",
+   "look": "Bicho-lua redondo de gelo de 5 blocos, focinho curto, dois pares de nadadeiras e um cachecol de pó de gelo girando em volta.",
+   "size": [
+    4.0,
+    4.0
+   ],
+   "hp": 110,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Anda em par, um de cada lado do anel, e empurra blocos soltos de volta para o lugar. Segure `ring_ice` e ele limpa o caminho da sua nave.",
+   "spawn": "Beiras do anel, 2",
+   "drops": [
+    {
+     "item": "ring_ice",
+     "count": [
+      4,
+      8
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Rola de lado em 6 s; o cachecol de pó aperta quando acelera."
+  },
+  {
+   "id": "shard_skipper",
+   "name": "Pula-Lasca",
+   "look": "Peixe-voador fino de vidro azul com duas pernas de mola.",
+   "size": [
+    0.7,
+    0.5
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Cardume salta de bloco em bloco e mostra o caminho por onde o gelo está firme. Bica quem quebra o bloco onde dorme.",
+   "spawn": "Anel Largo, 6 a 12",
+   "drops": [
+    {
+     "item": "skipper_spring",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Comprime 5 ticks, salta reto, gira no próprio eixo antes de pousar."
+  },
+  {
+   "id": "hex_sentinel",
+   "name": "Sentinela do Hexágono",
+   "look": "Seis pétalas azul-escuras de 3 blocos presas a um olho dourado; abertas formam um hexágono perfeito.",
+   "size": [
+    4.5,
+    1.5
+   ],
+   "hp": 85,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Patrulha uma parede da tempestade em linha reta e vira nos cantos. Só ataca quem cruza a linha dela. Seis juntas fecham uma gaiola de vento.",
+   "spawn": "Hexágono, 1 a cada canto",
+   "drops": [
+    {
+     "item": "hex_petal",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Gira em passos de 60 graus, com parada seca; as pétalas viram lâminas no ataque."
+  },
+  {
+   "id": "ring_otter",
+   "name": "Lontra de Anel",
+   "look": "Lontra branca com um pedaço de gelo no colo.",
+   "size": [
+    1.0,
+    0.6
+   ],
+   "hp": 14,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Quebra gelo com pedra e joga o que não quer: às vezes ferro. Segura a mão da vizinha para não se afastar.",
+   "spawn": "Anel Largo, 3 a 7",
+   "drops": [
+    {
+     "item": "ring_ice",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Rola de costas; dorme de mãos dadas girando."
+  },
+  {
+   "id": "caramel_ray",
+   "name": "Jamanta Caramelo",
+   "look": "Jamanta dourada de 6 blocos com listras das faixas de Saturno.",
+   "size": [
+    5.0,
+    0.8
+   ],
+   "hp": 60,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Sobe das nuvens até a sombra dos anéis e desce de novo. Montável com sela: é o elevador entre alturas.",
+   "spawn": "Mar de Caramelo, 1 a 3",
+   "drops": [
+    {
+     "item": "hex_petal",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.2
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      2,
+      4
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Batida de 4 s; as pontas das asas tocam a nuvem."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "ring_wave",
+   "name": "Onda nos anéis",
+   "trigger": "Quando uma lua pastora passa, a cada 15 a 30 minutos",
+   "effect": "Uma crista de 10 a 25 blocos de gelo atravessa o anel e arremessa tudo.",
+   "warning": "Linha branca se levanta no horizonte e o tilintar cresce por 40 s.",
+   "counter": "Subir 70 blocos, ou entrar numa bolha de iceberg grande e se segurar."
+  },
+  {
+   "id": "ring_shadow",
+   "name": "Sombra do planeta",
+   "trigger": "Metade de cada volta",
+   "effect": "Escuro total por 5 minutos, -190 °C, painéis param e os icebergs não aparecem.",
+   "warning": "A borda reta da sombra avança pelo gelo, visível 30 s antes.",
+   "counter": "Bateria e faróis, ficar parado num bloco grande, seguir o brilho azul do `ring_ice`."
+  }
+ ],
+ "structures": [
+  {
+   "id": "ring_hotel",
+   "name": "Hotel dos Anéis",
+   "look": "Roda branca de 60 blocos que não gira mais, saguão com tapete vermelho, cadeiras soltas e uma valsa presa no mesmo compasso.",
+   "rarity": "1 a cada 600 chunks de anel",
+   "loot": [
+    "minecraft:music_disc_cat",
+    "battery_cell",
+    "star_chart_fragment"
+   ]
+  },
+  {
+   "id": "last_dive_probe",
+   "name": "Sonda do Último Mergulho",
+   "look": "Antena branca de prato quebrado, meio derretida, boiando nas nuvens com um disco de fotos dentro.",
+   "rarity": "1 a cada 250 chunks de nuvem",
+   "loot": [
+    "basic_circuit",
+    "signal_recorder",
+    "mission_log_saturn"
+   ]
+  },
+  {
+   "id": "elui_wind_garden",
+   "name": "Jardim de Vento",
+   "look": "Fios de nuvem trançados em arco, onde os filhotes aprendem a flutuar.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "minecraft:glowstone_dust",
+    "star_chart_fragment"
+   ],
+   "biome": "saturn_caramel_clouds"
+  }
+ ],
+ "rare": {
+  "item": "ring_pearl",
+  "where": "No meio das hélices: rastros em S de 80 blocos que uma pedra escondida abre no anel. Eles duram um dia e se veem só de cima, com o Sol baixo. Cerca de 1 a cada 350 chunks de anel.",
+  "use": "Giroscópio da gravidade artificial: liga o peso normal dentro de naves e estações.",
+  "look": "Pérola branca com um anel fininho que nunca para de girar em volta."
+ },
+ "music": "Valsa lenta de celesta e cordas.",
+ "disc": {
+  "item": "music_disc_saturn",
+  "structure": "ring_hotel",
+  "where": "No salão vazio do hotel em roda, tocando para ninguém."
+ }
+}

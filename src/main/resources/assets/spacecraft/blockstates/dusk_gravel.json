@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/dusk_gravel"
+   },
+   {
+    "model": "spacecraft:block/dusk_gravel_1"
+   },
+   {
+    "model": "spacecraft:block/dusk_gravel_2"
+   }
+  ]
+ }
+}

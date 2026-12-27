@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/daybreak_stone"
+   },
+   {
+    "model": "spacecraft:block/daybreak_stone_1"
+   },
+   {
+    "model": "spacecraft:block/daybreak_stone_2"
+   }
+  ]
+ }
+}

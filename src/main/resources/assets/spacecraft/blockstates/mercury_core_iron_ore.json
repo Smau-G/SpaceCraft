@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/mercury_core_iron_ore"
+   },
+   {
+    "model": "spacecraft:block/mercury_core_iron_ore_1"
+   }
+  ]
+ }
+}

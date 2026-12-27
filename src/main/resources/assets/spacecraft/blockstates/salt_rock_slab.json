@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/salt_rock_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/salt_rock_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/salt_rock"
+  }
+ }
+}

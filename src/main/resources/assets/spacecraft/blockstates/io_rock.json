@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/io_rock"
+   },
+   {
+    "model": "spacecraft:block/io_rock_1"
+   },
+   {
+    "model": "spacecraft:block/io_rock_2"
+   }
+  ]
+ }
+}

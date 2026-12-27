@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/nine_heavy_stone"
+   },
+   {
+    "model": "spacecraft:block/nine_heavy_stone_1"
+   },
+   {
+    "model": "spacecraft:block/nine_heavy_stone_2"
+   }
+  ]
+ }
+}

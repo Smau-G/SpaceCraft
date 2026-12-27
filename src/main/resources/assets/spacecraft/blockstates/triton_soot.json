@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/triton_soot"
+   },
+   {
+    "model": "spacecraft:block/triton_soot_1"
+   },
+   {
+    "model": "spacecraft:block/triton_soot_2"
+   }
+  ]
+ }
+}

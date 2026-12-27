@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/ganymede_groove_ice_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/ganymede_groove_ice_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/ganymede_groove_ice"
+  }
+ }
+}

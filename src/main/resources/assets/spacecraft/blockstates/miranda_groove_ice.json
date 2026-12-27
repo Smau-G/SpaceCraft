@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/miranda_groove_ice"
+   },
+   {
+    "model": "spacecraft:block/miranda_groove_ice_1"
+   },
+   {
+    "model": "spacecraft:block/miranda_groove_ice_2"
+   }
+  ]
+ }
+}

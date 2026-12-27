@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/uranus_deep_slush"
+   },
+   {
+    "model": "spacecraft:block/uranus_deep_slush_1"
+   },
+   {
+    "model": "spacecraft:block/uranus_deep_slush_2"
+   }
+  ]
+ }
+}

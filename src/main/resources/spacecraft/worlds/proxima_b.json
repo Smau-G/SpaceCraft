@@ -1,0 +1,453 @@
+{
+ "id": "proxima_b",
+ "name": {
+  "pt": "Próxima b",
+  "en": "Proxima b"
+ },
+ "system": "alpha_centauri",
+ "kind": "planet",
+ "parent": "proxima_centauri",
+ "tier": 5,
+ "theme": "Mata negra que se fecha inteira quando a estrela vermelha dá um ataque.",
+ "wow": "O vento para, a floresta preta dobra todas as folhas ao mesmo tempo, a estrela estoura em branco e o céu do lado escuro vira uma cortina de aurora vermelha e verde.",
+ "orbit": {
+  "radius_u": 4200,
+  "period_days": 11,
+  "body_radius_u": 320,
+  "tilt_deg": 0,
+  "parking_u": 416
+ },
+ "gravity": 1.05,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.7,
+  "wind": 0.35,
+  "sound": "Folhas grossas batendo como couro; antes da erupção, silêncio completo."
+ },
+ "temperature": {
+  "day": 18,
+  "night": -75,
+  "swing_s": 240
+ },
+ "radiation": 2,
+ "sky": {
+  "top": "#3A1520",
+  "horizon": "#D8583A",
+  "fog": "#8A3230",
+  "fog_end_chunks": 16,
+  "stars_by_day": false,
+  "sun_scale": 3.2,
+  "bodies": [
+   {
+    "id": "alpha_cen_a",
+    "scale": 0.12,
+    "note": "Ponto amarelo muito forte. Faz sombra fraca no lado escuro."
+   },
+   {
+    "id": "alpha_cen_b",
+    "scale": 0.09,
+    "note": "Ponto laranja colado no amarelo."
+   }
+  ],
+  "note": "A estrela nunca se move: um lado do mundo é sempre dia, o outro sempre noite. O Sol da Terra é uma estrela a mais em Cassiopeia, marcada no mapa."
+ },
+ "descent": "A nave desce do lado escuro para o claro: primeiro aurora, depois um anel de fim de tarde, e então um tapete preto que se mexe com o vento.",
+ "palette": [
+  "#120C14",
+  "#2B1626",
+  "#5C2238",
+  "#A83A3C",
+  "#E8704A",
+  "#7FE0B0"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 75,
+  "amplitude": 42,
+  "recipe": "Colinas largas com degraus de 2 a 3 blocos e vales em V rasos. Lado do dia (x menor que -6000): planalto quente com lagos rasos. Faixa do meio: florestas. Lado da noite (x maior que 6000): geleiras de até 30 blocos de espessura.",
+  "caves": "Cavernas redondas forradas de raízes, com 3 a 5 entradas cada; servem de abrigo de erupção."
+ },
+ "biomes": [
+  {
+   "id": "proxima_black_canopy",
+   "name": "Mata Negra",
+   "share": 0.45,
+   "surface": "proxima_velvet_turf",
+   "under": "proxima_soil",
+   "features": [
+    "árvores-leque de 8 a 18 blocos",
+    "clareiras de resina"
+   ],
+   "mood": "denso, vivo, vigiado"
+  },
+  {
+   "id": "proxima_ember_plateau",
+   "name": "Planalto do Meio-Dia",
+   "share": 0.25,
+   "surface": "proxima_red_stone",
+   "under": "proxima_red_stone",
+   "features": [
+    "lagos rasos cor de vinho",
+    "pilares de resina seca"
+   ],
+   "mood": "quente e aberto",
+   "temperature": {
+    "day": 58,
+    "night": 58
+   }
+  },
+  {
+   "id": "proxima_night_glacier",
+   "name": "Geleira da Noite",
+   "share": 0.3,
+   "surface": "minecraft:snow_block",
+   "under": "minecraft:packed_ice",
+   "features": [
+    "aurora baixa",
+    "fendas verdes"
+   ],
+   "mood": "frio com luz dançando",
+   "temperature": {
+    "day": -90,
+    "night": -90
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "proxima_velvet_turf",
+   "name": "Relva de Veludo",
+   "kind": "grass",
+   "colors": [
+    "#1A1220",
+    "#2B1626",
+    "#120C14",
+    "#43203A"
+   ],
+   "look": "Topo preto-roxo com fios claros de 1 pixel que mudam de lado em 3 quadros.",
+   "hardness": 0.6
+  },
+  {
+   "id": "proxima_soil",
+   "name": "Terra de Próxima",
+   "kind": "soft",
+   "colors": [
+    "#4A1F28",
+    "#5C2A30",
+    "#3A1820",
+    "#6E3638"
+   ],
+   "look": "Terra cor de vinho com raízes pretas.",
+   "hardness": 0.5
+  },
+  {
+   "id": "proxima_red_stone",
+   "name": "Pedra de Próxima",
+   "kind": "stone",
+   "colors": [
+    "#8A3230",
+    "#A83A3C",
+    "#702628",
+    "#C0524A"
+   ],
+   "look": "Manchas ovais, um lado de cada mancha mais claro, sempre voltado para a estrela.",
+   "hardness": 1.8,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "fan_wood",
+   "name": "Madeira-Leque",
+   "kind": "wood",
+   "colors": [
+    "#241A2A",
+    "#3A2A40",
+    "#17101C",
+    "#54405A"
+   ],
+   "look": "Tronco escuro com veios em arco, como leque aberto.",
+   "hardness": 2.0,
+   "family": [
+    "planks",
+    "stairs",
+    "slab",
+    "fence",
+    "door"
+   ]
+  }
+ ],
+ "plants": [
+  {
+   "id": "fan_leaf",
+   "name": "Folha-Leque",
+   "look": "Bloco de folha preta com duas formas: aberta e dobrada em pregas. Troca por estado de bloco, em onda que vem do lado da estrela.",
+   "use": "Fechada, barra radiação: 3 blocos de folha protegem."
+  },
+  {
+   "id": "wine_lily",
+   "name": "Lírio-Vinho",
+   "look": "Flor baixa vermelha com miolo verde aceso.",
+   "use": "Corante vermelho e chá que baixa radiação do traje.",
+   "light": 4
+  }
+ ],
+ "ores": [
+  {
+   "block": "proxima_niobium_ore",
+   "drops": "raw_niobium",
+   "host": "proxima_red_stone",
+   "y": [
+    -64,
+    60
+   ],
+   "vein": 6,
+   "per_chunk": 7,
+   "tool": "diamond",
+   "look": "Placas azul-aço com borda dourada na pedra vermelha."
+  },
+  {
+   "block": "resin_clot",
+   "drops": "flare_resin",
+   "host": "proxima_soil",
+   "y": [
+    55,
+    110
+   ],
+   "vein": 4,
+   "per_chunk": 4,
+   "tool": "stone",
+   "look": "Gota âmbar escura com brilho que aumenta depois de cada erupção."
+  },
+  {
+   "block": "proxima_copper_ore",
+   "drops": "minecraft:raw_copper",
+   "host": "proxima_red_stone",
+   "y": [
+    0,
+    110
+   ],
+   "vein": 9,
+   "per_chunk": 9,
+   "tool": "stone",
+   "look": "Verde vivo, fácil de ver."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "parasol_grazer",
+   "name": "Guarda-Sol",
+   "look": "Bicho de quatro pernas curtas e pescoço comprido que termina num guarda-chuva de pele preta.",
+   "size": [
+    1.6,
+    2.8
+   ],
+   "hp": 36,
+   "damage": 3,
+   "temper": "pacífico",
+   "behavior": "Manada anda sempre à sombra do próprio guarda-chuva. Na erupção junta os guarda-chuvas em telhado: ficar embaixo protege o jogador.",
+   "spawn": "Mata Negra, 4 a 7",
+   "drops": [
+    {
+     "item": "parasol_leather",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Passo bamboleante; o guarda-chuva abre em 8 ticks com tranco no fim."
+  },
+  {
+   "id": "cinder_moth",
+   "name": "Mariposa de Cinza",
+   "look": "Mariposa de asas pretas com avesso verde aceso, antenas de pente.",
+   "size": [
+    0.7,
+    0.6
+   ],
+   "hp": 6,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Come resina. A nuvem de mariposas pousa e apaga 40 s antes da erupção.",
+   "spawn": "Clareiras, 5 a 12",
+   "drops": [
+    {
+     "item": "flare_resin",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    }
+   ],
+   "anim": "Batida irregular; ao pousar fecha as asas em dois tempos."
+  },
+  {
+   "id": "root_lurker",
+   "name": "Rasteiro",
+   "look": "Felino baixo sem pelo, pele de casca de árvore, quatro olhos vermelhos em linha.",
+   "size": [
+    1.5,
+    1.0
+   ],
+   "hp": 48,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Caça logo depois da erupção, quando tudo ainda está cego. Parado parece raiz. Luz forte faz recuar.",
+   "spawn": "Mata Negra, 1 a 2",
+   "drops": [
+    {
+     "item": "lurker_bark",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Anda com a barriga no chão, ombros altos; salto de 10 ticks com as patas juntas."
+  },
+  {
+   "id": "noon_lizard",
+   "name": "Lagarto do Meio-Dia",
+   "look": "Lagarto vermelho e chato com espelhos no dorso.",
+   "size": [
+    1.2,
+    0.5
+   ],
+   "hp": 18,
+   "damage": 3,
+   "temper": "neutro",
+   "behavior": "Vira o dorso para a estrela antes da erupção e brilha: a mata inteira começa a fechar as folhas.",
+   "spawn": "Planalto do Meio-Dia, 2 a 5",
+   "drops": [
+    {
+     "item": "flare_resin",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Escamas viram uma a uma."
+  },
+  {
+   "id": "night_bellower",
+   "name": "Bramador da Noite",
+   "look": "Alce de gelo escuro sem olhos, boca em trompa.",
+   "size": [
+    2.4,
+    2.8
+   ],
+   "hp": 85,
+   "damage": 10,
+   "temper": "territorial",
+   "behavior": "O bramido racha gelo fino. Dois machos brigando abrem o caminho para baixo da geleira.",
+   "spawn": "Geleira da Noite, 1 a 2",
+   "drops": [
+    {
+     "item": "parasol_leather",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      3,
+      5
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Enche o peito 1,5 s, a onda anda pelo gelo."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "stellar_flare",
+   "name": "Erupção estelar",
+   "trigger": "A cada 25 a 50 minutos, por 60 s",
+   "effect": "Radiação 3 a céu aberto, 2 de dano a cada 3 s, eletrônica exposta desliga por 90 s.",
+   "warning": "40 s antes: mariposas pousam, o vento para e as folhas se dobram na direção da estrela.",
+   "counter": "Caverna, 3 blocos de folha fechada, 5 de pedra ou manada de Guarda-Sóis."
+  },
+  {
+   "id": "resin_flash",
+   "name": "Resina inflamada",
+   "trigger": "Fogo ou faísca perto de resina depois da erupção",
+   "effect": "Estouro de 3 blocos de raio, 7 de dano.",
+   "warning": "A gota passa de âmbar a branco e chia por 3 s.",
+   "counter": "Colher com tesoura, ou esperar 5 minutos até escurecer."
+  }
+ ],
+ "structures": [
+  {
+   "id": "first_footprint",
+   "name": "Pouso da Primeira Vela",
+   "look": "Vela prateada do tamanho de uma casa presa nas árvores, com uma sonda de 1 bloco pendurada.",
+   "rarity": "1 a cada 220 chunks",
+   "loot": [
+    "basic_circuit",
+    "signal_recorder",
+    "mission_log_proxima_b"
+   ]
+  },
+  {
+   "id": "flare_shelter",
+   "name": "Abrigo das Raízes",
+   "look": "Caverna de porta redonda com bancos, riscos de contagem na parede e um relógio de resina.",
+   "rarity": "1 a cada 160 chunks de mata",
+   "loot": [
+    "oxygen_canister",
+    "star_chart_fragment",
+    "flare_resin"
+   ]
+  },
+  {
+   "id": "drenn_sail_camp",
+   "name": "Acampamento das Velas",
+   "look": "Tendas de couro com velas abertas ao vento da face escura, Hurr amarrados em volta.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "minecraft:leather",
+    "star_chart_fragment"
+   ],
+   "biome": "proxima_night_glacier"
+  }
+ ],
+ "rare": {
+  "item": "flare_heart",
+  "where": "Só na copa da árvore-leque mais alta da região, na flor que abre durante a erupção e murcha 20 s depois; 1 a cada 350 chunks.",
+  "use": "Capacitor do motor de dobra: guarda a carga de um salto inteiro.",
+  "look": "Semente preta rachada com luz vermelha batendo como coração."
+ },
+ "facts": "Real: 4,25 anos-luz, órbita de 11,2 dias, pelo menos 1,06 massa da Terra, estrela com erupções fortes. Inventado: ar, vida e relevo.",
+ "music": "Violoncelo baixo e percussão de madeira; tudo cala antes da erupção.",
+ "disc": {
+  "item": "music_disc_proxima_b",
+  "structure": "first_footprint",
+  "where": "Preso na vela prateada, no alto da mata."
+ }
+}

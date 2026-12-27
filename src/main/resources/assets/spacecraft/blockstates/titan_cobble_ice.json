@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/titan_cobble_ice"
+   },
+   {
+    "model": "spacecraft:block/titan_cobble_ice_1"
+   },
+   {
+    "model": "spacecraft:block/titan_cobble_ice_2"
+   }
+  ]
+ }
+}

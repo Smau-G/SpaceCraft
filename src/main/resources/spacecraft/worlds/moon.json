@@ -14,7 +14,8 @@
   "radius_u": 1400,
   "period_days": 28,
   "body_radius_u": 120,
-  "tilt_deg": 5
+  "tilt_deg": 5,
+  "parking_u": 180
  },
  "gravity": 0.17,
  "day_ticks": 192000,

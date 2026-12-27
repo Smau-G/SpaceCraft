@@ -1,0 +1,447 @@
+{
+ "id": "twinshade",
+ "name": {
+  "pt": "Duas-Sombras",
+  "en": "Twinshade"
+ },
+ "system": "kepler_16",
+ "kind": "moon",
+ "parent": "kepler_16b",
+ "tier": 5,
+ "theme": "Lua de sal e areia branca onde tudo tem duas sombras de cores diferentes.",
+ "wow": "Os dois sóis descem juntos, um laranja grande e um vermelho pequeno, e a sua sombra se parte em duas no sal até o horizonte.",
+ "orbit": {
+  "radius_u": 1700,
+  "period_days": 7,
+  "body_radius_u": 190,
+  "tilt_deg": 8,
+  "parking_u": 250
+ },
+ "gravity": 0.55,
+ "day_ticks": 36000,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.45,
+  "wind": 0.3,
+  "sound": "Sal estalando sob a bota, sinos de vento longe."
+ },
+ "temperature": {
+  "day": 44,
+  "night": -55,
+  "swing_s": 90
+ },
+ "radiation": 0,
+ "sky": {
+  "top": "#6A88A8",
+  "horizon": "#FFD8A0",
+  "fog": "#F0D8B8",
+  "fog_end_chunks": 32,
+  "sunset": [
+   "#FF8A3C",
+   "#C83A5A"
+  ],
+  "stars_by_day": false,
+  "sun_scale": 1.5,
+  "bodies": [
+   {
+    "id": "kepler_16_b_star",
+    "scale": 0.5,
+    "note": "Segundo sol, vermelho. Gira em volta do laranja; às vezes passa na frente."
+   },
+   {
+    "id": "kepler_16b",
+    "scale": 9.0,
+    "note": "Gigante gasoso bege do tamanho de Saturno, com anéis finos inventados para o jogo."
+   }
+  ],
+  "note": "Duas sombras: desenhar segunda sombra avermelhada de entidades; em bloco, usar tinta de luz por ângulo."
+ },
+ "descent": "A nave cai no lado da noite, dá a volta e vê dois nascer do sol com 40 s de diferença; o sal acende como espelho.",
+ "palette": [
+  "#6A4A48",
+  "#B07A60",
+  "#E0B088",
+  "#F2DCC0",
+  "#FFF6E8",
+  "#C83A5A"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 72,
+  "amplitude": 34,
+  "recipe": "Salinas planas de até 400 blocos com placas hexagonais de 7 de largura, cortadas por dunas brancas em estrela (3 a 5 braços, 20 a 35 de altura) e espinhaços de rocha rosada em forma de barbatana.",
+  "caves": "Minas de sal: salões retangulares naturais com colunas, luz entra pelo teto fino."
+ },
+ "biomes": [
+  {
+   "id": "twin_salt_flats",
+   "name": "Salina das Sombras",
+   "share": 0.4,
+   "surface": "hex_salt",
+   "under": "salt_rock",
+   "features": [
+    "placas hexagonais",
+    "espelhos d'água de 1 pixel depois da névoa"
+   ],
+   "mood": "vazio luminoso"
+  },
+  {
+   "id": "twin_star_dunes",
+   "name": "Dunas-Estrela",
+   "share": 0.35,
+   "surface": "ivory_sand",
+   "under": "ivory_sandstone",
+   "features": [
+    "dunas de 3 a 5 braços",
+    "rastros longos"
+   ],
+   "mood": "calmo e quente",
+   "temperature": {
+    "day": 60,
+    "night": -58
+   }
+  },
+  {
+   "id": "twin_fin_ridge",
+   "name": "Serra das Barbatanas",
+   "share": 0.25,
+   "surface": "fin_rock",
+   "under": "fin_rock",
+   "features": [
+    "barbatanas de 25 a 60",
+    "sombra fresca",
+    "casas escavadas"
+   ],
+   "mood": "abrigo e história"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "hex_salt",
+   "name": "Sal Hexagonal",
+   "kind": "soft",
+   "colors": [
+    "#FFF6E8",
+    "#F2E8DA",
+    "#E4D4C4",
+    "#FFFFFF"
+   ],
+   "look": "Placa branca com borda erguida que liga entre blocos.",
+   "hardness": 0.6
+  },
+  {
+   "id": "salt_rock",
+   "name": "Rocha de Sal",
+   "kind": "stone",
+   "colors": [
+    "#F0D0C0",
+    "#E4BCAC",
+    "#F8E2D6",
+    "#D0A090"
+   ],
+   "look": "Rosa translúcido com camadas.",
+   "hardness": 1.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "ivory_sand",
+   "name": "Areia de Marfim",
+   "kind": "falling",
+   "colors": [
+    "#F2DCC0",
+    "#E8CEAE",
+    "#FAEAD4",
+    "#DABC9A"
+   ],
+   "look": "Areia clara com ondas em leque.",
+   "hardness": 0.5
+  },
+  {
+   "id": "ivory_sandstone",
+   "name": "Arenito de Marfim",
+   "kind": "stone",
+   "colors": [
+    "#E0B088",
+    "#D4A27A",
+    "#ECC09A",
+    "#C08E68"
+   ],
+   "look": "Faixas tortas como dunas antigas.",
+   "hardness": 1.0,
+   "family": [
+    "cut",
+    "chiseled",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "fin_rock",
+   "name": "Rocha-Barbatana",
+   "kind": "stone",
+   "colors": [
+    "#B07A60",
+    "#9C6850",
+    "#C48C70",
+    "#7E5244"
+   ],
+   "look": "Lascas em pé, rosadas de um lado e pardas do outro.",
+   "hardness": 1.8,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "fin_thorium_ore",
+   "drops": "raw_thorium",
+   "host": "fin_rock",
+   "y": [
+    -64,
+    70
+   ],
+   "vein": 5,
+   "per_chunk": 6,
+   "tool": "diamond",
+   "look": "Grãos preto-prata com halo verde discreto."
+  },
+  {
+   "block": "twin_salt_ore",
+   "drops": "twin_salt",
+   "host": "salt_rock",
+   "y": [
+    20,
+    80
+   ],
+   "vein": 10,
+   "per_chunk": 9,
+   "tool": "stone",
+   "look": "Cristal meio laranja, meio vermelho."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "double_hopper",
+   "name": "Gerbo-Duplo",
+   "look": "Roedor saltador cor de creme com duas caudas em pluma, uma laranja e uma vermelha.",
+   "size": [
+    0.6,
+    0.8
+   ],
+   "hp": 8,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Para na sombra maior e fica. Sempre sabe onde há água: bandos dormem em cima dela.",
+   "spawn": "Dunas, 3 a 5",
+   "drops": [
+    {
+     "item": "plume_tail",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Salto de 7 blocos com as caudas em leque; pousa e gira 180 graus."
+  },
+  {
+   "id": "salt_caravanner",
+   "name": "Caravaneiro",
+   "look": "Animal de carga de seis pernas altas, corcova de sal em blocos, olhos cobertos por franja.",
+   "size": [
+    2.2,
+    3.0
+   ],
+   "hp": 60,
+   "damage": 5,
+   "temper": "neutro",
+   "behavior": "Anda em fila entre os oásis. Domado com sal gêmeo leva 27 espaços e puxa carroça.",
+   "spawn": "Salinas, 3 a 6",
+   "drops": [
+    {
+     "item": "salt_hide",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Passo em tripé; a franja balança depois do corpo."
+  },
+  {
+   "id": "third_shadow",
+   "name": "Terceira Sombra",
+   "look": "Sombra solta no chão, sem dono, com contorno de bicho de braços compridos.",
+   "size": [
+    1.8,
+    0.1
+   ],
+   "hp": 32,
+   "damage": 7,
+   "temper": "hostil",
+   "behavior": "Desliza pelo chão e ataca quem só tem uma sombra, isto é, na hora em que um sol cobre o outro. Luz de dois lados a prende.",
+   "spawn": "Durante conjunção, 1 a 3",
+   "drops": [
+    {
+     "item": "shadow_cloth",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Decalque animado de 8 quadros; ergue-se em 3D só no golpe, por 12 ticks."
+  },
+  {
+   "id": "sun_dial_bug",
+   "name": "Relojoeiro",
+   "look": "Besouro com um espinho nas costas que faz duas sombras.",
+   "size": [
+    0.8,
+    0.9
+   ],
+   "hp": 12,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Anda em círculo exato. Quando as duas sombras se juntam ele para: a conjunção vem em 5 minutos.",
+   "spawn": "Salina das Sombras, 1 a 4",
+   "drops": [
+    {
+     "item": "twin_salt",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Doze passos por volta."
+  },
+  {
+   "id": "sand_manta",
+   "name": "Manta de Areia",
+   "look": "Manta cor de trigo que nada por dentro da duna.",
+   "size": [
+    2.6,
+    0.5
+   ],
+   "hp": 38,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "As duas pontas das asas saem da areia como barbatanas. Segue sombra: ande no sol cheio.",
+   "spawn": "Dunas-Estrela, 1 a 2",
+   "drops": [
+    {
+     "item": "salt_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Sai inteira, cobre o alvo com areia, afunda."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "twin_conjunction",
+   "name": "Conjunção dos sóis",
+   "trigger": "Quando o vermelho passa na frente do laranja, 1 vez a cada 5 dias, por 4 minutos",
+   "effect": "Luz cai, -40 °C em 1 minuto, Terceiras Sombras aparecem.",
+   "warning": "As duas sombras do jogador se juntam aos poucos por 2 minutos.",
+   "counter": "Duas lâmpadas em lados opostos, ou esperar dentro da rocha."
+  },
+  {
+   "id": "salt_crust_break",
+   "name": "Crosta oca",
+   "trigger": "Correr na salina úmida depois da névoa da manhã",
+   "effect": "Queda de 6 a 12 blocos em mina de sal.",
+   "warning": "Placa muda de branca para rosada e estala.",
+   "counter": "Andar agachado ou pisar só nas bordas."
+  }
+ ],
+ "structures": [
+  {
+   "id": "dew_farm",
+   "name": "Fazenda de Orvalho",
+   "look": "Domo de barro meio enterrado cercado de torres de lona em funil que pingam água; uma cadeira do lado de fora, virada para o pôr dos sóis.",
+   "rarity": "1 a cada 200 chunks",
+   "loot": [
+    "mission_log_twinshade",
+    "minecraft:bread",
+    "solar_cell"
+   ]
+  },
+  {
+   "id": "fin_city",
+   "name": "Casario da Barbatana",
+   "look": "Janelas e escadas cavadas na parede de rocha, com um relógio de duas sombras na praça.",
+   "rarity": "1 a cada 500 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "twin_salt",
+    "shadow_cloth"
+   ]
+  },
+  {
+   "id": "drenn_raid_camp",
+   "name": "Posto de Saque Drenn",
+   "look": "Três trenós de vela encostados numa duna. Só acordam de noite, quando gela.",
+   "rarity": "1 a cada 500 chunks",
+   "loot": [
+    "minecraft:leather",
+    "twin_salt"
+   ],
+   "biome": "twin_star_dunes"
+  },
+  {
+   "id": "sarn_trophy_stone",
+   "name": "Pedra dos Troféus",
+   "look": "Lâmina de espelho fincada entre as barbatanas, com máscaras penduradas. Tocar nela aceita o duelo.",
+   "rarity": "1 a cada 700 chunks",
+   "loot": [
+    "shadow_cloth"
+   ],
+   "biome": "twin_fin_ridge"
+  }
+ ],
+ "rare": {
+  "item": "double_dawn_gem",
+  "where": "No ponto exato da praça onde as duas sombras do ponteiro se cruzam ao amanhecer; cavar 9 blocos. Um por Casario.",
+  "use": "Cristal do holofote duplo e do escudo de calor da nave de nível 5.",
+  "look": "Losango cortado ao meio: metade laranja, metade carmim."
+ },
+ "facts": "Real: Kepler-16b, 245 anos-luz, planeta que gira em volta de duas estrelas em 229 dias. A lua Duas-Sombras é inventada, porque o planeta é gasoso.",
+ "music": "Corda dedilhada em duas vozes, uma sempre atrasada em relação à outra.",
+ "disc": {
+  "item": "music_disc_twinshade",
+  "structure": "dew_farm",
+  "where": "Ao lado da cadeira, no fim do pôr dos dois sóis."
+ }
+}

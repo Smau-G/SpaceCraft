@@ -1,0 +1,375 @@
+{
+ "id": "shallows",
+ "name": {
+  "pt": "Mar Raso",
+  "en": "The Shallows"
+ },
+ "system": "gargantua",
+ "kind": "planet",
+ "parent": "gargantua_hole",
+ "tier": 5,
+ "theme": "Mar pelo joelho até o horizonte, e no horizonte uma onda de cem blocos.",
+ "wow": "Você acha que aquilo ao fundo é uma serra. A serra está andando.",
+ "orbit": {
+  "radius_u": 5200,
+  "period_days": 2,
+  "body_radius_u": 300,
+  "tilt_deg": 0,
+  "parking_u": 390
+ },
+ "gravity": 1.3,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0.9,
+  "wind": 0.2,
+  "sound": "Água rasa nos pés; de longe, um ronco que não para."
+ },
+ "temperature": {
+  "day": 9,
+  "night": 2,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#7E929C",
+  "horizon": "#D8D4C4",
+  "fog": "#B4C0C0",
+  "fog_end_chunks": 32,
+  "stars_by_day": false,
+  "sun_scale": 0,
+  "bodies": [
+   {
+    "id": "gargantua_hole",
+    "scale": 11,
+    "note": "Aro dourado atrás da neblina fina; é a única luz."
+   }
+  ],
+  "note": "A onda distante é desenhada pelo céu além da distância de visão e troca para malha perto."
+ },
+ "descent": "Nuvem clara, nada, nuvem clara; e de repente água lisa logo abaixo. A nave desliza e levanta dois lençóis de água.",
+ "palette": [
+  "#24343C",
+  "#4A626A",
+  "#7E9A9C",
+  "#B4C8C4",
+  "#E4E8DC",
+  "#E8B860"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 62,
+  "amplitude": 3,
+  "recipe": "Fundo plano no y 62, água no y 63 (1 bloco, pelo joelho). A cada 18x18 chunks um pente de rocha de 110 a 130 de altura e 25 de largura, liso do lado da onda e com grutas do outro. Poços redondos de 10 de fundo.",
+  "caves": "Grutas fechadas no lado protegido dos pentes, com degraus até o topo."
+ },
+ "biomes": [
+  {
+   "id": "knee_sea",
+   "name": "Mar pelo Joelho",
+   "share": 0.7,
+   "surface": "ripple_sand",
+   "under": "wave_stone",
+   "features": [
+    "espelho até o horizonte",
+    "destroços"
+   ],
+   "mood": "calmo que engana"
+  },
+  {
+   "id": "comb_rocks",
+   "name": "Pentes de Pedra",
+   "share": 0.18,
+   "surface": "wave_stone",
+   "under": "wave_stone",
+   "features": [
+    "abrigo alto",
+    "háfnio à vista"
+   ],
+   "mood": "alívio"
+  },
+  {
+   "id": "sink_wells",
+   "name": "Poços Quietos",
+   "share": 0.12,
+   "surface": "ripple_sand",
+   "under": "wave_stone",
+   "features": [
+    "buracos de 10 de fundo",
+    "plantas douradas"
+   ],
+   "mood": "tentação perigosa"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "ripple_sand",
+   "name": "Areia Ondulada",
+   "kind": "falling",
+   "colors": [
+    "#7E9A9C",
+    "#6E8A8E",
+    "#90AAAA",
+    "#B4C8C4"
+   ],
+   "look": "Ondinhas paralelas, sempre de través à direção da onda.",
+   "hardness": 0.5
+  },
+  {
+   "id": "wave_stone",
+   "name": "Pedra da Onda",
+   "kind": "stone",
+   "colors": [
+    "#4A626A",
+    "#3E545C",
+    "#58727A",
+    "#24343C"
+   ],
+   "look": "Polida, com veios claros curvos.",
+   "hardness": 2.4,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "foam_crust",
+   "name": "Crosta de Espuma",
+   "kind": "soft",
+   "colors": [
+    "#E4E8DC",
+    "#D4DACE",
+    "#F6F8F0",
+    "#B4C8C4"
+   ],
+   "look": "Bolhas secas brancas que a onda deixa. Marca até onde ela alcança.",
+   "hardness": 0.3
+  }
+ ],
+ "ores": [
+  {
+   "block": "wave_hafnium_ore",
+   "drops": "raw_hafnium",
+   "host": "wave_stone",
+   "y": [
+    62,
+    160
+   ],
+   "vein": 5,
+   "per_chunk": 7,
+   "tool": "netherite_or_drill",
+   "look": "Grãos dourado-cinza polidos, à vista no lado da onda."
+  },
+  {
+   "block": "wave_prismarine_ore",
+   "drops": "minecraft:prismarine_crystals",
+   "host": "wave_stone",
+   "y": [
+    20,
+    62
+   ],
+   "vein": 6,
+   "per_chunk": 5,
+   "tool": "iron",
+   "look": "Cristais pálidos em estrela."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "crest_rider",
+   "name": "Surfista",
+   "look": "Bicho em forma de prancha, dorso cinza e barriga dourada, duas nadadeiras em lâmina.",
+   "size": [
+    2.6,
+    0.5
+   ],
+   "hp": 36,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Vive na crista da onda. Quem acerta o salto monta nele e atravessa a onda por cima.",
+   "spawn": "Só na onda, 2 a 5",
+   "drops": [
+    {
+     "item": "crest_fin",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Corta em S pela crista, com leque de espuma."
+  },
+  {
+   "id": "ankle_wisp",
+   "name": "Fiapo",
+   "look": "Peixe-fita transparente de 1 bloco com linha dourada.",
+   "size": [
+    1.0,
+    0.1
+   ],
+   "hp": 4,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Brinca entre os pés. Todos fogem na direção do abrigo mais perto 60 s antes da onda.",
+   "spawn": "Mar, 6 a 14",
+   "drops": [
+    {
+     "item": "minecraft:glow_ink_sac",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    }
+   ],
+   "anim": "Riscos curtos com pausa; na fuga formam uma seta."
+  },
+  {
+   "id": "wave_heron",
+   "name": "Garça-Maré",
+   "look": "Garça branca de pernas de 3 blocos.",
+   "size": [
+    1.0,
+    3.4
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Levanta voo 60 s antes da onda, sempre para a pedra segura mais perto.",
+   "spawn": "Mar pelo Joelho, 2 a 6",
+   "drops": [
+    {
+     "item": "crest_fin",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.2
+    }
+   ],
+   "anim": "Corrida longa na água, decola pesada."
+  },
+  {
+   "id": "wreck_crab",
+   "name": "Caranguejo de Destroço",
+   "look": "Caranguejo grande com um pedaço de nave nas costas.",
+   "size": [
+    2.0,
+    1.6
+   ],
+   "hp": 60,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Cada um carrega peça de uma nave que chegou antes. O número pintado é sempre o mesmo.",
+   "spawn": "Poços Quietos, 1",
+   "drops": [
+    {
+     "item": "basic_circuit",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "crest_fin",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    }
+   ],
+   "anim": "Arrasta-se de lado com a chapa rangendo."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "great_wave",
+   "name": "A Onda",
+   "trigger": "A cada 240 s, sempre do leste",
+   "effect": "96 blocos de altura. Quem é pego: 14 de dano, carregado até 150 blocos, água no motor por 45 s.",
+   "warning": "75 s: linha no horizonte e Fiapos em fuga. 30 s: a água recua. 12 s: ronco e tremor.",
+   "counter": "Lado protegido ou topo de um pente (acima do y 165), decolar (12 s) ou montar num Surfista."
+  },
+  {
+   "id": "lost_years",
+   "name": "Tempo perdido",
+   "trigger": "Estar no planeta",
+   "effect": "Fator 20: cada minuto aqui é 1 dia em casa; cada onda, 4 dias.",
+   "warning": "Relógio de casa grande no visor; toque a cada dia passado.",
+   "counter": "Entrar com plano, `chrono_anchor` abastecida na base, sair cedo."
+  }
+ ],
+ "wave_model": {
+  "height": 96,
+  "period_s": 240,
+  "speed_blocks_s": 12,
+  "crest_spacing_blocks": 2880,
+  "width_blocks": 90,
+  "formula": "h(x,t) = 96 x sech²((x - x0 + 12 x t) / 45), com x0 repetindo a cada 2880 blocos; t em segundos do relógio da dimensão",
+  "server": "Não coloca nem tira bloco de água. Para cada entidade, calcula h; se a posição está abaixo de 63 + h e não há abrigo, aplica nado, empurrão de 12 blocos por segundo e dano uma vez por onda.",
+  "shelter": "Traço de 32 blocos para leste na altura dos olhos: rocha sólida mais alta que h nesse ponto conta como abrigo. Sala fechada conta sempre.",
+  "client": "Malha de 128x48 pontos com textura desenhada em blocos, espuma na crista, som por distância. Água recua mudando a altura desenhada de 1 para 0,2.",
+  "blocks": "Não quebra construção em pente. Construção no mar aberto perde blocos leves (vidro, tocha, planta) só se `shallows.wave_griefing=true`; padrão falso."
+ },
+ "time_dilation": {
+  "factor": 20,
+  "rules_in": "gargantua_hole.json, campo time_dilation.rules"
+ },
+ "structures": [
+  {
+   "id": "silent_beacon_raft",
+   "name": "Farol que Ainda Chama",
+   "look": "Cápsula branca partida; o rádio repete tudo certo aqui. Pelo relógio da caixa, ela caiu faz só duas horas.",
+   "rarity": "1 a cada 200 chunks",
+   "loot": [
+    "mission_log_shallows",
+    "basic_circuit",
+    "star_chart_fragment"
+   ]
+  },
+  {
+   "id": "wave_monastery",
+   "name": "Escada do Pente",
+   "look": "Degraus e sino cavados na pedra, com uma marca para cada onda contada.",
+   "rarity": "1 a cada 300 chunks, em pente",
+   "loot": [
+    "oxygen_canister",
+    "minecraft:bell",
+    "crest_fin"
+   ]
+  },
+  {
+   "id": "bolm_wave_anchor",
+   "name": "Âncora da Onda",
+   "look": "Casa baixa de vidro grosso presa no fundo de um poço: os Bolm estudam a Onda dali.",
+   "rarity": "1 a cada 350 chunks",
+   "loot": [
+    "minecraft:glass",
+    "oxygen_canister"
+   ],
+   "biome": "sink_wells"
+  }
+ ],
+ "rare": {
+  "item": "still_second",
+  "where": "No fundo dos Poços Quietos, só exposto nos 30 s em que a água recua antes da onda; 1 a cada 200 chunks.",
+  "use": "Peça da `chrono_anchor` avançada: escolhe quais máquinas recebem o salto. Também congela 1 forno ou planta sem prazo.",
+  "look": "Gota d'água parada no meio da queda."
+ },
+ "facts": "Ficção. Tempo mais lento perto de um buraco negro é efeito real; o fator 20 foi escolhido para o ritmo do jogo.",
+ "music": "Tique de relógio original no compasso de 1 por dia perdido, cordas que sobem até a onda chegar.",
+ "disc": {
+  "item": "music_disc_shallows",
+  "structure": "wave_monastery",
+  "where": "No mosteiro da onda, no degrau que só a maré baixa mostra."
+ }
+}

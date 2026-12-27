@@ -270,7 +270,7 @@ public final class FlightClient {
 
     private void follow(ShipEntity s, double dt) {
         if (s == null) return;
-        Vector3d to = new Vector3d(s.getX(), s.getY(), s.getZ());
+        Vector3d to = new Vector3d(s.at().x, s.at().y, s.at().z);
         vel.set(s.getDeltaMovement().x, s.getDeltaMovement().y, s.getDeltaMovement().z).mul(20);
         double k = 1 - Math.exp(-dt * 12);
         if (pos.distance(to) > 60) { pos.set(to); rot.set(s.rot()); }
@@ -407,6 +407,8 @@ public final class FlightClient {
             move(dt);
         }
         if (!space && body != null) fence(body);
+
+        if (space && phase == Phase.FLIGHT) FlightForces.apply(pivot(), vel, dt);
 
         // ---- aparencia
         double air = air();

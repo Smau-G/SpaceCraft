@@ -1,7 +1,17 @@
 {
  "values": [
   "spacecraft:asteroid_platinum_ore",
+  "spacecraft:dark_ice_ore",
+  "spacecraft:dusk_neodymium_ore",
+  "spacecraft:farewell_technetium_ore",
+  "spacecraft:fin_thorium_ore",
+  "spacecraft:io_ionite_ore",
+  "spacecraft:janssen_diamond_ore",
   "spacecraft:lunar_tear_ore",
+  "spacecraft:proxima_niobium_ore",
+  "spacecraft:pumice_beryllium_ore",
+  "spacecraft:superionic_ice_ore",
+  "spacecraft:tarval_silver_ore",
   "spacecraft:venus_tungsten_ore"
  ]
 }

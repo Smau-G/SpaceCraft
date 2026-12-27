@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/ganymede_dark_ice"
+   },
+   {
+    "model": "spacecraft:block/ganymede_dark_ice_1"
+   },
+   {
+    "model": "spacecraft:block/ganymede_dark_ice_2"
+   }
+  ]
+ }
+}

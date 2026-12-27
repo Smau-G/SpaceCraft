@@ -1,0 +1,423 @@
+{
+ "id": "kuiper_belt",
+ "name": {
+  "pt": "Cinturão de Kuiper",
+  "en": "Kuiper Belt"
+ },
+ "system": "sol",
+ "kind": "asteroid_field",
+ "parent": "sun",
+ "tier": 4,
+ "theme": "A beira de tudo: gelo vermelho, cometas dormindo e o Sol virando só mais uma estrela.",
+ "wow": "Você apaga as luzes, procura o Sol e percebe que não sabe mais qual das estrelas é ele; então um cometa acorda ao seu lado e a cauda ilumina um boneco de neve gigante de duas bolas.",
+ "orbit": {
+  "radius_u": 178000,
+  "period_days": 15100,
+  "body_radius_u": 0,
+  "tilt_deg": 0
+ },
+ "gravity": 0.03,
+ "day_ticks": 0,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "O rádio perde a Terra aos poucos: voz, chiado, nada. Depois só o seu coração."
+ },
+ "temperature": {
+  "day": -228,
+  "night": -235,
+  "swing_s": 20
+ },
+ "radiation": 2,
+ "sky": {
+  "top": "#010103",
+  "horizon": "#010103",
+  "fog": "#010103",
+  "fog_end_chunks": 32,
+  "stars_by_day": true,
+  "sun_scale": 0.03,
+  "bodies": [],
+  "note": "A Via Láctea fica mais forte aqui do que em qualquer mundo do sistema. O Sol é um ponto; luz do ambiente 2."
+ },
+ "descent": "A nave desliga o cruzeiro e nada aparece. Dez segundos depois, o farol acha a primeira rocha vermelha, sozinha, a 200 blocos da segunda.",
+ "palette": [
+  "#0A080C",
+  "#3B1C1E",
+  "#7A3A34",
+  "#B06A58",
+  "#CFE6EE",
+  "#7FF0E0"
+ ],
+ "terrain": {
+  "y": [
+   0,
+   320
+  ],
+  "base_y": 192,
+  "amplitude": 150,
+  "recipe": "Muito mais vazio que o Cinturão de Asteroides: 1 corpo a cada 120 a 250 blocos. Formas redondas e macias, não pedras quebradas. Comum: bola de 8 a 25 de raio. Incomum: par encostado, duas bolas de 25 e 35 de raio achatadas com pescoço claro no meio. Cometa ativo: núcleo escuro de 15 a 30 que anda 4 blocos por segundo, com cauda de partículas de 300 blocos sempre apontando para longe do Sol.",
+  "caves": "Nos cometas, salas de gelo limpo por trás dos jatos."
+ },
+ "biomes": [
+  {
+   "id": "kuiper_red_bodies",
+   "name": "Corpos Vermelhos",
+   "share": 0.5,
+   "surface": "kuiper_red_ice",
+   "under": "kuiper_blue_core",
+   "features": [
+    "bolas lisas",
+    "poucas crateras"
+   ],
+   "mood": "escuro e aveludado"
+  },
+  {
+   "id": "kuiper_contact_pairs",
+   "name": "Bonecos de Neve",
+   "share": 0.15,
+   "surface": "kuiper_red_ice",
+   "under": "kuiper_blue_core",
+   "features": [
+    "dois lóbulos",
+    "pescoço claro"
+   ],
+   "mood": "estranho e gentil"
+  },
+  {
+   "id": "kuiper_comet_nursery",
+   "name": "Berço dos Cometas",
+   "share": 0.25,
+   "surface": "comet_crust",
+   "under": "kuiper_blue_core",
+   "features": [
+    "núcleos pretos",
+    "jatos",
+    "caudas"
+   ],
+   "mood": "clarões no breu"
+  },
+  {
+   "id": "kuiper_edge",
+   "name": "A Beira",
+   "share": 0.1,
+   "surface": "kuiper_red_ice",
+   "under": "kuiper_red_ice",
+   "features": [
+    "quase nada",
+    "último farol"
+   ],
+   "mood": "vazio de verdade"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "kuiper_red_ice",
+   "name": "Gelo Rubro",
+   "kind": "ice",
+   "colors": [
+    "#7A3A34",
+    "#6A302C",
+    "#8E4A40",
+    "#3B1C1E"
+   ],
+   "look": "Vermelho-tijolo fosco com grãos claros raros, sem brilho.",
+   "hardness": 1.2,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "comet_crust",
+   "name": "Crosta de Cometa",
+   "kind": "stone",
+   "colors": [
+    "#17131A",
+    "#221C26",
+    "#0A080C",
+    "#342B38"
+   ],
+   "look": "Preta como carvão, furinhos com um pixel de gelo no fundo.",
+   "hardness": 1.0
+  },
+  {
+   "id": "kuiper_blue_core",
+   "name": "Miolo Limpo",
+   "kind": "ice",
+   "colors": [
+    "#CFE6EE",
+    "#B4D4E0",
+    "#E6F4F8",
+    "#93BCCB"
+   ],
+   "look": "Gelo azul-claro intocado, com uma estrela branca pequena no centro.",
+   "hardness": 0.9
+  },
+  {
+   "id": "kuiper_neck_dust",
+   "name": "Pó do Pescoço",
+   "kind": "soft",
+   "colors": [
+    "#E8D8CC",
+    "#D8C4B6",
+    "#F6ECE4",
+    "#C2A898"
+   ],
+   "look": "Pó creme muito fino acumulado na junta dos dois lóbulos.",
+   "hardness": 0.3
+  }
+ ],
+ "ores": [
+  {
+   "block": "comet_ice_ore",
+   "drops": "comet_ice",
+   "host": "comet_crust",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 9,
+   "per_chunk": 10,
+   "tool": "iron",
+   "look": "Gelo ciano que solta um fiapo de vapor quando exposto."
+  },
+  {
+   "block": "antimatter_trace_catch",
+   "drops": "antimatter_trace",
+   "method": "magnetic_trap",
+   "host": "comet_tail",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 1,
+   "per_chunk": 0,
+   "rate": "1 a cada 3 minutos voando dentro da cauda de um cometa ativo",
+   "tool": "magnetic_trap",
+   "look": "Garrafa magnética com um ponto violeta que nunca encosta no vidro."
+  },
+  {
+   "block": "kuiper_tholin_ore",
+   "drops": "tholin",
+   "host": "kuiper_red_ice",
+   "y": [
+    0,
+    320
+   ],
+   "vein": 6,
+   "per_chunk": 4,
+   "tool": "iron",
+   "look": "Nódulos marrom-escuros brilhantes."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "tail_dancer",
+   "name": "Bailarina da Cauda",
+   "look": "Bicho-véu de 2 blocos, corpo de agulha branca e quatro abas ciano compridas.",
+   "size": [
+    1.2,
+    2.0
+   ],
+   "hp": 14,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Vive na cauda dos cometas, bebendo luz. Quando o cometa tem órbita torta, elas voam de lado, todas viradas para o mesmo ponto vazio do céu.",
+   "spawn": "Caudas, 5 a 14",
+   "drops": [
+    {
+     "item": "comet_veil",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Giro lento com as abas abertas, fecha e dispara, abre de novo."
+  },
+  {
+   "id": "long_sleeper",
+   "name": "Dorminhoco",
+   "look": "Criatura de 25 blocos enrolada em bola, pelo vermelho coberto de gelo, confundida com um corpo comum. Um olho do tamanho de uma porta.",
+   "size": [
+    12.0,
+    12.0
+   ],
+   "hp": 500,
+   "damage": 18,
+   "temper": "neutro",
+   "behavior": "Dorme há milhões de anos. Minerar nele acorda: abre o olho, olha, e vai embora devagar levando sua base junto. Só bate se insistir. A dica é que o corpo está 2 graus mais quente.",
+   "spawn": "1 a cada 600 chunks",
+   "drops": [
+    {
+     "item": "sleeper_wool",
+     "count": [
+      6,
+      12
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Respira uma vez por minuto; ao acordar, o gelo racha em linhas do olho para fora."
+  },
+  {
+   "id": "heat_leech",
+   "name": "Sanguessuga do Frio",
+   "look": "Estrela preta de cinco pontas moles, centro ciano que brilha conforme bebe calor.",
+   "size": [
+    0.9,
+    0.4
+   ],
+   "hp": 18,
+   "damage": 3,
+   "temper": "hostil",
+   "behavior": "Sente calor a 80 blocos. Gruda no motor e no traje e rouba energia. Desligar tudo por 20 s faz o bando perder o rastro. Um pedaço de gelo jogado quente serve de isca.",
+   "spawn": "Perto de motor ligado, 3 a 6",
+   "drops": [
+    {
+     "item": "minecraft:prismarine_crystals",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.7
+    }
+   ],
+   "anim": "Anda dando cambalhota de ponta em ponta; no vazio, plana girando."
+  },
+  {
+   "id": "snow_twin",
+   "name": "Boneco Vivo",
+   "look": "Duas bolas de gelo vermelho coladas, com bracinhos de poeira.",
+   "size": [
+    1.0,
+    1.8
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Imita seus gestos com 2 s de atraso. Constrói pilhas de pedra: três pilhas em linha apontam para um cometa.",
+   "spawn": "Bonecos de Neve, 1 a 4",
+   "drops": [
+    {
+     "item": "comet_ice",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "A cabeça gira separada do corpo."
+  },
+  {
+   "id": "edge_watcher",
+   "name": "Vigia da Beira",
+   "look": "Olho escuro de 4 blocos com cílios de gelo.",
+   "size": [
+    4.0,
+    4.0
+   ],
+   "hp": 150,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Olha sempre para fora. Uma vez por dia se vira para você e, naquele instante, o mapa mostra o sistema inteiro.",
+   "spawn": "A Beira, 1, raro",
+   "drops": [
+    {
+     "item": "comet_veil",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Pisca uma vez por minuto."
+  }
+ ],
+ "hazards": [
+  {
+   "id": "comet_awakening",
+   "name": "Cometa acordando",
+   "trigger": "Cometa minerado por mais de 3 minutos ou aquecido por motor",
+   "effect": "Jatos rasgam a crosta: empurram 25 blocos por segundo para o vazio e o núcleo começa a girar.",
+   "warning": "Vapor pelos furinhos, tremor crescente e a cauda dobra de tamanho 20 s antes.",
+   "counter": "Prender âncora no lado da sombra; os jatos só nascem do lado do Sol."
+  },
+  {
+   "id": "lost_signal",
+   "name": "Sem sinal",
+   "trigger": "A mais de 2000 blocos da nave ou na Beira",
+   "effect": "O mapa apaga por partes: nomes, depois órbitas, depois o Sol. Rádio com a Terra atrasa 8 s e cala.",
+   "warning": "Um planeta some do mapa a cada 60 s, do mais longe ao mais perto.",
+   "counter": "Deixar balizas a cada 800 blocos, usar sextante com `lunar_tear` ou `pluto_heart`."
+  }
+ ],
+ "structures": [
+  {
+   "id": "greeting_probe",
+   "name": "Sonda das Saudações",
+   "look": "Sonda antiga de antena larga, com um disco de cobre riscado de desenhos simples: uma casa, uma baleia, uma mão. Toca saudações em várias línguas quando alguém chega.",
+   "rarity": "1 por mundo, sempre andando para fora",
+   "loot": [
+    "signal_recorder",
+    "star_chart_fragment",
+    "minecraft:music_disc_relic"
+   ]
+  },
+  {
+   "id": "last_lighthouse",
+   "name": "Último Farol",
+   "look": "Farol listrado sobre uma bola de gelo rubro. Na porta: Depois daqui, ninguém. No mural, três órbitas de cometa desenhadas à mão que se cruzam onde não há nada.",
+   "rarity": "1 a cada 700 chunks, na Beira",
+   "loot": [
+    "mission_log_kuiper_belt",
+    "battery_cell",
+    "minecraft:spyglass"
+   ]
+  },
+  {
+   "id": "tarv_listening_post",
+   "name": "Posto de Escuta",
+   "look": "Pétala de cobre de 20 blocos presa num corpo gelado, apontada para a Terra.",
+   "rarity": "1 por mundo, no lado mais distante do Sol",
+   "loot": [
+    "signal_recorder",
+    "star_chart_fragment"
+   ],
+   "biome": "kuiper_edge"
+  },
+  {
+   "id": "tchip_cold_nest",
+   "name": "Ninho Gelado Tchip",
+   "look": "Ninho de sucata com fumaça saindo por um capacete. Consertam nave em troca de comida quente.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "basic_circuit",
+    "minecraft:baked_potato"
+   ],
+   "biome": "kuiper_contact_pairs"
+  }
+ ],
+ "secret": {
+  "leads_to": "planet_nine",
+  "clue": "3 em cada 40 cometas têm a cauda certa e o caminho errado. Marcar a órbita de três deles com baliza faz as linhas se cruzarem num ponto escuro a 400000 u do Sol. O jogo não avisa: só o desenho no mapa mostra."
+ },
+ "rare": {
+  "item": "origin_stone",
+  "where": "Enterrada no pó creme do pescoço de um Boneco de Neve, onde os dois corpos se tocaram pela primeira vez. Só 1 em cada 8 pares tem; cerca de 1 a cada 700 chunks.",
+  "use": "Semente do motor de dobra: a parte mais antiga da nave de nível 5.",
+  "look": "Duas pedrinhas fundidas, uma vermelha e uma creme, com um anel claro entre elas."
+ },
+ "music": "Uma nota longa de cordas que vai sumindo; depois, silêncio de propósito.",
+ "disc": {
+  "item": "music_disc_kuiper_belt",
+  "structure": "last_lighthouse",
+  "where": "No último farol, antes de não haver mais nada."
+ }
+}

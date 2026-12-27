@@ -14,7 +14,8 @@
   "radius_u": 1500,
   "period_days": 4,
   "body_radius_u": 110,
-  "tilt_deg": 0
+  "tilt_deg": 0,
+  "parking_u": 170
  },
  "gravity": 0.13,
  "day_ticks": 85000,
@@ -414,6 +415,17 @@
    "loot": [
     "star_chart_fragment"
    ]
+  },
+  {
+   "id": "bolm_glass_dome",
+   "name": "Cúpula de Vidro Bolm",
+   "look": "Bolhas de vidro azul coladas no teto de gelo, de cabeça para baixo, com luz morna dentro.",
+   "rarity": "1 a cada 200 chunks",
+   "loot": [
+    "minecraft:glass",
+    "minecraft:prismarine_crystals"
+   ],
+   "biome": "europa_ocean"
   }
  ],
  "rare": {
