@@ -37,11 +37,13 @@ public final class GenLook {
     private static int serial;
 
     @Nullable private final CompletableFuture<Draft> work;
+    private final GenKind kind;
     private long seen;
     @Nullable GenModel model;
     ResourceLocation base, glow;
 
     private GenLook(GenKind k, Shapes s) {
+        kind = k;
         OwnArt.Art own = OwnArt.ALL.get(k.shape());
         if (own != null) {
             work = null;
@@ -59,6 +61,11 @@ public final class GenLook {
     public static GenLook of(GenKind k) {
         if (shapes == null) return null;
         GenLook l = ALL.computeIfAbsent(k.id(), i -> new GenLook(k, shapes));
+        if (l.kind != k) {
+            // mesmo id em outro universo e outro bicho
+            l.drop();
+            ALL.put(k.id(), l = new GenLook(k, shapes));
+        }
         long now = Util.getMillis();
         if (now - l.seen > 1000) { l.seen = now; sweep(now); }
         if (l.model == null) {

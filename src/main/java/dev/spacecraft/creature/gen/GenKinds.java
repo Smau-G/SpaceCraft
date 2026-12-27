@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import javax.annotation.Nullable;
 
@@ -24,8 +23,6 @@ public final class GenKinds {
 
     private static final Map<String, GenKind> FIXED = load();
     private static final Map<String, List<GenKind>> BY_WORLD = new LinkedHashMap<>();
-    /** Mundos gerados: id do mundo para as especies dele, na ordem em que o gerador as cria. */
-    private static final Map<String, List<GenKind>> MADE = new ConcurrentHashMap<>();
     /** Sabe criar as especies de um mundo gerado; devolve lista vazia quando nao conhece o mundo. */
     public static volatile Function<String, List<GenKind>> maker = w -> List.of();
 
@@ -37,11 +34,8 @@ public final class GenKinds {
 
     public static List<GenKind> of(String world) {
         List<GenKind> l = BY_WORLD.get(world);
-        return l != null ? l : MADE.computeIfAbsent(world, w -> maker.apply(w));
+        return l != null ? l : maker.apply(world);
     }
-
-    /** Outro mundo salvo, outro universo. */
-    public static void forget() { MADE.clear(); }
 
     /** Id fixo ("brick_ox") ou, nos mundos gerados, "mundo/corpo". */
     @Nullable
@@ -85,7 +79,11 @@ public final class GenKinds {
     static double girth(String body, double w, double h) { return body.equals("serpent") ? Math.min(w, h * 1.3) : w; }
 
     /** Agua-viva nao tem focinho: o pente de filtrar dela ja sao os tentaculos. */
-    static String face(String body, String head) { return body.equals("floater") && head.equals("filter_comb") ? "bare" : head; }
+    static String face(String body, String head) {
+        if (body.equals("floater") && head.equals("filter_comb")) return "bare";
+        // sem cabeca, uma cobra vira um cano
+        return body.equals("serpent") && head.equals("bare") ? "soft_muzzle" : head;
+    }
 
     private static Skin.Colors colors(JsonArray a) { return new Skin.Colors(hex(a, 0), hex(a, 1), hex(a, 2), hex(a, 3)); }
     private static int hex(JsonArray a, int i) { return Integer.parseInt(a.get(i).getAsString(), 16); }

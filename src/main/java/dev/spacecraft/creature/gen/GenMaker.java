@@ -1,18 +1,31 @@
 package dev.spacecraft.creature.gen;
 
+import dev.spacecraft.core.Body;
+import dev.spacecraft.core.Universe;
 import dev.spacecraft.universe.Catalog;
 import dev.spacecraft.universe.Model;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Dos bichos sorteados de um planeta gerado para especies montadas, com cores tiradas da paleta do proprio planeta. */
 public final class GenMaker {
     private static final int[] HORNS = {0xE8E0C8, 0xD8C8A8, 0xC8C4C0, 0x5A5058, 0xF0E8D8};
     private static final int LIGHT = 0xF0E8D8, DARK = 0x2A2630;
 
+    private record Made(Model.Planet planet, List<GenKind> kinds) {}
+    private static final Map<String, Made> MADE = new ConcurrentHashMap<>();
+
     private GenMaker() {}
+
+    /** Especies do mundo sorteado deste id; outro mundo salvo da outro planeta com o mesmo id, por isso a conferencia. */
+    public static List<GenKind> of(String world) {
+        Body b = Universe.body(world);
+        if (b == null || b.planet == null) return List.of();
+        return MADE.compute(world, (w, m) -> m != null && m.planet == b.planet ? m : new Made(b.planet, of(b.planet))).kinds;
+    }
 
     public static List<GenKind> of(Model.Planet p) {
         if (p.surface() == null) return List.of();

@@ -172,6 +172,7 @@ public final class ModCreatures {
     private ModCreatures() {}
 
     public static void init(IEventBus bus) {
+        GenKinds.maker = dev.spacecraft.creature.gen.GenMaker::of;
         TYPES.register(bus);
         EFFECTS.register(bus);
         ITEMS.register(bus);
