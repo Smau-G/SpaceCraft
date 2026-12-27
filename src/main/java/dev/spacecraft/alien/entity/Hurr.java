@@ -78,7 +78,7 @@ public class Hurr extends Folk {
     @Override protected Vec3 getRiddenInput(Player p, Vec3 in) { return new Vec3(p.xxa * 0.4, 0, p.zza < 0 ? p.zza * 0.3 : p.zza); }
     @Override protected float getRiddenSpeed(Player p) { return (float) getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) * (p.isSprinting() ? 1.5F : 1); }
     @Override protected void tickRidden(Player p, Vec3 in) { super.tickRidden(p, in); setRot(p.getYRot(), p.getXRot() * 0.5F); yRotO = yBodyRot = yHeadRot = getYRot(); }
-    @Override protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions d, float scale) { return new Vec3(0, 1.62 + (e instanceof Drenn ? 0.35 : 0), -0.45).yRot(-getYRot() * net.minecraft.util.Mth.DEG_TO_RAD); }
+    @Override protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions d, float scale) { return new Vec3(0, e instanceof Drenn ? 0.9 : 1.62, -0.45).yRot(-getYRot() * net.minecraft.util.Mth.DEG_TO_RAD); }
 
     @Override public boolean removeWhenFarAway(double d) { return !tame && super.removeWhenFarAway(d); }
     @Override public void addAdditionalSaveData(CompoundTag t) { super.addAdditionalSaveData(t); t.putBoolean("Tame", tame); }

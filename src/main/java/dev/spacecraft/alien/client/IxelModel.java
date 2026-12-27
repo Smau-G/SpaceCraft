@@ -57,7 +57,7 @@ final class IxelModel extends AlienModel {
         for (int i = 0; i < 2; i++) {
             float o = i == 0 ? s : -s, l = Math.max(0, i == 0 ? Mth.cos(phase) : -Mth.cos(phase));
             leg[i].xRot -= (o * 0.55F + l * 0.2F) * amp; shin[i].xRot += l * (i == 0 ? 0.9F : 0.5F) * amp;
-            arm[i].xRot += o * 0.5F * amp + Mth.sin(age * 0.06F + i * 2) * 0.07F; low[i].xRot -= Mth.sin(age * 0.07F + i) * 0.1F + amp * 0.2F;
+            arm[i].xRot += o * 0.5F * amp + Mth.sin(age * 0.06F + i * 2) * 0.07F; arm[i].zRot += (i == 0 ? 1 : -1) * 0.2F; low[i].xRot -= Mth.sin(age * 0.07F + i) * 0.1F + amp * 0.2F;
         }
         body.zRot += s * amp * 0.13F + Mth.sin(age * 0.045F) * 0.03F; body.xRot += amp * 0.15F; body.y += Math.abs(s) * amp;
         head.zRot += -s * amp * 0.12F + Mth.sin(age * 0.05F) * 0.1F;

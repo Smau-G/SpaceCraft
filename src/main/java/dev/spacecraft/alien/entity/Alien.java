@@ -59,7 +59,10 @@ public abstract class Alien extends SpaceCreature {
 
     /** Empurrao que respeita o mundo: em gravidade fraca o mesmo golpe nao manda ninguem para o espaco. */
     protected final void fling(LivingEntity e, double x, double y, double z) {
-        e.push(x, y * Mth.clamp(worldGravity(), 0.35, 1), z);
+        double k = Mth.clamp(worldGravity(), 0.35, 1);   // troca o empurrao para cima que o proprio dano ja deu
+        Vec3 v = e.getDeltaMovement();
+        e.setDeltaMovement(v.x + x, Math.max(Math.min(v.y, 0.12), y * k), v.z + z);
+        e.hasImpulse = true;
         e.hurtMarked = true;
     }
 

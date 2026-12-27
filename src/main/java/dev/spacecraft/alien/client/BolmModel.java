@@ -51,7 +51,7 @@ final class BolmModel extends AlienModel {
             case Alien.CALL -> {
                 if (glass) {   // sopra: a bolha cresce e no 40 fica pronta
                     float k = bump(t, 0, 8, 62), g = ramp(t, 10, 38) * (1 - ramp(t, 42, 46)), puff = Math.max(0, Mth.sin(t * 0.4F)) * k;
-                    float z = 1 + g * 1.1F + puff * 0.06F; bubble.xScale = bubble.yScale = bubble.zScale = z; head.xRot += k * 0.22F; body.xScale = 1 + puff * 0.04F; arm[0].zRot += Mth.sin(t * 0.25F) * 0.08F * k; weapon.yRot += t * 0.22F * k;
+                    float z = 1 + g * 1.1F + puff * 0.06F; bubble.xScale = bubble.yScale = bubble.zScale = z; head.xRot += k * 0.22F; body.xScale = 1 + puff * 0.04F; arm[0].zRot += Mth.sin(t * 0.25F) * 0.08F * k;
                     for (int i = 0; i < 2; i++) for (ModelPart p : gill[i]) p.zRot += (i == 0 ? 1 : -1) * puff * 0.3F;
                 } else if (eng) {   // gira o guindaste, desce o gancho nos ticks 24 e 44
                     float k = bump(t, 0, 10, 64), dip = bump(t, 16, 24, 32) + bump(t, 36, 44, 54); crane.yRot += k * Mth.sin(t * 0.1F) * 0.8F; crane2.xRot += dip * 0.35F; hook.y += dip * 3; arm[0].xRot += k * (-0.6F + 0.3F * Mth.sin(t * 0.3F)); arm[1].xRot += k * (-0.6F - 0.3F * Mth.sin(t * 0.3F)); head.xRot -= k * 0.25F;

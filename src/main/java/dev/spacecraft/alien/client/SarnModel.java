@@ -37,8 +37,8 @@ final class SarnModel extends AlienModel {
         body.xRot += amp * 0.16F + crouch * 0.25F; body.yRot -= s * amp * 0.07F; chest.yRot += s * amp * 0.1F;
         neck.xRot -= amp * 0.12F + crouch * 0.2F;
         head.zRot += Mth.sin(age * 0.021F) > 0.75F ? Mth.sin((age * 0.021F % PI) * 8) * 0.10F : 0;   // inclina a mascara, curioso
-        cape.xRot += sway * 0.35F - body.xRot * 0.35F;
-        for (int i = 0; i < 4; i++) { cloth[i].xRot += sway * (0.10F + i * 0.05F) + Mth.sin(age * 0.07F - i * 0.8F) * (0.015F + sway * 0.05F) + Mth.sin(phase * 2 - i) * 0.03F * amp; cloth[i].zRot += Mth.sin(phase - i * 0.6F) * 0.03F * amp; }
+        cape.xRot += sway * 0.12F - body.xRot * 0.6F;
+        for (int i = 0; i < 4; i++) { cloth[i].xRot += sway * (0.05F + i * 0.05F) + Mth.sin(age * 0.07F - i * 0.8F) * (0.015F + sway * 0.05F) + Mth.sin(phase * 2 - i) * 0.03F * amp; cloth[i].zRot += Mth.sin(phase - i * 0.6F) * 0.03F * amp; }
         trophy.xRot += s * amp * 0.25F + sway * 0.2F; for (int i = 0; i < 3; i++) relic[i].xRot += Mth.sin(phase + i) * amp * 0.2F + Mth.sin(age * 0.06F + i * 1.4F) * 0.04F;
         quiver.zRot += s * amp * 0.04F;
         chest.yScale = 1 + Mth.sin(age * 0.05F) * 0.01F;

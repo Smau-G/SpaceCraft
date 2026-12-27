@@ -75,7 +75,15 @@ public final class AlienScenes implements Scene {
     private void mob(String id, double x, double z, double yaw) { mob(id, x, z, yaw, ""); }
     private void mob(String id, double x, double z, double yaw, String nbt) { c("summon spacecraft:" + id + " " + at(x, 0, z) + " {PersistenceRequired:1b,Rotation:[" + yaw + "f,0f]" + nbt + "}"); }
     private void camera(double x, double y, double z, double lx, double ly, double lz) { cam = new Vec3(ox + x, oy + y, oz + z); look = new Vec3(ox + lx, oy + ly, oz + lz); }
-    private void player(double x, double z, float yaw, String mode) { c("gamemode " + mode); c("tp @s " + at(x, 0, z) + " " + yaw + " 0"); if (mode.equals("survival")) { c("effect give @s resistance 1000 4 true"); c("effect give @s regeneration 1000 4 true"); c("effect give @s fire_resistance 1000 0 true"); } }
+    private void player(double x, double z, float yaw, String mode) { c("gamemode " + mode); c("tp @s " + at(x, 0, z) + " " + yaw + " 0"); if (mode.equals("survival")) { suit(); c("effect give @s resistance 1000 4 true"); c("effect give @s regeneration 1000 4 true"); c("effect give @s fire_resistance 1000 0 true"); } }
+    private static void suit() {
+        server(p -> {
+            for (var e : java.util.Map.of("helmet", net.minecraft.world.entity.EquipmentSlot.HEAD, "chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST, "leggings", net.minecraft.world.entity.EquipmentSlot.LEGS, "boots", net.minecraft.world.entity.EquipmentSlot.FEET).entrySet()) {
+                var i = dev.spacecraft.life.LifeContent.item("space_suit_" + e.getKey());
+                p.setItemSlot(e.getValue(), i instanceof dev.spacecraft.life.suit.SuitItem x ? dev.spacecraft.life.LifeContent.charged(x) : new net.minecraft.world.item.ItemStack(i));
+            }
+        });
+    }
     private void walk(boolean on, boolean sprint) { var o = Minecraft.getInstance().options; o.keyUp.setDown(on); o.keySprint.setDown(sprint); }
     private static void server(java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> f) { var s = Minecraft.getInstance().getSingleplayerServer(); s.execute(() -> f.accept(s.getPlayerList().getPlayers().get(0))); }
     /** Manda todos os alienigenas andarem dx blocos para o lado. */
@@ -182,17 +190,17 @@ public final class AlienScenes implements Scene {
                 floor("spacecraft:mars_sand", 24);
                 player(0, 24, 180, "spectator");
                 camera(0, 2.6, 8, 0, 1.4, 0);
-            }, i -> { if (i == 2) for (int k = 0; k < 9; k++) mob("ixel_swarm", Math.cos(k * 0.7) * (2 + k % 3), Math.sin(k * 0.7) * (2 + k % 3), k * 40); if (i == 170) c("damage @e[type=spacecraft:ixel_claw,limit=1] 34"); if (i == 200) c("kill @e[type=spacecraft:ixel_claw]"); });
+            }, i -> { if (i == 2) for (int k = 0; k < 14; k++) mob("ixel_swarm", Math.cos(k * 0.7) * (2 + k % 3), Math.sin(k * 0.7) * (2 + k % 3), k * 40); if (i == 170) c("damage @e[type=spacecraft:ixel_claw,limit=1] 34"); if (i == 200) c("kill @e[type=spacecraft:ixel_claw]"); });
             case "oficio" -> new Take(n, "mars", 0.25, 10, 150, () -> {
                 floor("spacecraft:mars_sand", 24);
                 player(0, 24, 180, "spectator");
-                mob("bolm_glassmaker", -2.2, 0, 10); mob("bolm_engineer", 1.6, 0, -10); mob("bolm_fry", 0, 2.5, 0);
-                camera(0, 2, 7, 0, 1.2, 0);
+                mob("bolm_glassmaker", -2.2, 0, 10); mob("bolm_engineer", 1.6, 0, -10); mob("bolm_fry", 0, 0.5, 0);
+                camera(0, 1.7, 4.6, -0.3, 1.1, 0);
             }, i -> { if (i == 5) server(p -> { for (Alien a : p.serverLevel().getEntitiesOfClass(Alien.class, p.getBoundingBox().inflate(60))) if (!a.is("fry")) a.show(Alien.CALL); }); });
             case "duelo" -> new Take(n, "mars", 0.25, 20, 520, () -> {
                 floor("spacecraft:mars_sand", 24);
                 player(0, 0, -90, "survival");
-                c("item replace entity @s armor.chest with diamond_chestplate"); c("item replace entity @s armor.legs with diamond_leggings"); c("item replace entity @s armor.head with diamond_helmet");
+                c("attribute @s minecraft:generic.armor base set 14");
                 camera(-3, 2.4, 9, 1, 1.4, 0);
             }, i -> { if (i == 2) mob("sarn_hunter", 6, 0, 90); if (i == 60) { follow = "sarn_hunter"; far = 0.95; } if (i == 430) server(p -> { for (Alien a : p.serverLevel().getEntitiesOfClass(Alien.class, p.getBoundingBox().inflate(40))) a.hurt(p.damageSources().playerAttack(p), 200); }); });
             case "furto" -> new Take(n, "mars", 0.25, 20, 200, () -> {
