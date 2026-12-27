@@ -23,10 +23,10 @@ final class ShallowsTerrain extends Relief {
         double[] q = {0, 0, 9};
         combs.near(x, z, (k, t, dx, dz) -> {
             // a onda vem de oeste: lado liso e curvo a oeste, dentes e grutas a leste
-            double along = Math.abs(dz) / k.r, tooth = 0.5 + 0.5 * Math.cos(dz / (9 + 4 * k.age));
+            double along = Math.abs(dz) / k.r, tooth = 0.5 + 0.5 * Math.cos(dz / (5.5 + 3 * k.age));
             double u = dx + along * along * 22 + notch.at(x, z) * 2;
             double west = step(-15, -2, u), east = step(17 + 15 * tooth, 7 + 8 * tooth, u), end = step(1, 0.82, along);
-            double y = Math.min(west, east) * end * (108 + 24 * k.age - 34 * along * along);
+            double y = Math.min(west, east) * end * (112 + 24 * k.age - 30 * along * along) * (0.74 + 0.26 * Math.sqrt(tooth));
             if (y > q[0]) { q[0] = y; q[1] = u; q[2] = tooth; }
         });
         if (q[0] > 2) {

@@ -80,6 +80,8 @@ public final class UniverseTest {
         rares(systems);
         starts(gen, c);
         seeds(c);
+        endless(c);
+        cousins(c, systems, planets, all);
         statistics(c, systems, planets, all);
         line("");
         line(failures == 0 ? "RESULTADO: tudo passou." : "RESULTADO: %d verificações falharam.", failures);
@@ -231,8 +233,8 @@ public final class UniverseTest {
 
     private void themes(String what, Catalog c, List<Model.Planet> worlds, double floor) {
         Map<String, Integer> count = new TreeMap<>();
-        for (Catalog.Theme t : c.themes) count.put(t.id(), 0);
-        for (Model.Planet p : worlds) count.merge(p.surface().theme().id(), 1, Integer::sum);
+        for (Catalog.Theme t : c.themes) if (!t.requires().contains("earthlike")) count.put(t.id(), 0);
+        for (Model.Planet p : worlds) count.computeIfPresent(p.surface().theme().id(), (k, v) -> v + 1);
         int min = Collections.min(count.values()), max = Collections.max(count.values());
         double lo = 100.0 * min / worlds.size(), hi = 100.0 * max / worlds.size();
         check("distribuição dos temas, " + what, lo >= floor && hi <= 10, String.format(Locale.ROOT, "%d mundos, %d temas, menor %.2f%%, maior %.2f%%", worlds.size(), count.size(), lo, hi));
@@ -253,7 +255,7 @@ public final class UniverseTest {
                 double celsius = c.climate.num("min_c") + j * 5;
                 if (celsius > c.climate.num("max_c")) continue;
                 points++;
-                int n = maker.candidates(new SurfaceMaker.Site(moon, false, false, g.lerp(i / 100.0), celsius, star, false, false, false)).size();
+                int n = maker.candidates(new SurfaceMaker.Site(moon, false, false, g.lerp(i / 100.0), celsius, star, false, false, false, null)).size();
                 if (n < 3) thin++;
                 if (n == 0 && empty++ == 0) first = String.format(Locale.ROOT, " (primeiro: %s %.2f g, %.0f °C)", moon ? "lua" : "planeta", g.lerp(i / 100.0), celsius);
             }
@@ -450,6 +452,68 @@ public final class UniverseTest {
             }
         }
         check("outras sementes", broken + equal == 0, "6 sementes x 500 sistemas: " + broken + " erros, " + equal + " sistemas iguais entre sementes vizinhas");
+    }
+
+    /** O espaço não acaba: sistemas muito longe do Sol existem, são os mesmos na segunda conta e não repetem os de perto. */
+    private void endless(Catalog c) {
+        UniverseGenerator g = new UniverseGenerator(SEED, c), h = new UniverseGenerator(SEED, c);
+        int broken = 0, moved = 0, worlds = 0;
+        Set<String> seen = new HashSet<>();
+        int[] far = {1_000, 50_000, 1_000_000, 100_000_000, 1_000_000_000};
+        for (int d : far) for (int n = 0; n < 200; n++) {
+            int x = (n & 1) == 0 ? d + n : -d - n, y = (n & 2) == 0 ? n : -d / 2 + n, z = (n & 4) == 0 ? d / 3 + n : -d + n;
+            try {
+                for (int i = 0; i < g.systemCount(x, y, z); i++) {
+                    Model.StarSystem s = g.system(x, y, z, i);
+                    if (!Export.fingerprint(s, c).equals(Export.fingerprint(h.system(x, y, z, i), c))) moved++;
+                    for (Model.Planet p : s.landable()) {
+                        worlds++;
+                        seen.add(p.name() + p.gravity() + p.temperature());
+                        if (!g.body(p.id()).equals(p)) moved++;
+                    }
+                }
+            } catch (RuntimeException e) {
+                broken++;
+            }
+        }
+        check("sem fim", broken + moved == 0 && seen.size() == worlds, String.format(Locale.ROOT, "%d mundos em setores de mil a 1 bilhão de distância do Sol: %d erros, %d mudaram na segunda conta, %d repetidos",
+                worlds, broken, moved, worlds - seen.size()));
+    }
+
+    /** Prima da Terra é rara, passa em todas as medidas e dá para recomeçar a vida nela. */
+    private void cousins(Catalog c, List<Model.StarSystem> systems, List<Model.Planet> planets, List<Model.Planet> all) {
+        int near = 0, wrong = 0, poor = 0;
+        double lowest = 100, bestOther = 0;
+        List<Model.Planet> found = new ArrayList<>();
+        Map<String, Integer> kinds = new TreeMap<>(), missed = new TreeMap<>();
+        for (Model.Planet p : all) {
+            Model.Surface s = p.surface();
+            boolean earthlike = s.theme().requires().contains("earthlike");
+            if (!p.cousin()) {
+                bestOther = Math.max(bestOther, p.earth().percent());
+                if (earthlike) {
+                    near++;
+                    p.earth().off().forEach(k -> missed.merge(k, 1, Integer::sum));
+                }
+                continue;
+            }
+            found.add(p);
+            kinds.merge(s.theme().namePt(), 1, Integer::sum);
+            lowest = Math.min(lowest, p.earth().percent());
+            Conditions k = s.nature().conditions();
+            if (p.moon() || p.locked() || !s.atmosphere().breathable() || Math.abs(p.gravity() - 1) > 0.1 || Math.abs(k.pressure() - 1) > 0.15 || Math.abs(k.o2() - 21) > 2.5
+                    || Math.abs(p.temperature() - 15) > 6 || Math.abs(p.dayTicks() - 24000) > 3000 || !s.sea().fluid().id().equals("water")) wrong++;
+            boolean ores = c.earth.guaranteedOres().stream().allMatch(id -> s.ores().stream().anyMatch(o -> o.id().equals(id)));
+            boolean wood = s.nature().flora().stream().anyMatch(f -> f.kind().use().contains("adeira")), seed = s.nature().flora().stream().anyMatch(f -> f.kind().id().equals("grass"));
+            boolean meat = s.creatures().stream().anyMatch(m -> m.drops().stream().anyMatch(d -> d.id().equals("alien_meat")));
+            if (!ores || !wood || !seed || !meat || s.danger() > 2) poor++;
+        }
+        double every = found.isEmpty() ? Double.POSITIVE_INFINITY : (double) systems.size() / found.size();
+        check("primas da Terra", !found.isEmpty() && every >= 200 && every <= 1000 && wrong == 0 && poor == 0, String.format(Locale.ROOT,
+                "%d em %d sistemas (1 a cada %.0f); %d fora das medidas, %d sem minério, madeira, semente ou carne; semelhança mínima %.1f%%; %d quase primas; a mais parecida que não é prima: %.1f%%",
+                found.size(), systems.size(), every, wrong, poor, lowest, near, bestOther));
+        line("       tipos %s; o que faltou às quase primas %s", kinds, missed);
+        for (Model.Planet p : found.subList(0, Math.min(5, found.size()))) line("       %s %s", p.id(), p.name());
     }
 
     private void statistics(Catalog c, List<Model.StarSystem> systems, List<Model.Planet> planets, List<Model.Planet> all) {
