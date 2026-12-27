@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Relevo dos mundos sorteados: um estilo de fundo (dunas, mesas, canions...), um molde por cima e as pecas grandes do tema. */
+/** Relevo dos mundos gerados: um estilo de fundo (dunas, mesas, canions...), um molde por cima e as pecas grandes do tema. */
 public final class GenTerrain extends Terrain {
     private static final double TAU = Math.PI * 2;
 

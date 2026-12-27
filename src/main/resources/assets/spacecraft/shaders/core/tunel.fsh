@@ -7,11 +7,11 @@ uniform vec3 To;
 in vec3 dir;
 out vec4 fragColor;
 
-const float N = 192.0;
+const float N = 256.0;
 
 // Quadradinhos em volta do eixo: no logaritmo do angulo eles continuam quadrados e so crescem ao passar pela nave.
 vec3 ramp(float v) {
-    vec3 a = From * 0.10 + vec3(0.012, 0.010, 0.030), b = From * 0.42 + vec3(0.02, 0.02, 0.07), c = mix(From, To, 0.55) * 0.80, d = To * 0.92 + 0.08, e = To * 0.4 + 0.6;
+    vec3 a = From * 0.05 + vec3(0.018, 0.014, 0.055), b = From * 0.16 + vec3(0.075, 0.055, 0.235), c = mix(From, To, 0.55) * 0.80, d = To * 0.92 + 0.08, e = To * 0.4 + 0.6;
     return v < 1.0 ? a : v < 2.0 ? mix(a, b, 0.55) : v < 3.0 ? b : v < 4.0 ? c : v < 5.0 ? d : e;
 }
 

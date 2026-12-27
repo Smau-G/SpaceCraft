@@ -60,7 +60,7 @@ public final class CosmosGenerator extends ChunkGenerator {
                         (int) WorldDef.num(o, "vein", 6), (int) WorldDef.num(o, "per_chunk", 4),
                         o.has("only_biome") ? t.biomes.indexOf(o.get("only_biome").getAsString()) : -1));
             }
-            // nos sorteados o minerio pode nascer em qualquer rocha do mundo
+            // nos gerados o minerio pode nascer em qualquer rocha do mundo
             return new Palette(s, ores.toArray(Ore[]::new));
         }
         static BlockState parse(String s) {

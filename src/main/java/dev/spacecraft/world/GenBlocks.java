@@ -37,7 +37,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/** Os poucos blocos de que sao feitos todos os mundos sorteados. O desenho e cinza e a cor vem do planeta onde o bloco esta. */
+/** Os poucos blocos de que sao feitos todos os mundos gerados. O desenho e cinza e a cor vem do planeta onde o bloco esta. */
 public final class GenBlocks {
     public static final Map<String, DeferredBlock<? extends Block>> ALL = new LinkedHashMap<>();
     /** Minerio -> cor da rocha embaixo dele. */

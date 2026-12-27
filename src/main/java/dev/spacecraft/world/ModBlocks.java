@@ -96,7 +96,7 @@ public final class ModBlocks {
             String id = r.get("block").getAsString(), host = r.get("host").getAsString(), drop = r.get("drops").getAsString();
             JsonObject h = find(o, host);
             // minerio que mora fora do chao (cauda de cometa, laco solar) vem de outro lugar que nao o relevo
-            if (h == null || id.startsWith("gen_")) continue; // os gen_ sao dos mundos sorteados e ja tem dono
+            if (h == null || id.startsWith("gen_")) continue; // os gen_ sao dos mundos gerados e ja tem dono
             boolean falls = h.get("kind").getAsString().startsWith("falling");
             int dust = 0xFF000000 | WorldDef.hex(h.getAsJsonArray("colors").get(0).getAsString());
             add(id, () -> {

@@ -105,6 +105,7 @@ public final class Warp {
             if (t.age == CHARGE) {
                 StarSystem to = Universe.system(t.system);
                 if (to == null) to = Home.open(l.getServer(), t.system);
+                if (to == null) { it.remove(); tell(s, 3, t.system, Vec3.ZERO); continue; }
                 t.dest = arrival(to);
                 tell(s, 1, t.system, t.dest);
             }
@@ -120,8 +121,8 @@ public final class Warp {
 
     @SubscribeEvent static void stopped(ServerStoppedEvent e) { TRIPS.clear(); ARRIVED.clear(); }
 
-    /** Perto do mundo mais acolhedor do sistema, com ele e a estrela na frente da janela. */
-    static Vec3 arrival(StarSystem s) {
+    /** O mundo mais acolhedor do sistema: e na frente dele que a dobra acaba. */
+    public static Body host(StarSystem s) {
         Body best = null;
         double score = 1e9;
         for (Body b : s.bodies) if (b.landable()) {
@@ -129,12 +130,16 @@ public final class Warp {
             if (b.kind == Body.Kind.MOON) k += 15;
             if (k < score) { score = k; best = b; }
         }
-        if (best == null) best = s.bodies.get(s.bodies.size() - 1);
+        return best != null ? best : s.bodies.get(s.bodies.size() - 1);
+    }
+
+    /** Do lado de dia, um pouco para o lado, com o mundo inteiro na janela. */
+    static Vec3 arrival(StarSystem s) {
+        Body best = host(s);
         Vector3d out = new Vector3d(best.pos).sub(s.star().pos);
         if (out.lengthSquared() < 1) out.set(1, 0, 0);
         out.normalize();
-        // um pouco de lado, para a face iluminada aparecer
-        Vector3d side = new Vector3d(out.z, 0, -out.x), p = new Vector3d(best.pos).fma(-best.radius * 2.6 - 260, out).fma(best.radius * 3 + 420, side);
+        Vector3d side = new Vector3d(out.z, 0, -out.x), p = new Vector3d(best.pos).fma(-best.radius * 3.4 - 160, out).fma(best.radius * 1.6 + 60, side);
         return new Vec3(p.x, best.pos.y + best.radius * 0.5 + 40, p.z);
     }
 

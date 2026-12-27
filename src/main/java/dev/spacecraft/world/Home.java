@@ -43,8 +43,10 @@ public final class Home extends SavedData {
     private String home = "earth";
     private final Set<String> destroyed = new HashSet<>();
     private final Map<String, Vector3d> shifts = new HashMap<>();
-    /** Sistemas sorteados onde alguem ja foi, na ordem: a posicao na lista e o lugar deles no cosmos e nunca muda. */
+    /** Sistemas gerados onde alguem ja foi, na ordem: a posicao na lista e o lugar deles no cosmos e nunca muda. */
     private final List<String> visited = new ArrayList<>();
+    /** Dos de cima, os que alguem pisou ou onde deixou algo: estes nunca perdem o lugar. */
+    private final Set<String> kept = new HashSet<>();
 
     private static Home of(MinecraftServer s) { return s.overworld().getDataStorage().computeIfAbsent(FACTORY, "spacecraft_universe"); }
 
@@ -69,16 +71,47 @@ public final class Home extends SavedData {
         send(s);
     }
 
-    /** Da um lugar no cosmos a um sistema sorteado (ou devolve o que ja tem) e conta para todos. */
+    /**
+     * Da um lugar no cosmos a um sistema gerado (ou devolve o que ja tem) e conta para todos. Com os lugares todos dados, o mais
+     * antigo por onde so se passou voando cede o seu: nao ha nada la que nao volte igual pela semente. null: todos tem dono.
+     */
     public static StarSystem open(MinecraftServer s, String id) {
         StarSystem known = Universe.system(id);
         if (known != null) return known;
-        of(s).visited.add(id);
+        Home h = of(s);
+        if (h.visited.size() < Universe.GENERATED_ROOM) h.visited.add(id);
+        else {
+            Set<String> busy = new HashSet<>(h.kept);
+            for (ServerPlayer p : s.getPlayerList().getPlayers()) if (p.level().dimension() == ModWorld.COSMOS) busy.add(systemOf(p.getX(), p.getZ()).id);
+            int free = -1;
+            for (int i = 0; i < h.visited.size() && free < 0; i++) if (!busy.contains(h.visited.get(i))) free = i;
+            if (free < 0) return null;
+            h.visited.set(free, id);
+        }
         of(s).setDirty();
         Universe.generate(s.overworld().getSeed(), of(s).visited);
         Universe.arrange(of(s).shifts);
         send(s);
         return Universe.system(id);
+    }
+
+    private static StarSystem systemOf(double x, double z) {
+        if (Universe.isSpace(z)) return Universe.systemAt(x, z);
+        Body b = Universe.surfaceAt(x, z);
+        return b == null ? Universe.SOL : b.system;
+    }
+
+    /** Aqui ficou alguma coisa de alguem. */
+    private static void keep(net.minecraft.world.level.LevelAccessor l, double x, double z) {
+        if (!(l instanceof ServerLevel s) || s.dimension() != ModWorld.COSMOS) return;
+        StarSystem q = systemOf(x, z);
+        if (q.model != null && of(s.getServer()).kept.add(q.id)) of(s.getServer()).setDirty();
+    }
+
+    @SubscribeEvent static void placed(net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent e) { keep(e.getLevel(), e.getPos().getX(), e.getPos().getZ()); }
+    @SubscribeEvent static void left(net.neoforged.neoforge.event.entity.EntityMountEvent e) { if (e.isDismounting() && e.getEntityMounting() instanceof ServerPlayer p) keep(p.level(), p.getX(), p.getZ()); }
+    @SubscribeEvent static void walked(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 40 == 0 && !Universe.isSpace(p.getZ())) keep(p.level(), p.getX(), p.getZ());
     }
 
     private static Net.Cosmos packet(MinecraftServer s) { return new Net.Cosmos(Map.copyOf(of(s).shifts), Set.copyOf(of(s).destroyed), s.overworld().getSeed(), List.copyOf(of(s).visited)); }
@@ -128,6 +161,7 @@ public final class Home extends SavedData {
         if (t.contains("Home")) h.home = t.getString("Home");
         for (Tag d : t.getList("Destroyed", Tag.TAG_STRING)) h.destroyed.add(d.getAsString());
         for (Tag d : t.getList("Visited", Tag.TAG_STRING)) h.visited.add(d.getAsString());
+        for (Tag d : t.getList("Kept", Tag.TAG_STRING)) h.kept.add(d.getAsString());
         CompoundTag m = t.getCompound("Shifts");
         for (String id : m.getAllKeys()) { CompoundTag v = m.getCompound(id); h.shifts.put(id, new Vector3d(v.getDouble("x"), v.getDouble("y"), v.getDouble("z"))); }
         return h;
@@ -141,6 +175,9 @@ public final class Home extends SavedData {
         ListTag w = new ListTag();
         visited.forEach(id -> w.add(StringTag.valueOf(id)));
         t.put("Visited", w);
+        ListTag k = new ListTag();
+        kept.forEach(id -> k.add(StringTag.valueOf(id)));
+        t.put("Kept", k);
         CompoundTag m = new CompoundTag();
         shifts.forEach((id, v) -> { CompoundTag c = new CompoundTag(); c.putDouble("x", v.x); c.putDouble("y", v.y); c.putDouble("z", v.z); m.put(id, c); });
         t.put("Shifts", m);

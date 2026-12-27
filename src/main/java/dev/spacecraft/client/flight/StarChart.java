@@ -23,7 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/** Carta das estrelas em volta: arrastar gira, a roda aproxima, clicar escolhe. Os setores sorteados chegam aos poucos de outra linha de execucao. */
+/** Carta das estrelas em volta: arrastar gira, a roda aproxima, clicar escolhe. Os setores gerados chegam aos poucos de outra linha de execucao. */
 public final class StarChart extends Screen {
     private static final ResourceLocation TEX = SpaceCraft.id("textures/gui/star_chart.png");
     private static final int W = 320, H = 204, PX = 10, PY = 10, PW = 216, PH = 184, RX = 236, BX = 273, BY = 158, BR = 14;

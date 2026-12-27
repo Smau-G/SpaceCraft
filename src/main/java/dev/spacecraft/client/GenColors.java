@@ -22,10 +22,10 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** Pinta os blocos dos mundos sorteados com a paleta do planeta onde eles estao. */
+/** Pinta os blocos dos mundos gerados com a paleta do planeta onde eles estao. */
 @EventBusSubscriber(modid = SpaceCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 final class GenColors {
-    /** Fora de um mundo sorteado (na mao, na Terra, numa nave) valem estas. */
+    /** Fora de um mundo gerado (na mao, na Terra, numa nave) valem estas. */
     private static final Map<String, Integer> PLAIN = Map.of("ground", 0xC8B8A0, "under", 0xA89A8C, "rock", 0x8C8890, "plant", 0x6FC08A, "accent", 0xE8A0D0, "glow", 0xFFE08A, "fluid", 0x5AA8E0);
     /** Cores ja lidas do planeta, por papel. */
     private static final Map<Body, Map<String, Integer>> CACHE = new java.util.concurrent.ConcurrentHashMap<>();

@@ -55,7 +55,7 @@ public final class WarpClient {
 
     private static void arrive(FlightClient f, Net.Warp m) {
         Vector3d p = new Vector3d(m.pos().x, m.pos().y, m.pos().z);
-        Body b = Universe.nearest(p);
+        Body b = Warp.host(Universe.systemAt(p.x, p.z));
         f.arrive(p, b == null ? new Vector3d(0, 0, -1) : new Vector3d(b.pos).sub(p).normalize());
     }
 

@@ -127,7 +127,7 @@ public final class FlightScenes {
         }
     }
 
-    /** Carta estelar, salto ate um sistema famoso e depois ate um sorteado. */
+    /** Carta estelar, salto ate um sistema famoso e depois ate um gerado. */
     static final class Jump implements Scene {
         final Script in = new Script();
         int leg, at, arrived = -1;
