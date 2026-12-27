@@ -2,6 +2,8 @@
 
 Código em `src/main/java/dev/spacecraft/life`, geradores em `tools/life`, ramo `sobrevivencia` do repositório.
 
+Trabalho parado a pedido do Uelder em 27/12, 18:13 UTC. Retomar só quando houver pedido novo.
+
 ## Pronto e conferido no código junto com a main de 27/12 (d19c6e6)
 - Dínamo, motor de tração, eixo atrás das 8 máquinas, chave inglesa, óculos, textos do Shift, JEI e Ponder no formato do Create (cena `create`, 13 de 13).
 - Tabela de trajetória, mortes, temperatura (cena `morte`, 16 de 16); base, ar e máquinas (cena `vida`, 25 de 25).
@@ -11,7 +13,7 @@ Código em `src/main/java/dev/spacecraft/life`, geradores em `tools/life`, ramo 
 - Receitas antigas de combustível retiradas.
 
 ## Falta, em ordem
-1. Juntar na main ("Construir o mod espacial").
+1. Já está na main (até e841aecb). Repetir as cenas nela: depois da junção só rodei os testes no meu ramo.
 2. "Criar a nave habitável" trocar as etiquetas de parede dela por `Walls.of`.
 3. Nunca testados: soldador e abastecimento com nave de verdade, roubo de calor pelos bichos, aviso de anoitecer, vários jogadores.
 4. Cabo de energia e cano ainda não parecem do Create.
