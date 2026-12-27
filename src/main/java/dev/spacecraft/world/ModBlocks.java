@@ -21,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -78,7 +79,7 @@ public final class ModBlocks {
                 case "glass" -> () -> new TransparentBlock(p.get().noOcclusion().isValidSpawn((s, l, q, t) -> false).isRedstoneConductor((s, l, q) -> false)
                         .isSuffocating((s, l, q) -> false).isViewBlocking((s, l, q) -> false));
                 case "ice" -> () -> new Frozen(p.get().friction(0.96F), id.equals("mars_dry_ice"));
-                default -> id.equals("mars_layered_rock") ? () -> new Layered(p.get()) : () -> new Block(p.get());
+                default -> id.equals("mars_layered_rock") ? () -> new Layered(p.get()) : id.endsWith("_log") ? () -> new RotatedPillarBlock(p.get()) : () -> new Block(p.get());
             });
             if (b.has("family")) for (JsonElement f : b.getAsJsonArray("family")) {
                 switch (f.getAsString()) {

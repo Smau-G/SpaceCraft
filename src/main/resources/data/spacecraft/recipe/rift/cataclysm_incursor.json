@@ -26,6 +26,9 @@
   },
   "Z": {
    "item": "spacecraft:restless_core"
+  },
+  "H": {
+   "item": "spacecraft:world_heart"
   }
  },
  "pattern": [
