@@ -23,6 +23,10 @@ public final class FuelClient {
     /** Os modelos parciais do Create precisam existir antes de o jogo carregar os modelos. */
     @SubscribeEvent static void models(FMLConstructModEvent e) { FuelRenderer.load(); }
 
+    @SubscribeEvent static void tutorials(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
+        e.enqueueWork(() -> net.createmod.ponder.foundation.PonderIndex.addPlugin(new dev.spacecraft.fuel.ponder.FuelPonder()));
+    }
+
     @SubscribeEvent static void fluids(RegisterClientExtensionsEvent e) {
         FuelContent.TYPES.forEach((n, t) -> e.registerFluidType(new IClientFluidTypeExtensions() {
             @Override public ResourceLocation getStillTexture() { return SpaceCraft.id("block/fluid/" + n + "_still"); }
