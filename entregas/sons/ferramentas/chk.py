@@ -1,0 +1,7 @@
+from lib import *
+import time
+P={'steinway':(VC+'Chordophones/Zithers/Grand Piano, Steinway B/Sus/*.wav','vl3'),'cello':(VS+'Strings/Cello Section/susvib/*.wav','v1'),'viola':(VS+'Strings/Viola Section/susvib/*.wav','v1'),'violin':(VS+'Strings/Violin Section/susVib/*.wav','v1'),'bass':(VS+'Strings/Solo Contrabass/SusVib/*.wav','v1'),'horn':(VS+'Brass/F Horn/sus/*.wav','v2'),'harp':(VS+'Strings/Harp/*.wav',None),'chime':(VC+'Idiophones/Struck Idiophones/Hand Chimes/*main.wav',None),'glass':(VC+'Idiophones/Friction Idiophones/Wine Glasses/Sustains/Slow/*.wav',None),'vibow':(VC+'Idiophones/Struck Idiophones/Vibraphone/Bowed/*.wav',None),'strum':(VC+'Chordophones/Composite Chordophones/Strumstick/Finger/*.wav','vl2'),'bpizz':(VS+'Strings/Solo Contrabass/Pizz/*.wav','v1'),'psalt':(VC+'Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/*.wav',None),'organ':(VC+'Aerophones/Edge-blown Aerophones/Pipe Organ/Quiet/*.wav',None),'flute':(VS+'Woodwinds/Flute/susvib/*.wav',None),'clar':(VS+'Woodwinds/Clarinet/susLong/*.wav','v1'),'tuba':(VS+'Brass/Tuba/sus/*.wav','v1'),'trom':(VS+'Brass/Tenor Trombone/sus/*.wav',None)}
+import sys
+for k,(p,f) in P.items():
+    i=Inst(p,filt=f); L=[sf.info(z[1]).duration for z in i.z]; c=[i.raw(z[1],z[0])[1] for z in i.z[::max(1,len(i.z)//8)]]
+    x=load(i.z[0][1]); print(k,len(i.z),'votes',i.votes,'midi',min(z[0] for z in i.z),max(z[0] for z in i.z),'dur %.1f-%.1f'%(min(L),max(L)),'cents',c)

@@ -1,0 +1,1563 @@
+{
+ "alarm.clear": {
+  "sounds": [
+   "spacecraft:alarm/clear"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.clear"
+ },
+ "alarm.geiger": {
+  "sounds": [
+   {
+    "name": "spacecraft:alarm/geiger1",
+    "volume": 0.7
+   },
+   {
+    "name": "spacecraft:alarm/geiger2",
+    "volume": 0.7
+   },
+   {
+    "name": "spacecraft:alarm/geiger3",
+    "volume": 0.7
+   },
+   {
+    "name": "spacecraft:alarm/geiger4",
+    "volume": 0.7
+   },
+   {
+    "name": "spacecraft:alarm/geiger5",
+    "volume": 0.7
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.geiger"
+ },
+ "alarm.low_fuel": {
+  "sounds": [
+   "spacecraft:alarm/low_fuel"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.low_fuel"
+ },
+ "alarm.low_oxygen": {
+  "sounds": [
+   "spacecraft:alarm/low_oxygen"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.low_oxygen"
+ },
+ "alarm.master": {
+  "sounds": [
+   "spacecraft:alarm/master"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.master"
+ },
+ "alarm.meteor": {
+  "sounds": [
+   "spacecraft:alarm/meteor"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.meteor"
+ },
+ "alarm.no_oxygen": {
+  "sounds": [
+   "spacecraft:alarm/no_oxygen"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.no_oxygen"
+ },
+ "alarm.pressure": {
+  "sounds": [
+   "spacecraft:alarm/pressure"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.pressure"
+ },
+ "alarm.proximity": {
+  "sounds": [
+   "spacecraft:alarm/proximity"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.proximity"
+ },
+ "alarm.temperature": {
+  "sounds": [
+   "spacecraft:alarm/temperature"
+  ],
+  "subtitle": "subtitles.spacecraft.alarm.temperature"
+ },
+ "ambient.add.geyser": {
+  "sounds": [
+   {
+    "name": "spacecraft:ambient/add/geyser",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ambient.add.geyser"
+ },
+ "ambient.add.ice_crack": {
+  "sounds": [
+   "spacecraft:ambient/add/ice_crack1",
+   "spacecraft:ambient/add/ice_crack2",
+   "spacecraft:ambient/add/ice_crack3"
+  ],
+  "subtitle": "subtitles.spacecraft.ambient.add.ice_crack"
+ },
+ "ambient.add.quake": {
+  "sounds": [
+   "spacecraft:ambient/add/quake1",
+   "spacecraft:ambient/add/quake2"
+  ],
+  "subtitle": "subtitles.spacecraft.ambient.add.quake"
+ },
+ "ambient.add.thunder": {
+  "sounds": [
+   "spacecraft:ambient/add/thunder1",
+   "spacecraft:ambient/add/thunder2",
+   "spacecraft:ambient/add/thunder3"
+  ],
+  "subtitle": "subtitles.spacecraft.ambient.add.thunder"
+ },
+ "ambient.add.wind_gust": {
+  "sounds": [
+   "spacecraft:ambient/add/wind_gust1",
+   "spacecraft:ambient/add/wind_gust2",
+   "spacecraft:ambient/add/wind_gust3"
+  ],
+  "subtitle": "subtitles.spacecraft.ambient.add.wind_gust"
+ },
+ "ambient.asteroid_belt": {
+  "sounds": [
+   "spacecraft:ambient/asteroid_belt"
+  ]
+ },
+ "ambient.callisto": {
+  "sounds": [
+   "spacecraft:ambient/callisto"
+  ]
+ },
+ "ambient.ceres": {
+  "sounds": [
+   "spacecraft:ambient/ceres"
+  ]
+ },
+ "ambient.charon": {
+  "sounds": [
+   "spacecraft:ambient/charon"
+  ]
+ },
+ "ambient.dust_devil": {
+  "sounds": [
+   "spacecraft:ambient/dust_devil"
+  ]
+ },
+ "ambient.enceladus": {
+  "sounds": [
+   "spacecraft:ambient/enceladus"
+  ]
+ },
+ "ambient.europa": {
+  "sounds": [
+   "spacecraft:ambient/europa"
+  ]
+ },
+ "ambient.europa_ocean": {
+  "sounds": [
+   "spacecraft:ambient/europa_ocean"
+  ]
+ },
+ "ambient.ganymede": {
+  "sounds": [
+   "spacecraft:ambient/ganymede"
+  ]
+ },
+ "ambient.iapetus": {
+  "sounds": [
+   "spacecraft:ambient/iapetus"
+  ]
+ },
+ "ambient.io": {
+  "sounds": [
+   "spacecraft:ambient/io"
+  ]
+ },
+ "ambient.jupiter": {
+  "sounds": [
+   "spacecraft:ambient/jupiter"
+  ]
+ },
+ "ambient.kuiper_belt": {
+  "sounds": [
+   "spacecraft:ambient/kuiper_belt"
+  ]
+ },
+ "ambient.mars": {
+  "sounds": [
+   "spacecraft:ambient/mars"
+  ]
+ },
+ "ambient.mars_canyon": {
+  "sounds": [
+   "spacecraft:ambient/mars_canyon"
+  ]
+ },
+ "ambient.mars_storm": {
+  "sounds": [
+   "spacecraft:ambient/mars_storm"
+  ]
+ },
+ "ambient.mercury": {
+  "sounds": [
+   "spacecraft:ambient/mercury"
+  ]
+ },
+ "ambient.miranda": {
+  "sounds": [
+   "spacecraft:ambient/miranda"
+  ]
+ },
+ "ambient.moon": {
+  "sounds": [
+   "spacecraft:ambient/moon"
+  ]
+ },
+ "ambient.moon_cave": {
+  "sounds": [
+   "spacecraft:ambient/moon_cave"
+  ]
+ },
+ "ambient.moon_shadow": {
+  "sounds": [
+   "spacecraft:ambient/moon_shadow"
+  ]
+ },
+ "ambient.neptune": {
+  "sounds": [
+   "spacecraft:ambient/neptune"
+  ]
+ },
+ "ambient.phobos": {
+  "sounds": [
+   "spacecraft:ambient/phobos"
+  ]
+ },
+ "ambient.planet_nine": {
+  "sounds": [
+   "spacecraft:ambient/planet_nine"
+  ]
+ },
+ "ambient.pluto": {
+  "sounds": [
+   "spacecraft:ambient/pluto"
+  ]
+ },
+ "ambient.pluto_heart": {
+  "sounds": [
+   "spacecraft:ambient/pluto_heart"
+  ],
+  "subtitle": "subtitles.spacecraft.ambient.pluto_heart"
+ },
+ "ambient.saturn": {
+  "sounds": [
+   "spacecraft:ambient/saturn"
+  ]
+ },
+ "ambient.space": {
+  "sounds": [
+   "spacecraft:ambient/space"
+  ]
+ },
+ "ambient.sun": {
+  "sounds": [
+   "spacecraft:ambient/sun"
+  ]
+ },
+ "ambient.titan": {
+  "sounds": [
+   "spacecraft:ambient/titan"
+  ]
+ },
+ "ambient.triton": {
+  "sounds": [
+   "spacecraft:ambient/triton"
+  ]
+ },
+ "ambient.uranus": {
+  "sounds": [
+   "spacecraft:ambient/uranus"
+  ]
+ },
+ "ambient.venus": {
+  "sounds": [
+   "spacecraft:ambient/venus"
+  ]
+ },
+ "block.dry_ice.break": {
+  "sounds": [
+   "spacecraft:block/dry_ice/break1",
+   "spacecraft:block/dry_ice/break2",
+   "spacecraft:block/dry_ice/break3",
+   "spacecraft:block/dry_ice/break4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.dry_ice.break"
+ },
+ "block.dry_ice.fall": {
+  "sounds": [
+   "spacecraft:block/dry_ice/fall1",
+   "spacecraft:block/dry_ice/fall2",
+   "spacecraft:block/dry_ice/fall3"
+  ]
+ },
+ "block.dry_ice.hit": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/dry_ice/hit1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/hit2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/hit3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/hit4",
+    "volume": 0.5
+   }
+  ]
+ },
+ "block.dry_ice.place": {
+  "sounds": [
+   "spacecraft:block/dry_ice/place1",
+   "spacecraft:block/dry_ice/place2",
+   "spacecraft:block/dry_ice/place3",
+   "spacecraft:block/dry_ice/place4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.dry_ice.place"
+ },
+ "block.dry_ice.step": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/dry_ice/step1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/step2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/step3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/step4",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/step5",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/dry_ice/step6",
+    "volume": 0.5
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.block.dry_ice.step"
+ },
+ "block.hull.break": {
+  "sounds": [
+   "spacecraft:block/hull/break1",
+   "spacecraft:block/hull/break2",
+   "spacecraft:block/hull/break3",
+   "spacecraft:block/hull/break4",
+   "spacecraft:block/hull/break5"
+  ],
+  "subtitle": "subtitles.spacecraft.block.hull.break"
+ },
+ "block.hull.fall": {
+  "sounds": [
+   "spacecraft:block/hull/fall1",
+   "spacecraft:block/hull/fall2",
+   "spacecraft:block/hull/fall3",
+   "spacecraft:block/hull/fall4",
+   "spacecraft:block/hull/fall5"
+  ]
+ },
+ "block.hull.hit": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/hull/hit1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/hit2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/hit3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/hit4",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/hit5",
+    "volume": 0.5
+   }
+  ]
+ },
+ "block.hull.place": {
+  "sounds": [
+   "spacecraft:block/hull/place1",
+   "spacecraft:block/hull/place2",
+   "spacecraft:block/hull/place3",
+   "spacecraft:block/hull/place4",
+   "spacecraft:block/hull/place5"
+  ],
+  "subtitle": "subtitles.spacecraft.block.hull.place"
+ },
+ "block.hull.step": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/hull/step1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/step2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/step3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/step4",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/hull/step5",
+    "volume": 0.5
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.block.hull.step"
+ },
+ "block.mars_sand.break": {
+  "sounds": [
+   "spacecraft:block/mars_sand/break1",
+   "spacecraft:block/mars_sand/break2",
+   "spacecraft:block/mars_sand/break3",
+   "spacecraft:block/mars_sand/break4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.mars_sand.break"
+ },
+ "block.mars_sand.fall": {
+  "sounds": [
+   "spacecraft:block/mars_sand/fall1",
+   "spacecraft:block/mars_sand/fall2",
+   "spacecraft:block/mars_sand/fall3"
+  ]
+ },
+ "block.mars_sand.hit": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/mars_sand/hit1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/hit2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/hit3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/hit4",
+    "volume": 0.5
+   }
+  ]
+ },
+ "block.mars_sand.place": {
+  "sounds": [
+   "spacecraft:block/mars_sand/place1",
+   "spacecraft:block/mars_sand/place2",
+   "spacecraft:block/mars_sand/place3",
+   "spacecraft:block/mars_sand/place4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.mars_sand.place"
+ },
+ "block.mars_sand.step": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/mars_sand/step1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/step2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/step3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/step4",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/step5",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/mars_sand/step6",
+    "volume": 0.5
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.block.mars_sand.step"
+ },
+ "block.regolith.break": {
+  "sounds": [
+   "spacecraft:block/regolith/break1",
+   "spacecraft:block/regolith/break2",
+   "spacecraft:block/regolith/break3",
+   "spacecraft:block/regolith/break4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.regolith.break"
+ },
+ "block.regolith.fall": {
+  "sounds": [
+   "spacecraft:block/regolith/fall1",
+   "spacecraft:block/regolith/fall2",
+   "spacecraft:block/regolith/fall3"
+  ]
+ },
+ "block.regolith.hit": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/regolith/hit1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/hit2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/hit3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/hit4",
+    "volume": 0.5
+   }
+  ]
+ },
+ "block.regolith.place": {
+  "sounds": [
+   "spacecraft:block/regolith/place1",
+   "spacecraft:block/regolith/place2",
+   "spacecraft:block/regolith/place3",
+   "spacecraft:block/regolith/place4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.regolith.place"
+ },
+ "block.regolith.step": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/regolith/step1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/step2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/step3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/step4",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/step5",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/regolith/step6",
+    "volume": 0.5
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.block.regolith.step"
+ },
+ "block.space_rock.break": {
+  "sounds": [
+   "spacecraft:block/space_rock/break1",
+   "spacecraft:block/space_rock/break2",
+   "spacecraft:block/space_rock/break3",
+   "spacecraft:block/space_rock/break4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.space_rock.break"
+ },
+ "block.space_rock.fall": {
+  "sounds": [
+   "spacecraft:block/space_rock/fall1",
+   "spacecraft:block/space_rock/fall2",
+   "spacecraft:block/space_rock/fall3"
+  ]
+ },
+ "block.space_rock.hit": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/space_rock/hit1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/hit2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/hit3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/hit4",
+    "volume": 0.5
+   }
+  ]
+ },
+ "block.space_rock.place": {
+  "sounds": [
+   "spacecraft:block/space_rock/place1",
+   "spacecraft:block/space_rock/place2",
+   "spacecraft:block/space_rock/place3",
+   "spacecraft:block/space_rock/place4"
+  ],
+  "subtitle": "subtitles.spacecraft.block.space_rock.place"
+ },
+ "block.space_rock.step": {
+  "sounds": [
+   {
+    "name": "spacecraft:block/space_rock/step1",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/step2",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/step3",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/step4",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/step5",
+    "volume": 0.5
+   },
+   {
+    "name": "spacecraft:block/space_rock/step6",
+    "volume": 0.5
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.block.space_rock.step"
+ },
+ "entity.canyon_ray.ambient": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/canyon_ray/ambient1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/canyon_ray/ambient2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/canyon_ray/ambient3",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.canyon_ray.ambient"
+ },
+ "entity.canyon_ray.death": {
+  "sounds": [
+   "spacecraft:entity/canyon_ray/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.canyon_ray.death"
+ },
+ "entity.canyon_ray.flap": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/canyon_ray/flap1",
+    "volume": 0.7
+   },
+   {
+    "name": "spacecraft:entity/canyon_ray/flap2",
+    "volume": 0.7
+   },
+   {
+    "name": "spacecraft:entity/canyon_ray/flap3",
+    "volume": 0.7
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.canyon_ray.flap"
+ },
+ "entity.canyon_ray.hurt": {
+  "sounds": [
+   "spacecraft:entity/canyon_ray/hurt1",
+   "spacecraft:entity/canyon_ray/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.canyon_ray.hurt"
+ },
+ "entity.dune_maw.ambient": {
+  "sounds": [
+   "spacecraft:entity/dune_maw/ambient1",
+   "spacecraft:entity/dune_maw/ambient2",
+   "spacecraft:entity/dune_maw/ambient3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dune_maw.ambient"
+ },
+ "entity.dune_maw.bite": {
+  "sounds": [
+   "spacecraft:entity/dune_maw/bite1",
+   "spacecraft:entity/dune_maw/bite2",
+   "spacecraft:entity/dune_maw/bite3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dune_maw.bite"
+ },
+ "entity.dune_maw.death": {
+  "sounds": [
+   "spacecraft:entity/dune_maw/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dune_maw.death"
+ },
+ "entity.dune_maw.dig": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/dune_maw/dig",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dune_maw.dig"
+ },
+ "entity.dune_maw.emerge": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/dune_maw/emerge",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dune_maw.emerge"
+ },
+ "entity.dune_maw.hurt": {
+  "sounds": [
+   "spacecraft:entity/dune_maw/hurt1",
+   "spacecraft:entity/dune_maw/hurt2",
+   "spacecraft:entity/dune_maw/hurt3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dune_maw.hurt"
+ },
+ "entity.dune_maw.slump": {
+  "sounds": [
+   "spacecraft:entity/dune_maw/slump"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dune_maw.slump"
+ },
+ "entity.dust_hopper.ambient": {
+  "sounds": [
+   "spacecraft:entity/dust_hopper/ambient1",
+   "spacecraft:entity/dust_hopper/ambient2",
+   "spacecraft:entity/dust_hopper/ambient3",
+   "spacecraft:entity/dust_hopper/ambient4"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dust_hopper.ambient"
+ },
+ "entity.dust_hopper.burrow": {
+  "sounds": [
+   "spacecraft:entity/dust_hopper/burrow"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dust_hopper.burrow"
+ },
+ "entity.dust_hopper.death": {
+  "sounds": [
+   "spacecraft:entity/dust_hopper/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dust_hopper.death"
+ },
+ "entity.dust_hopper.hurt": {
+  "sounds": [
+   "spacecraft:entity/dust_hopper/hurt1",
+   "spacecraft:entity/dust_hopper/hurt2",
+   "spacecraft:entity/dust_hopper/hurt3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dust_hopper.hurt"
+ },
+ "entity.dust_hopper.jump": {
+  "sounds": [
+   "spacecraft:entity/dust_hopper/jump1",
+   "spacecraft:entity/dust_hopper/jump2",
+   "spacecraft:entity/dust_hopper/jump3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dust_hopper.jump"
+ },
+ "entity.dust_hopper.land": {
+  "sounds": [
+   "spacecraft:entity/dust_hopper/land1",
+   "spacecraft:entity/dust_hopper/land2",
+   "spacecraft:entity/dust_hopper/land3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.dust_hopper.land"
+ },
+ "entity.rust_strider.ambient": {
+  "sounds": [
+   "spacecraft:entity/rust_strider/ambient1",
+   "spacecraft:entity/rust_strider/ambient2",
+   "spacecraft:entity/rust_strider/ambient3",
+   "spacecraft:entity/rust_strider/ambient4"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.rust_strider.ambient"
+ },
+ "entity.rust_strider.death": {
+  "sounds": [
+   "spacecraft:entity/rust_strider/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.rust_strider.death"
+ },
+ "entity.rust_strider.hurt": {
+  "sounds": [
+   "spacecraft:entity/rust_strider/hurt1",
+   "spacecraft:entity/rust_strider/hurt2",
+   "spacecraft:entity/rust_strider/hurt3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.rust_strider.hurt"
+ },
+ "entity.rust_strider.sail_open": {
+  "sounds": [
+   "spacecraft:entity/rust_strider/sail_open"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.rust_strider.sail_open"
+ },
+ "entity.rust_strider.sail_snap": {
+  "sounds": [
+   "spacecraft:entity/rust_strider/sail_snap1",
+   "spacecraft:entity/rust_strider/sail_snap2",
+   "spacecraft:entity/rust_strider/sail_snap3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.rust_strider.sail_snap"
+ },
+ "entity.rust_strider.step": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/rust_strider/step1",
+    "volume": 0.8
+   },
+   {
+    "name": "spacecraft:entity/rust_strider/step2",
+    "volume": 0.8
+   },
+   {
+    "name": "spacecraft:entity/rust_strider/step3",
+    "volume": 0.8
+   },
+   {
+    "name": "spacecraft:entity/rust_strider/step4",
+    "volume": 0.8
+   },
+   {
+    "name": "spacecraft:entity/rust_strider/step5",
+    "volume": 0.8
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.rust_strider.step"
+ },
+ "entity.shade_wisp.ambient": {
+  "sounds": [
+   "spacecraft:entity/shade_wisp/ambient1",
+   "spacecraft:entity/shade_wisp/ambient2",
+   "spacecraft:entity/shade_wisp/ambient3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.shade_wisp.ambient"
+ },
+ "entity.shade_wisp.death": {
+  "sounds": [
+   "spacecraft:entity/shade_wisp/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.shade_wisp.death"
+ },
+ "entity.shade_wisp.drain": {
+  "sounds": [
+   "spacecraft:entity/shade_wisp/drain"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.shade_wisp.drain"
+ },
+ "entity.shade_wisp.hurt": {
+  "sounds": [
+   "spacecraft:entity/shade_wisp/hurt1",
+   "spacecraft:entity/shade_wisp/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.shade_wisp.hurt"
+ },
+ "entity.tube_stalker.ambient": {
+  "sounds": [
+   "spacecraft:entity/tube_stalker/ambient1",
+   "spacecraft:entity/tube_stalker/ambient2",
+   "spacecraft:entity/tube_stalker/ambient3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.tube_stalker.ambient"
+ },
+ "entity.tube_stalker.charge": {
+  "sounds": [
+   "spacecraft:entity/tube_stalker/charge"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.tube_stalker.charge"
+ },
+ "entity.tube_stalker.death": {
+  "sounds": [
+   "spacecraft:entity/tube_stalker/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.tube_stalker.death"
+ },
+ "entity.tube_stalker.drop": {
+  "sounds": [
+   "spacecraft:entity/tube_stalker/drop"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.tube_stalker.drop"
+ },
+ "entity.tube_stalker.hurt": {
+  "sounds": [
+   "spacecraft:entity/tube_stalker/hurt1",
+   "spacecraft:entity/tube_stalker/hurt2",
+   "spacecraft:entity/tube_stalker/hurt3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.tube_stalker.hurt"
+ },
+ "entity.tube_stalker.step": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/tube_stalker/step1",
+    "volume": 0.6
+   },
+   {
+    "name": "spacecraft:entity/tube_stalker/step2",
+    "volume": 0.6
+   },
+   {
+    "name": "spacecraft:entity/tube_stalker/step3",
+    "volume": 0.6
+   },
+   {
+    "name": "spacecraft:entity/tube_stalker/step4",
+    "volume": 0.6
+   },
+   {
+    "name": "spacecraft:entity/tube_stalker/step5",
+    "volume": 0.6
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.tube_stalker.step"
+ },
+ "machine.airlock_close": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/airlock_close",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.airlock_close"
+ },
+ "machine.airlock_open": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/airlock_open",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.airlock_open"
+ },
+ "machine.arc_furnace": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/arc_furnace",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.arc_furnace"
+ },
+ "machine.crusher": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/crusher",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.crusher"
+ },
+ "machine.electrolyzer": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/electrolyzer",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.electrolyzer"
+ },
+ "machine.fabricator": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/fabricator",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.fabricator"
+ },
+ "machine.fusion": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/fusion",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.fusion"
+ },
+ "machine.generator": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/generator",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.generator"
+ },
+ "machine.hum": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/hum",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.hum"
+ },
+ "machine.oxygen": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/oxygen",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.oxygen"
+ },
+ "machine.power_down": {
+  "sounds": [
+   "spacecraft:machine/power_down"
+  ],
+  "subtitle": "subtitles.spacecraft.machine.power_down"
+ },
+ "machine.power_on": {
+  "sounds": [
+   "spacecraft:machine/power_on"
+  ],
+  "subtitle": "subtitles.spacecraft.machine.power_on"
+ },
+ "machine.press": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/press",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.press"
+ },
+ "machine.refinery": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/refinery",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.refinery"
+ },
+ "machine.weld": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/weld1",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "spacecraft:machine/weld2",
+    "attenuation_distance": 20
+   },
+   {
+    "name": "spacecraft:machine/weld3",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.weld"
+ },
+ "meteor.fall": {
+  "sounds": [
+   {
+    "name": "spacecraft:meteor/fall",
+    "attenuation_distance": 128
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.meteor.fall"
+ },
+ "meteor.impact": {
+  "sounds": [
+   {
+    "name": "spacecraft:meteor/impact1",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "spacecraft:meteor/impact2",
+    "attenuation_distance": 128
+   },
+   {
+    "name": "spacecraft:meteor/impact3",
+    "attenuation_distance": 128
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.meteor.impact"
+ },
+ "meteor.impact_moon": {
+  "sounds": [
+   {
+    "name": "spacecraft:meteor/impact_moon1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "spacecraft:meteor/impact_moon2",
+    "attenuation_distance": 96
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.meteor.impact_moon"
+ },
+ "meteor.micro": {
+  "sounds": [
+   "spacecraft:meteor/micro1",
+   "spacecraft:meteor/micro2",
+   "spacecraft:meteor/micro3",
+   "spacecraft:meteor/micro4"
+  ],
+  "subtitle": "subtitles.spacecraft.meteor.micro"
+ },
+ "music.europa": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/europa",
+    "stream": true
+   }
+  ]
+ },
+ "music.mars": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/mars",
+    "stream": true
+   }
+  ]
+ },
+ "music.moon": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/moon",
+    "stream": true
+   }
+  ]
+ },
+ "music.venus": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/venus",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.europa": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/disc/europa",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.mars": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/disc/mars",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.moon": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/disc/moon",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.uncharted": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/uncharted",
+    "stream": true
+   }
+  ]
+ },
+ "music_disc.venus": {
+  "sounds": [
+   {
+    "name": "spacecraft:music/disc/venus",
+    "stream": true
+   }
+  ]
+ },
+ "nav.beacon": {
+  "sounds": [
+   {
+    "name": "spacecraft:nav/beacon",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.nav.beacon"
+ },
+ "nav.lock": {
+  "sounds": [
+   "spacecraft:nav/lock"
+  ],
+  "subtitle": "subtitles.spacecraft.nav.lock"
+ },
+ "nav.map_fail": {
+  "sounds": [
+   "spacecraft:nav/map_fail"
+  ],
+  "subtitle": "subtitles.spacecraft.nav.map_fail"
+ },
+ "nav.map_open": {
+  "sounds": [
+   "spacecraft:nav/map_open"
+  ],
+  "subtitle": "subtitles.spacecraft.nav.map_open"
+ },
+ "nav.static": {
+  "sounds": [
+   "spacecraft:nav/static"
+  ],
+  "subtitle": "subtitles.spacecraft.nav.static"
+ },
+ "ship.cabin": {
+  "sounds": [
+   "spacecraft:ship/cabin"
+  ]
+ },
+ "ship.damage": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/damage1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:ship/damage2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:ship/damage3",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.damage"
+ },
+ "ship.dock": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/dock",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.dock"
+ },
+ "ship.hull_creak": {
+  "sounds": [
+   "spacecraft:ship/hull_creak1",
+   "spacecraft:ship/hull_creak2",
+   "spacecraft:ship/hull_creak3",
+   "spacecraft:ship/hull_creak4",
+   "spacecraft:ship/hull_creak5",
+   "spacecraft:ship/hull_creak6"
+  ],
+  "subtitle": "subtitles.spacecraft.ship.hull_creak"
+ },
+ "ship.rattle": {
+  "sounds": [
+   "spacecraft:ship/rattle"
+  ]
+ },
+ "ship.reentry": {
+  "sounds": [
+   "spacecraft:ship/reentry"
+  ],
+  "subtitle": "subtitles.spacecraft.ship.reentry"
+ },
+ "ship.sonic_boom": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sonic_boom",
+    "attenuation_distance": 256
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sonic_boom"
+ },
+ "ship.sparrow.canopy_close": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/canopy_close",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.canopy_close"
+ },
+ "ship.sparrow.canopy_open": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/canopy_open",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.canopy_open"
+ },
+ "ship.sparrow.cutoff": {
+  "sounds": [
+   "spacecraft:ship/sparrow/cutoff"
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.cutoff"
+ },
+ "ship.sparrow.engine": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/engine",
+    "attenuation_distance": 96
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.engine"
+ },
+ "ship.sparrow.engine_cabin": {
+  "sounds": [
+   "spacecraft:ship/sparrow/engine_cabin"
+  ]
+ },
+ "ship.sparrow.engine_far": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/engine_far",
+    "attenuation_distance": 256
+   }
+  ]
+ },
+ "ship.sparrow.engine_vacuum": {
+  "sounds": [
+   "spacecraft:ship/sparrow/engine_vacuum"
+  ]
+ },
+ "ship.sparrow.gear_down": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/gear_down",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.gear_down"
+ },
+ "ship.sparrow.gear_up": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/gear_up",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.gear_up"
+ },
+ "ship.sparrow.ignition": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/ignition",
+    "attenuation_distance": 128
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.ignition"
+ },
+ "ship.sparrow.rcs": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/rcs1",
+    "volume": 0.8,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:ship/sparrow/rcs2",
+    "volume": 0.8,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:ship/sparrow/rcs3",
+    "volume": 0.8,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:ship/sparrow/rcs4",
+    "volume": 0.8,
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.rcs"
+ },
+ "ship.sparrow.shutdown": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/shutdown",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.shutdown"
+ },
+ "ship.sparrow.startup": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/startup",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.startup"
+ },
+ "ship.sparrow.touchdown": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/touchdown1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:ship/sparrow/touchdown2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:ship/sparrow/touchdown3",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.touchdown"
+ },
+ "ship.sparrow.vtol": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/sparrow/vtol",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.sparrow.vtol"
+ },
+ "ship.switch": {
+  "sounds": [
+   {
+    "name": "spacecraft:ship/switch1",
+    "volume": 0.7,
+    "attenuation_distance": 12
+   },
+   {
+    "name": "spacecraft:ship/switch2",
+    "volume": 0.7,
+    "attenuation_distance": 12
+   },
+   {
+    "name": "spacecraft:ship/switch3",
+    "volume": 0.7,
+    "attenuation_distance": 12
+   },
+   {
+    "name": "spacecraft:ship/switch4",
+    "volume": 0.7,
+    "attenuation_distance": 12
+   },
+   {
+    "name": "spacecraft:ship/switch5",
+    "volume": 0.7,
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.ship.switch"
+ },
+ "ship.warp_charge": {
+  "sounds": [
+   "spacecraft:ship/warp_charge"
+  ],
+  "subtitle": "subtitles.spacecraft.ship.warp_charge"
+ },
+ "ship.warp_jump": {
+  "sounds": [
+   "spacecraft:ship/warp_jump"
+  ],
+  "subtitle": "subtitles.spacecraft.ship.warp_jump"
+ },
+ "ship.warp_tunnel": {
+  "sounds": [
+   "spacecraft:ship/warp_tunnel"
+  ]
+ },
+ "ship.wind": {
+  "sounds": [
+   "spacecraft:ship/wind"
+  ],
+  "subtitle": "subtitles.spacecraft.ship.wind"
+ },
+ "suit.breath": {
+  "sounds": [
+   "spacecraft:suit/breath"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.breath"
+ },
+ "suit.breath_heavy": {
+  "sounds": [
+   "spacecraft:suit/breath_heavy1",
+   "spacecraft:suit/breath_heavy2"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.breath_heavy"
+ },
+ "suit.heartbeat": {
+  "sounds": [
+   "spacecraft:suit/heartbeat"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.heartbeat"
+ },
+ "suit.helmet_off": {
+  "sounds": [
+   "spacecraft:suit/helmet_off"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.helmet_off"
+ },
+ "suit.helmet_on": {
+  "sounds": [
+   "spacecraft:suit/helmet_on"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.helmet_on"
+ },
+ "suit.jet": {
+  "sounds": [
+   "spacecraft:suit/jet"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.jet"
+ },
+ "suit.leak": {
+  "sounds": [
+   "spacecraft:suit/leak"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.leak"
+ },
+ "suit.radio_click": {
+  "sounds": [
+   "spacecraft:suit/radio_click1",
+   "spacecraft:suit/radio_click2"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.radio_click"
+ },
+ "suit.refill": {
+  "sounds": [
+   "spacecraft:suit/refill"
+  ],
+  "subtitle": "subtitles.spacecraft.suit.refill"
+ }
+}
