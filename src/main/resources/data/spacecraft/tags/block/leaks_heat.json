@@ -1,0 +1,9 @@
+{
+ "values": [
+  "spacecraft:hull_window",
+  "#c:glass_blocks",
+  "minecraft:copper_block",
+  "create:copper_casing",
+  "minecraft:iron_block"
+ ]
+}

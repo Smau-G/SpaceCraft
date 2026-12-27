@@ -1,0 +1,29 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "BWB",
+  " P "
+ ],
+ "key": {
+  "G": {
+   "item": "create:mechanical_bearing"
+  },
+  "B": {
+   "item": "create:brass_sheet"
+  },
+  "W": {
+   "item": "spacecraft:ship_solar_wing"
+  },
+  "P": {
+   "item": "create:precision_mechanism"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ship_solar_tracker",
+  "count": 1
+ },
+ "accept_mirrored": true,
+ "show_notification": true
+}

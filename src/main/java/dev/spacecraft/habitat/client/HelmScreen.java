@@ -91,6 +91,21 @@ final class HelmScreen extends Screen {
         };
     }
 
+    /** A viagem escolhida, ou null se ainda nao ha para onde. */
+    private Works.Plan plan(Habitat h) {
+        Body here = Universe.SOL.body(h.leg.from()), to = target == null ? null : Universe.SOL.body(target);
+        return to == null || to == here ? null : Works.plan(h, here, to);
+    }
+
+    /** O que falta e nao impede de ir: quem vai assim corre o risco. */
+    private Component warning(Habitat h, Act a) {
+        Works.Plan p = plan(h);
+        if (p != null && p.oxygen() > h.oxygen) return Component.translatable("spacecraft.helm.low_air");
+        if (p != null && p.energy() > h.energy) return Component.translatable("spacecraft.helm.low_power");
+        if (h.weak > 0 && (p != null ? Universe.SOL.body(target).pressure() > 0 : a == Act.LAND && Universe.SOL.body(h.leg.from()).pressure() > 0)) return Component.translatable("spacecraft.helm.thin_hull");
+        return null;
+    }
+
     /** Por que o botao nao funciona; null se funciona. */
     private Component problem(Habitat h, Act a) {
         Body here = Universe.SOL.body(h.leg.from());
@@ -121,7 +136,7 @@ final class HelmScreen extends Screen {
         needle(g, 0, 240, 35, 15, h.tankRoom == 0 ? 0 : (float) Math.min(1, h.fuelLift / h.tankRoom));
         needle(g, 1, 290, 35, 15, h.pressure);
         needle(g, 2, 236, 79, 11, Works.energyMax(h) == 0 ? 0 : (float) h.energy / Works.energyMax(h));
-        lamp(g, 0, h.leak == null ? 0 : 1);
+        lamp(g, 0, h.leak != null ? 1 : h.weak > 0 ? 2 : 0);
         lamp(g, 1, a == Act.LAUNCH && Works.liftersMissing(h, Universe.SOL.body(h.leg.from())) > 0 ? 1 : 0);
         lamp(g, 2, a != Act.WAIT && (a == Act.GO ? h.fuelCruise : h.fuelLift) < cost(h, a) ? 1 : 0);
         lamp(g, 3, h.rampsOpen > 0 ? 2 : 0);
@@ -194,6 +209,13 @@ final class HelmScreen extends Screen {
 
     private void lamp(GuiGraphics g, int row, int kind) { g.blit(art, 263, 65 + row * 8, 332 + kind * 8, 2, 6, 6, 512, 320); }
 
+    /** Precisa / tem, com o que falta em vermelho. */
+    private void pair(GuiGraphics g, String what, int need, int have, String unit, int y) {
+        g.drawString(font, Component.translatable("spacecraft.helm." + what), 222, y, GREY, false);
+        String t = need + "/" + have + unit;
+        g.drawString(font, t, 311 - font.width(t), y, need > have ? BAD : GREY, false);
+    }
+
     private void note(GuiGraphics g, Habitat h, Act a, Component bad) {
         int x = 222, y = 108;
         if (a == Act.WAIT) {
@@ -206,11 +228,20 @@ final class HelmScreen extends Screen {
         }
         Body here = Universe.SOL.body(h.leg.from()), to = target == null ? here : Universe.SOL.body(target);
         line(g, a == Act.LAUNCH && to == here ? Component.translatable("spacecraft.helm.to_orbit") : name(to), x, y, CREAM);
-        line(g, to == here ? Component.translatable("spacecraft.helm.weight", (int) Works.heavy(h)) : Component.translatable("spacecraft.helm.time", Course.tripTicks(here, to) / 1200), x, y + 11, GREY);
-        line(g, Component.translatable("spacecraft.helm.need", (int) Math.ceil(cost(h, a) / 1000)), x, y + 21, GREY);
-        line(g, Component.translatable("spacecraft.helm.have", (int) h.fuelLift / 1000), x, y + 31, GREY);
-        var last = font.split(bad == null ? Component.translatable("spacecraft.helm.ready") : bad, 90);
-        g.drawString(font, last.get(0), x, y + 42, bad == null ? GOOD : BAD, false);
+        Works.Plan p = plan(h);
+        if (p != null) { String m = p.minutes() + " min"; g.drawString(font, m, 311 - font.width(m), y, GREY, false); }
+        double burn = cost(h, a);
+        pair(g, "fuel", (int) Math.ceil(burn / 1000), (int) (a == Act.GO ? h.fuelCruise : h.fuelLift) / 1000, " B", y + 11);
+        if (p != null) {
+            pair(g, "air", (p.oxygen() + 999) / 1000, h.oxygen / 1000, " B", y + 21);
+            pair(g, "power", (int) ((p.energy() + 999) / 1000), h.energy / 1000, "k", y + 31);
+        } else {
+            line(g, Component.translatable("spacecraft.helm.weight", (int) Works.heavy(h)), x, y + 21, GREY);
+            line(g, Component.translatable("spacecraft.helm.walls", h.strength), x, y + 31, GREY);
+        }
+        Component warn = bad == null ? warning(h, a) : null;
+        var last = font.split(bad != null ? bad : warn != null ? warn : Component.translatable("spacecraft.helm.ready"), 90);
+        g.drawString(font, last.get(0), x, y + 42, bad != null ? BAD : warn != null ? ROUTE : GOOD, false);
     }
 
     private void line(GuiGraphics g, Component c, int x, int y, int color) { g.drawString(font, c, x, y, color, false); }

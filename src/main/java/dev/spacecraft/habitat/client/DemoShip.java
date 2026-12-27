@@ -143,7 +143,7 @@ final class DemoShip {
         put(l, o, 0, 1, 46, HabitatContent.SUPPORT.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         // asas solares
         for (int z : new int[] {15, 19, 31, 39}) for (int s = -1; s <= 1; s += 2)
-            put(l, o, s * (half(5, z) + 1), 5, z, HabitatContent.SOLAR_WING.get().defaultBlockState().setValue(SolarWingBlock.FACING, s > 0 ? Direction.EAST : Direction.WEST));
+            put(l, o, s * (half(5, z) + 1), 5, z, (z == 19 || z == 31 ? HabitatContent.SOLAR_TRACKER : HabitatContent.SOLAR_WING).get().defaultBlockState().setValue(SolarWingBlock.FACING, s > 0 ? Direction.EAST : Direction.WEST));
         if (l.getBlockEntity(o.offset(MID - 6, 1, 29)) instanceof net.minecraft.world.Container c) c.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 7));
         if (l.getBlockEntity(o.offset(MID - 6, 1, 32)) instanceof net.minecraft.world.Container c) {
             c.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BEEF, 32));

@@ -57,12 +57,13 @@ public final class HabitatContent {
     public static final DeferredBlock<Block> LIGHTS = BLOCKS.registerBlock("ship_lights", Block::new, metal().lightLevel(s -> 9));
     public static final DeferredBlock<EngineBlock> ENGINE = BLOCKS.registerBlock("ship_engine", EngineBlock::new, metal().lightLevel(s -> s.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) ? 15 : 0));
     public static final DeferredBlock<SolarWingBlock> SOLAR_WING = BLOCKS.registerBlock("ship_solar_wing", SolarWingBlock::new, metal());
+    public static final DeferredBlock<SolarWingBlock> SOLAR_TRACKER = BLOCKS.registerBlock("ship_solar_tracker", SolarWingBlock::new, metal());
     public static final DeferredBlock<SupportBlock> SUPPORT = BLOCKS.registerBlock("ship_life_support", SupportBlock::new, metal().noOcclusion().lightLevel(s -> 5));
     public static final DeferredBlock<RampBlock> RAMP = BLOCKS.registerBlock("ship_ramp", RampBlock::new, metal().noOcclusion());
     public static final DeferredBlock<RampBlock.Step> RAMP_STEP = BLOCKS.registerBlock("ship_ramp_step", RampBlock.Step::new, BlockBehaviour.Properties.of().replaceable().noLootTable().noOcclusion().sound(SoundType.METAL));
 
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, SpaceCraft.ID);
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarWingBlock.Entity>> SOLAR_WING_ENTITY = ENTITIES.register("ship_solar_wing", () -> BlockEntityType.Builder.of(SolarWingBlock.Entity::new, SOLAR_WING.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarWingBlock.Entity>> SOLAR_WING_ENTITY = ENTITIES.register("ship_solar_wing", () -> BlockEntityType.Builder.of(SolarWingBlock.Entity::new, SOLAR_WING.get(), SOLAR_TRACKER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RampBlock.Entity>> RAMP_ENTITY = ENTITIES.register("ship_ramp", () -> BlockEntityType.Builder.of(RampBlock.Entity::new, RAMP.get()).build(null));
 
     /** Chapa no meio da linha de montagem. */
@@ -73,7 +74,7 @@ public final class HabitatContent {
         TABS.register("habitat", () -> net.minecraft.world.item.CreativeModeTab.builder().title(net.minecraft.network.chat.Component.translatable("itemGroup.spacecraft.habitat"))
                 .icon(() -> new net.minecraft.world.item.ItemStack(HELM.get())).displayItems((x, out) -> { for (var i : ITEMS.getEntries()) if (i != INCOMPLETE) out.accept(i.get()); }).build());
         TABS.register(bus);
-        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, SUPPORT, RAMP, PANEL, FLOOR)) ITEMS.registerSimpleBlockItem(b);
+        for (DeferredBlock<?> b : java.util.List.of(HELM, ARMOR, ARMOR_WHITE, SLOPE, SLOPE_WHITE, SLAB, SLAB_WHITE, HAZARD, RIBS, LIGHTS, ENGINE, SOLAR_WING, SOLAR_TRACKER, SUPPORT, RAMP, PANEL, FLOOR)) ITEMS.registerSimpleBlockItem(b);
         ENTITIES.register(bus);
         bus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) ->
                 e.registerBlock(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, (l, p, s, be, side) -> l instanceof ServerLevel sl ? SupportBlock.battery(sl, p) : null, SUPPORT.get()));

@@ -41,7 +41,12 @@ public final class Works {
     private static final double PUSH = 0.1;
     /** Tantas plantas dao o ar de uma pessoa. */
     static final int PLANTS_PER_PERSON = 20;
-    static final int CELL = 1_000_000, WING_CELL = 40_000;
+    static final int CELL = 4_000_000, WING_CELL = 100_000;
+    /** mB de oxigenio que uma pessoa gasta por segundo. */
+    static final int BREATH = 4;
+    /** Paredes com menos do que isto somado queimam na descida. */
+    private static final float FIREPROOF = 6;
+    private static final TagKey<Block> INSULATES = TagKey.create(Registries.BLOCK, SpaceCraft.id("insulates")), LEAKS_HEAT = TagKey.create(Registries.BLOCK, SpaceCraft.id("leaks_heat"));
 
     private Works() {}
 
@@ -50,7 +55,7 @@ public final class Works {
     /** Passa por todos os blocos uma vez. So quando o casco muda ou de tempos em tempos. */
     static void survey(ServerLevel l, Habitat h) {
         double mass = 0;
-        int lift = 0, main = 0, wings = 0, plants = 0, support = 0, open = 0;
+        int lift = 0, main = 0, wings = 0, trackers = 0, plants = 0, support = 0, open = 0;
         List<BlockPos> tanks = new ArrayList<>();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int i = h.cells.nextSetBit(0); i >= 0; i = h.cells.nextSetBit(i + 1)) {
@@ -63,18 +68,57 @@ public final class Works {
                 if (d == Direction.DOWN) lift++;
                 else if (d == h.front.getOpposite()) main++;
             } else if (s.is(HabitatContent.SOLAR_WING.get())) wings++;
+            else if (s.is(HabitatContent.SOLAR_TRACKER.get())) trackers++;
             else if (s.is(HabitatContent.SUPPORT.get())) support++;
             else if (s.is(BlockTags.CROPS) || s.is(BlockTags.SAPLINGS) || s.is(BlockTags.LEAVES) || s.is(BlockTags.FLOWERS)) plants++;
             else if (s.is(HabitatContent.RAMP.get()) && s.getValue(dev.spacecraft.habitat.part.RampBlock.MOVE).down()) open++;
             else if (s.is(TANKS)) tanks.add(p.immutable());
         }
         h.mass = (int) Math.ceil(mass);
-        h.lifters = lift; h.pushers = main; h.wings = wings; h.plants = plants; h.supports = support; h.rampsOpen = open;
+        h.lifters = lift; h.pushers = main; h.wings = wings; h.trackers = trackers; h.plants = plants; h.supports = support; h.rampsOpen = open;
         h.tanks = tanks;
+        walls(l, h);
         h.energy = Math.min(h.energy, energyMax(h));
         measure(l, h);
         rezone(l, h);
     }
+
+    /** De cada canto com ar olha para fora: quanto de parede ha ate o espaco, quanto calor ela deixa passar e quanto aguenta. */
+    private static void walls(ServerLevel l, Habitat h) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int sx = h.size.getX(), sy = h.size.getY(), sz = h.size.getZ(), faces = 0, weak = 0;
+        double leak = 0, strong = 0;
+        for (int i = h.inner.nextSetBit(0); i >= 0; i = h.inner.nextSetBit(i + 1)) {
+            int x = i % sx, z = i / sx % sz, y = i / (sx * sz);
+            if (thick(l, p.set(h.min.getX() + x, h.min.getY() + y, h.min.getZ() + z))) continue;
+            for (Direction d : Direction.values()) {
+                double heat = 0;
+                float hard = 0;
+                boolean wall = false;
+                for (int k = 1; ; k++) {
+                    int a = x + d.getStepX() * k, b = y + d.getStepY() * k, c = z + d.getStepZ() * k;
+                    if (a < 0 || b < 0 || c < 0 || a >= sx || b >= sy || c >= sz || !h.cells.get(HullScan.index(h.size, a, b, c))) break;
+                    p.set(h.min.getX() + a, h.min.getY() + b, h.min.getZ() + c);
+                    // outra sala do outro lado: parede de dentro nao conta
+                    if (h.inner.get(HullScan.index(h.size, a, b, c)) && !thick(l, p)) { wall = false; break; }
+                    BlockState s = l.getBlockState(p);
+                    wall = true;
+                    heat += s.is(INSULATES) ? 3 : s.is(LEAKS_HEAT) ? 0.2 : 0.8;
+                    hard += Math.min(60, s.getBlock().getExplosionResistance());
+                }
+                if (!wall) continue;
+                faces++;
+                leak += 1 / (0.4 + heat);
+                strong += hard;
+                if (hard < FIREPROOF && d == Direction.DOWN) weak++;
+            }
+        }
+        h.heatLeak = (float) leak;
+        h.weak = weak;
+        h.strength = faces == 0 ? 0 : (int) Math.round(strong / faces);
+    }
+
+    private static boolean thick(ServerLevel l, BlockPos p) { return l.getBlockState(p).isCollisionShapeFullBlock(l, p); }
 
     /** Pesado e o que e duro de quebrar: la pesa pouco, ferro pesa muito, e obsidiana nao vira um planeta. */
     private static double weight(ServerLevel l, BlockPos p, BlockState s) {
@@ -82,7 +126,7 @@ public final class Works {
         return 0.3 + 0.35 * Math.clamp(hard < 0 ? 10 : hard, 0, 10);
     }
 
-    public static int energyMax(Habitat h) { return h.supports * CELL + h.wings * WING_CELL; }
+    public static int energyMax(Habitat h) { return (int) Math.min(2_000_000_000L, (long) h.supports * CELL + (long) (h.wings + h.trackers) * WING_CELL); }
 
     /** O mesmo tanque do Create aparece em varios blocos: conta uma vez so. */
     private static Iterable<IFluidHandler> handlers(ServerLevel l, Habitat h) {
@@ -162,6 +206,59 @@ public final class Works {
         if (h.spare >= 1) h.spare = draw(l, h, h.spare, h.leg.kind() == Leg.Kind.CRUISE);
     }
 
+    // ---------------------------------------------------------------- planejamento
+
+    /** O que a viagem pede; energy ja desconta o que as asas geram no caminho. */
+    public record Plan(int minutes, int oxygen, long energy) {}
+
+    /** FE por tick para o suporte de vida e para segurar a temperatura la dentro. */
+    static double draw(Habitat h, double outside) { return 20 + 0.03 * h.inner.cardinality() + h.heatLeak * Math.abs(outside - Climate.COMFORT) / 900; }
+
+    /** Temperatura media do casco no espaco: um lado torra, o outro congela. */
+    static double hull(double sun) {
+        double lit = Math.min(0.9, 0.35 + 0.08 * sun);
+        return lit * (393 * Math.pow(Math.clamp(sun, 0.0005, 6), 0.25) - 273) - 160 * (1 - lit);
+    }
+
+    public static Plan plan(Habitat h, Body a, Body b) {
+        int ticks = Course.tripTicks(a, b);
+        org.joml.Vector3d star = Universe.SOL.star().pos;
+        double sun = 0, use = 0;
+        for (int i = 0; i < 16; i++) {
+            double d = new org.joml.Vector3d(a.pos).lerp(b.pos, (i + 0.5) / 16).distance(star), s = Math.pow(8500 / Math.max(Universe.SOL.star().radius, d), 2);
+            sun += Math.min(3, s) / 16;
+            use += draw(h, hull(s)) / 16;
+        }
+        double make = dev.spacecraft.habitat.part.SolarWingBlock.Entity.FULL * sun * (0.35 * h.wings + 0.85 * h.trackers);
+        return new Plan(ticks / 1200, (int) Math.ceil(BREATH * Math.max(0, h.people - (double) h.plants / PLANTS_PER_PERSON) * ticks / 20), (long) (Math.max(0, use - make) * ticks));
+    }
+
+    /** O fogo da descida come, por baixo, o que nao aguenta. */
+    static void scorch(ServerLevel l, Habitat h, double heat) {
+        if (heat < 0.3 || h.weak == 0) return;
+        var r = l.random;
+        for (int k = 0; k < 40; k++) {
+            int x = r.nextInt(h.size.getX()), z = r.nextInt(h.size.getZ());
+            for (int y = 0; y < h.size.getY(); y++) {
+                if (!h.cells.get(HullScan.index(h.size, x, y, z))) continue;
+                BlockPos p = h.min.offset(x, y, z);
+                if (l.getBlockState(p).getBlock().getExplosionResistance() < FIREPROOF && !l.getBlockState(p).isAir()) {
+                    l.levelEvent(2001, p, Block.getId(l.getBlockState(p)));
+                    l.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                    h.checkAt = Math.min(h.checkAt, l.getGameTime() + 10);
+                    return;
+                }
+                break;
+            }
+        }
+    }
+
+    private static double outside(ServerLevel l, Habitat h, Climate ground) {
+        if (!h.leg.kind().aloft()) return ground.temperature();
+        Course.Fix f = h.fix(l.getGameTime(), l.getDayTime());
+        return f.heat() > 0 ? 1200 * f.heat() : hull(Habitats.sun(l, h));
+    }
+
     // ---------------------------------------------------------------- energia e ar
 
     static void rezone(ServerLevel l, Habitat h) {
@@ -187,10 +284,12 @@ public final class Works {
         AirZone z = h.zone;
         int size = Math.max(1, h.inner.cardinality());
         Climate out = Climate.at(l, h.min.offset(h.helm));
-        boolean powered = h.supports > 0 && h.energy >= 40 + size / 100;
-        if (powered) h.energy -= 40 + size / 100;
-        double rest = powered ? Climate.COMFORT : out.temperature();
-        z.temperature += (rest - z.temperature) * (powered ? 0.05 : 0.004);
+        double around = outside(l, h, out);
+        int need = (int) Math.ceil(10 * draw(h, around));
+        boolean powered = h.supports > 0 && h.energy >= need;
+        if (powered) h.energy -= need;
+        double rest = powered ? Climate.COMFORT : around;
+        z.temperature += (rest - z.temperature) * (powered ? 0.05 : 0.0005 + 0.004 * Math.min(2, h.heatLeak / size));
         if (h.leak != null) {
             BlockPos hole = h.min.offset(h.leak);
             if (out.breathable()) { z.pressure = 1; h.pressure = 1; return; }
@@ -211,7 +310,8 @@ public final class Works {
             if (now % 20 == 0) {
                 int people = 0;
                 for (ServerPlayer p : l.players()) if (h.holds(p.position())) people++;
-                h.airDebt += Math.max(0, people - (double) h.plants / PLANTS_PER_PERSON);
+                h.people = Math.max(1, people);
+                h.airDebt += BREATH * Math.max(0, people - (double) h.plants / PLANTS_PER_PERSON);
                 if (h.airDebt >= 1) { int n = (int) h.airDebt; h.airDebt -= n; fed &= breathe(l, h, n); }
             }
             if (!fed) z.pressure = Math.max(0, z.pressure - 0.004F);

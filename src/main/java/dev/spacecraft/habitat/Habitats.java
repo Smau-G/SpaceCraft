@@ -239,6 +239,11 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
         return at;
     }
 
+    /** Direcao da estrela, nos eixos em que os blocos da nave estao. */
+    public static Vector3d sunward(Course.Fix f) {
+        return new Quaterniond(f.rot()).conjugate().transform(new Vector3d(Universe.SOL.star().pos).sub(f.pos()).normalize());
+    }
+
     /** Luz da estrela onde a nave esta: 1 = a da orbita da Terra; 0 na sombra de um corpo. */
     public static double sun(Level l, Habitat h) {
         Vector3d p = h.fix(l.getGameTime(), l.getDayTime()).pos();
@@ -274,6 +279,7 @@ if (h != null) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.g
                 refresh(here, h.min.offset(h.helm), h.front, null);
             }
             if (now % 10 == 0) Works.air(here, h, now);
+            if (now % 20 == 0 && l.kind() == Leg.Kind.DESCENT) Works.scorch(here, h, h.fix(now, cosmos.getDayTime()).heat());
             if (now % 20 == 0) { Works.burn(here, h, now); Works.measure(here, h); }
             if (now % 20 == 0) for (ServerPlayer p : here.players()) if (h.near(p.position(), 4)) PacketDistributor.sendToPlayer(p, new HabitatNet.Gauges(h.id, h.gauges(new CompoundTag()), false));
         }

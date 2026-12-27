@@ -111,11 +111,20 @@ final class Voyage implements Scene {
                 .add(b.scale(3).subtract(a).subtract(c.scale(3)).add(d).scale(u * u * u)).scale(0.5);
     }
 
+    /** Nunca dentro do chao. */
+    private static Vec3 dry(Vec3 e) {
+        Body b = Universe.surfaceAt(e.x, e.z);
+        if (b == null) return e;
+        double top = -999;
+        for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) top = Math.max(top, Surface.of(b).height((int) Math.floor(e.x - b.originX()) + i, (int) Math.floor(e.z - b.originZ()) + j));
+        return new Vec3(e.x, Math.max(e.y, top + 2.6), e.z);
+    }
+
     /** Poe o olho do jogador onde a tomada manda. */
     private void pose(Take k, double t, boolean jump) {
         var p = Minecraft.getInstance().player;
         double s = t * t * (3 - 2 * t);
-        Vec3 base = k.base.get(), eye = base.add(along(k.eye, s)), aim = k.track ? HabitatClient.seen(ship(), eye) : base.add(along(k.aim, s));
+        Vec3 base = k.base.get(), eye = dry(base.add(along(k.eye, s))), aim = k.track ? HabitatClient.seen(ship(), eye) : base.add(along(k.aim, s));
         if (k.walk) eye = eye.add(0, Math.abs(Math.sin(t * k.frames / 30 * 5.2)) * 0.05, 0);
         Vec3 d = aim.subtract(eye), at = eye.subtract(0, p.getEyeHeight(), 0);
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z)), pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(d.x, d.z)));

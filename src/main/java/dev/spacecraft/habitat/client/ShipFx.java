@@ -26,6 +26,7 @@ import org.joml.Vector3f;
 /** Pecas da nave que se mexem. */
 final class ShipFx {
     private static final ResourceLocation WING = SpaceCraft.id("textures/entity/ship_solar_wing.png");
+    private static final ResourceLocation BRASS = ResourceLocation.fromNamespaceAndPath("create", "textures/block/brass_casing.png");
     private static final ResourceLocation RAMP_IN = SpaceCraft.id("textures/block/ship_ramp.png"), RAMP_OUT = SpaceCraft.id("textures/block/ship_ramp_out.png"), PLAIN = SpaceCraft.id("textures/block/ship_armor_plain.png");
 
     private ShipFx() {}
@@ -40,7 +41,22 @@ final class ShipFx {
             }
             w.openO = w.open;
             w.open = Mth.approach(w.open, out ? 1 : 0, 1 / 160F);
+            w.turnO = w.turn;
+            if (!w.tracks()) return;
+            float want = 0;
+            if (h != null && w.open > 0.95F) {
+                var sun = dev.spacecraft.habitat.Habitats.sunward(HabitatClient.fix(h));
+                Vector3f s = new Matrix4f().rotate(base(w.getBlockState().getValue(SolarWingBlock.FACING))).invert().transformDirection(new Vector3f((float) sun.x, (float) sun.y, (float) sun.z));
+                want = (float) Math.toDegrees(Math.atan2(s.z, s.y));
+            }
+            // meio grau por tick: da para ver girando, sem pressa
+            w.turn += Mth.clamp(Mth.wrapDegrees(want - w.turn), -0.8F, 0.8F);
         };
+    }
+
+    /** Leva +X para fora do casco e +Y para o lado azul. */
+    private static org.joml.Quaternionf base(Direction d) {
+        return d.getAxis().isVertical() ? Axis.ZP.rotationDegrees(d == Direction.UP ? 90 : -90) : Axis.YP.rotationDegrees(-d.toYRot() - 90);
     }
 
     /** Um retangulo com duas faces; os cantos vem na ordem do desenho: cima-esquerda, baixo-esquerda, baixo-direita, cima-direita. */
@@ -75,9 +91,18 @@ final class ShipFx {
             ps.pushPose();
             ps.translate(0.5, 0.5, 0.5);
             // daqui em diante o painel sai para +X, com a face azul para cima
-            if (d.getAxis().isVertical()) ps.mulPose(Axis.ZP.rotationDegrees(d == Direction.UP ? 90 : -90));
-            else ps.mulPose(Axis.YP.rotationDegrees(-d.toYRot() - 90));
+            ps.mulPose(base(d));
             ps.translate(0.5, 0, 0);
+            boolean tracks = w.tracks();
+            if (tracks) {
+                // braco fixo e colar de latao; do colar em diante tudo gira
+                float arm = 2 * Math.min(1, t * 5);
+                VertexConsumer brass = buf.getBuffer(RenderType.entityCutoutNoCull(BRASS));
+                box(ps.last(), brass, light, 0, -0.125F, -0.125F, arm, 0.125F, 0.125F, 0, 6 / 16F, 1, 10 / 16F);
+                ps.translate(arm, 0, 0);
+                ps.mulPose(Axis.XP.rotationDegrees(Mth.rotLerp(pt, w.turnO, w.turn)));
+                box(ps.last(), brass, light, -0.25F, -0.25F, -0.25F, 0.05F, 0.25F, 0.25F, 4 / 16F, 4 / 16F, 12 / 16F, 12 / 16F);
+            }
             VertexConsumer b = buf.getBuffer(RenderType.entityCutoutNoCull(WING));
             var p = ps.last();
             float tilt = Mth.lerp(t, 1.5F, 0.07F), step = 0.5F * Mth.cos(tilt), up = 0.5F * Mth.sin(tilt), x = 0.1F;
@@ -106,7 +131,7 @@ final class ShipFx {
             put(p, b, light, a, u, v, n); put(p, b, light, f, u1, v, n); put(p, b, light, e, u1, v1, n); put(p, b, light, c, u, v1, n);
         }
 
-        @Override public AABB getRenderBoundingBox(SolarWingBlock.Entity w) { return new AABB(w.getBlockPos()).inflate(15); }
+        @Override public AABB getRenderBoundingBox(SolarWingBlock.Entity w) { return new AABB(w.getBlockPos()).inflate(17); }
         @Override public int getViewDistance() { return 256; }
         @Override public boolean shouldRenderOffScreen(SolarWingBlock.Entity w) { return true; }
     }

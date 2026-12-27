@@ -1487,5 +1487,13 @@
  "spacecraft.helm.leg.ascent": "Subindo",
  "spacecraft.helm.leg.orbit": "Em órbita",
  "spacecraft.helm.leg.cruise": "A caminho de",
- "spacecraft.helm.leg.descent": "Descendo"
+ "spacecraft.helm.leg.descent": "Descendo",
+ "block.spacecraft.ship_solar_tracker": "Asa Solar Giratória",
+ "spacecraft.helm.fuel": "Comb.",
+ "spacecraft.helm.air": "Ar",
+ "spacecraft.helm.power": "FE",
+ "spacecraft.helm.walls": "Paredes: %s",
+ "spacecraft.helm.low_air": "Ar vai acabar",
+ "spacecraft.helm.low_power": "Energia não dá",
+ "spacecraft.helm.thin_hull": "Fundo vai queimar"
 }

@@ -147,6 +147,18 @@ public final class HabitatClient {
         }
     }
 
+    /** Depois do ceu desfazer a borda do chao: a nave que passa voando nao se desfaz junto. */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST) static void drawFlying(RenderLevelStageEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS || mc.level == null || Double.isNaN(gameTime)) return;
+        Vec3 cam = e.getCamera().getPosition();
+        for (Habitat h : SHIPS.values()) {
+            HabitatMesh mesh = MESHES.get(h.id);
+            Matrix4f at = mesh == null ? null : outside(h, cam);
+            if (at != null) mesh.draw(new Matrix4f(e.getModelViewMatrix()).mul(at), e.getProjectionMatrix(), new Vector3f());
+        }
+    }
+
     /** Antes do ceu desfazer a borda do chao, para a nave contar como chao. */
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST) static void draw(RenderLevelStageEvent e) {
         Minecraft mc = Minecraft.getInstance();
@@ -161,11 +173,6 @@ public final class HabitatClient {
                 } else if (filled.near(cam, 200)) {
                     mesh.draw(e.getModelViewMatrix(), e.getProjectionMatrix(), new Vector3f((float) (filled.min.getX() - cam.x), (float) (filled.min.getY() - cam.y), (float) (filled.min.getZ() - cam.z)));
                 }
-            }
-            for (Habitat h : SHIPS.values()) {
-                HabitatMesh mesh = MESHES.get(h.id);
-                Matrix4f at = mesh == null ? null : outside(h, cam);
-                if (at != null) mesh.draw(new Matrix4f(e.getModelViewMatrix()).mul(at), e.getProjectionMatrix(), new Vector3f());
             }
         }
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) {

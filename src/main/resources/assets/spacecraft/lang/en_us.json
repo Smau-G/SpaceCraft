@@ -1487,5 +1487,13 @@
  "spacecraft.helm.leg.ascent": "Climbing",
  "spacecraft.helm.leg.orbit": "In orbit",
  "spacecraft.helm.leg.cruise": "On the way to",
- "spacecraft.helm.leg.descent": "Descending"
+ "spacecraft.helm.leg.descent": "Descending",
+ "block.spacecraft.ship_solar_tracker": "Sun-Tracking Solar Wing",
+ "spacecraft.helm.fuel": "Fuel",
+ "spacecraft.helm.air": "Air",
+ "spacecraft.helm.power": "FE",
+ "spacecraft.helm.walls": "Walls: %s",
+ "spacecraft.helm.low_air": "Air will run out",
+ "spacecraft.helm.low_power": "Not enough power",
+ "spacecraft.helm.thin_hull": "Hull will burn"
 }

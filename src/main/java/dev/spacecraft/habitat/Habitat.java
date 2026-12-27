@@ -40,6 +40,10 @@ public final class Habitat {
 
     // o que a vistoria encontrou e o que ha guardado; ver Works
     public int mass, lifters, pushers, wings, plants, supports, energy, oxygen, tankRoom, rampsOpen;
+    /** Asas que seguem o sol, gente a bordo, paredes que o fogo da descida atravessa, resistencia media das paredes. */
+    public int trackers, people = 1, weak, strength;
+    /** Calor que passa pelas paredes, por grau de diferenca; quanto menor, melhor o isolamento. */
+    public float heatLeak;
     /** Combustivel a bordo ja em rendimento, em mB de querosene: subindo e viajando. */
     public double fuelLift, fuelCruise;
     public float pressure;
@@ -80,7 +84,8 @@ public final class Habitat {
 
     /** So o que os mostradores usam, sem a planta da nave. */
     public CompoundTag gauges(CompoundTag t) {
-        t.putIntArray("Works", new int[] {mass, lifters, pushers, wings, plants, supports, energy, oxygen, tankRoom, rampsOpen});
+        t.putIntArray("Works", new int[] {mass, lifters, pushers, wings, plants, supports, energy, oxygen, tankRoom, rampsOpen, trackers, people, weak, strength});
+        t.putFloat("HeatLeak", heatLeak);
         t.putDouble("FuelLift", fuelLift);
         t.putDouble("FuelCruise", fuelCruise);
         t.putFloat("Pressure", pressure);
@@ -90,7 +95,9 @@ public final class Habitat {
 
     public void readGauges(CompoundTag t) {
         int[] w = t.getIntArray("Works");
-        if (w.length == 10) { mass = w[0]; lifters = w[1]; pushers = w[2]; wings = w[3]; plants = w[4]; supports = w[5]; energy = w[6]; oxygen = w[7]; tankRoom = w[8]; rampsOpen = w[9]; }
+        if (w.length >= 10) { mass = w[0]; lifters = w[1]; pushers = w[2]; wings = w[3]; plants = w[4]; supports = w[5]; energy = w[6]; oxygen = w[7]; tankRoom = w[8]; rampsOpen = w[9]; }
+        if (w.length >= 14) { trackers = w[10]; people = w[11]; weak = w[12]; strength = w[13]; }
+        heatLeak = t.getFloat("HeatLeak");
         fuelLift = t.getDouble("FuelLift");
         fuelCruise = t.getDouble("FuelCruise");
         pressure = t.getFloat("Pressure");
