@@ -4,7 +4,7 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 
 - **Instrumentos** (289 gravações): VSCO 2 Community Edition (https://github.com/sgossner/VSCO-2-CE) e Versilian Community Sample Library (https://github.com/sgossner/VCSL), da Versilian Studios. Bibliotecas inteiras em CC0.
 - **Chaves e cliques** (5): Cybernetic Orchestra (https://github.com/d0kt0r0/cybernetic-samples), CC0: 0ovenknob.wav, 2ovenknob.wav, litefix0.wav, litefix2.wav, litefix4.wav.
-- **Natureza, máquinas e bichos** (137): gravações do Freesound marcadas como CC0 pelo autor, pegas da coleção ESC-50 (https://github.com/karolpiczak/ESC-50). A coleção como conjunto tem licença não comercial, e outras gravações dela pedem crédito; por isso só entraram as que o arquivo de licenças dela marca uma a uma como CC0.
+- **Natureza, máquinas e bichos** (156): gravações do Freesound marcadas como CC0 pelo autor, pegas da coleção ESC-50 (https://github.com/karolpiczak/ESC-50). A coleção como conjunto tem licença não comercial, e outras gravações dela pedem crédito; por isso só entraram as que o arquivo de licenças dela marca uma a uma como CC0.
 - **Feitos por cálculo:** eco das salas, bipes dos alarmes e o ritmo do crepitar do foguete.
 - **Música:** composição original para o mod.
 
@@ -14,8 +14,10 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 |  A herd of sheep are bleating, some dogs are barking and the horses are neighing... in a field in patagonia (Tierra del Fuego, Argentina) | felix.blume | http://www.freesound.org/people/felix.blume/sounds/197408/ |
 | 002.wav | gevaroy | http://www.freesound.org/people/gevaroy/sounds/173559/ |
 | 009.wav | gevaroy | http://www.freesound.org/people/gevaroy/sounds/173607/ |
+| 02 Cat Miauing | aminut | http://www.freesound.org/people/aminut/sounds/177614/ |
 | 110703_05 blue bottle fly.WAV | toiletrolltube | http://www.freesound.org/people/toiletrolltube/sounds/191246/ |
 | 111224_04 wind.WAV | toiletrolltube | http://www.freesound.org/people/toiletrolltube/sounds/179496/ |
+| 1125coughing.wav | sagetyrtle | http://www.freesound.org/people/sagetyrtle/sounds/63679/ |
 | 20120202 Bangkok Thunderstorm | kijjaz | http://www.freesound.org/people/kijjaz/sounds/144891/ |
 | 20120720Thunder.wav | daveincamas | http://www.freesound.org/people/daveincamas/sounds/161519/ |
 | A Murder of Crows | Frankie01234 | http://www.freesound.org/people/Frankie01234/sounds/214869/ |
@@ -40,11 +42,15 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 | Bulls and cows in a field in Missouri, USA. | felix.blume | http://www.freesound.org/people/felix.blume/sounds/202795/ |
 | Burning Fire | Vurca | http://www.freesound.org/people/Vurca/sounds/189212/ |
 | CFX-20130331-UK-DorsetSeaBeach02.wav | Carlvus | http://www.freesound.org/people/Carlvus/sounds/182613/ |
+| Cackling Laugh.mp3 | fattirewhitey | http://www.freesound.org/people/fattirewhitey/sounds/259514/ |
 | Cat Wants Food | Oneirophile | http://www.freesound.org/people/Oneirophile/sounds/120160/ |
 | Cat meow | philsapphire | http://www.freesound.org/people/philsapphire/sounds/256452/ |
+| Cat wants something | Jeanine2012 | http://www.freesound.org/people/Jeanine2012/sounds/149940/ |
 | Chickens in the hen house, in a farm in the south of Patagonia | felix.blume | http://www.freesound.org/people/felix.blume/sounds/187549/ |
 | Church bells.wav | Ohrwurm | http://www.freesound.org/people/Ohrwurm/sounds/87936/ |
 | Computer Mouse Clicks | YOH | http://www.freesound.org/people/YOH/sounds/195305/ |
+| Cough | poorenglishjuggler | http://www.freesound.org/people/poorenglishjuggler/sounds/155650/ |
+| Cough 2.wav | ecfike | http://www.freesound.org/people/ecfike/sounds/154443/ |
 | Cow mooing in south of France (Limousin) | felix.blume | http://www.freesound.org/people/felix.blume/sounds/163727/ |
 | Cows herd walking in the bush in Africa (Mali) | felix.blume | http://www.freesound.org/people/felix.blume/sounds/174860/ |
 | Cows mooing in a stockyard in St Joseph, Missouri, USA. | felix.blume | http://www.freesound.org/people/felix.blume/sounds/213915/ |
@@ -64,12 +70,16 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 | Fire Crackling 02.mp3 | kingsrow | http://www.freesound.org/people/kingsrow/sounds/182368/ |
 | Fire.wav | Adam_N | http://www.freesound.org/people/Adam_N/sounds/164661/ |
 | Fire_Loop.wav | ReadeOnly | http://www.freesound.org/people/ReadeOnly/sounds/186924/ |
+| Fireworks July 4, 2012 | daveincamas | http://www.freesound.org/people/daveincamas/sounds/160614/ |
 | Fly_versus_Lamp.wav | 1pjladd2 | http://www.freesound.org/people/1pjladd2/sounds/143118/ |
 | Foc.WAV | Everard | http://www.freesound.org/people/Everard/sounds/17808/ |
 | Fotsteg p\xe5 grus.wav | Ryding | http://www.freesound.org/people/Ryding/sounds/94344/ |
 | Frightened Breathing.aiff | nickrave | http://www.freesound.org/people/nickrave/sounds/112557/ |
 | Glass Break | avrahamy | http://www.freesound.org/people/avrahamy/sounds/141563/ |
+| Hungry cats | missozzy | http://www.freesound.org/people/missozzy/sounds/169983/ |
 | Knakande d\xf6rr.wav | Ryding | http://www.freesound.org/people/Ryding/sounds/94355/ |
+| Laugh.wav | JulieBaka | http://www.freesound.org/people/JulieBaka/sounds/181599/ |
+| Laughing Man | scottemoil | http://www.freesound.org/people/scottemoil/sounds/263775/ |
 | Lightening.wav | chrscrwfrd18 | http://www.freesound.org/people/chrscrwfrd18/sounds/156999/ |
 | MAD CAT !.wav | temawas | http://www.freesound.org/people/temawas/sounds/133047/ |
 | Mouse clicks and scroll wheel | tgfcoder | http://www.freesound.org/people/tgfcoder/sounds/146877/ |
@@ -104,6 +114,9 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 | Water splash 2.wav | Adam_N | http://www.freesound.org/people/Adam_N/sounds/164593/ |
 | Water splash 3.wav | Adam_N | http://www.freesound.org/people/Adam_N/sounds/164592/ |
 | Waves in sea.wav | Ryding | http://www.freesound.org/people/Ryding/sounds/125966/ |
+| Wood saw.wav | Ohrwurm | http://www.freesound.org/people/Ohrwurm/sounds/96606/ |
+| WoodSaw1.wav | Pingel | http://www.freesound.org/people/Pingel/sounds/9886/ |
+| Young girl laughing uncontrollably.mp3 | caculo | http://www.freesound.org/people/caculo/sounds/164243/ |
 | animals-hen-rooster-Blaafarveverket-090721.wav | ra_gun | http://www.freesound.org/people/ra_gun/sounds/81270/ |
 | breath.wav | UncleSigmund | http://www.freesound.org/people/UncleSigmund/sounds/30709/ |
 | breathing_female.wav | Kuroseishin | http://www.freesound.org/people/Kuroseishin/sounds/95567/ |
@@ -111,13 +124,16 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 | cat meow | tuberatanka | http://www.freesound.org/people/tuberatanka/sounds/110011/ |
 | cat meow II | tuberatanka | http://www.freesound.org/people/tuberatanka/sounds/110010/ |
 | catAttack.wav | Zabuhailo | http://www.freesound.org/people/Zabuhailo/sounds/146972/ |
+| cough1.mp3 | loisgwenllian | http://www.freesound.org/people/loisgwenllian/sounds/142604/ |
 | crackling_fire_021012.wav | sagetyrtle | http://www.freesound.org/people/sagetyrtle/sounds/145774/ |
 | crow 1 | pepv | http://www.freesound.org/people/pepv/sounds/188287/ |
 | crow.wav | UncleSigmund | http://www.freesound.org/people/UncleSigmund/sounds/138344/ |
 | crow.wav | nigelcoop | http://www.freesound.org/people/nigelcoop/sounds/75162/ |
 | dogs.aiff | Heigh-hoo | http://www.freesound.org/people/Heigh-hoo/sounds/30226/ |
+| engine2_down.wav | ReadeOnly | http://www.freesound.org/people/ReadeOnly/sounds/186938/ |
 | engine2_idle_loop2.wav | ReadeOnly | http://www.freesound.org/people/ReadeOnly/sounds/186936/ |
 | engine3_idle_loop.wav | ReadeOnly | http://www.freesound.org/people/ReadeOnly/sounds/186940/ |
+| female deep breathing.aif | Walter_Odington | http://www.freesound.org/people/Walter_Odington/sounds/18631/ |
 | fireworks exploding 1.wav | soundmary | http://www.freesound.org/people/soundmary/sounds/117616/ |
 | flys-I.wav | galeku | http://www.freesound.org/people/galeku/sounds/46938/ |
 | footsteps - gravel pavement.wav | soundmary | http://www.freesound.org/people/soundmary/sounds/117627/ |
@@ -139,7 +155,9 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 | ps_flighby_highgain_01.wav | laribum | http://www.freesound.org/people/laribum/sounds/215449/ |
 | roaring wind.aiff | klangfabrik | http://www.freesound.org/people/klangfabrik/sounds/117773/ |
 | rose_bark.wav | nfrae | http://www.freesound.org/people/nfrae/sounds/100032/ |
+| saw_lumber.wav | vibe_crc | http://www.freesound.org/people/vibe_crc/sounds/59321/ |
 | sea waves atmo.wav | monotraum | http://www.freesound.org/people/monotraum/sounds/208810/ |
+| snoring 04.01.11.wav | toiletrolltube | http://www.freesound.org/people/toiletrolltube/sounds/183882/ |
 | soda can open | fultron12 | http://www.freesound.org/people/fultron12/sounds/130245/ |
 | unlocki door to mod rain.wav | cognito perceptu | http://www.freesound.org/people/cognito%20perceptu/sounds/17367/ |
 | vacuum cleaner.wav | sundet7 | http://www.freesound.org/people/sundet7/sounds/194680/ |
@@ -147,4 +165,5 @@ Todo o material de base está em domínio público (CC0): pode usar, mudar e dis
 | washing machine000.aif | FEAMEIS | http://www.freesound.org/people/FEAMEIS/sounds/182710/ |
 | water dripping 1 | hybu | http://www.freesound.org/people/hybu/sounds/139748/ |
 | water-drip-rhythm.aif | alienistcog | http://www.freesound.org/people/alienistcog/sounds/124564/ |
+| wind3.wav | eliasheuninck | http://www.freesound.org/people/eliasheuninck/sounds/29532/ |
 | winter wind 01a.aiff | klangfabrik | http://www.freesound.org/people/klangfabrik/sounds/117504/ |

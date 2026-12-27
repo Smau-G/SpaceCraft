@@ -1,27 +1,19 @@
 # Sons e música: o que falta
 
-Atualizado em 27/12/2026. Quem continuar pode começar por aqui, sem ler a conversa.
+Atualizado em 27/12/2026, quando o Uelder pediu para parar tudo. Só retomar quando o Uelder pedir. Quem continuar pode começar por aqui, sem ler a conversa.
 
 ## Pronto
 
-- 292 eventos de som, 570 arquivos, mais o banco de amostras do compositor automático.
+- 348 eventos de som, 676 arquivos, mais o banco de amostras do compositor automático.
 - Sinfonias da Lua, de Marte, de Vênus e de Europa, com disco. Músicas dos mundos gerados, compostas na hora.
 - Testado em um jogador: todos os arquivos abrem e os discos tocam.
 
 ## Falta fazer, nesta ordem
 
 1. ~~Bichos de Vênus, Lua, Marte, Cinturão e Europa~~: prontos (24 bichos, 117 eventos, `ferramentas/g_fauna.py`). Falta ouvir no jogo.
-2. **Piratas e monstros do espaço.** Ids `entity.<bicho>.<nome>`. Vídeo e fotos em `entregas/perigos/`.
-   - hull_ripper: ambient, leap, land, grind, hurt, death (couro e metal, serra de dentes roendo casco)
-   - star_eater: ambient, roar, bite, hurt, death (enorme, grave, quase uma baleia, distante)
-   - wreck_stowaway: tap, scream, bite, hurt, death (batidinhas no duto, grito seco)
-   - raider e raider_captain: alert, cut, shoot, swing, hurt, death (voz abafada de rádio, maçarico, pistola de rebite)
-   - raider_skiff: engine, radio, shoot, hurt, death (motor velho remendado, um cilindro falhando)
-   - castaway: ambient, hurt, death (respiração cansada no capacete)
-3. **Incursão e buraco negro.** Começar por pulse, approach, collision, flash e implosion.
-   - rift.pulse (tranco grave no céu, 4 a 6 s, 3 variações), rift.crack (céu rachando, 2 a 3 s, 3 variações), rift.approach (laço de 30 s, ronco de dois mundos), rift.debris (laço de 10 s, terra subindo), rift.contact (8 a 10 s), rift.collision (laço de 20 s, rocha derretendo), rift.flash (5 s, corta para silêncio), rift.implosion (sugado para trás, 4 s), rift.repel (alívio, 8 s), rift.wormhole_cross (laço de 35 s)
-   - machine.incursor_heartbeat (2 s), machine.incursor_loop (laço de 8 s, anéis girando), machine.incursor_fire (7 s), machine.displacer_loop (laço de 8 s, calmo e vidrado), machine.displacer_arm (4 s), machine.siphon_loop (laço de 6 s), machine.heart_place (1 s)
-   - Música rift.last_days: 2 a 3 min em laço, pavor contido, só nos 3 últimos dias. Silêncio nos primeiros dias e no clarão.
+2. ~~Piratas e monstros do espaço~~: prontos (39 eventos, 85 arquivos, `ferramentas/g_perigos.py`). O nome da legenda ficou "Líder dos Saqueadores"; o mod chama de "Capitão": igualar.
+3. **Incursão e buraco negro**: os 17 sons pedidos estão prontos (`ferramentas/g_rift.py`). Falta:
+   - Música `rift.last_days`: 2 a 3 min em laço, pavor contido, só nos 3 últimos dias. Ideia: dois grupos de cordas, um de cada lado, em alturas vizinhas que se aproximam aos poucos até quase se encontrar, com um pedaço de piano da Terra no meio.
    - Sonorizar o vídeo `entregas/buracos/fotos/02-incursao-inteira.mp4` (61,9 s): 0 a 17 chão e trancos; 17 corte para o espaço e toque; 17 a 35 derretem; 39 clarão; 44 onda; 48 encolhe; 52 segundo clarão; 55 buraco negro.
 4. **Alienígenas.** Fotos em `entregas/alienigenas/fotos/`.
    - Tarv, povo cego que caça pelo som (madeira oca, sopro e cobre, nada de rugido). tarv_scout, tarv_soldier, tarv_shieldbearer, tarv_breaker, tarv_commander: ambient, hurt, death, listen, strike. Soldier e commander: charge, tone. Scout e commander: horn. Shieldbearer: block, stun. Breaker: slam. Mais entity.tarv.static, tarv.hum, tarv.fleet_horn, tarv.answer e entity.tarv_pod: land, open, lift.
@@ -33,6 +25,8 @@ Atualizado em 27/12/2026. Quem continuar pode começar por aqui, sem ler a conve
 
 ## Ajustes e testes pendentes
 
+- **Os sons novos (bichos, piratas, incursão) ainda não foram abertos dentro do jogo.** Só foram medidos fora dele: licença, volume, emenda dos laços e repetição. Rodar `-Pcena=sons`.
+- Avisar as threads dos bichos, dos piratas e da incursão que os sons chegaram.
 - `machine.crusher`: o laço termina uns 5 dB mais baixo do que começa e pode pulsar.
 - `entity.rust_strider.sail_snap`: as três variações ainda são parecidas (0,67).
 - Nunca testado: servidor dedicado, dois jogadores, `ClientMusic.calling` e `ClientMusic.background`.

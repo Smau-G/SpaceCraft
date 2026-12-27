@@ -209,6 +209,62 @@ No vácuo, por fora, não toque som de motor nem de explosão: só o que chega p
 | `meteor.impact_moon` | 2 | 5.02 | mono |  |
 | `meteor.fall` | 1 | 4.2 | mono | Começar 4 s antes do impacto. |
 | `meteor.micro` | 4 | 0.48 | mono |  |
+| `entity.hull_ripper.ambient` | 3 | 2.94 | mono |  |
+| `entity.hull_ripper.hurt` | 2 | 1.39 | mono |  |
+| `entity.hull_ripper.death` | 1 | 3.97 | mono |  |
+| `entity.hull_ripper.leap` | 2 | 1.09 | mono |  |
+| `entity.hull_ripper.land` | 3 | 1.06 | mono |  |
+| `entity.hull_ripper.grind` | 3 | 2.33 | mono |  |
+| `entity.star_eater.ambient` | 3 | 13.2 | mono |  |
+| `entity.star_eater.hurt` | 2 | 8.31 | mono |  |
+| `entity.star_eater.death` | 1 | 16.22 | mono |  |
+| `entity.star_eater.roar` | 2 | 11.75 | mono |  |
+| `entity.star_eater.bite` | 2 | 8.57 | mono |  |
+| `entity.wreck_stowaway.ambient` | 3 | 2.25 | mono |  |
+| `entity.wreck_stowaway.hurt` | 2 | 0.87 | mono |  |
+| `entity.wreck_stowaway.death` | 1 | 1.31 | mono |  |
+| `entity.wreck_stowaway.tap` | 4 | 1.62 | mono |  |
+| `entity.wreck_stowaway.scream` | 2 | 1.38 | mono |  |
+| `entity.wreck_stowaway.bite` | 2 | 0.96 | mono |  |
+| `entity.raider.ambient` | 2 | 1.55 | mono |  |
+| `entity.raider.hurt` | 2 | 0.69 | mono |  |
+| `entity.raider.death` | 1 | 1.79 | mono |  |
+| `entity.raider.alert` | 2 | 1.39 | mono |  |
+| `entity.raider.cut` | 2 | 2.06 | mono |  |
+| `entity.raider.shoot` | 3 | 0.79 | mono |  |
+| `entity.raider.swing` | 3 | 0.3 | mono |  |
+| `entity.raider_captain.ambient` | 2 | 1.55 | mono |  |
+| `entity.raider_captain.hurt` | 2 | 0.75 | mono |  |
+| `entity.raider_captain.death` | 1 | 1.79 | mono |  |
+| `entity.raider_captain.alert` | 2 | 1.39 | mono |  |
+| `entity.raider_captain.cut` | 2 | 2.09 | mono |  |
+| `entity.raider_captain.shoot` | 3 | 0.81 | mono |  |
+| `entity.raider_captain.swing` | 3 | 0.3 | mono |  |
+| `entity.raider_skiff.engine` | 1 | 8.0 | laço mono | Laço. Pitch 0,85 a 1,25 pela velocidade. Um dos quatro cilindros falha. |
+| `entity.raider_skiff.radio` | 3 | 2.2 | mono |  |
+| `entity.raider_skiff.shoot` | 3 | 0.88 | mono |  |
+| `entity.raider_skiff.hurt` | 3 | 1.05 | mono |  |
+| `entity.raider_skiff.death` | 1 | 4.51 | mono |  |
+| `entity.castaway.ambient` | 3 | 3.04 | mono |  |
+| `entity.castaway.hurt` | 2 | 0.45 | mono |  |
+| `entity.castaway.death` | 1 | 3.17 | mono |  |
+| `rift.pulse` | 3 | 8.15 | estéreo | O tranco cai aos 0,25 s. |
+| `rift.crack` | 3 | 5.64 | estéreo |  |
+| `rift.approach` | 1 | 30.0 | laço estéreo | Laço de 30 s: ronco de dois mundos perto. O volume sobe a cada dia. |
+| `rift.debris` | 1 | 10.0 | laço estéreo | Laço de 10 s: terra e pedras subindo. |
+| `rift.contact` | 1 | 14.02 | estéreo | O toque cai aos 2,2 s. |
+| `rift.collision` | 1 | 20.0 | laço estéreo | Laço de 20 s. |
+| `rift.flash` | 1 | 4.36 | estéreo | Clarão aos 1,1 s; corta seco para silêncio aos 4,35 s. Deixe uns 4 s sem nenhum outro som. |
+| `rift.implosion` | 1 | 3.92 | estéreo | Tudo ao contrário, corta seco aos 3,9 s: o buraco negro nasce no silêncio. |
+| `rift.repel` | 1 | 12.95 | estéreo | Alívio: o acorde maior abre aos 2,6 s. |
+| `rift.wormhole_cross` | 1 | 35.0 | laço estéreo | Laço de 35 s, a travessia inteira. |
+| `machine.incursor_heartbeat` | 1 | 2.48 | mono | Duas batidas, em 0 e 0,34 s. Pitch sobe com a carga. |
+| `machine.incursor_loop` | 1 | 8.0 | laço mono | Laço de 8 s: três anéis em velocidades diferentes. |
+| `machine.incursor_fire` | 1 | 8.5 | mono | Carrega 2 s; o feixe sai aos 2,0 s e fica até perto dos 6 s. |
+| `machine.displacer_loop` | 1 | 8.0 | laço mono | Laço de 8 s, calmo e vidrado. |
+| `machine.displacer_arm` | 1 | 5.33 | mono | Quatro notas que se empilham; trava aos 2,4 s. |
+| `machine.siphon_loop` | 1 | 6.0 | laço mono | Laço de 6 s. |
+| `machine.heart_place` | 1 | 1.47 | mono |  |
 | `ship.sparrow.engine` | 1 | 12.0 | laço mono | Motor visto de fora, ligado ao mainThrust. Volume = empuxo, pitch 0,8 a 1,15. |
 | `ship.sparrow.engine_far` | 1 | 12.0 | laço mono | Mesmo motor ouvido de longe (mais de 60 blocos): só o grave. Cruzar com engine. |
 | `ship.sparrow.engine_cabin` | 1 | 14.0 | laço estéreo | Motor ouvido de dentro, com ar. |

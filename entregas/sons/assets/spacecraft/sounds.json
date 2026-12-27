@@ -705,6 +705,27 @@
   ],
   "subtitle": "subtitles.spacecraft.entity.canyon_ray.hurt"
  },
+ "entity.castaway.ambient": {
+  "sounds": [
+   "spacecraft:entity/castaway/ambient1",
+   "spacecraft:entity/castaway/ambient2",
+   "spacecraft:entity/castaway/ambient3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.castaway.ambient"
+ },
+ "entity.castaway.death": {
+  "sounds": [
+   "spacecraft:entity/castaway/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.castaway.death"
+ },
+ "entity.castaway.hurt": {
+  "sounds": [
+   "spacecraft:entity/castaway/hurt1",
+   "spacecraft:entity/castaway/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.castaway.hurt"
+ },
  "entity.choir_ray.ambient": {
   "sounds": [
    {
@@ -1155,6 +1176,68 @@
   ],
   "subtitle": "subtitles.spacecraft.entity.glass_lark.land"
  },
+ "entity.hull_ripper.ambient": {
+  "sounds": [
+   "spacecraft:entity/hull_ripper/ambient1",
+   "spacecraft:entity/hull_ripper/ambient2",
+   "spacecraft:entity/hull_ripper/ambient3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.hull_ripper.ambient"
+ },
+ "entity.hull_ripper.death": {
+  "sounds": [
+   "spacecraft:entity/hull_ripper/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.hull_ripper.death"
+ },
+ "entity.hull_ripper.grind": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/hull_ripper/grind1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/hull_ripper/grind2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/hull_ripper/grind3",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.hull_ripper.grind"
+ },
+ "entity.hull_ripper.hurt": {
+  "sounds": [
+   "spacecraft:entity/hull_ripper/hurt1",
+   "spacecraft:entity/hull_ripper/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.hull_ripper.hurt"
+ },
+ "entity.hull_ripper.land": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/hull_ripper/land1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/hull_ripper/land2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/hull_ripper/land3",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.hull_ripper.land"
+ },
+ "entity.hull_ripper.leap": {
+  "sounds": [
+   "spacecraft:entity/hull_ripper/leap1",
+   "spacecraft:entity/hull_ripper/leap2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.hull_ripper.leap"
+ },
  "entity.ice_scarab.ambient": {
   "sounds": [
    "spacecraft:entity/ice_scarab/ambient1",
@@ -1407,6 +1490,215 @@
   ],
   "subtitle": "subtitles.spacecraft.entity.pressure_golem.slam"
  },
+ "entity.raider.alert": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider/alert1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider/alert2",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider.alert"
+ },
+ "entity.raider.ambient": {
+  "sounds": [
+   "spacecraft:entity/raider/ambient1",
+   "spacecraft:entity/raider/ambient2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider.ambient"
+ },
+ "entity.raider.cut": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider/cut1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/raider/cut2",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider.cut"
+ },
+ "entity.raider.death": {
+  "sounds": [
+   "spacecraft:entity/raider/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider.death"
+ },
+ "entity.raider.hurt": {
+  "sounds": [
+   "spacecraft:entity/raider/hurt1",
+   "spacecraft:entity/raider/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider.hurt"
+ },
+ "entity.raider.shoot": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider/shoot1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider/shoot2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider/shoot3",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider.shoot"
+ },
+ "entity.raider.swing": {
+  "sounds": [
+   "spacecraft:entity/raider/swing1",
+   "spacecraft:entity/raider/swing2",
+   "spacecraft:entity/raider/swing3"
+  ]
+ },
+ "entity.raider_captain.alert": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_captain/alert1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider_captain/alert2",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_captain.alert"
+ },
+ "entity.raider_captain.ambient": {
+  "sounds": [
+   "spacecraft:entity/raider_captain/ambient1",
+   "spacecraft:entity/raider_captain/ambient2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_captain.ambient"
+ },
+ "entity.raider_captain.cut": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_captain/cut1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/raider_captain/cut2",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_captain.cut"
+ },
+ "entity.raider_captain.death": {
+  "sounds": [
+   "spacecraft:entity/raider_captain/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_captain.death"
+ },
+ "entity.raider_captain.hurt": {
+  "sounds": [
+   "spacecraft:entity/raider_captain/hurt1",
+   "spacecraft:entity/raider_captain/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_captain.hurt"
+ },
+ "entity.raider_captain.shoot": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_captain/shoot1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider_captain/shoot2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider_captain/shoot3",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_captain.shoot"
+ },
+ "entity.raider_captain.swing": {
+  "sounds": [
+   "spacecraft:entity/raider_captain/swing1",
+   "spacecraft:entity/raider_captain/swing2",
+   "spacecraft:entity/raider_captain/swing3"
+  ]
+ },
+ "entity.raider_skiff.death": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_skiff/death",
+    "attenuation_distance": 128
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_skiff.death"
+ },
+ "entity.raider_skiff.engine": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_skiff/engine",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_skiff.engine"
+ },
+ "entity.raider_skiff.hurt": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_skiff/hurt1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider_skiff/hurt2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider_skiff/hurt3",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_skiff.hurt"
+ },
+ "entity.raider_skiff.radio": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_skiff/radio1",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider_skiff/radio2",
+    "attenuation_distance": 48
+   },
+   {
+    "name": "spacecraft:entity/raider_skiff/radio3",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_skiff.radio"
+ },
+ "entity.raider_skiff.shoot": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/raider_skiff/shoot1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "spacecraft:entity/raider_skiff/shoot2",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "spacecraft:entity/raider_skiff/shoot3",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.raider_skiff.shoot"
+ },
  "entity.regolith_mole.ambient": {
   "sounds": [
    "spacecraft:entity/regolith_mole/ambient1",
@@ -1608,6 +1900,62 @@
    "spacecraft:entity/shade_wisp/hurt2"
   ],
   "subtitle": "subtitles.spacecraft.entity.shade_wisp.hurt"
+ },
+ "entity.star_eater.ambient": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/star_eater/ambient1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "spacecraft:entity/star_eater/ambient2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "spacecraft:entity/star_eater/ambient3",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.star_eater.ambient"
+ },
+ "entity.star_eater.bite": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/star_eater/bite1",
+    "attenuation_distance": 64
+   },
+   {
+    "name": "spacecraft:entity/star_eater/bite2",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.star_eater.bite"
+ },
+ "entity.star_eater.death": {
+  "sounds": [
+   "spacecraft:entity/star_eater/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.star_eater.death"
+ },
+ "entity.star_eater.hurt": {
+  "sounds": [
+   "spacecraft:entity/star_eater/hurt1",
+   "spacecraft:entity/star_eater/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.star_eater.hurt"
+ },
+ "entity.star_eater.roar": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/star_eater/roar1",
+    "attenuation_distance": 192
+   },
+   {
+    "name": "spacecraft:entity/star_eater/roar2",
+    "attenuation_distance": 192
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.star_eater.roar"
  },
  "entity.storm_crow.ambient": {
   "sounds": [
@@ -1856,6 +2204,68 @@
   ],
   "subtitle": "subtitles.spacecraft.entity.void_jelly.shock"
  },
+ "entity.wreck_stowaway.ambient": {
+  "sounds": [
+   "spacecraft:entity/wreck_stowaway/ambient1",
+   "spacecraft:entity/wreck_stowaway/ambient2",
+   "spacecraft:entity/wreck_stowaway/ambient3"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.wreck_stowaway.ambient"
+ },
+ "entity.wreck_stowaway.bite": {
+  "sounds": [
+   "spacecraft:entity/wreck_stowaway/bite1",
+   "spacecraft:entity/wreck_stowaway/bite2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.wreck_stowaway.bite"
+ },
+ "entity.wreck_stowaway.death": {
+  "sounds": [
+   "spacecraft:entity/wreck_stowaway/death"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.wreck_stowaway.death"
+ },
+ "entity.wreck_stowaway.hurt": {
+  "sounds": [
+   "spacecraft:entity/wreck_stowaway/hurt1",
+   "spacecraft:entity/wreck_stowaway/hurt2"
+  ],
+  "subtitle": "subtitles.spacecraft.entity.wreck_stowaway.hurt"
+ },
+ "entity.wreck_stowaway.scream": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/wreck_stowaway/scream1",
+    "attenuation_distance": 32
+   },
+   {
+    "name": "spacecraft:entity/wreck_stowaway/scream2",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.wreck_stowaway.scream"
+ },
+ "entity.wreck_stowaway.tap": {
+  "sounds": [
+   {
+    "name": "spacecraft:entity/wreck_stowaway/tap1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/wreck_stowaway/tap2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/wreck_stowaway/tap3",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spacecraft:entity/wreck_stowaway/tap4",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.entity.wreck_stowaway.tap"
+ },
  "machine.airlock_close": {
   "sounds": [
    {
@@ -1891,6 +2301,24 @@
    }
   ],
   "subtitle": "subtitles.spacecraft.machine.crusher"
+ },
+ "machine.displacer_arm": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/displacer_arm",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.displacer_arm"
+ },
+ "machine.displacer_loop": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/displacer_loop",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.displacer_loop"
  },
  "machine.electrolyzer": {
   "sounds": [
@@ -1928,6 +2356,15 @@
   ],
   "subtitle": "subtitles.spacecraft.machine.generator"
  },
+ "machine.heart_place": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/heart_place",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.heart_place"
+ },
  "machine.hum": {
   "sounds": [
    {
@@ -1936,6 +2373,33 @@
    }
   ],
   "subtitle": "subtitles.spacecraft.machine.hum"
+ },
+ "machine.incursor_fire": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/incursor_fire",
+    "attenuation_distance": 256
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.incursor_fire"
+ },
+ "machine.incursor_heartbeat": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/incursor_heartbeat",
+    "attenuation_distance": 96
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.incursor_heartbeat"
+ },
+ "machine.incursor_loop": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/incursor_loop",
+    "attenuation_distance": 96
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.incursor_loop"
  },
  "machine.oxygen": {
   "sounds": [
@@ -1975,6 +2439,15 @@
    }
   ],
   "subtitle": "subtitles.spacecraft.machine.refinery"
+ },
+ "machine.siphon_loop": {
+  "sounds": [
+   {
+    "name": "spacecraft:machine/siphon_loop",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.spacecraft.machine.siphon_loop"
  },
  "machine.weld": {
   "sounds": [
@@ -2145,6 +2618,68 @@
    "spacecraft:nav/static"
   ],
   "subtitle": "subtitles.spacecraft.nav.static"
+ },
+ "rift.approach": {
+  "sounds": [
+   "spacecraft:rift/approach"
+  ]
+ },
+ "rift.collision": {
+  "sounds": [
+   "spacecraft:rift/collision"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.collision"
+ },
+ "rift.contact": {
+  "sounds": [
+   "spacecraft:rift/contact"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.contact"
+ },
+ "rift.crack": {
+  "sounds": [
+   "spacecraft:rift/crack1",
+   "spacecraft:rift/crack2",
+   "spacecraft:rift/crack3"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.crack"
+ },
+ "rift.debris": {
+  "sounds": [
+   "spacecraft:rift/debris"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.debris"
+ },
+ "rift.flash": {
+  "sounds": [
+   "spacecraft:rift/flash"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.flash"
+ },
+ "rift.implosion": {
+  "sounds": [
+   "spacecraft:rift/implosion"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.implosion"
+ },
+ "rift.pulse": {
+  "sounds": [
+   "spacecraft:rift/pulse1",
+   "spacecraft:rift/pulse2",
+   "spacecraft:rift/pulse3"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.pulse"
+ },
+ "rift.repel": {
+  "sounds": [
+   "spacecraft:rift/repel"
+  ],
+  "subtitle": "subtitles.spacecraft.rift.repel"
+ },
+ "rift.wormhole_cross": {
+  "sounds": [
+   "spacecraft:rift/wormhole_cross"
+  ]
  },
  "ship.cabin": {
   "sounds": [
