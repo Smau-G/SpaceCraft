@@ -1,21 +1,23 @@
-# Alienígenas e invasões: o que falta (2026-12-27)
+# Alienígenas e invasões: o que falta (2026-12-27, parado a pedido de Uelder)
 
 ## Onde está cada coisa
-- Código: `src/main/java/dev/spacecraft/alien/` (ligado por `ModAliens.init(bus)`), cenas de teste em `client/dev/AlienScenes.java`.
-- Arte de todos os povos, inclusive a leva 3 ainda fora do jogo: `entregas/alienigenas/arte/`. Scripts: `entregas/alienigenas/ferramentas/`. `install.py` copia para o mod.
+- Branch `alienigenas`, em cima do main 3b1db96. Compila e roda.
+- Código: `src/main/java/dev/spacecraft/alien/`, ligado por `ModAliens.init(bus)` em SpaceCraft.java. Cenas de teste: `client/dev/AlienScenes.java`.
+- Arte: `entregas/alienigenas/arte/`. Scripts: `entregas/alienigenas/ferramentas/` (`install.py PASTA` copia arte, nomes, itens e trocas para o mod; os caminhos supõem /home/user/art).
+- Gravações: `/mnt/project-files/spacecraft/entregas/alienigenas/videos/`.
+- Conserto separado para o main: commit "Céu: o globo pintado não cobre mais casas e bichos em terreno alto".
 
-## Pronto e visto em jogo (falta entregar)
-- Leva 1: Tarv (5, com cápsula, nave-mãe e invasão em etapas) e Numi (4, com caravana e acampamento).
-- Leva 2: Tchip (4), Pauru (4), Okrun (4).
+## Pronto e visto em jogo: 9 povos, 37 tipos
+Tarv (com cápsula, nave-mãe e invasão em etapas), Numi, Tchip, Pauru, Okrun, Drenn (com a montaria Hurr), Ixel, Bolm, Sarn.
 
-## Falta
-1. Ladrão Tchip: chega a 2,8 blocos por trás do jogador, para e não rouba.
-2. Rever as cenas estatua, curar, acampar e invasao da última rodada.
-3. Os idiomas dos alienígenas saem de `install.py` (nomes.json); rodar depois de cada mudança nos nomes.
-4. Vídeo dos povos e da invasão para Uelder.
-5. Leva 3 (Drenn, Hurr, Ixel, Bolm, Sarn): classes escritas, nunca compiladas nem registradas. Faltam modelos do cliente, registro, nomes, itens deixados, trocas, `duels/`, nascimento por mundo, capa que some do Sarn, camadas `drenn_harpoon` e `sarn_arrow`, teste em jogo.
+## Falta, nesta ordem
+1. Montar o vídeo dos povos com as gravações e mandar para Uelder.
+2. Escrever a nota de entrega e avisar "Construir o mod espacial" e "Testar tudo no mod".
+3. Regravar a cena `invasao` inteira depois do conserto do céu, com a câmera vendo a luta (as paredes tapam o jogador).
+4. Ainda não testado em jogo: nascimento natural das levas 2 e 3, Bolm dentro da água e salvando quem se afoga, montar o Hurr domado, trocas da leva 3, duelo com aprendiz, rastreador e Anciã até o fim, sino do domador, servidor dedicado.
+5. Vidreira Bolm: conferir o sopro do vidro de lado; de frente o cano tapa o corpo dela.
 6. Leva 4: Elui, Tessar, Miral, Hael (o Hael aparece antes do primeiro sinal de uma incursão).
-7. Povos dos planetas gerados, moldados por gravidade, pressão, gases e temperatura.
-8. Construções e vilas de cada povo (`universo/gerador/povos.json`).
-9. Sons: todos mudos por enquanto.
-10. Trava com as incursões: usar `rift.Incursion.active(level)` quando entrar no main (`Invasions.HOLDS`).
+7. Povos dos planetas gerados, moldados por gravidade, pressão, gases e temperatura (`universo/gerador/povos.json`), e visitantes por clima.
+8. Construções e vilas de cada povo.
+9. Sons: todos mudos.
+10. Trava com as incursões: usar `rift.Incursion.active(level)` em `Invasions.HOLDS` quando entrar no main.

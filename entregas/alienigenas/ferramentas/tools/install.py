@@ -5,7 +5,7 @@ def w(p,o): os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(o,open(p,'w
 N=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/nomes.json'))
 os.makedirs(A+'alien_models',exist_ok=True); os.makedirs(A+'textures/entity',exist_ok=True)
 ids=list(N['kinds'])
-for i in ids+['tarv_pod']:
+for i in ids+['tarv_pod','drenn_harpoon','sarn_arrow']:
     shutil.copy(R+f'art_models/{i}.json',A+'alien_models/')
     for g in ('','_glow'):
         if os.path.exists(R+f'textures/entity/{i}{g}.png'): shutil.copy(R+f'textures/entity/{i}{g}.png',A+'textures/entity/')
@@ -19,6 +19,11 @@ for i in ids:
         it,a,b,c=d; e_={'type':'minecraft:item','name':it if ':' in it else 'spacecraft:'+it,'functions':[{'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':a,'max':b}},{'function':'minecraft:enchanted_count_increase','enchantment':'minecraft:looting','count':{'type':'minecraft:uniform','min':0,'max':1}}]}
         pools.append({'rolls':1,'entries':[e_],'conditions':[{'condition':'minecraft:killed_by_player'}]+([{'condition':'minecraft:random_chance','chance':c}] if c<1 else [])})
     w(S+f'loot_table/entities/{i}.json',{'type':'minecraft:entity','pools':pools})
+for i,drops in N.get('duels',{}).items():
+    w(S+f'loot_table/duels/{i}.json',{'type':'minecraft:empty','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':a,'functions':[{'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':b,'max':c}}]}],**({'conditions':[{'condition':'minecraft:random_chance','chance':d}]} if d<1 else {})} for a,b,c,d in drops]})
+bolm=['spacecraft:'+i for i in ids if i.startswith('bolm')]
+f=D+'data/minecraft/tags/entity_type/can_breathe_under_water.json'; j=json.load(open(f)) if os.path.exists(f) else {'values':[]}
+j['values']+=[i for i in bolm if i not in j['values']]; w(f,j)
 for k,(p,e) in N['text'].items(): pt[k]=p; en[k]=e
 for l,o in (('pt_br',pt),('en_us',en)):
     f=A+f'lang/{l}.json'; j=json.load(open(f)); j.update(o); w(f,j)

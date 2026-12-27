@@ -290,6 +290,218 @@
      1
     ]
    ]
+  ],
+  "drenn_rider": [
+   "Cavaleiro Drenn",
+   "Drenn Rider",
+   [
+    [
+     "minecraft:leather",
+     1,
+     3,
+     1
+    ],
+    [
+     "minecraft:bone",
+     0,
+     2,
+     1
+    ]
+   ]
+  ],
+  "drenn_harpooner": [
+   "Arpoador Drenn",
+   "Drenn Harpooner",
+   [
+    [
+     "minecraft:string",
+     2,
+     5,
+     1
+    ],
+    [
+     "minecraft:iron_ingot",
+     0,
+     2,
+     0.7
+    ]
+   ]
+  ],
+  "drenn_tamer": [
+   "Domador Drenn",
+   "Drenn Tamer",
+   [
+    [
+     "minecraft:leather",
+     1,
+     3,
+     1
+    ],
+    [
+     "minecraft:bell",
+     1,
+     1,
+     0.12
+    ],
+    [
+     "minecraft:goat_horn",
+     1,
+     1,
+     0.2
+    ]
+   ]
+  ],
+  "drenn_hurr": [
+   "Hurr",
+   "Hurr",
+   [
+    [
+     "minecraft:leather",
+     2,
+     5,
+     1
+    ],
+    [
+     "minecraft:beef",
+     2,
+     4,
+     1
+    ]
+   ]
+  ],
+  "ixel_swarm": [
+   "Enxame Ixel",
+   "Ixel Swarm",
+   [
+    [
+     "minecraft:amethyst_shard",
+     0,
+     1,
+     0.4
+    ]
+   ]
+  ],
+  "ixel_walker": [
+   "Andante Ixel",
+   "Ixel Walker",
+   [
+    [
+     "minecraft:amethyst_shard",
+     1,
+     3,
+     1
+    ]
+   ]
+  ],
+  "ixel_claw": [
+   "Garra Ixel",
+   "Ixel Claw",
+   [
+    [
+     "minecraft:amethyst_shard",
+     3,
+     6,
+     1
+    ],
+    [
+     "minecraft:glowstone_dust",
+     2,
+     5,
+     1
+    ]
+   ]
+  ],
+  "ixel_tower": [
+   "Torre Ixel",
+   "Ixel Tower",
+   [
+    [
+     "minecraft:amethyst_shard",
+     6,
+     12,
+     1
+    ],
+    [
+     "minecraft:echo_shard",
+     1,
+     2,
+     0.7
+    ]
+   ]
+  ],
+  "bolm_diver": [
+   "Mergulhador Bolm",
+   "Bolm Diver",
+   [
+    [
+     "minecraft:copper_ingot",
+     1,
+     4,
+     1
+    ]
+   ]
+  ],
+  "bolm_glassmaker": [
+   "Vidreira Bolm",
+   "Bolm Glassmaker",
+   [
+    [
+     "minecraft:glass",
+     2,
+     6,
+     1
+    ]
+   ]
+  ],
+  "bolm_engineer": [
+   "Engenheiro Bolm",
+   "Bolm Engineer",
+   [
+    [
+     "minecraft:copper_ingot",
+     4,
+     9,
+     1
+    ],
+    [
+     "minecraft:chain",
+     1,
+     3,
+     1
+    ]
+   ]
+  ],
+  "bolm_fry": [
+   "Alevino Bolm",
+   "Bolm Fry",
+   []
+  ],
+  "sarn_apprentice": [
+   "Aprendiz Sarn",
+   "Sarn Apprentice",
+   []
+  ],
+  "sarn_hunter": [
+   "Caçador Sarn",
+   "Sarn Hunter",
+   []
+  ],
+  "sarn_tracker": [
+   "Rastreador Sarn",
+   "Sarn Tracker",
+   [
+    [
+     "minecraft:arrow",
+     4,
+     9,
+     1
+    ]
+   ]
+  ],
+  "sarn_elder": [
+   "Anciã Sarn",
+   "Sarn Elder",
+   []
   ]
  },
  "text": {
@@ -412,6 +624,38 @@
   "alien.spacecraft.pauru.kin": [
    "Você já faz parte da memória dela.",
    "You are part of her memory now."
+  ],
+  "alien.spacecraft.sarn.challenge": [
+   "Uma lâmina se ergue em saudação. Fique e lute, ou vá embora.",
+   "A blade is raised in salute. Stay and fight, or walk away."
+  ],
+  "alien.spacecraft.sarn.refused": [
+   "Você foi embora. O ar se fecha onde ele estava.",
+   "You walked away. The air closes where it stood."
+  ],
+  "alien.spacecraft.sarn.begin": [
+   "O duelo começou.",
+   "The duel has begun."
+  ],
+  "alien.spacecraft.sarn.spared": [
+   "A lâmina para a um palmo de você. Ele já viu o que queria.",
+   "The blade stops short of you. It has seen what it came for."
+  ],
+  "alien.spacecraft.sarn.won": [
+   "O Sarn se ajoelha. Ele deixa algo no chão para você.",
+   "The Sarn kneels. It leaves something on the ground for you."
+  ],
+  "alien.spacecraft.sarn.third": [
+   "Três vitórias. Em algum lugar, uma Anciã acaba de ouvir o seu nome.",
+   "Three victories. Somewhere, an Elder has just heard your name."
+  ],
+  "alien.spacecraft.sarn.dishonor": [
+   "Ele já tinha se rendido.",
+   "It had already yielded."
+  ],
+  "alien.spacecraft.sarn.elder": [
+   "A Anciã se levanta. Faz muito tempo que ninguém pedia.",
+   "The Elder rises. It has been a long time since anyone asked."
   ]
  },
  "trades": {
@@ -855,6 +1099,143 @@
      "uses": 1
     }
    ]
+  },
+  "bolm_glassmaker": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:sand*16"
+     ],
+     "give": "minecraft:glass*20"
+    },
+    {
+     "want": [
+      "minecraft:kelp*20"
+     ],
+     "give": "minecraft:sea_lantern*3"
+    },
+    {
+     "want": [
+      "minecraft:prismarine_shard*8"
+     ],
+     "give": "minecraft:tinted_glass*8"
+    },
+    {
+     "want": [
+      "minecraft:amethyst_shard*6"
+     ],
+     "give": "minecraft:spyglass",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:copper_ingot*6"
+     ],
+     "give": "minecraft:glass_bottle*12"
+    }
+   ]
+  },
+  "bolm_engineer": {
+   "show": 4,
+   "trades": [
+    {
+     "want": [
+      "minecraft:copper_ingot*24"
+     ],
+     "give": "minecraft:heart_of_the_sea",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:iron_ingot*8"
+     ],
+     "give": "create:andesite_alloy*20"
+    },
+    {
+     "want": [
+      "minecraft:copper_ingot*12"
+     ],
+     "give": "create:brass_ingot*8"
+    },
+    {
+     "want": [
+      "minecraft:kelp*32"
+     ],
+     "give": "minecraft:nautilus_shell",
+     "uses": 3
+    },
+    {
+     "want": [
+      "minecraft:coal*16"
+     ],
+     "give": "minecraft:chain*12"
+    }
+   ]
+  },
+  "bolm_diver": {
+   "show": 3,
+   "trades": [
+    {
+     "want": [
+      "minecraft:bread*4"
+     ],
+     "give": "minecraft:prismarine_crystals*6"
+    },
+    {
+     "want": [
+      "minecraft:cod*8"
+     ],
+     "give": "minecraft:nautilus_shell",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:glass*8"
+     ],
+     "give": "minecraft:prismarine*12"
+    },
+    {
+     "want": [
+      "minecraft:iron_ingot*3"
+     ],
+     "give": "minecraft:sponge",
+     "uses": 2
+    }
+   ]
+  },
+  "sarn_elder": {
+   "show": 3,
+   "trades": [
+    {
+     "want": [
+      "minecraft:diamond*12"
+     ],
+     "give": "minecraft:netherite_upgrade_smithing_template",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:echo_shard*4"
+     ],
+     "give": "minecraft:recovery_compass",
+     "uses": 1
+    },
+    {
+     "want": [
+      "minecraft:netherite_scrap*2",
+      "minecraft:diamond*4"
+     ],
+     "give": "minecraft:netherite_ingot",
+     "uses": 2
+    },
+    {
+     "want": [
+      "minecraft:amethyst_shard*16"
+     ],
+     "give": "minecraft:spectral_arrow*24"
+    }
+   ]
   }
  },
  "tags": {
@@ -938,6 +1319,82 @@
   "block/radio_noise_high": [
    "minecraft:beacon",
    "minecraft:conduit"
+  ]
+ },
+ "duels": {
+  "sarn_apprentice": [
+   [
+    "minecraft:diamond",
+    1,
+    2,
+    1
+   ],
+   [
+    "minecraft:amethyst_shard",
+    4,
+    9,
+    1
+   ]
+  ],
+  "sarn_hunter": [
+   [
+    "minecraft:diamond",
+    2,
+    4,
+    1
+   ],
+   [
+    "minecraft:netherite_scrap",
+    1,
+    1,
+    1
+   ],
+   [
+    "minecraft:echo_shard",
+    1,
+    2,
+    0.5
+   ]
+  ],
+  "sarn_tracker": [
+   [
+    "minecraft:spectral_arrow",
+    12,
+    24,
+    1
+   ],
+   [
+    "minecraft:diamond",
+    1,
+    3,
+    1
+   ],
+   [
+    "minecraft:spyglass",
+    1,
+    1,
+    0.3
+   ]
+  ],
+  "sarn_elder": [
+   [
+    "minecraft:netherite_ingot",
+    2,
+    3,
+    1
+   ],
+   [
+    "minecraft:enchanted_golden_apple",
+    1,
+    1,
+    1
+   ],
+   [
+    "minecraft:totem_of_undying",
+    1,
+    1,
+    1
+   ]
   ]
  }
 }
