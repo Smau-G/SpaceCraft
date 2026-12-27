@@ -1,0 +1,26 @@
+package dev.spacecraft.creature.gen;
+import java.awt.image.BufferedImage; import java.io.*; import java.nio.file.*; import java.util.*;
+public class Ver {
+  static final int W=300;
+  static BufferedImage view(Sculpt s, Skin k, double yaw, double pitch, double span){
+    double ya=Math.toRadians(yaw),pi=Math.toRadians(pitch); BufferedImage im=new BufferedImage(W,W,1); double[][] Z=new double[W][W]; for(double[] r:Z)Arrays.fill(r,1e9);
+    double[] f={-Math.sin(ya)*Math.cos(pi),Math.sin(pi),Math.cos(ya)*Math.cos(pi)}, r={Math.cos(ya),0,Math.sin(ya)}, d={f[1]*r[2]-f[2]*r[1],f[2]*r[0]-f[0]*r[2],f[0]*r[1]-f[1]*r[0]};
+    double cy=(s.minY+24)/2, sc=W/span; for(int y=0;y<W;y++)for(int x=0;x<W;x++)im.setRGB(x,y,0x787674);
+    // chao
+    for(int y=0;y<W;y++)for(int x=0;x<W;x++){ double a=(x-W/2.)/sc,b=(y-W/2.)/sc; double oy=cy+b*d[1]+a*r[1]; if(f[1]<.02)continue; double t=(24-oy)/f[1]; double gx=a*r[0]+b*d[0]+t*f[0],gz=a*r[2]+b*d[2]+t*f[2]; if(((int)Math.floor(gx/16)+(int)Math.floor(gz/16)&1)==0)im.setRGB(x,y,0x8a8884); else im.setRGB(x,y,0x807e7a); Z[y][x]=t; }
+    for(int pass=0;pass<2;pass++) for(Sculpt.Bone o:s.bones)if(!o.name.equals("ball"))for(Sculpt.Box b:o.boxes)for(int q=0;q<6;q++){ int fw=b.faceW(q),fh=b.faceH(q); if(fw==0||fh==0)continue; if(b.d==0&&q==1||b.w==0&&q==3||b.h==0&&q==5)continue;
+      int u=b.u+(q==2?0:q==0||q==4?b.d:q==1?2*b.d+b.w:b.d+b.w), v=b.v+(q>=4?0:b.d);
+      double[][] c=new double[3][]; int[][] pts={{0,0},{fw,0},{0,fh}}; for(int i=0;i<3;i++){double x=pts[i][0],y=pts[i][1]; double lx=q==1?b.w-x:q==2?0:q==3?b.w:x, ly=q==4?0:q==5?b.h:y, lz=q==0?0:q==1?b.d:q==2?b.d-x:q==3?x:b.d-y; c[i]=Sculpt.at(o,b.x+lx,b.y+ly,b.z+lz);}
+      double[] e1=sub(c[1],c[0]),e2=sub(c[2],c[0]); double[] n={e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]}; double nl=Math.sqrt(dot(n,n)); boolean sheet=b.w==0||b.h==0||b.d==0; if(dot(n,f)/nl==0)continue;
+      double sg= dot(n,f)>0?-1:1; double L=Math.min(1,.4+.6*(Math.max(0,sg*(n[0]*.16-n[1]*.81-n[2]*.565)/nl)+Math.max(0,sg*(-n[0]*.16-n[1]*.81+n[2]*.565)/nl)));
+      double[] p0=proj(c[0],r,d,f,cy,sc),a=sub(proj(c[1],r,d,f,cy,sc),p0),bb=sub(proj(c[2],r,d,f,cy,sc),p0); double det=a[0]*bb[1]-a[1]*bb[0]; if(Math.abs(det)<1e-9)continue;
+      int x0=(int)Math.max(0,Math.min(Math.min(p0[0],p0[0]+a[0]),Math.min(p0[0]+bb[0],p0[0]+a[0]+bb[0]))),x1=(int)Math.min(W-1,Math.max(Math.max(p0[0],p0[0]+a[0]),Math.max(p0[0]+bb[0],p0[0]+a[0]+bb[0]))+1),y0=(int)Math.max(0,Math.min(Math.min(p0[1],p0[1]+a[1]),Math.min(p0[1]+bb[1],p0[1]+a[1]+bb[1]))),y1=(int)Math.min(W-1,Math.max(Math.max(p0[1],p0[1]+a[1]),Math.max(p0[1]+bb[1],p0[1]+a[1]+bb[1]))+1);
+      for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++){ double X=x+.5-p0[0],Y=y+.5-p0[1]; double g=(X*bb[1]-Y*bb[0])/det,h=(a[0]*Y-a[1]*X)/det; if(g<0||g>=1||h<0||h>=1)continue; double z=p0[2]+g*a[2]+h*bb[2]; if(z>Z[y][x]+1e-6)continue; int at=(v+(int)(h*fh))*k.size+u+(int)(g*fw); int col=k.base[at]; int al=col>>>24; if(al==0)continue; if((al<255)!=(pass==1))continue; double l=k.glow[at]!=0?1:L; int old=im.getRGB(x,y); int out=0; for(int sh=0;sh<24;sh+=8){double m=(col>>sh&255)*l*al/255+(old>>sh&255)*(1-al/255.); if(k.glow[at]!=0)m=Math.min(255,m+(k.glow[at]>>sh&255)*.25); out|=(int)m<<sh;} im.setRGB(x,y,out); Z[y][x]=z; } }
+    return im; }
+  static double[] sub(double[] a,double[] b){return new double[]{a[0]-b[0],a[1]-b[1],a[2]-b[2]};} static double dot(double[] a,double[] b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+  static double[] proj(double[] p,double[] r,double[] d,double[] f,double cy,double sc){double[] q={p[0],p[1]-cy,p[2]};return new double[]{W/2.+dot(q,r)*sc,W/2.+dot(q,d)*sc,dot(q,f)};}
+  // args: out.png cols then lines from stdin: body head back skin pattern w h g main second horn glow
+  public static void main(String[] a) throws Exception { Shapes sh; try(Reader r=Files.newBufferedReader(Path.of("/home/user/mod3/src/main/resources/assets/spacecraft/gen/shapes.txt"))){sh=Shapes.read(r);} List<BufferedImage> l=new ArrayList<>(); BufferedReader in=new BufferedReader(new InputStreamReader(System.in)); long t=0; int n=0;
+    for(String s;(s=in.readLine())!=null;){ String[] f=s.trim().split("\\s+"); if(f.length<12)continue; long t0=System.nanoTime(); boolean st=!Set.of("floater","glider","leviathan","shoal_fish","long_fish","wisp").contains(f[0]); Sculpt c=Sculpt.build(sh,f[0],f[1],f[2],Double.parseDouble(f[5]),Double.parseDouble(f[6]),Double.parseDouble(f[7]),st); Skin k=Skin.paint(c,f[3],f[4],new Skin.Colors(Integer.parseInt(f[8],16),Integer.parseInt(f[9],16),Integer.parseInt(f[10],16),Integer.parseInt(f[11],16)),s.hashCode()); t+=System.nanoTime()-t0; n++; double span=Math.max(Math.max(c.maxY-c.minY,c.maxZ-c.minZ),c.maxX*2)*1.35+4; BufferedImage v=view(c,k,f.length>12?Double.parseDouble(f[12]):32,16,span); v.getGraphics().drawString((f.length>14?f[13]+" "+f[14]+" ":"")+f[0]+" "+f[1]+" "+f[2],4,W-6); l.add(v);} 
+    int cols=Integer.parseInt(a[1]); BufferedImage o=new BufferedImage(cols*W,((l.size()+cols-1)/cols)*W,1); for(int i=0;i<l.size();i++)o.getGraphics().drawImage(l.get(i),i%cols*W,i/cols*W,null); javax.imageio.ImageIO.write(o,"png",new File(a[0])); System.out.println(n+" bichos, "+t/1e6/n+" ms cada"); }
+}

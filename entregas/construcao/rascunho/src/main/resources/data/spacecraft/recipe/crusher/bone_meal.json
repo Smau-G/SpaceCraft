@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "crusher",
+ "inputs": [
+  {
+   "item": "minecraft:bone",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "minecraft:bone_meal",
+   "count": 6
+  }
+ ],
+ "ticks": 60,
+ "energy": 15
+}

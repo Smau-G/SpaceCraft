@@ -1,0 +1,29 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 5,
+ "result": {
+  "id": "spacecraft:grav_anchor",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 200,
+   "items": [
+    {
+     "item": "spacecraft:natural_magnet",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:iridium_alloy_plate",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

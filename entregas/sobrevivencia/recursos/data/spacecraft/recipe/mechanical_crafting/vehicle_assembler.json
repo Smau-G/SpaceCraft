@@ -1,0 +1,46 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "NNNNNNN",
+  "NMRKRMN",
+  "HCBFBCH",
+  "NMR RMN",
+  "NNNXNNN"
+ ],
+ "key": {
+  "N": {
+   "item": "create:industrial_iron_block"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  },
+  "R": {
+   "item": "create:brass_casing"
+  },
+  "K": {
+   "item": "create:mechanical_arm"
+  },
+  "H": {
+   "item": "spacecraft:hull_plating"
+  },
+  "C": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "B": {
+   "item": "spacecraft:battery_bank"
+  },
+  "F": {
+   "item": "spacecraft:flight_computer"
+  },
+  "X": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "id": "spacecraft:vehicle_assembler",
+  "count": 1
+ }
+}

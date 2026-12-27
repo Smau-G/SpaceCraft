@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "WBW",
+  "SCS"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "B": {
+   "item": "create:basin"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ice_melter",
+  "count": 1
+ }
+}

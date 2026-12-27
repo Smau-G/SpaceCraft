@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "F F",
+  "AHA"
+ ],
+ "key": {
+  "F": {
+   "item": "spacecraft:pressure_fabric"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "H": {
+   "item": "create:copper_diving_boots"
+  }
+ },
+ "result": {
+  "id": "spacecraft:space_suit_boots",
+  "count": 1
+ }
+}

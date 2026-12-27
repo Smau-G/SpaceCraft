@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " V ",
+  "AIA",
+  " A "
+ ],
+ "key": {
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "I": {
+   "item": "spacecraft:oxygen_candle"
+  }
+ },
+ "result": {
+  "id": "spacecraft:oxygen_canister",
+  "count": 2
+ }
+}

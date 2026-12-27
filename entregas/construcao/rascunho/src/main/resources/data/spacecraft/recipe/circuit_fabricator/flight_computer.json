@@ -1,0 +1,30 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "circuit_fabricator",
+ "inputs": [
+  {
+   "item": "spacecraft:basic_circuit",
+   "count": 4
+  },
+  {
+   "item": "spacecraft:gyroscope",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:gold_plate",
+   "count": 2
+  },
+  {
+   "item": "minecraft:redstone_block",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:flight_computer",
+   "count": 1
+  }
+ ],
+ "ticks": 800,
+ "energy": 50
+}

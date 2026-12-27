@@ -1,0 +1,13 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "atmosphere_collector",
+ "ticks": 200,
+ "energy": 30,
+ "fluid_out": [
+  {
+   "id": "spacecraft:hydrogen",
+   "amount": 300
+  }
+ ],
+ "body": "uranus"
+}

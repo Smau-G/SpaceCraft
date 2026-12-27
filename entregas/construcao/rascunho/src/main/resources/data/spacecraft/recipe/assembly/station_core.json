@@ -1,0 +1,59 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 4,
+ "result": {
+  "id": "spacecraft:station_core",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "casco",
+   "ticks": 2400,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:hull_plating",
+     "count": 64
+    },
+    {
+     "item": "spacecraft:aerospace_frame",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "name": "vida",
+   "ticks": 2400,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:life_support_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:thermal_regulator",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:oxygen_distributor",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "energia",
+   "ticks": 1800,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:fusion_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:solar_cell",
+     "count": 32
+    }
+   ]
+  }
+ ]
+}

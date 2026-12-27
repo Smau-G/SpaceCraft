@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "spacecraft:block/europa_seabed_slab"
+  },
+  "type=top": {
+   "model": "spacecraft:block/europa_seabed_slab_top"
+  },
+  "type=double": {
+   "model": "spacecraft:block/europa_seabed"
+  }
+ }
+}

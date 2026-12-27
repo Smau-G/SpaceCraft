@@ -1,0 +1,43 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "GGGGG",
+  "GLLLG",
+  "DDDDD",
+  "APBPA",
+  "ACXCA"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "L": {
+   "item": "spacecraft:led_lamp"
+  },
+  "D": {
+   "item": "minecraft:dirt"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "X": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "id": "spacecraft:hydroponic_bay",
+  "count": 1
+ }
+}

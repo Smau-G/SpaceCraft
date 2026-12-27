@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " W ",
+  "PBP",
+  " P "
+ ],
+ "key": {
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:leak_detector",
+  "count": 1
+ }
+}

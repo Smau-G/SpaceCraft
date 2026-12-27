@@ -1,0 +1,42 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "AVVVA",
+  "TGBGT",
+  "TGWGT",
+  "SSCSS"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "T": {
+   "item": "create:fluid_tank"
+  },
+  "G": {
+   "tag": "c:plates/gold"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  }
+ },
+ "result": {
+  "id": "spacecraft:electrolyzer",
+  "count": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "item": "spacecraft:iridium_ingot"
+  },
+  {
+   "item": "spacecraft:platinum_ingot"
+  },
+  {
+   "item": "spacecraft:tungsten_ingot"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:iridium_alloy_ingot",
+   "count": 2
+  }
+ ],
+ "heat_requirement": "superheated"
+}

@@ -1,0 +1,26 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "spacecraft:iridium_ingot",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:platinum_ingot",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:tungsten_ingot",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:iridium_alloy_ingot",
+   "count": 2
+  }
+ ],
+ "ticks": 1600,
+ "energy": 180
+}

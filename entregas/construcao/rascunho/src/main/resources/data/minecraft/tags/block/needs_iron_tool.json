@@ -1,0 +1,11 @@
+{
+ "values": [
+  "spacecraft:asteroid_nickel_ore",
+  "spacecraft:europa_deuterium_ore",
+  "spacecraft:helium3_regolith",
+  "spacecraft:mars_cobalt_ore",
+  "spacecraft:mars_opal_ore",
+  "spacecraft:moon_ice_ore",
+  "spacecraft:moon_ilmenite_ore"
+ ]
+}

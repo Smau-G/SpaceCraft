@@ -1,0 +1,113 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 3,
+ "result": {
+  "id": "spacecraft:hawk",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "estrutura",
+   "ticks": 3600,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:swallow",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:aerospace_frame",
+     "count": 16
+    },
+    {
+     "item": "spacecraft:carbon_fiber",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:cobalt_plate",
+     "count": 24
+    }
+   ]
+  },
+  {
+   "name": "blindagem",
+   "ticks": 3000,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:radiation_shielding",
+     "count": 24
+    },
+    {
+     "item": "spacecraft:tungsten_plate",
+     "count": 24
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 3600,
+   "energy": 200,
+   "items": [
+    {
+     "item": "spacecraft:ion_thruster",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:superalloy_plate",
+     "count": 16
+    },
+    {
+     "item": "spacecraft:fuel_tank_part",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "name": "casa",
+   "ticks": 2400,
+   "energy": 120,
+   "items": [
+    {
+     "item": "spacecraft:thermal_regulator",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:oxygen_distributor",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:hull_window",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:sulfur",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 2400,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:navigation_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:mars_opal",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:advanced_circuit",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:mission_data_inner",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

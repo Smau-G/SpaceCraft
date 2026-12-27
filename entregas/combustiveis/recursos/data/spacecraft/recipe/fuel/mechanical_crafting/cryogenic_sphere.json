@@ -1,0 +1,35 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "V": {
+   "item": "create:fluid_valve"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "G": {
+   "item": "create:metal_girder"
+  }
+ },
+ "pattern": [
+  "  P  ",
+  " SSS ",
+  "SSVSS",
+  "SBBBS",
+  " SSS ",
+  "G P G"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:cryogenic_sphere"
+ },
+ "show_notification": false
+}

@@ -1,0 +1,132 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 4,
+ "result": {
+  "id": "spacecraft:macaw",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "estrutura",
+   "ticks": 4800,
+   "energy": 240,
+   "items": [
+    {
+     "item": "spacecraft:hawk",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:aerospace_frame",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:iridium_alloy_plate",
+     "count": 24
+    },
+    {
+     "item": "spacecraft:nickel_plate",
+     "count": 48
+    }
+   ]
+  },
+  {
+   "name": "reator",
+   "ticks": 6000,
+   "energy": 300,
+   "items": [
+    {
+     "item": "spacecraft:fusion_core",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:pallasite_gem",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:natural_magnet",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 4800,
+   "energy": 240,
+   "items": [
+    {
+     "item": "spacecraft:ion_thruster",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:superalloy_plate",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:fuel_tank_part",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "name": "radiadores",
+   "ticks": 3000,
+   "energy": 200,
+   "items": [
+    {
+     "item": "spacecraft:tholin",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:silica_pearl",
+     "count": 16
+    },
+    {
+     "item": "spacecraft:copper_plate",
+     "count": 48
+    }
+   ]
+  },
+  {
+   "name": "casa",
+   "ticks": 4800,
+   "energy": 200,
+   "items": [
+    {
+     "item": "spacecraft:life_support_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:hydroponic_bay",
+     "count": 3
+    },
+    {
+     "item": "spacecraft:ring_ice",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:hull_window",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 3600,
+   "energy": 240,
+   "items": [
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:navigation_core",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:mission_data_outer",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

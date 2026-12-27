@@ -1,0 +1,9 @@
+{
+ "parent": "block/orientable_with_bottom",
+ "textures": {
+  "front": "spacecraft:block/wreck_vent",
+  "side": "spacecraft:block/wreck_plating",
+  "top": "spacecraft:block/wreck_plating",
+  "bottom": "spacecraft:block/wreck_plating"
+ }
+}

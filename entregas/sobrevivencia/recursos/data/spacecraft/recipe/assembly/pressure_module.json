@@ -1,0 +1,33 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 2,
+ "result": {
+  "id": "spacecraft:pressure_module",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:pressure_valve",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:steel_plate",
+     "count": 4
+    },
+    {
+     "item": "create:brass_sheet",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

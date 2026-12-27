@@ -1,0 +1,37 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 4,
+ "result": {
+  "id": "spacecraft:companion_robot",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:basic_circuit",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:signal_recorder",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:pallasite_gem",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

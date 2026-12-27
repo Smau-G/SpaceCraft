@@ -1,0 +1,109 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 1,
+ "result": {
+  "id": "spacecraft:sparrow",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "estrutura",
+   "ticks": 1200,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:steel_plate",
+     "count": 24
+    },
+    {
+     "item": "spacecraft:aluminum_plate",
+     "count": 48
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 1200,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:rocket_nozzle",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:combustion_chamber",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:fuel_tank_part",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:pump",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "cabine",
+   "ticks": 900,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:pressure_valve",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:oxygen_filter",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:pressure_fabric",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:hull_window",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 900,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:flight_computer",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:gyroscope",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:mission_data_orbit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "volta",
+   "ticks": 600,
+   "energy": 40,
+   "items": [
+    {
+     "item": "spacecraft:parachute",
+     "count": 2
+    },
+    {
+     "item": "minecraft:clay",
+     "count": 32
+    }
+   ]
+  }
+ ]
+}

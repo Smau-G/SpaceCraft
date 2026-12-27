@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AFA",
+  "PBP",
+  "SVS"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "F": {
+   "item": "spacecraft:oxygen_filter"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  }
+ },
+ "result": {
+  "id": "spacecraft:oxygen_distributor",
+  "count": 1
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "id": "deimos",
+ "name": {
+  "pt": "Deimos",
+  "en": "Deimos"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "mars",
+ "tier": 2,
+ "theme": "Um mundo tão pequeno que dá para ver o pôr do sol quantas vezes quiser.",
+ "wow": "Você se senta numa cadeira velha, vê o Sol se pôr atrás de Marte, dá vinte passos e vê o mesmo pôr do sol de novo.",
+ "orbit": {
+  "radius_u": 900,
+  "period_days": 1.26,
+  "body_radius_u": 20,
+  "tilt_deg": 1,
+  "parking_u": 80
+ },
+ "gravity": 0.03,
+ "day_ticks": 30300,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0,
+  "sound": "Poeira fofa abafa até a sua respiração.",
+  "gases": {}
+ },
+ "temperature": {
+  "day": -5,
+  "night": -110,
+  "swing_s": 20
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#070509",
+  "horizon": "#1C1216",
+  "fog": "#120C10",
+  "fog_end_chunks": 32,
+  "sunset": [
+   "#F6C9A0",
+   "#D77E68"
+  ],
+  "stars_by_day": true,
+  "sun_scale": 0.65,
+  "bodies": [
+   {
+    "id": "mars",
+    "scale": 16,
+    "note": "Bola vermelha inteira e parada, boa de olhar por horas."
+   },
+   {
+    "id": "phobos",
+    "scale": 0.4,
+    "note": "Batatinha escura que passa correndo na frente de Marte."
+   }
+  ],
+  "note": "A posição do Sol muda com o lugar onde você está: 90 blocos de caminhada valem um quarto de dia."
+ },
+ "descent": "A nave chega tão devagar que parece parada; o motor desliga a 30 blocos e a poeira cor de pêssego recebe o pouso como travesseiro.",
+ "palette": [
+  "#3B2C2A",
+  "#6B5048",
+  "#A07E6C",
+  "#CDA98F",
+  "#EBD0B6",
+  "#F6C9A0"
+ ],
+ "terrain": {
+  "y": [
+   0,
+   256
+  ],
+  "base_y": 128,
+  "amplitude": 14,
+  "recipe": "Corpo solto de 120 x 100 x 90 blocos, liso, com crateras meio enterradas que mal aparecem. Camada de pó de 3 a 9 blocos em que se afunda e se nada: andar é lento, mergulhar e sair pulando é rápido. A gravidade aponta para o centro; se o código não puder, usar só a metade de cima com a borda curva.",
+  "caves": "Um único salão no centro, redondo, de 14 blocos, onde nada cai para lado nenhum."
+ },
+ "biomes": [
+  {
+   "id": "deimos_soft_dunes",
+   "name": "Travesseiro de Poeira",
+   "share": 0.65,
+   "surface": "deimos_dust",
+   "under": "deimos_rock",
+   "features": [
+    "pó fundo de nadar",
+    "crateras apagadas"
+   ],
+   "mood": "macio, sonolento"
+  },
+  {
+   "id": "deimos_bright_ridge",
+   "name": "Crista Clara",
+   "share": 0.25,
+   "surface": "deimos_pale_dust",
+   "under": "deimos_rock",
+   "features": [
+    "faixas claras escorridas",
+    "melhor lugar para o pôr do sol"
+   ],
+   "mood": "dourado, saudade"
+  },
+  {
+   "id": "deimos_hollow",
+   "name": "Salão do Meio",
+   "share": 0.1,
+   "surface": "deimos_rock",
+   "under": "deimos_rock",
+   "features": [
+    "gravidade zero",
+    "pedrinhas paradas no ar"
+   ],
+   "mood": "segredo de criança"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "deimos_dust",
+   "name": "Pó de Deimos",
+   "kind": "falling_soft",
+   "colors": [
+    "#CDA98F",
+    "#BF9A80",
+    "#D9B79E",
+    "#A07E6C"
+   ],
+   "look": "Cor de pêssego, quase sem contraste, como veludo. Dá para afundar e nadar dentro.",
+   "hardness": 0.2
+  },
+  {
+   "id": "deimos_pale_dust",
+   "name": "Pó Claro de Deimos",
+   "kind": "falling_soft",
+   "colors": [
+    "#EBD0B6",
+    "#E0C2A6",
+    "#F4DEC8",
+    "#CDA98F"
+   ],
+   "look": "Creme com escorridos finos para baixo.",
+   "hardness": 0.2
+  },
+  {
+   "id": "deimos_rock",
+   "name": "Rocha de Deimos",
+   "kind": "stone",
+   "colors": [
+    "#6B5048",
+    "#5E463F",
+    "#785B52",
+    "#3B2C2A"
+   ],
+   "look": "Pedra macia de cantos redondos, com bolinhas claras.",
+   "hardness": 1.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "deimos_carbon_ore",
+   "drops": "carbon_dust",
+   "host": "deimos_rock",
+   "y": [
+    80,
+    180
+   ],
+   "vein": 9,
+   "per_chunk": 12,
+   "tool": "stone",
+   "look": "Bolotas pretas foscas na pedra rosada."
+  },
+  {
+   "block": "deimos_clay_pocket",
+   "drops": "minecraft:clay_ball",
+   "host": "deimos_dust",
+   "y": [
+    110,
+    150
+   ],
+   "vein": 6,
+   "per_chunk": 5,
+   "tool": "stone",
+   "look": "Mancha cinza lisa que aparece quando o pó é soprado."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "dust_kitling",
+   "name": "Raposim",
+   "look": "Bichinho de orelhas enormes e cauda tão grande quanto o corpo, pelo de poeira cor de pêssego, patas escuras.",
+   "size": [
+    0.6,
+    0.6
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Foge no primeiro dia. Se você voltar no mesmo horário e sentar sem se mexer, chega um pouco mais perto a cada pôr do sol; no quarto, deita ao seu lado e passa a seguir você, até para outros mundos se tiver capacete de vidro.",
+   "spawn": "Crista Clara, 1 a 2 no mundo todo",
+   "drops": [
+    {
+     "item": "kitling_fluff",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Mergulha no pó como em neve, só as orelhas de fora; a cauda freia no ar como paraquedas."
+  },
+  {
+   "id": "pillow_grub",
+   "name": "Larva-Travesseiro",
+   "look": "Larva gorda e macia de cor creme, sem olhos, com um sorriso torto.",
+   "size": [
+    1.0,
+    0.6
+   ],
+   "hp": 12,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Dorme enterrada na poeira fofa. Deitar perto dela conta como descanso em cama, mas não muda o ponto de volta.",
+   "spawn": "Travesseiro de Poeira, 1 a 3",
+   "drops": [
+    {
+     "item": "kitling_fluff",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Respira enchendo e murchando; vira de lado."
+  },
+  {
+   "id": "pebble_mite",
+   "name": "Pedrisco",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, olhos falsos; sem cabeça, bolsas de luz.",
+   "size": [
+    0.5,
+    0.6
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Um susto e o bando inteiro flutua por um minuto.",
+   "spawn": "Dunas Macias, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "cloud_defend",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "dust_plug",
+   "name": "Rolha",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, mármore; testa-escudo, antenas.",
+   "size": [
+    0.7,
+    1.6
+   ],
+   "hp": 4,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Tapa buracos; tapa também a sua porta.",
+   "spawn": "Baixada, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "long_antennae",
+    "skin": "stone",
+    "pattern": "marble",
+    "behavior": "herd_graze",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "cold_wisp",
+   "name": "Redemoinho Frio",
+   "look": "Dez a vinte lascas girando em volta de um ponto de luz; não tem corpo. Pele de pedra, borda de placa; luz no peito.",
+   "size": [
+    1.2,
+    3.1
+   ],
+   "hp": 9,
+   "damage": 2,
+   "temper": "territorial",
+   "behavior": "Gira em volta da pedra mais clara da lua.",
+   "spawn": "Crista Clara, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    },
+    {
+     "item": "core_mote",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Lascas giram em três raios; ao atacar, param e apontam para o alvo por 10 ticks.",
+   "build": {
+    "body": "wisp",
+    "niche": "guardian",
+    "medium": "hover",
+    "head": "core_light",
+    "back": "plain",
+    "skin": "stone",
+    "pattern": "plate_edges",
+    "behavior": "test_guest",
+    "attack": "shard_shot",
+    "main_tint": "accent"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "dust_drown",
+   "name": "Afundar no pó",
+   "trigger": "Parar no pó fundo por mais de 20 s",
+   "effect": "O pó fecha por cima do capacete, a visão some e o radiador do traje entope: o ar gasta o dobro.",
+   "warning": "Nível de pó sobe no vidro do capacete, com chiado, durante 10 s.",
+   "counter": "Pular, pôr tábuas ou cadeira, pisar na rocha."
+  },
+  {
+   "id": "gentle_escape",
+   "name": "Ir embora sem querer",
+   "trigger": "Pular duas vezes seguidas com impulso",
+   "effect": "Você entra em órbita: uma volta em 3 minutos, cada vez mais alta se continuar empurrando.",
+   "warning": "O traje apita ao passar de 60 blocos e desenha sua volta no visor.",
+   "counter": "Corda, ou soltar pó para trás; uma volta parada traz você de volta ao mesmo lugar."
+  }
+ ],
+ "structures": [
+  {
+   "id": "sunset_chair",
+   "name": "Cadeira do Pôr do Sol",
+   "look": "Cadeira de madeira simples, um vaso com redoma de vidro e 44 risquinhos numa pedra.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "deimos_pebble",
+    "minecraft:poppy",
+    "mission_log_deimos"
+   ]
+  },
+  {
+   "id": "deimos_light",
+   "name": "Farolete",
+   "look": "Poste de luz com uma casinha do tamanho de um armário. Acende e apaga a cada volta do Sol, e alguém ainda anota os horários.",
+   "rarity": "1 por mundo",
+   "loot": [
+    "solar_cell",
+    "basic_circuit",
+    "star_chart_fragment"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "deimos_pebble",
+  "where": "Pedrinhas perfeitas que boiam no Salão do Meio; são só 7 por mundo, mais uma na cadeira.",
+  "use": "Não serve para fabricar nada. Na mão ou na moldura, ela gira e aponta para o último lugar onde você dormiu, mesmo a anos-luz.",
+  "look": "Seixo cor de pêssego, liso, com uma marquinha em forma de sorriso."
+ },
+ "music": "Caixinha de música lenta, três notas e pausa.",
+ "disc": {
+  "item": "music_disc_deimos",
+  "structure": "sunset_chair",
+  "where": "Embaixo da cadeira do pôr do sol."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "dune_field"
+  ],
+  "minerals": [
+   "carbon_dust",
+   "minecraft:clay_ball"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "cold"
+  ]
+ }
+}

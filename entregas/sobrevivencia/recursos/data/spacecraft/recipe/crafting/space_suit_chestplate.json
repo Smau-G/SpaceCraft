@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FBF",
+  "ATA",
+  "FCF"
+ ],
+ "key": {
+  "F": {
+   "item": "spacecraft:pressure_fabric"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "T": {
+   "item": "create:copper_backtank"
+  },
+  "C": {
+   "item": "spacecraft:battery_cell"
+  }
+ },
+ "result": {
+  "id": "spacecraft:space_suit_chestplate",
+  "count": 1
+ }
+}

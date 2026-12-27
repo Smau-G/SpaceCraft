@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C C",
+  "THT"
+ ],
+ "key": {
+  "C": {
+   "item": "spacecraft:carbon_fiber"
+  },
+  "T": {
+   "item": "spacecraft:thermal_fabric"
+  },
+  "H": {
+   "item": "spacecraft:space_suit_boots"
+  }
+ },
+ "result": {
+  "id": "spacecraft:explorer_suit_boots",
+  "count": 1
+ }
+}

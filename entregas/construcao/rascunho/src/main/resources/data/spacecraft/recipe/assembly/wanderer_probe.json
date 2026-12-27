@@ -1,0 +1,59 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 3,
+ "result": {
+  "id": "spacecraft:wanderer_probe",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "corpo",
+   "ticks": 1200,
+   "energy": 120,
+   "items": [
+    {
+     "item": "spacecraft:carbon_fiber",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:gold_plate",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 1200,
+   "energy": 120,
+   "items": [
+    {
+     "item": "spacecraft:ion_thruster",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:fuel_tank_part",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "memória",
+   "ticks": 1200,
+   "energy": 120,
+   "items": [
+    {
+     "item": "spacecraft:navigation_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:signal_recorder",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:radar_dish",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

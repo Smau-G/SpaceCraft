@@ -1,0 +1,163 @@
+patient_colossus strider blind_slit back_garden stone lichen gentle_drift slam 6E6A66 8E8A84 A0B0C0
+echo_moth bird bare veil wax bands follow_light swarm_nip F0ECE4 A8A4B0 D0E0FF
+settler_frost golem blind_slit crystal_growth ice cracks wait_still slam B8C4D0 8898A8 C0E8FF
+crater_monk snail blind_slit plain stone cracks answer_song none 7A746E B0A89C FFC070
+spire_bat bird split_jaw spine_row ice facets sound_hunt dive 3A4458 6A7C98 90C8FF
+salt_snail snail soft_muzzle crystal_growth skin lichen carry_seeds none 8A9496 F4F7F2 F0FFFF
+dock_rat quadruped long_beak plain skin belly_fade trade_shiny bite B4B8B4 E0B060 FFD060 0.5
+brine_leech serpent petal_mouth plain translucent glow_lines sound_hunt snare 3FC9C0 8FE0D8 80FFF0
+mud_toad squat lure_lamp crystal_growth skin spots startle_wave none 8A6A50 C8B090 F4F7F2
+lamp_urchin wisp core_light plain crystal facets file_march flash F0F4F0 C8D4D8 FFFFF0
+red_pilgrim squat shield_brow light_sacs shell lichen file_march none 7A3830 A85848 FFD8B0
+quiet_ferryman tripod blind_slit veil ice cracks hold_ground none 3A3E4C 8A3A30 F0F4FF
+dock_wader strider long_beak spine_row skin glow_lines wait_still bite 201C24 4A2A30 FF4030
+toll_crab crab lure_lamp plain shell plate_edges trade_shiny claw 4A3458 C8A850 FFD860
+ash_heron strider long_beak veil fur belly_fade startle_wave none A84838 8A8A90 FFB090 1 biped
+dust_calf quadruped soft_muzzle plain fur belly_fade herd_graze none C8A878 F0E0C0 FFE0A0
+seed_wren bird long_beak veil fur belly_fade carry_seeds none 4878B8 F0903C FFD070
+mesa_prowler quadruped split_jaw plain fur bands circle_hunt bite A07850 5A4030 FFB030
+well_frog squat lure_lamp plain skin belly_fade startle_wave none 58A040 D8E090 E0FF80
+plow_ox quadruped horn_crown plain fur belly_fade herd_graze none 9A8468 D8C8A8 FFE0A0
+dust_kitling quadruped soft_muzzle veil fur belly_fade startle_wave none E8B088 5A3C38 FFD8C0
+pillow_grub burrower blind_slit plain wax belly_fade gentle_drift none F0E4C8 E8C8B0 FFF0D8
+beam_risen golem eye_ring light_sacs metal lichen wait_still claw C8C4B8 7A7468 50FF80 0.6
+grave_lantern stalker core_light light_sacs shell cracks follow_light none D8D0B8 8A8470 50FF90
+bone_piper tripod blind_slit spine_row stone plate_edges hold_ground echo_cry D8D0B8 8A7E68 50FF90
+crypt_hound quadruped shield_brow crystal_growth stone cracks hold_ground bite 6A6A70 8E8A84 FFC060
+geyser_pup squat soft_muzzle egg_pouch fur belly_fade startle_wave none F0F6FA 8ACFE8 A0F0FF
+orbit_petrel glider long_beak veil skin belly_fade startle_wave none F4F8FC 58A8E0 A0E8FF
+snow_lurker squat petal_mouth long_antennae fur belly_fade wait_still bite F4F8FC C8DCE8 58C8FF
+plume_ray glider bare veil translucent belly_fade gentle_drift none F0F6FC B0D8F0 A0E8FF
+drift_bear quadruped soft_muzzle plain fur belly_fade wait_still claw F0F6FA 78B8D8 A0E8FF
+page_moth bird bare veil wax bands follow_light none F0E8D0 584838 FFE090
+avenue_keeper tripod core_light club_tail wax cracks clean_wrecks none F0E4C8 D8A848 FFD870
+leaf_fox quadruped soft_muzzle back_garden fur belly_fade startle_wave none D89838 C04828 FFD060
+lamp_moth_giant floater eye_ring long_antennae fur bands follow_light none 8A8890 C8C4C8 60B0FF
+memory_deer quadruped horn_crown back_garden translucent glow_lines answer_song none E8C060 F0E0A0 FFF0A0
+river_glasser long_fish filter_comb fin_pair glass facets startle_wave none B8E0E0 E8F4F0 C0FFFF 1 air
+compass_elk strider horn_crown veil fur belly_fade herd_graze ram 78889C C8D0DC FF80C0
+filing_swarm wisp core_light plain metal facets cloud_defend shard_shot 5A6068 A0A8B0 C080FF
+pole_twins golem core_light plain stone glow_lines hold_ground snare 4A4C54 7A7C88 FF60B0
+rail_hare hopper soft_muzzle long_antennae fur bands startle_wave none 7888A8 C0C8D8 A0E0FF
+aurora_crane strider long_beak veil fur glow_lines answer_song none 1E2028 48C0A0 60FFC0 1 biped
+disk_drifter long_fish bare sail translucent glow_lines startle_wave none E0A040 201810 FFC050 1 air
+stretch_eel serpent filter_comb plain skin bands circle_hunt bite E8E0D0 C09860 FFD090 1 air
+late_gull bird long_beak veil fur belly_fade startle_wave none 30303C D8A840 FFC850
+cloud_burrower burrower petal_mouth plain fur belly_fade carry_seeds none F4F6FA 70A8E0 90D0FF
+echo_caller golem core_light veil ice cracks false_calm echo_cry D0DCE8 90A8C0 FF9040
+hail_ram quadruped horn_crown plain fur belly_fade hold_ground ram F0F4F8 90B8D8 A0E0FF
+fall_weaver stalker eye_ring crystal_growth ice facets wait_still drop 4880C8 A8D0F0 80E0FF
+gale_mantle glider core_light fin_pair glass glow_lines hold_ground dive A8D8F0 3870E0 60A0FF
+shard_monk tripod lure_lamp crystal_growth glass facets trade_shiny none 4070D0 C060C0 FFE080
+glass_swallow bird long_beak plain glass facets startle_wave none 3878E0 90D0FF 80E0FF
+coal_stoat quadruped soft_muzzle plain fur belly_fade steal_run bite 18181C F0F0EC FFFFFF
+wall_climber quadruped horn_crown plain fur plate_edges hold_ground ram 6A4838 A88868 FFD0A0
+corridor_piece golem blind_slit plain stone marble wait_still ram E8E8E4 1C1C20 FFFFFF
+chalk_owl bird shield_brow plain fur spots circle_hunt dive F0EEE8 303034 FFE060
+soot_hound quadruped split_jaw plain fur belly_fade circle_hunt bite 18181C 38383E C0C4CC
+crust_ferry plated_crawler soft_muzzle back_garden stone cracks gentle_drift none 2C2220 F6D33C FF8A24
+brimstone_heron strider long_beak plain fur belly_fade startle_wave none F6D33C C23A1E FF8A24 1 biped
+vent_imp squat lure_lamp spine_row stone cracks hold_ground shard_shot 2C2220 C23A1E B060FF
+lava_dipper bird long_beak heat_vents skin belly_fade trade_shiny none 201C20 E04020 FF6020
+frost_snapper plated_crawler split_jaw spine_row skin spots wait_still bite F4F0D8 F6D33C FFE060
+facet_beetle roller shield_brow crystal_growth glass facets carry_seeds none B0D0D8 F0F8FF FF7030
+magma_skater stalker lure_lamp plain metal plate_edges circle_hunt drop F0ECE4 28242A FF6020
+soot_phoenix bird long_beak heat_vents stone cracks circle_hunt dive 2A282C FF6020 FF8030
+gem_hermit wisp core_light plain crystal facets gentle_drift none A0E0F0 F0FCFF 80FFF0
+raft_floater floater filter_comb back_garden translucent belly_fade gentle_drift none F0E4C8 E0A0A0 FFE8C0
+gale_cutter glider eye_ring spine_row skin bands circle_hunt dive A8583C 6A3828 FFFFFF
+thunder_moth bird eye_ring long_antennae fur glow_lines follow_light flash 283458 C8D8F0 F0F0A0
+storm_minnow shoal_fish bare plain skin glow_lines startle_wave none F0F0F0 C8D0E0 FFFF90 1 air
+cloud_shepherd floater eye_ring veil translucent glow_lines hold_ground flash F0E4D0 C8A890 FFF0B0
+tail_dancer floater core_light veil translucent glow_lines follow_light none F0F8FC 40D8E0 60F0FF
+long_sleeper roller lure_lamp back_garden fur lichen gentle_drift slam 8A3830 D0E0E8 FFB040
+heat_leech squat core_light veil skin glow_lines sound_hunt snare 18181E 2A3840 40F0F0
+snow_twin tripod blind_slit pebble_ring ice spots test_guest none A85048 D0A8A0 FFD0C0
+edge_watcher floater eye_ring spine_row ice cracks gentle_drift none 20242E A0C0D8 C0E8FF
+dawn_nomad plated_crawler shield_brow plain metal plate_edges herd_graze none C0C4C8 E0A860 FFD890
+glare_mantis tripod shield_brow fin_pair glass glow_lines circle_hunt shard_shot D89030 F0D080 FFF0A0
+shade_gecko squat blind_slit plain skin spots startle_wave none 4A3830 8A6A50 80D8FF
+slag_beetle roller horn_crown heat_vents metal plate_edges carry_seeds ram A8ACB0 6A6E74 FF8030
+hollow_bloom sessile petal_mouth crystal_growth translucent glow_lines hold_ground snare 90D0F0 E0F4FF A0F0FF
+seam_tailor stalker eye_ring light_sacs shell plate_edges trade_shiny claw 8890A8 D8C0D8 C0A0FF
+ledge_puff squat soft_muzzle veil fur belly_fade startle_wave none F4F2F8 D0C0E0 E0D0FF
+wall_shedder golem blind_slit crystal_growth stone cracks false_calm slam 787880 C0A0D8 D0A0FF
+fall_skink squat blind_slit fin_pair skin bands startle_wave none 80848C B0B4BC C0E0FF
+patch_ox quadruped shield_brow plain shell marble herd_graze ram 7A8898 C8A080 E0C0FF
+jet_swift glider long_beak veil skin belly_fade startle_wave none 3868C8 D0E0F0 A0E0FF
+anchor_squid floater lure_lamp club_tail skin spots wait_still snare 243C78 4870B0 FFD030
+spot_leviathan leviathan split_jaw sail glass glow_lines circle_hunt bite 1E3468 5890D8 FFFFFF
+gust_eel serpent split_jaw sail skin bands circle_hunt bite 2850A8 80C0F0 90E0FF 1 air
+barnacle_ox snail filter_comb back_garden stone lichen gentle_drift none 6A7888 3870A0 80D0FF
+groove_roller roller shield_brow plain stone bands steal_run ram 7A6458 B04838 FFB080
+slab_monk tripod blind_slit plain stone lichen answer_song none 7C746C A89C90 FFE0B0
+pebble_flea hopper eye_ring pebble_ring stone spots startle_wave none 8A8480 C0B8B0 FFD0A0
+star_eater quadruped blind_slit back_garden stone marble follow_light slam 0C0C12 1C1C2A 8060FF
+ember_calf quadruped blind_slit heat_vents skin cracks herd_graze none 241E20 584038 FF8030
+echo_walker golem core_light plain glass facets test_guest claw 14141C 383848 FFC060 0.6
+lantern_thief tripod trunk_face light_sacs skin spots steal_run claw 3A3440 6A6070 FFD060
+warm_snail snail soft_muzzle heat_vents shell cracks gentle_drift none 3A3034 7A5848 FF9040
+loyal_sledder plated_crawler soft_muzzle plain fur false_eyes herd_graze bite F0DCC0 6A3C2C FFE0B0
+haze_ribbon serpent bare veil translucent glow_lines follow_light none 78B0F0 C0DCFF A0D0FF 1 air
+tar_wanderer snail lure_lamp spine_row wax marble hold_ground snare 4A2C20 8A5838 FFB070
+heart_seal squat soft_muzzle plain fur false_eyes answer_song none F0E0C8 D08870 FFE0C0
+blade_runner_bird strider long_beak sail skin bands circle_hunt ram E8E0D8 A06050 FF8060 1 biped
+mover wisp core_light plain metal facets steal_run snare 6A5040 A89078 A060FF
+static_cat quadruped soft_muzzle spine_row fur bands circle_hunt claw F0D040 6A40A8 FFFF80
+chair_herd quadruped blind_slit sail shell plate_edges herd_graze none 8A5C38 C09060 C080FF
+spike_shaman wisp core_light plain metal facets hold_ground shard_shot 8A8E98 5A4A78 C070FF
+parasol_grazer strider soft_muzzle sail skin belly_fade herd_graze none 2A2028 A04838 FFA060
+cinder_moth bird eye_ring long_antennae fur belly_fade follow_light none 201C20 48A060 60FF90
+root_lurker stalker eye_ring plain shell cracks wait_still bite 5A3C30 8A5C44 FF3828
+noon_lizard squat shield_brow crystal_growth shell plate_edges carry_seeds claw B83828 F0C0A0 FFE0C0
+night_bellower quadruped trunk_face crystal_growth ice cracks hold_ground echo_cry 2C3448 7088A8 90C8FF
+ring_herder roller soft_muzzle pebble_ring ice spots gentle_drift none E8F0F4 B8C8D8 C0E8FF
+shard_skipper hopper filter_comb fin_pair glass facets startle_wave none 4890E0 C0E4FF 90E0FF
+hex_sentinel glider eye_ring spine_row shell plate_edges hold_ground dive 24305C 5870B0 FFC840
+ring_otter quadruped soft_muzzle plain fur belly_fade trade_shiny none F4F4F0 A8B8C8 C0E8FF
+caramel_ray glider filter_comb fin_pair skin bands gentle_drift none D8A050 F0DCB0 FFE8A0
+crest_rider glider filter_comb fin_pair skin belly_fade gentle_drift none 788898 E0B860 A0E8FF 1 water
+ankle_wisp shoal_fish bare plain translucent glow_lines startle_wave none D0E8E8 E0C070 FFE080
+wave_heron strider long_beak plain fur belly_fade startle_wave none F4F4F0 98B0B8 C0F0FF 1 biped
+wreck_crab crab shield_brow heat_vents metal lichen clean_wrecks claw 788088 B06840 FFA050
+shade_porter plated_crawler filter_comb plain shell belly_fade gentle_drift none 1C1C22 D8A848 FFE080
+glint wisp core_light plain glass facets wait_still flash F0F0E0 E0C060 FFF0B0
+mirror_twin golem blind_slit plain metal facets test_guest claw D0D8E0 F0F4F8 C0E8FF 0.6
+needle_porcupine quadruped long_beak spine_row metal plate_edges startle_wave none A0A8B0 E0E4E8 FFE0A0
+arc_serpent serpent petal_mouth spine_row translucent glow_lines answer_song none FFC040 FF7020 FFF0A0 1 air
+flare_dolphin long_fish long_beak fin_pair translucent glow_lines gentle_drift none FFD060 FFF0B0 FFF8C0 1 air
+shell_grazer snail filter_comb plain shell marble herd_graze none B87848 E0C090 90FFC0
+copper_cricket hopper eye_ring long_antennae shell plate_edges startle_wave none 58A070 C87840 A0FFB0
+muffle_moth bird eye_ring long_antennae fur spots follow_light none 6A7848 A0A070 D0FF90
+hollow_stalker tripod blind_slit back_garden shell cracks wait_still slam 6A4C38 588848 90FFC0
+bell_ray glider filter_comb veil shell plate_edges gentle_drift none A86838 E8B070 FFD890
+haze_glider glider soft_muzzle veil fur belly_fade follow_light none E08830 F8D8A0 FFE0A0
+shore_strider strider eye_ring plain shell spots gentle_drift none C8A878 8A6840 FFD090
+slow_leviathan leviathan blind_slit back_garden stone lichen wait_still slam 1C1820 7A5828 FFB040 1 water
+tar_hopper squat lure_lamp plain skin belly_fade startle_wave none 1C1818 E08028 FFA040
+dune_strider_spider stalker eye_ring light_sacs fur lichen wait_still snare 4A3428 1C1818 FFB060
+ribbon_glider serpent shield_brow fin_pair skin belly_fade startle_wave none F07858 30B8B0 A0FFF0 1 air
+terrace_tortoise snail long_beak back_garden shell plate_edges carry_seeds none 7A6A50 58A050 E0FF90
+eclipse_heron strider long_beak light_sacs fur spots hold_ground claw 38307A 8078C0 F0F4FF 1 biped
+arch_monkey quadruped soft_muzzle long_antennae fur belly_fade steal_run claw 5A7840 C0C890 E0FF90
+gloom_cat quadruped split_jaw light_sacs fur spots circle_hunt claw 70747C 3C3E48 C0E0FF
+raft_otter plated_crawler soft_muzzle plain fur belly_fade herd_graze none 48A898 D0F0E0 90FFE0
+stilt_king crab shield_brow back_garden shell lichen gentle_drift slam B07848 589860 90FFC0
+snare_blossom sessile petal_mouth veil wax belly_fade wait_still snare F0D040 F08060 FFF090
+reef_pony quadruped long_beak fin_pair skin bands herd_graze none F08068 F8D0A0 90FFE0
+cable_jaw long_fish split_jaw spine_row skin belly_fade circle_hunt bite 48606C A8B8B8 FFB050
+rind_roller roller soft_muzzle plain shell marble steal_run ram 88B088 F0A8B0 FFC0D0
+plume_kite glider bare veil skin belly_fade gentle_drift none 201820 F0A0B8 FFB0D0
+vent_gulper squat lure_lamp light_sacs ice spots wait_still snare F0A8B8 58304C FFC0D8
+pink_penguin bird long_beak plain fur belly_fade file_march none E890A8 F8F0F0 80C0FF 1 ground
+melon_mole roller split_jaw plain skin bands hold_ground ram 88B078 F0A0B0 FFC0D0
+double_hopper hopper soft_muzzle veil fur belly_fade startle_wave none F0DCB8 E07040 FFD090
+salt_caravanner plated_crawler trunk_face crystal_growth fur belly_fade herd_graze none D8C098 F4F0E8 FFFFF0
+third_shadow glider bare plain skin plain circle_hunt snare 141018 242030 8060C0 1 ground
+sun_dial_bug swarm_mite bare spine_row shell plate_edges file_march none B07038 E8C060 FFE080
+sand_manta glider shield_brow fin_pair skin belly_fade hold_ground dive E0C088 F0E4C0 FFE0A0
+chime_drifter floater core_light crystal_growth ice glow_lines gentle_drift none B0E0E0 E0F8F8 A0FFF8
+sideways_snail snail filter_comb spine_row shell marble carry_seeds none 1E6068 58A0A0 A0FFF0
+glint_lamprey serpent petal_mouth plain skin belly_fade follow_light snare 183038 508088 C0FFFF
+mint_skimmer glider eye_ring long_antennae ice glow_lines startle_wave none 80E0C8 D0F8F0 A0FFE8
+diamond_porter crab eye_ring crystal_growth crystal facets trade_shiny claw 70A8B0 E0F8FC B0FFFF

@@ -1,0 +1,31 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 40,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:kerosene",
+   "amount": 100
+  },
+  {
+   "fluid": "spacecraft:hydrogen",
+   "amount": 20
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:rp1",
+   "amount": 100
+  }
+ ],
+ "item_outputs": [
+  {
+   "item": {
+    "id": "spacecraft:sulfur",
+    "count": 1
+   },
+   "chance": 0.05
+  }
+ ]
+}

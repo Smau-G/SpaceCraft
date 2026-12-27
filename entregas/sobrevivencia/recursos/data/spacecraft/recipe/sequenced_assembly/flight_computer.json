@@ -1,0 +1,95 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:gyroscope"
+ },
+ "loops": 2,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_flight_computer"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_flight_computer"
+    },
+    {
+     "item": "spacecraft:basic_circuit"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_flight_computer"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_flight_computer"
+    },
+    {
+     "item": "spacecraft:basic_circuit"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_flight_computer"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_flight_computer"
+    },
+    {
+     "item": "create:electron_tube"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_flight_computer"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_flight_computer"
+    },
+    {
+     "tag": "c:plates/gold"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_flight_computer"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_flight_computer"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_flight_computer"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:flight_computer",
+   "count": 1
+  }
+ ]
+}

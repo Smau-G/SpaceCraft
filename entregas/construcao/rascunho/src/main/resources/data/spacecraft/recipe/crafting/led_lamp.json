@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AGA",
+  "WRW",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "R": [
+   {
+    "tag": "spacecraft:living_light"
+   },
+   {
+    "item": "spacecraft:silicon_wafer"
+   }
+  ]
+ },
+ "result": {
+  "id": "spacecraft:led_lamp",
+  "count": 4
+ }
+}

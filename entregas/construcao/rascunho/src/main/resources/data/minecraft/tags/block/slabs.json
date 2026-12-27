@@ -1,0 +1,14 @@
+{
+ "values": [
+  "spacecraft:asteroid_metal_slab",
+  "spacecraft:asteroid_rock_slab",
+  "spacecraft:europa_seabed_slab",
+  "spacecraft:mars_basalt_slab",
+  "spacecraft:mars_rock_slab",
+  "spacecraft:mars_sandstone_slab",
+  "spacecraft:moon_basalt_slab",
+  "spacecraft:moon_rock_slab",
+  "spacecraft:venus_rock_slab",
+  "spacecraft:venus_tessera_rock_slab"
+ ]
+}

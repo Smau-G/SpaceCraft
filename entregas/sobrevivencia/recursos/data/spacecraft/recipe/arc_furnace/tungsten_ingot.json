@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "spacecraft:tungsten_dust",
+   "count": 1
+  },
+  {
+   "tag": "spacecraft:carbon",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:tungsten_ingot",
+   "count": 1
+  }
+ ],
+ "ticks": 700,
+ "energy": 80
+}

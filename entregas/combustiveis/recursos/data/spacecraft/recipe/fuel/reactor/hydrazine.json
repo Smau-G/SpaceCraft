@@ -1,0 +1,28 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 40,
+ "heat": "none",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:ammonia",
+   "amount": 200
+  }
+ ],
+ "item_inputs": [
+  {
+   "item": "minecraft:glowstone_dust",
+   "count": 1
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:hydrazine",
+   "amount": 100
+  },
+  {
+   "id": "spacecraft:hydrogen",
+   "amount": 50
+  }
+ ]
+}

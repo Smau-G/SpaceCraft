@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LTL",
+  "TMT",
+  "LIL"
+ ],
+ "key": {
+  "L": {
+   "item": "spacecraft:iridium_alloy_plate"
+  },
+  "T": {
+   "item": "spacecraft:antimatter_trace"
+  },
+  "M": {
+   "item": "spacecraft:natural_magnet"
+  },
+  "I": {
+   "item": "spacecraft:superionic_ice"
+  }
+ },
+ "result": {
+  "id": "spacecraft:antimatter_cell",
+  "count": 1
+ }
+}

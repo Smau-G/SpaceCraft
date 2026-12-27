@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/europa_seabed"
+   },
+   {
+    "model": "spacecraft:block/europa_seabed_1"
+   },
+   {
+    "model": "spacecraft:block/europa_seabed_2"
+   }
+  ]
+ }
+}

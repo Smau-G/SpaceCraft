@@ -1,0 +1,79 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "tag": "c:plates/copper"
+ },
+ "loops": 1,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_pressure_valve"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_pressure_valve"
+    },
+    {
+     "item": "create:shaft"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_pressure_valve"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_pressure_valve"
+    },
+    {
+     "item": "minecraft:redstone"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_pressure_valve"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_pressure_valve"
+    },
+    {
+     "tag": "c:plates/iron"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_pressure_valve"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_pressure_valve"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_pressure_valve"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:pressure_valve",
+   "count": 2
+  }
+ ]
+}

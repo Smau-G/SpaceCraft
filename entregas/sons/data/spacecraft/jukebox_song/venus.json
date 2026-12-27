@@ -1,0 +1,8 @@
+{
+ "sound_event": "spacecraft:music_disc.venus",
+ "description": {
+  "translate": "jukebox_song.spacecraft.venus"
+ },
+ "length_in_seconds": 209.0,
+ "comparator_output": 4
+}

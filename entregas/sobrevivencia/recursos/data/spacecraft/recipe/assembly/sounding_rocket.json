@@ -1,0 +1,63 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 0,
+ "result": {
+  "id": "spacecraft:sounding_rocket",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "casco",
+   "ticks": 400,
+   "energy": 20,
+   "items": [
+    {
+     "item": "spacecraft:aluminum_plate",
+     "count": 16
+    },
+    {
+     "item": "spacecraft:steel_plate",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 400,
+   "energy": 20,
+   "items": [
+    {
+     "item": "spacecraft:rocket_nozzle",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:combustion_chamber",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:fuel_tank_part",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "instrumentos",
+   "ticks": 300,
+   "energy": 20,
+   "items": [
+    {
+     "item": "spacecraft:basic_circuit",
+     "count": 3
+    },
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:parachute",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

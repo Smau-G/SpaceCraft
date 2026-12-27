@@ -1,0 +1,63 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 2,
+ "result": {
+  "id": "spacecraft:firefly_probe",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "corpo",
+   "ticks": 600,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 8
+    },
+    {
+     "count": 4,
+     "tag": "c:plates/gold"
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 600,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:rocket_nozzle",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:fuel_tank_part",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "olhos",
+   "ticks": 800,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:advanced_circuit",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:radar_dish",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:lunar_glass",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:solar_cell",
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

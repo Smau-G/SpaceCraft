@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LLL",
+  "WWW",
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "tag": "minecraft:wool"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  }
+ },
+ "result": {
+  "id": "spacecraft:power_cable",
+  "count": 6
+ }
+}

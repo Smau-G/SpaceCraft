@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GIG",
+  "IMI",
+  "GIG"
+ ],
+ "key": {
+  "G": {
+   "item": "spacecraft:gold_plate"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  }
+ },
+ "result": {
+  "id": "spacecraft:gyroscope",
+  "count": 1
+ }
+}

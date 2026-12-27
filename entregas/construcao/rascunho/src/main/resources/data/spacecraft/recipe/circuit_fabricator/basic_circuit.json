@@ -1,0 +1,26 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "circuit_fabricator",
+ "inputs": [
+  {
+   "item": "spacecraft:silicon_wafer",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:copper_wire",
+   "count": 3
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:basic_circuit",
+   "count": 1
+  }
+ ],
+ "ticks": 200,
+ "energy": 25
+}

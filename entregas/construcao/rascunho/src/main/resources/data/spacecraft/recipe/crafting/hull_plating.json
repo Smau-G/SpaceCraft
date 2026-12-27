@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SAS",
+  "AIA",
+  "SAS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "I": {
+   "item": "minecraft:stone"
+  }
+ },
+ "result": {
+  "id": "spacecraft:hull_plating",
+  "count": 8
+ }
+}

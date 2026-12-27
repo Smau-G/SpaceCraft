@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/europa_seabed",
+  "top": "spacecraft:block/europa_seabed",
+  "side": "spacecraft:block/europa_seabed"
+ }
+}

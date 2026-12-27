@@ -1,0 +1,605 @@
+{
+ "id": "uranus",
+ "name": {
+  "pt": "Urano",
+  "en": "Uranus"
+ },
+ "system": "sol",
+ "kind": "ice_giant",
+ "parent": "sun",
+ "tier": 4,
+ "theme": "Planeta deitado, pálido e mudo, onde chove diamante.",
+ "wow": "Você desce pela névoa verde-clara, o motor cala, e milhares de diamantes caem devagar em volta, tocando o casco como sininhos, com os anéis de pé cortando o céu.",
+ "orbit": {
+  "radius_u": 110000,
+  "period_days": 4262,
+  "body_radius_u": 600,
+  "tilt_deg": 98,
+  "note": "Rola em volta do Sol como uma bola. Os anéis e as luas ficam de pé em relação aos outros planetas.",
+  "region_radius_u": 320,
+  "parking_u": 780
+ },
+ "gravity": 0.89,
+ "day_ticks": 17200,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 2,
+  "wind": 0.35,
+  "sound": "Quase silêncio. Tinidos de vidro perto da chuva de diamante. Sem filtro no traje, o rádio brinca: cheiro de ovo podre.",
+  "gases": {
+   "H2": 83,
+   "He": 15,
+   "CH4": 2
+  }
+ },
+ "temperature": {
+  "day": -197,
+  "night": -205,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#4F8F98",
+  "horizon": "#CDEFE8",
+  "fog": "#A9DCD8",
+  "fog_end_chunks": 12,
+  "stars_by_day": false,
+  "sun_scale": 0.08,
+  "bodies": [
+   {
+    "id": "miranda",
+    "scale": 0.3,
+    "note": "Sobe e desce de pé, junto dos anéis."
+   }
+  ],
+  "note": "O Sol é um ponto forte que dá voltas perto do horizonte sem se pôr. Os anéis são riscos finos e escuros, na vertical."
+ },
+ "descent": "Uma bola lisa cor de menta, sem uma marca sequer. A nave tomba 98 graus para entrar alinhada, a névoa fecha em verde-água e o horizonte some por 10 segundos antes das primeiras balsas de gelo.",
+ "palette": [
+  "#1E4650",
+  "#4F8F98",
+  "#7DBFC2",
+  "#A9DCD8",
+  "#CDEFE8",
+  "#F4FFFB"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 200,
+  "amplitude": 40,
+  "recipe": "Sem chão. Três andares: névoa vazia acima do y 280; balsas de gelo de metano entre y 170 e 240 (discos tortos de 15 a 60 de raio, 6 a 14 de espessura, a cada 50 a 90 blocos); chuva de diamante entre y 20 e 140, com poucas balsas pequenas. Tudo que cresce, cresce deitado: espinhos de gelo saem de lado, todos apontando para o mesmo ponto do horizonte. Abaixo do y 0 o casco cede.",
+  "caves": "Túneis retos e horizontais dentro das balsas grandes, onde espinhos se soltaram.",
+  "movement": "O jogo aqui é subir e descer: colunas de ar morno claras levantam o jogador a 6 blocos por segundo, colunas escuras afundam. Cair no vazio dá 20 segundos para achar uma coluna clara."
+ },
+ "biomes": [
+  {
+   "id": "uranus_mint_rafts",
+   "name": "Balsas de Menta",
+   "share": 0.45,
+   "surface": "methane_slush",
+   "under": "uranus_pale_ice",
+   "features": [
+    "balsas largas",
+    "colunas de ar"
+   ],
+   "mood": "calmo e pálido"
+  },
+  {
+   "id": "uranus_sideways_forest",
+   "name": "Floresta Deitada",
+   "share": 0.25,
+   "surface": "uranus_pale_ice",
+   "under": "uranus_pale_ice",
+   "features": [
+    "espinhos de 8 a 30 blocos na horizontal",
+    "pontes naturais"
+   ],
+   "mood": "torto, dá vontade de inclinar a cabeça"
+  },
+  {
+   "id": "uranus_diamond_rain",
+   "name": "Chuva de Diamante",
+   "share": 0.2,
+   "surface": "diamond_gravel",
+   "under": "uranus_deep_slush",
+   "features": [
+    "diamantes caindo",
+    "balsas pequenas cobertas de brilho"
+   ],
+   "mood": "escuro com faíscas"
+  },
+  {
+   "id": "uranus_sulfur_haze",
+   "name": "Névoa Azeda",
+   "share": 0.1,
+   "surface": "uranus_deep_slush",
+   "under": "uranus_deep_slush",
+   "features": [
+    "raios sem trovão",
+    "visão de 3 chunks"
+   ],
+   "mood": "verde-escuro, inquieto"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "methane_slush",
+   "name": "Neve de Metano",
+   "kind": "soft",
+   "colors": [
+    "#CDEFE8",
+    "#B9E4DE",
+    "#E2F8F2",
+    "#A9DCD8"
+   ],
+   "look": "Neve úmida cor de menta com grãos redondos. O pé afunda 1 pixel.",
+   "hardness": 0.4
+  },
+  {
+   "id": "uranus_pale_ice",
+   "name": "Gelo Pálido",
+   "kind": "ice",
+   "colors": [
+    "#A9DCD8",
+    "#93CCCB",
+    "#BDE8E2",
+    "#7DBFC2"
+   ],
+   "look": "Veios finos sempre na horizontal, em qualquer face.",
+   "hardness": 1.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "uranus_deep_slush",
+   "name": "Lama de Amônia",
+   "kind": "soft",
+   "colors": [
+    "#1E4650",
+    "#2A5A64",
+    "#17383F",
+    "#3B717A"
+   ],
+   "look": "Escura, com bolhas presas de 2 pixels.",
+   "hardness": 0.8
+  },
+  {
+   "id": "diamond_gravel",
+   "name": "Cascalho de Diamante",
+   "kind": "falling",
+   "colors": [
+    "#7DBFC2",
+    "#F4FFFB",
+    "#4F8F98",
+    "#BDE8E2"
+   ],
+   "look": "Cascalho escuro com lascas brancas que piscam uma de cada vez.",
+   "hardness": 0.7
+  }
+ ],
+ "ores": [
+  {
+   "block": "diamond_hail_cluster",
+   "drops": "pressed_diamond",
+   "host": "uranus_deep_slush",
+   "y": [
+    20,
+    140
+   ],
+   "vein": 4,
+   "per_chunk": 5,
+   "tool": "iron",
+   "look": "Diamantes de oito lados meio enterrados onde caíram."
+  },
+  {
+   "block": "diamond_rain_catch",
+   "drops": "pressed_diamond",
+   "method": "diamond_net",
+   "host": "open_air",
+   "y": [
+    20,
+    140
+   ],
+   "vein": 1,
+   "per_chunk": 0,
+   "rate": "1 a cada 40 s por rede aberta, 1 a cada 10 s durante a rajada",
+   "tool": "diamond_net",
+   "look": "Rede de fibra pendurada na nave ou na balsa; o fundo enche de pontos brilhantes."
+  },
+  {
+   "block": "uranus_sulfide_ore",
+   "drops": "sulfur",
+   "host": "uranus_deep_slush",
+   "y": [
+    80,
+    200
+   ],
+   "vein": 7,
+   "per_chunk": 4,
+   "tool": "stone",
+   "look": "Crosta amarelo-esverdeada em camadas."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "chime_drifter",
+   "name": "Sineiro Pálido",
+   "look": "Guarda-chuva de gelo fosco com cinco pingentes de diamante pendurados por fios.",
+   "size": [
+    1.4,
+    2.0
+   ],
+   "hp": 16,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Mora nas colunas de ar claras: onde há Sineiros, dá para subir. Os pingentes tocam mais rápido quando a rajada está chegando.",
+   "spawn": "Colunas de ar, 3 a 8",
+   "drops": [
+    {
+     "item": "chime_thread",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Abre e fecha em 4 s; pingentes balançam com atraso e batem um no outro."
+  },
+  {
+   "id": "sideways_snail",
+   "name": "Caracol Deitado",
+   "look": "Lesma azul-petróleo com concha pontuda crescendo para o lado, igual aos espinhos.",
+   "size": [
+    1.1,
+    0.8
+   ],
+   "hp": 24,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Anda por baixo e pelos lados dos espinhos comendo diamante. O rastro molhado gruda a bota: dá para andar na parede por onde ele passou.",
+   "spawn": "Floresta Deitada, 1 a 3",
+   "drops": [
+    {
+     "item": "pressed_diamond",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Onda lenta no pé; os olhos giram para o horizonte certo."
+  },
+  {
+   "id": "glint_lamprey",
+   "name": "Lampreia do Brilho",
+   "look": "Fita escura de 5 blocos com boca redonda cheia de pontas de diamante.",
+   "size": [
+    0.9,
+    0.9
+   ],
+   "hp": 46,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Sobe do fundo atrás de tudo que brilha: diamante na mão, lanterna, vidro. Guardar o diamante e apagar a luz faz ela perder o rumo.",
+   "spawn": "Chuva de Diamante e Névoa Azeda, 1 a 2",
+   "drops": [
+    {
+     "item": "lamprey_tooth",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "pressed_diamond",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Sobe em parafuso; a boca abre em anel 10 ticks antes do bote."
+  },
+  {
+   "id": "mint_skimmer",
+   "name": "Libélula de Menta",
+   "look": "Libélula verde-água de 2 blocos com asas de gelo.",
+   "size": [
+    2.0,
+    0.5
+   ],
+   "hp": 16,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Voa deitada, com a barriga para o horizonte. Pousa onde a balsa é firme; as que evitam vão cair.",
+   "spawn": "Balsas de Menta, 3 a 6",
+   "drops": [
+    {
+     "item": "chime_thread",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Asas batem em pares cruzados; pousa de lado."
+  },
+  {
+   "id": "diamond_porter",
+   "name": "Carregador",
+   "look": "Caranguejo-eremita que mora dentro de um diamante bruto.",
+   "size": [
+    1.2,
+    1.2
+   ],
+   "hp": 40,
+   "damage": 7,
+   "temper": "neutro",
+   "behavior": "Junta diamantes da chuva na casca. Troca a casca se achar uma maior: ponha um bloco de vidro e ele deixa a velha.",
+   "spawn": "Chuva de Diamante, 1",
+   "drops": [
+    {
+     "item": "pressed_diamond",
+     "count": [
+      1,
+      4
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Espia, estica uma pata, muda de casa em 2 s."
+  },
+  {
+   "id": "mint_floater",
+   "name": "Balão de Menta",
+   "look": "Bolsa de gás com gomos, oito fios pendurados, sem ossos. Pele de pele transparente, barriga clara; anel de olhos, véu.",
+   "size": [
+    2.9,
+    4.2
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Cheio de metano: não leve fogo.",
+   "spawn": "Balsas de Menta, 2 a 6",
+   "drops": [
+    {
+     "item": "clear_membrane",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    }
+   ],
+   "anim": "Pulso de 3 s; os fios seguem com atraso em cadeia. Inclina na direção do vento.",
+   "build": {
+    "body": "floater",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "eye_ring",
+    "back": "veil",
+    "skin": "translucent",
+    "pattern": "belly_fade",
+    "behavior": "herd_graze",
+    "attack": "snare",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "sideways_ray",
+   "name": "Raia Deitada",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, linhas acesas; anel de olhos, fileira de espinhos.",
+   "size": [
+    5.8,
+    1.4
+   ],
+   "hp": 30,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Voa de lado, como tudo aqui.",
+   "spawn": "Floresta Deitada, 2 a 6",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "grazer",
+    "medium": "air",
+    "head": "eye_ring",
+    "back": "spine_row",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "carry_seeds",
+    "attack": "tail_sweep",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "gem_sidler",
+   "name": "Lateral-Joia",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, facetas; testa-escudo, chaminés.",
+   "size": [
+    2.5,
+    1.4
+   ],
+   "hp": 37,
+   "damage": 6,
+   "temper": "territorial",
+   "behavior": "O casco é diamante de chuva.",
+   "spawn": "Chuva de Diamante, 1 a 2",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "heat_vents",
+    "skin": "crystal",
+    "pattern": "facets",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "yellow_mite",
+   "name": "Miúdo Amarelo",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de casca, borda de placa; sem cabeça, chaminés.",
+   "size": [
+    0.5,
+    0.4
+   ],
+   "hp": 6,
+   "damage": 2,
+   "temper": "neutro",
+   "behavior": "Cheira mal e avisa onde a bruma pega.",
+   "spawn": "Bruma de Enxofre, 6 a 14",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "heat_vents",
+    "skin": "shell",
+    "pattern": "plate_edges",
+    "behavior": "follow_light",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "magnetic_tumble",
+   "name": "Tombo magnético",
+   "trigger": "Uma vez por dia de Urano, por 60 s",
+   "effect": "O campo magnético torto abre e fecha: bússola e mapa giram, a propulsão elétrica cai pela metade e a radiação sobe para 2.",
+   "warning": "Aurora fraca acende de lado e a agulha treme 20 s antes.",
+   "counter": "Pousar e esperar, ou guiar pelos espinhos: eles apontam sempre para o mesmo lado."
+  },
+  {
+   "id": "diamond_squall",
+   "name": "Rajada de diamante",
+   "trigger": "Entre y 20 e 140, a cada 10 a 20 minutos, por 45 s",
+   "effect": "Pedras grandes caem: 3 de dano por acerto e trincas no vidro da nave.",
+   "warning": "Os Sineiros aceleram o toque e a névoa embaixo começa a piscar 15 s antes.",
+   "counter": "Ficar embaixo de uma balsa. Quem abre a rede enche rápido, mas perde a rede se demorar."
+  }
+ ],
+ "structures": [
+  {
+   "id": "diving_bell_wreck",
+   "name": "Sino de Mergulho",
+   "look": "Sino de latão e vidro preso por uma corrente comprida que sobe até uma balsa. Diamantes acumulados no teto.",
+   "rarity": "1 a cada 220 chunks, no y 90",
+   "loot": [
+    "pressed_diamond",
+    "oxygen_canister",
+    "mission_log_uranus"
+   ]
+  },
+  {
+   "id": "lying_tower",
+   "name": "Torre Deitada",
+   "look": "Torre inteira construída na horizontal: escadas viram corredores, camas ficam na parede. Quem fez achava que o planeta estava certo.",
+   "rarity": "1 a cada 500 chunks, na Floresta Deitada",
+   "loot": [
+    "star_chart_fragment",
+    "basic_circuit",
+    "minecraft:compass"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "storm_sapphire",
+  "where": "Na Névoa Azeda, quando um raio mudo acerta um cacho de diamante: o cacho vira safira por 30 s e depois se desfaz. Cerca de 1 raio desses a cada 400 chunks visitados; colocar um para-raios ao lado do cacho aumenta a chance.",
+  "use": "Bússola que não erra em campo magnético nenhum, peça do painel da nave de nível 5.",
+  "look": "Safira azul-escura com um raio branco congelado dentro."
+ },
+ "music": "Harpa de vidro desafinada, notas que escorregam para o lado.",
+ "disc": {
+  "item": "music_disc_uranus",
+  "structure": "lying_tower",
+  "where": "Na torre deitada, encaixado de lado."
+ },
+ "conditions": {
+  "magnetic_field": 0.9,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "pressed_diamond",
+   "sulfur"
+  ],
+  "life": [
+   "thick",
+   "frozen"
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "spacecraft:sparrow": {
+  "cruise": 20,
+  "tank": 6000,
+  "fuel": "rocket_fuel"
+ },
+ "spacecraft:swallow": {
+  "cruise": 60,
+  "tank": 12000,
+  "fuel": "rocket_fuel"
+ },
+ "spacecraft:hawk": {
+  "cruise": 160,
+  "tank": 16000,
+  "fuel": "deuterium_fuel"
+ },
+ "spacecraft:macaw": {
+  "cruise": 600,
+  "tank": 32000,
+  "fuel": "deuterium_fuel"
+ },
+ "spacecraft:harpy": {
+  "cruise": 800,
+  "tank": 32000,
+  "fuel": "antimatter_fuel"
+ },
+ "spacecraft:ciranda": {
+  "cruise": 800,
+  "tank": 64000,
+  "fuel": "antimatter_fuel"
+ }
+}

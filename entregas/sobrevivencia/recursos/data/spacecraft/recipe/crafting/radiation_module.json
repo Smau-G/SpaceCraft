@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "SCS",
+  " S "
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:radiation_shielding"
+  },
+  "C": {
+   "item": "spacecraft:advanced_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:radiation_module",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FHF",
+  "PCP",
+  "FHF"
+ ],
+ "key": {
+  "F": {
+   "item": "spacecraft:thermal_fabric"
+  },
+  "H": {
+   "item": "spacecraft:heat_shield_tile"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  },
+  "C": {
+   "item": "spacecraft:advanced_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:thermal_module",
+  "count": 1
+ }
+}

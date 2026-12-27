@@ -1,0 +1,24 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "item": "spacecraft:nickel_ingot"
+  },
+  {
+   "item": "spacecraft:nickel_ingot"
+  },
+  {
+   "item": "spacecraft:chromium_ingot"
+  },
+  {
+   "item": "spacecraft:cobalt_ingot"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:superalloy_ingot",
+   "count": 3
+  }
+ ],
+ "heat_requirement": "superheated"
+}

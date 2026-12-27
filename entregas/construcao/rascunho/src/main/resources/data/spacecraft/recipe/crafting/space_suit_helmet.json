@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AFA",
+  "FGF",
+  " V "
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "F": {
+   "item": "spacecraft:pressure_fabric"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  }
+ },
+ "result": {
+  "id": "spacecraft:space_suit_helmet",
+  "count": 1
+ }
+}

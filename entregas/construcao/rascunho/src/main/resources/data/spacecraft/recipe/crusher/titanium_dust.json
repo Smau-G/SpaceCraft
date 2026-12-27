@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "crusher",
+ "inputs": [
+  {
+   "item": "spacecraft:ilmenite",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:titanium_dust",
+   "count": 2
+  },
+  {
+   "id": "spacecraft:iron_dust",
+   "count": 1
+  }
+ ],
+ "ticks": 160,
+ "energy": 20
+}

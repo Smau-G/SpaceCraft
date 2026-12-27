@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "VCV",
+  "N N"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "V": {
+   "item": "spacecraft:pressure_valve"
+  },
+  "C": {
+   "item": "spacecraft:battery_cell"
+  },
+  "N": {
+   "item": "spacecraft:rocket_nozzle"
+  }
+ },
+ "result": {
+  "id": "spacecraft:jet_module",
+  "count": 1
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "spacecraft:item/explorer_suit_chestplate"
+ }
+}

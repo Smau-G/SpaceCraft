@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "ice_melter",
+ "inputs": [
+  {
+   "item": "minecraft:snow_block",
+   "count": 1
+  }
+ ],
+ "ticks": 50,
+ "energy": 25,
+ "fluid_out": [
+  {
+   "id": "minecraft:water",
+   "amount": 500
+  }
+ ]
+}

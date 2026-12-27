@@ -1,0 +1,1153 @@
+[
+ {
+  "id": "living_gravel",
+  "nome": "Cascalho Vivo",
+  "cor": "#888078",
+  "grupo": "bicho gerado",
+  "uso": "Tijolo que se conserta sozinho.",
+  "bichos": [
+   "nickel_shell",
+   "impact_wisp",
+   "crater_roller",
+   "old_shell"
+  ]
+ },
+ {
+  "id": "gland_glow",
+  "nome": "Glândula de Luz",
+  "cor": "#A0F080",
+  "grupo": "bicho gerado",
+  "uso": "Lâmpada fria e tinta luminosa.",
+  "bichos": [
+   "nickel_shell",
+   "impact_wisp",
+   "frost_mite",
+   "salt_pincer"
+  ]
+ },
+ {
+  "id": "core_mote",
+  "nome": "Faísca de Núcleo",
+  "cor": "#FFB850",
+  "grupo": "bicho gerado",
+  "uso": "Peça de bateria.",
+  "bichos": [
+   "impact_wisp",
+   "shard_walker",
+   "harbor_wisp",
+   "moat_golem"
+  ]
+ },
+ {
+  "id": "bio_metal_scale",
+  "nome": "Escama de Metal",
+  "cor": "#B0B8C0",
+  "grupo": "bicho gerado",
+  "uso": "Liga para casco de nave.",
+  "bichos": [
+   "prospector_sidler",
+   "beam_crab",
+   "walking_ash",
+   "iron_ox"
+  ]
+ },
+ {
+  "id": "ancient_ice",
+  "nome": "Gelo Ancestral",
+  "cor": "#88A8B8",
+  "grupo": "gelo",
+  "uso": null,
+  "bichos": [
+   "patient_colossus",
+   "settler_frost",
+   "crater_monk"
+  ]
+ },
+ {
+  "id": "echo_scale",
+  "nome": "Escama de Eco",
+  "cor": "#70685C",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "echo_moth",
+   "spire_bat"
+  ]
+ },
+ {
+  "id": "never_ice_chip",
+  "nome": "Lasca de Gelo Eterno",
+  "cor": "#C8F0FF",
+  "grupo": "bicho gerado",
+  "uso": "Resfriador que não derrete.",
+  "bichos": [
+   "shard_walker",
+   "moat_golem",
+   "calm_stalker",
+   "geyser_shell"
+  ]
+ },
+ {
+  "id": "hum_crystal",
+  "nome": "Cristal que Zumbe",
+  "cor": "#80D8E8",
+  "grupo": "bicho gerado",
+  "uso": "Peça de rádio e sensor.",
+  "bichos": [
+   "frost_mite",
+   "salt_pincer",
+   "steam_flea",
+   "snow_sidler"
+  ]
+ },
+ {
+  "id": "brine_gland",
+  "nome": "Glândula de Salmoura",
+  "cor": "#C0D8C8",
+  "grupo": "luz",
+  "uso": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`.",
+  "bichos": [
+   "brine_leech"
+  ]
+ },
+ {
+  "id": "chitin_plate",
+  "nome": "Placa de Casca",
+  "cor": "#6A5848",
+  "grupo": "bicho gerado",
+  "uso": "Placa leve de armadura.",
+  "bichos": [
+   "clay_plate",
+   "red_shellback",
+   "mourning_line",
+   "mesa_snail"
+  ]
+ },
+ {
+  "id": "elastic_hide",
+  "nome": "Couro Elástico",
+  "cor": "#C08878",
+  "grupo": "bicho gerado",
+  "uso": "Selo de porta e juntas do traje.",
+  "bichos": [
+   "brine_borer",
+   "spring_catfish",
+   "blind_dart",
+   "riverbed_squat"
+  ]
+ },
+ {
+  "id": "pilgrim_light",
+  "nome": "Luz de Peregrino",
+  "cor": "#F05040",
+  "grupo": "luz",
+  "uso": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`.",
+  "bichos": [
+   "red_pilgrim"
+  ]
+ },
+ {
+  "id": "oar_beak",
+  "nome": "Bico-Remo",
+  "cor": "#6A4048",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "dock_wader"
+  ]
+ },
+ {
+  "id": "red_tholin",
+  "nome": "Tolina Vermelha",
+  "cor": "#8E2F24",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "dock_wader",
+   "ash_heron"
+  ]
+ },
+ {
+  "id": "dust_wool",
+  "nome": "Lã de Poeira",
+  "cor": "#D8C49C",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "dust_calf",
+   "plow_ox"
+  ]
+ },
+ {
+  "id": "prowler_fang",
+  "nome": "Presa de Rondador",
+  "cor": "#E8DCC8",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "mesa_prowler"
+  ]
+ },
+ {
+  "id": "woven_fur",
+  "nome": "Pelo Mineral",
+  "cor": "#B8A890",
+  "grupo": "bicho gerado",
+  "uso": "Forro térmico do traje.",
+  "bichos": [
+   "dust_hare",
+   "bugle_sparrow",
+   "gold_stag",
+   "last_swallow"
+  ]
+ },
+ {
+  "id": "kitling_fluff",
+  "nome": "Penugem de Filhote",
+  "cor": "#C8B8A8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "dust_kitling",
+   "pillow_grub"
+  ]
+ },
+ {
+  "id": "hollow_visor",
+  "nome": "Viseira Vazia",
+  "cor": "#606C80",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "beam_risen"
+  ]
+ },
+ {
+  "id": "pale_wick",
+  "nome": "Pavio Pálido",
+  "cor": "#D8E8D0",
+  "grupo": "luz",
+  "uso": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`.",
+  "bichos": [
+   "grave_lantern",
+   "bone_piper",
+   "crypt_hound"
+  ]
+ },
+ {
+  "id": "raw_osmium",
+  "nome": "Ósmio Bruto",
+  "cor": "#7F95B5",
+  "grupo": "metal bruto",
+  "uso": null,
+  "bichos": [
+   "bone_piper"
+  ]
+ },
+ {
+  "id": "steam_pouch",
+  "nome": "Bolsa de Vapor",
+  "cor": "#A8D0E0",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "geyser_pup"
+  ]
+ },
+ {
+  "id": "ribbon_feather",
+  "nome": "Pena-Fita",
+  "cor": "#D8F0F8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "orbit_petrel",
+   "plume_ray"
+  ]
+ },
+ {
+  "id": "silica_pearl",
+  "nome": "Pérola de Sílica",
+  "cor": "#DCE8EE",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "snow_lurker",
+   "drift_bear"
+  ]
+ },
+ {
+  "id": "clear_membrane",
+  "nome": "Membrana Clara",
+  "cor": "#E8E8F8",
+  "grupo": "bicho gerado",
+  "uso": "Vela solar e balão.",
+  "bichos": [
+   "white_needlefish",
+   "k62_kelp_drifter",
+   "caramel_jelly",
+   "tee_candle_fish"
+  ]
+ },
+ {
+  "id": "light_thread",
+  "nome": "Fio de Luz",
+  "cor": "#FFF2C0",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "page_moth"
+  ]
+ },
+ {
+  "id": "kintsugi_plate",
+  "nome": "Placa Remendada em Ouro",
+  "cor": "#D8C8A0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "avenue_keeper",
+   "river_glasser"
+  ]
+ },
+ {
+  "id": "golden_leaf",
+  "nome": "Folha Dourada",
+  "cor": "#E8B83C",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "leaf_fox",
+   "memory_deer"
+  ]
+ },
+ {
+  "id": "blue_wick",
+  "nome": "Pavio Azul",
+  "cor": "#5090FF",
+  "grupo": "luz",
+  "uso": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`.",
+  "bichos": [
+   "lamp_moth_giant"
+  ]
+ },
+ {
+  "id": "polar_antler",
+  "nome": "Galhada Polar",
+  "cor": "#7888B0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "compass_elk",
+   "aurora_crane"
+  ]
+ },
+ {
+  "id": "natural_magnet",
+  "nome": "Ímã de Ganimedes",
+  "cor": "#4A5A7A",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "filing_swarm",
+   "pole_twins",
+   "rail_hare"
+  ]
+ },
+ {
+  "id": "event_dust",
+  "nome": "Pó de Horizonte",
+  "cor": "#FFC060",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "disk_drifter",
+   "stretch_eel",
+   "late_gull"
+  ]
+ },
+ {
+  "id": "cloud_fur",
+  "nome": "Pelo de Nuvem",
+  "cor": "#EEF4F8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "cloud_burrower",
+   "hail_ram"
+  ]
+ },
+ {
+  "id": "echo_horn",
+  "nome": "Chifre de Eco",
+  "cor": "#A8BCD0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "echo_caller"
+  ]
+ },
+ {
+  "id": "ammonia_ice",
+  "nome": "Gelo de Amônia",
+  "cor": "#E8F0D8",
+  "grupo": "gelo",
+  "uso": null,
+  "bichos": [
+   "fall_weaver"
+  ]
+ },
+ {
+  "id": "mantle_film",
+  "nome": "Película de Manto",
+  "cor": "#5080E0",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "gale_mantle"
+  ]
+ },
+ {
+  "id": "rain_glass",
+  "nome": "Vidro de Chuva",
+  "cor": "#4C8CF0",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "glass_swallow"
+  ]
+ },
+ {
+  "id": "flex_glass",
+  "nome": "Vidro Flexível",
+  "cor": "#D8F0E8",
+  "grupo": "bicho gerado",
+  "uso": "Janela que aguenta ressonância e impacto leve.",
+  "bichos": [
+   "vitral_barnacle",
+   "ash_mite",
+   "cloud_krill",
+   "shadow_serpent"
+  ]
+ },
+ {
+  "id": "two_tone_pelt",
+  "nome": "Pele de Dois Tons",
+  "cor": "#8A8A8A",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "coal_stoat",
+   "chalk_owl"
+  ]
+ },
+ {
+  "id": "right_angle_horn",
+  "nome": "Chifre Reto",
+  "cor": "#C8C0B0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "wall_climber"
+  ]
+ },
+ {
+  "id": "dark_dust",
+  "nome": "Pó Escuro",
+  "cor": "#17130F",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "corridor_piece",
+   "soot_hound"
+  ]
+ },
+ {
+  "id": "ferry_scute",
+  "nome": "Escudo de Balsa",
+  "cor": "#8A7A2C",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "crust_ferry"
+  ]
+ },
+ {
+  "id": "brimstone_quill",
+  "nome": "Espinho de Enxofre",
+  "cor": "#F0E060",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "brimstone_heron"
+  ]
+ },
+ {
+  "id": "ionite",
+  "nome": "Ionita",
+  "cor": "#F0B030",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "vent_imp",
+   "lava_dipper"
+  ]
+ },
+ {
+  "id": "facet_shell",
+  "nome": "Casca Facetada",
+  "cor": "#80E0E8",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "facet_beetle",
+   "gem_hermit"
+  ]
+ },
+ {
+  "id": "ceramic_limb",
+  "nome": "Perna de Cerâmica",
+  "cor": "#E8E0D8",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "magma_skater"
+  ]
+ },
+ {
+  "id": "pure_graphite",
+  "nome": "Grafite Puro",
+  "cor": "#3A3C44",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "soot_phoenix"
+  ]
+ },
+ {
+  "id": "lift_bladder",
+  "nome": "Bolsa de Flutuar",
+  "cor": "#E8D0A8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "raft_floater",
+   "cloud_shepherd"
+  ]
+ },
+ {
+  "id": "gale_wing",
+  "nome": "Asa de Vendaval",
+  "cor": "#C87848",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "gale_cutter"
+  ]
+ },
+ {
+  "id": "charged_down",
+  "nome": "Pluma Carregada",
+  "cor": "#F0F0A0",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "thunder_moth",
+   "storm_minnow",
+   "cloud_shepherd"
+  ]
+ },
+ {
+  "id": "comet_veil",
+  "nome": "Véu de Cometa",
+  "cor": "#B0F0E4",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "tail_dancer",
+   "edge_watcher"
+  ]
+ },
+ {
+  "id": "sleeper_wool",
+  "nome": "Lã de Dorminhoco",
+  "cor": "#58708A",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "long_sleeper"
+  ]
+ },
+ {
+  "id": "comet_ice",
+  "nome": "Gelo de Cometa",
+  "cor": "#9CE0D0",
+  "grupo": "gelo",
+  "uso": null,
+  "bichos": [
+   "snow_twin"
+  ]
+ },
+ {
+  "id": "mirror_scale",
+  "nome": "Escama-Espelho",
+  "cor": "#E8F0F4",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "dawn_nomad"
+  ]
+ },
+ {
+  "id": "focus_lens_shell",
+  "nome": "Casca-Lente",
+  "cor": "#F0D080",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "glare_mantis"
+  ]
+ },
+ {
+  "id": "carbon_dust",
+  "nome": "Pó de Carbono",
+  "cor": "#2A2A2E",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "shade_gecko",
+   "groove_roller",
+   "slab_monk",
+   "pebble_flea"
+  ]
+ },
+ {
+  "id": "frost_thread",
+  "nome": "Fio de Geada",
+  "cor": "#C8E4F4",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "seam_tailor",
+   "fall_skink"
+  ]
+ },
+ {
+  "id": "fractured_quartz",
+  "nome": "Quartzo Fraturado",
+  "cor": "#E4DCE8",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "wall_shedder",
+   "patch_ox"
+  ]
+ },
+ {
+  "id": "jet_feather",
+  "nome": "Pena de Jato",
+  "cor": "#3C6CD8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "jet_swift"
+  ]
+ },
+ {
+  "id": "bone_hook",
+  "nome": "Gancho de Osso",
+  "cor": "#E0E0D0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "anchor_squid",
+   "barnacle_ox"
+  ]
+ },
+ {
+  "id": "storm_scale",
+  "nome": "Escama de Tempestade",
+  "cor": "#2C4CA0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "spot_leviathan",
+   "gust_eel"
+  ]
+ },
+ {
+  "id": "roller_plate",
+  "nome": "Placa de Rolador",
+  "cor": "#6A5A50",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "groove_roller"
+  ]
+ },
+ {
+  "id": "starless_hide",
+  "nome": "Couro sem Estrelas",
+  "cor": "#0C0E18",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "star_eater",
+   "lantern_thief"
+  ]
+ },
+ {
+  "id": "dark_ice",
+  "nome": "Gelo Negro",
+  "cor": "#101828",
+  "grupo": "gelo",
+  "uso": null,
+  "bichos": [
+   "star_eater"
+  ]
+ },
+ {
+  "id": "warm_leather",
+  "nome": "Couro Morno",
+  "cor": "#A0502C",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "ember_calf",
+   "warm_snail"
+  ]
+ },
+ {
+  "id": "echo_glass",
+  "nome": "Vidro de Eco",
+  "cor": "#7090A0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "echo_walker"
+  ]
+ },
+ {
+  "id": "cream_fur",
+  "nome": "Pelo Creme",
+  "cor": "#F0DCC0",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "loyal_sledder",
+   "heart_seal"
+  ]
+ },
+ {
+  "id": "haze_wisp",
+  "nome": "Fiapo de Névoa",
+  "cor": "#A8C8F8",
+  "grupo": "luz",
+  "uso": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`.",
+  "bichos": [
+   "haze_ribbon",
+   "blade_runner_bird"
+  ]
+ },
+ {
+  "id": "tholin",
+  "nome": "Tolina",
+  "cor": "#B0562C",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "tar_wanderer",
+   "shore_strider",
+   "tar_hopper"
+  ]
+ },
+ {
+  "id": "restless_thread",
+  "nome": "Fio Inquieto",
+  "cor": "#9C8CD8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "mover"
+  ]
+ },
+ {
+  "id": "static_dust",
+  "nome": "Pó Estático",
+  "cor": "#B8A8F0",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "static_cat",
+   "chair_herd"
+  ]
+ },
+ {
+  "id": "raw_gadolinium",
+  "nome": "Gadolínio Bruto",
+  "cor": "#C2C8A8",
+  "grupo": "metal bruto",
+  "uso": null,
+  "bichos": [
+   "spike_shaman"
+  ]
+ },
+ {
+  "id": "parasol_leather",
+  "nome": "Couro de Sombrinha",
+  "cor": "#5A2C3C",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "parasol_grazer",
+   "night_bellower"
+  ]
+ },
+ {
+  "id": "flare_resin",
+  "nome": "Resina de Erupção",
+  "cor": "#D8442C",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "cinder_moth",
+   "noon_lizard"
+  ]
+ },
+ {
+  "id": "lurker_bark",
+  "nome": "Casca de Espreitador",
+  "cor": "#3C2430",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "root_lurker"
+  ]
+ },
+ {
+  "id": "ring_ice",
+  "nome": "Gelo de Anel",
+  "cor": "#F2F6FA",
+  "grupo": "gelo",
+  "uso": null,
+  "bichos": [
+   "ring_herder",
+   "ring_otter"
+  ]
+ },
+ {
+  "id": "skipper_spring",
+  "nome": "Mola de Saltador",
+  "cor": "#D0E8F0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "shard_skipper"
+  ]
+ },
+ {
+  "id": "hex_petal",
+  "nome": "Pétala Hexagonal",
+  "cor": "#E0B060",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "hex_sentinel",
+   "caramel_ray"
+  ]
+ },
+ {
+  "id": "crest_fin",
+  "nome": "Barbatana de Crista",
+  "cor": "#4C8890",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "crest_rider",
+   "wave_heron",
+   "wreck_crab"
+  ]
+ },
+ {
+  "id": "matte_hide",
+  "nome": "Couro Fosco",
+  "cor": "#3C4048",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "shade_porter",
+   "needle_porcupine"
+  ]
+ },
+ {
+  "id": "glint_scale",
+  "nome": "Escama de Lampejo",
+  "cor": "#FFFFFF",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "glint",
+   "mirror_twin"
+  ]
+ },
+ {
+  "id": "solar_plasma",
+  "nome": "Plasma Solar",
+  "cor": "#FFB02E",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "flare_dolphin"
+  ]
+ },
+ {
+  "id": "resonant_copper",
+  "nome": "Cobre Ressonante",
+  "cor": "#4C8C78",
+  "grupo": "metal bruto",
+  "uso": "Antenas e rádios de longo alcance.",
+  "bichos": [
+   "copper_cricket",
+   "bell_ray"
+  ]
+ },
+ {
+  "id": "felt_dust",
+  "nome": "Pó de Feltro",
+  "cor": "#6A5470",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "muffle_moth"
+  ]
+ },
+ {
+  "id": "hush_silver",
+  "nome": "Prata Muda",
+  "cor": "#8C8894",
+  "grupo": "metal bruto",
+  "uso": "Forro que esconde máquina: não dá sinal para os Tarv.",
+  "bichos": [
+   "hollow_stalker"
+  ]
+ },
+ {
+  "id": "haze_silk",
+  "nome": "Seda de Névoa",
+  "cor": "#E0A050",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "haze_glider",
+   "dune_strider_spider"
+  ]
+ },
+ {
+  "id": "strider_pad",
+  "nome": "Sola de Andarilho",
+  "cor": "#6A4A30",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "shore_strider"
+  ]
+ },
+ {
+  "id": "leviathan_oil",
+  "nome": "Óleo de Leviatã",
+  "cor": "#C88020",
+  "grupo": "luz",
+  "uso": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`.",
+  "bichos": [
+   "slow_leviathan"
+  ]
+ },
+ {
+  "id": "wind_ribbon",
+  "nome": "Fita de Vento",
+  "cor": "#B0E0B8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "ribbon_glider",
+   "arch_monkey"
+  ]
+ },
+ {
+  "id": "terrace_shell",
+  "nome": "Casco em Degraus",
+  "cor": "#8C9C70",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "terrace_tortoise",
+   "gloom_cat"
+  ]
+ },
+ {
+  "id": "heron_quill",
+  "nome": "Cálamo de Garça",
+  "cor": "#D0445C",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "eclipse_heron"
+  ]
+ },
+ {
+  "id": "otter_oil",
+  "nome": "Óleo de Lontra",
+  "cor": "#E8C870",
+  "grupo": "luz",
+  "uso": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`.",
+  "bichos": [
+   "raft_otter",
+   "reef_pony"
+  ]
+ },
+ {
+  "id": "stilt_leg",
+  "nome": "Perna de Pau",
+  "cor": "#D88070",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "stilt_king",
+   "cable_jaw"
+  ]
+ },
+ {
+  "id": "snare_silk",
+  "nome": "Seda de Laço",
+  "cor": "#E890B8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "snare_blossom"
+  ]
+ },
+ {
+  "id": "net_shell",
+  "nome": "Casca Rendada",
+  "cor": "#E8B8B0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "rind_roller"
+  ]
+ },
+ {
+  "id": "soot_silk",
+  "nome": "Seda de Fuligem",
+  "cor": "#3A3438",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "plume_kite"
+  ]
+ },
+ {
+  "id": "nitrogen_ice",
+  "nome": "Gelo de Nitrogênio",
+  "cor": "#F0DCE0",
+  "grupo": "gelo",
+  "uso": null,
+  "bichos": [
+   "vent_gulper",
+   "pink_penguin",
+   "melon_mole"
+  ]
+ },
+ {
+  "id": "gulper_bladder",
+  "nome": "Bolsa de Engolidor",
+  "cor": "#D8A0B0",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "vent_gulper"
+  ]
+ },
+ {
+  "id": "plume_tail",
+  "nome": "Cauda de Pluma",
+  "cor": "#F0A060",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "double_hopper"
+  ]
+ },
+ {
+  "id": "salt_hide",
+  "nome": "Couro Salgado",
+  "cor": "#E8D8C8",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "salt_caravanner",
+   "sand_manta"
+  ]
+ },
+ {
+  "id": "shadow_cloth",
+  "nome": "Pano de Sombra",
+  "cor": "#28203C",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "third_shadow"
+  ]
+ },
+ {
+  "id": "twin_salt",
+  "nome": "Sal Gêmeo",
+  "cor": "#F0C8A0",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "sun_dial_bug"
+  ]
+ },
+ {
+  "id": "chime_thread",
+  "nome": "Fio de Sino",
+  "cor": "#A0E8E0",
+  "grupo": "fibra",
+  "uso": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+  "bichos": [
+   "chime_drifter",
+   "mint_skimmer"
+  ]
+ },
+ {
+  "id": "pressed_diamond",
+  "nome": "Diamante Prensado",
+  "cor": "#A8ECF0",
+  "grupo": "mineral",
+  "uso": null,
+  "bichos": [
+   "sideways_snail",
+   "glint_lamprey",
+   "diamond_porter"
+  ]
+ },
+ {
+  "id": "lamprey_tooth",
+  "nome": "Dente de Lampreia",
+  "cor": "#B0F0F0",
+  "grupo": "casca",
+  "uso": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta.",
+  "bichos": [
+   "glint_lamprey"
+  ]
+ },
+ {
+  "id": "hard_wax",
+  "nome": "Cera Dura",
+  "cor": "#E8D088",
+  "grupo": "bicho gerado",
+  "uso": "Isolante de fio e vela que não apaga.",
+  "bichos": []
+ }
+]

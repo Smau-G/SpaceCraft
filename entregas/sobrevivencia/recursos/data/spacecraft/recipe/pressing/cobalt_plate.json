@@ -1,0 +1,14 @@
+{
+ "type": "create:pressing",
+ "ingredients": [
+  {
+   "item": "spacecraft:cobalt_ingot"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:cobalt_plate",
+   "count": 1
+  }
+ ]
+}

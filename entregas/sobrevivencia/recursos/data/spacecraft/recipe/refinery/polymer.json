@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "refinery",
+ "inputs": [
+  {
+   "tag": "spacecraft:carbon",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:polymer",
+   "count": 2
+  }
+ ],
+ "ticks": 160,
+ "energy": 30,
+ "fluid_in": {
+  "id": "minecraft:water",
+  "amount": 250
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 6,
+ "result": {
+  "id": "spacecraft:light_visor",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 240,
+   "items": [
+    {
+     "item": "spacecraft:mirror_scale",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:glint_scale",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:polymer",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

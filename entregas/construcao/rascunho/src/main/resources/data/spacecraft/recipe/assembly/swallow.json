@@ -1,0 +1,124 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 2,
+ "result": {
+  "id": "spacecraft:swallow",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "estrutura",
+   "ticks": 2400,
+   "energy": 100,
+   "items": [
+    {
+     "item": "spacecraft:sparrow",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:aerospace_frame",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:aerospace_alloy_plate",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "name": "asas",
+   "ticks": 1800,
+   "energy": 100,
+   "items": [
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 24
+    },
+    {
+     "item": "spacecraft:heat_shield_tile",
+     "count": 48
+    }
+   ]
+  },
+  {
+   "name": "motor",
+   "ticks": 2400,
+   "energy": 120,
+   "items": [
+    {
+     "item": "spacecraft:rocket_nozzle",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:combustion_chamber",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:fuel_tank_part",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:pump",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "pouso",
+   "ticks": 900,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:landing_gear",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "cabine",
+   "ticks": 1500,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:thermal_fabric",
+     "count": 12
+    },
+    {
+     "item": "spacecraft:oxygen_filter",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:hull_window",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:lunar_ice",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 1800,
+   "energy": 100,
+   "items": [
+    {
+     "item": "spacecraft:flight_computer",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:advanced_circuit",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:radar_dish",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:mission_data_orbit",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

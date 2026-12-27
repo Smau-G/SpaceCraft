@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "SAS",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "item": "spacecraft:polymer"
+  },
+  "S": {
+   "tag": "spacecraft:space_fiber"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_dust"
+  }
+ },
+ "result": {
+  "id": "spacecraft:pressure_fabric",
+  "count": 3
+ }
+}

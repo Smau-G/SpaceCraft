@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WIW",
+  "ICI",
+  "WIW"
+ ],
+ "key": {
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "spacecraft:advanced_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:magnetic_module",
+  "count": 1
+ }
+}

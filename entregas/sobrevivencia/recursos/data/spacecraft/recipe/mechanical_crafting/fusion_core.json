@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  " UMU ",
+  "UHHHU",
+  "MHQHM",
+  "UHHHU",
+  " UMU "
+ ],
+ "key": {
+  "U": {
+   "item": "spacecraft:superalloy_plate"
+  },
+  "M": {
+   "item": "spacecraft:natural_magnet"
+  },
+  "H": {
+   "item": "spacecraft:helium3_dust"
+  },
+  "Q": {
+   "item": "spacecraft:quantum_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:fusion_core",
+  "count": 1
+ }
+}

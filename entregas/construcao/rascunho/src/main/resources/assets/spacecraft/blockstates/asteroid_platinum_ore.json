@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/asteroid_platinum_ore"
+   },
+   {
+    "model": "spacecraft:block/asteroid_platinum_ore_1"
+   }
+  ]
+ }
+}

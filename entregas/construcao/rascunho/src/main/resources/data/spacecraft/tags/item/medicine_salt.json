@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:glistering_melon_slice",
+    {
+      "id": "spacecraft:sodium_salt",
+      "required": false
+    }
+  ]
+}

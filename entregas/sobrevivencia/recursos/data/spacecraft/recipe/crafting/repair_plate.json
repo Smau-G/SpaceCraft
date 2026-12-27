@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SAS",
+  "APA",
+  "SAS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "P": {
+   "item": "spacecraft:polymer"
+  }
+ },
+ "result": {
+  "id": "spacecraft:repair_plate",
+  "count": 4
+ }
+}

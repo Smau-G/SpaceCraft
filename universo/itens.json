@@ -1,0 +1,4974 @@
+{
+ "note": "Itens que não estão no catálogo de sobrevivência. from = mundos de onde vem. tag = tag de item em spacecraft:. ilmenite e raw_bauxite também estão no catálogo.",
+ "items": [
+  {
+   "id": "raw_nickel",
+   "name": {
+    "pt": "Níquel Bruto",
+    "en": "Raw Nickel"
+   },
+   "color": "#C9C39A",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "asteroid_belt",
+    "callisto",
+    "phobos"
+   ]
+  },
+  {
+   "id": "raw_platinum",
+   "name": {
+    "pt": "Platina Bruta",
+    "en": "Raw Platinum"
+   },
+   "color": "#E6EAEC",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "asteroid_belt"
+   ]
+  },
+  {
+   "id": "raw_iridium",
+   "name": {
+    "pt": "Irídio Bruto",
+    "en": "Raw Iridium"
+   },
+   "color": "#B8C0D8",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "asteroid_belt",
+    "callisto",
+    "gargantua_hole"
+   ]
+  },
+  {
+   "id": "raw_cobalt",
+   "name": {
+    "pt": "Cobalto Bruto",
+    "en": "Raw Cobalt"
+   },
+   "color": "#3C62C8",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "mars"
+   ]
+  },
+  {
+   "id": "raw_tungsten",
+   "name": {
+    "pt": "Tungstênio Bruto",
+    "en": "Raw Tungsten"
+   },
+   "color": "#5E6672",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "venus"
+   ]
+  },
+  {
+   "id": "raw_chromium",
+   "name": {
+    "pt": "Cromo Bruto",
+    "en": "Raw Chromium"
+   },
+   "color": "#A9C3C0",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "mercury"
+   ]
+  },
+  {
+   "id": "raw_bauxite",
+   "name": {
+    "pt": "Bauxita Bruta",
+    "en": "Raw Bauxite"
+   },
+   "color": "#C08A6A",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "earth"
+   ]
+  },
+  {
+   "id": "raw_scandium",
+   "name": {
+    "pt": "Escândio Bruto",
+    "en": "Raw Scandium"
+   },
+   "color": "#E6D9B0",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "daybreak"
+   ]
+  },
+  {
+   "id": "raw_osmium",
+   "name": {
+    "pt": "Ósmio Bruto",
+    "en": "Raw Osmium"
+   },
+   "color": "#7F95B5",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "draugr"
+   ]
+  },
+  {
+   "id": "raw_technetium",
+   "name": {
+    "pt": "Tecnécio Bruto",
+    "en": "Raw Technetium"
+   },
+   "color": "#9AB89A",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "farewell"
+   ]
+  },
+  {
+   "id": "raw_beryllium",
+   "name": {
+    "pt": "Berílio Bruto",
+    "en": "Raw Beryllium"
+   },
+   "color": "#A6D8B4",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "hd_189733_b"
+   ]
+  },
+  {
+   "id": "raw_rhenium",
+   "name": {
+    "pt": "Rênio Bruto",
+    "en": "Raw Rhenium"
+   },
+   "color": "#8C8494",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "janssen"
+   ]
+  },
+  {
+   "id": "raw_gadolinium",
+   "name": {
+    "pt": "Gadolínio Bruto",
+    "en": "Raw Gadolinium"
+   },
+   "color": "#C2C8A8",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "poltergeist"
+   ]
+  },
+  {
+   "id": "raw_niobium",
+   "name": {
+    "pt": "Nióbio Bruto",
+    "en": "Raw Niobium"
+   },
+   "color": "#8896B8",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "proxima_b"
+   ]
+  },
+  {
+   "id": "raw_hafnium",
+   "name": {
+    "pt": "Háfnio Bruto",
+    "en": "Raw Hafnium"
+   },
+   "color": "#8AA0A0",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "shallows"
+   ]
+  },
+  {
+   "id": "raw_rhodium",
+   "name": {
+    "pt": "Ródio Bruto",
+    "en": "Raw Rhodium"
+   },
+   "color": "#F0D8DC",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "sirius_mirror"
+   ]
+  },
+  {
+   "id": "raw_neodymium",
+   "name": {
+    "pt": "Neodímio Bruto",
+    "en": "Raw Neodymium"
+   },
+   "color": "#C6A0CC",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "trappist_1e"
+   ]
+  },
+  {
+   "id": "raw_lithium",
+   "name": {
+    "pt": "Lítio Bruto",
+    "en": "Raw Lithium"
+   },
+   "color": "#E8B8C0",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "trappist_1f"
+   ]
+  },
+  {
+   "id": "raw_zinc",
+   "name": {
+    "pt": "Zinco Bruto",
+    "en": "Raw Zinc"
+   },
+   "color": "#A8B4BC",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "trappist_1f"
+   ]
+  },
+  {
+   "id": "raw_thorium",
+   "name": {
+    "pt": "Tório Bruto",
+    "en": "Raw Thorium"
+   },
+   "color": "#5A6A4A",
+   "group": "metal bruto",
+   "stack": 64,
+   "from": [
+    "twinshade"
+   ]
+  },
+  {
+   "id": "ilmenite",
+   "name": {
+    "pt": "Ilmenita",
+    "en": "Ilmenite"
+   },
+   "color": "#4A3E5C",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "moon"
+   ]
+  },
+  {
+   "id": "perchlorate",
+   "name": {
+    "pt": "Perclorato",
+    "en": "Perchlorate"
+   },
+   "color": "#F2EDE4",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "mars"
+   ]
+  },
+  {
+   "id": "carbon_dust",
+   "name": {
+    "pt": "Pó de Carbono",
+    "en": "Carbon Dust"
+   },
+   "color": "#2A2A2E",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "deimos",
+    "mercury",
+    "phobos"
+   ]
+  },
+  {
+   "id": "sulfur",
+   "name": {
+    "pt": "Enxofre",
+    "en": "Sulfur"
+   },
+   "color": "#E8D23C",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "io",
+    "mercury",
+    "uranus",
+    "venus"
+   ]
+  },
+  {
+   "id": "helium3_dust",
+   "name": {
+    "pt": "Pó de Hélio-3",
+    "en": "Helium-3 Dust"
+   },
+   "color": "#F4E69A",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "jupiter",
+    "moon",
+    "saturn"
+   ]
+  },
+  {
+   "id": "sodium_salt",
+   "name": {
+    "pt": "Sal Espacial",
+    "en": "Space Salt"
+   },
+   "color": "#F4E4E0",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "ceres",
+    "enceladus",
+    "europa",
+    "titan"
+   ]
+  },
+  {
+   "id": "ionite",
+   "name": {
+    "pt": "Ionita",
+    "en": "Ionite"
+   },
+   "color": "#F0B030",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "io"
+   ]
+  },
+  {
+   "id": "natural_magnet",
+   "name": {
+    "pt": "Ímã de Ganimedes",
+    "en": "Ganymede Magnet"
+   },
+   "color": "#4A5A7A",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "ganymede"
+   ]
+  },
+  {
+   "id": "tholin",
+   "name": {
+    "pt": "Tolina",
+    "en": "Tholin"
+   },
+   "color": "#B0562C",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "kuiper_belt",
+    "pluto",
+    "titan",
+    "triton"
+   ]
+  },
+  {
+   "id": "red_tholin",
+   "name": {
+    "pt": "Tolina Vermelha",
+    "en": "Red Tholin"
+   },
+   "color": "#8E2F24",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "charon"
+   ]
+  },
+  {
+   "id": "silica_pearl",
+   "name": {
+    "pt": "Pérola de Sílica",
+    "en": "Silica Pearl"
+   },
+   "color": "#DCE8EE",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "enceladus"
+   ]
+  },
+  {
+   "id": "dark_dust",
+   "name": {
+    "pt": "Pó Escuro",
+    "en": "Dark Dust"
+   },
+   "color": "#17130F",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "iapetus"
+   ]
+  },
+  {
+   "id": "pressed_diamond",
+   "name": {
+    "pt": "Diamante Prensado",
+    "en": "Pressed Diamond"
+   },
+   "color": "#A8ECF0",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "uranus"
+   ]
+  },
+  {
+   "id": "fractured_quartz",
+   "name": {
+    "pt": "Quartzo Fraturado",
+    "en": "Fractured Quartz"
+   },
+   "color": "#E4DCE8",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "miranda"
+   ]
+  },
+  {
+   "id": "antimatter_trace",
+   "name": {
+    "pt": "Traço de Antimatéria",
+    "en": "Antimatter Trace"
+   },
+   "color": "#D85CFF",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "kuiper_belt"
+   ]
+  },
+  {
+   "id": "solar_plasma",
+   "name": {
+    "pt": "Plasma Solar",
+    "en": "Solar Plasma"
+   },
+   "color": "#FFB02E",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "sun"
+   ]
+  },
+  {
+   "id": "lunar_glass",
+   "name": {
+    "pt": "Vidro de Impacto",
+    "en": "Impact Glass"
+   },
+   "color": "#E08A3C",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "moon"
+   ]
+  },
+  {
+   "id": "rain_glass",
+   "name": {
+    "pt": "Vidro de Chuva",
+    "en": "Rain Glass"
+   },
+   "color": "#4C8CF0",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "hd_189733_b"
+   ]
+  },
+  {
+   "id": "pure_graphite",
+   "name": {
+    "pt": "Grafite Puro",
+    "en": "Pure Graphite"
+   },
+   "color": "#3A3C44",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "janssen"
+   ]
+  },
+  {
+   "id": "twin_salt",
+   "name": {
+    "pt": "Sal Gêmeo",
+    "en": "Twin Salt"
+   },
+   "color": "#F0C8A0",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "twinshade"
+   ]
+  },
+  {
+   "id": "flare_resin",
+   "name": {
+    "pt": "Resina de Erupção",
+    "en": "Flare Resin"
+   },
+   "color": "#D8442C",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "proxima_b"
+   ]
+  },
+  {
+   "id": "static_dust",
+   "name": {
+    "pt": "Pó Estático",
+    "en": "Static Dust"
+   },
+   "color": "#B8A8F0",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "poltergeist"
+   ]
+  },
+  {
+   "id": "event_dust",
+   "name": {
+    "pt": "Pó de Horizonte",
+    "en": "Event Dust"
+   },
+   "color": "#FFC060",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "gargantua_hole"
+   ]
+  },
+  {
+   "id": "light_thread",
+   "name": {
+    "pt": "Fio de Luz",
+    "en": "Light Thread"
+   },
+   "color": "#FFF2C0",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "endless_shelf"
+   ]
+  },
+  {
+   "id": "neutron_matter",
+   "name": {
+    "pt": "Matéria de Nêutrons",
+    "en": "Neutron Matter"
+   },
+   "color": "#D0D8FF",
+   "group": "mineral",
+   "stack": 64,
+   "from": [
+    "draugr"
+   ],
+   "use": "Contrapeso do motor profundo da Ciranda (melhoria depois de pronta) e placas de casco que não amassam.",
+   "look": "Conta cinza menor que uma ervilha, com o ar entortado em volta.",
+   "rarity": "epic"
+  },
+  {
+   "id": "lunar_ice",
+   "name": {
+    "pt": "Gelo Lunar",
+    "en": "Lunar Ice"
+   },
+   "color": "#B9D3E0",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "moon"
+   ]
+  },
+  {
+   "id": "deuterium_ice",
+   "name": {
+    "pt": "Gelo de Deutério",
+    "en": "Deuterium Ice"
+   },
+   "color": "#A890E0",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "europa",
+    "ganymede",
+    "neptune"
+   ]
+  },
+  {
+   "id": "ancient_ice",
+   "name": {
+    "pt": "Gelo Ancestral",
+    "en": "Ancient Ice"
+   },
+   "color": "#88A8B8",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "callisto"
+   ]
+  },
+  {
+   "id": "ring_ice",
+   "name": {
+    "pt": "Gelo de Anel",
+    "en": "Ring Ice"
+   },
+   "color": "#F2F6FA",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "saturn"
+   ]
+  },
+  {
+   "id": "superionic_ice",
+   "name": {
+    "pt": "Gelo Superiônico",
+    "en": "Superionic Ice"
+   },
+   "color": "#2A3A6A",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "neptune"
+   ]
+  },
+  {
+   "id": "nitrogen_ice",
+   "name": {
+    "pt": "Gelo de Nitrogênio",
+    "en": "Nitrogen Ice"
+   },
+   "color": "#F0DCE0",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "pluto",
+    "triton"
+   ]
+  },
+  {
+   "id": "comet_ice",
+   "name": {
+    "pt": "Gelo de Cometa",
+    "en": "Comet Ice"
+   },
+   "color": "#9CE0D0",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "kuiper_belt"
+   ]
+  },
+  {
+   "id": "dark_ice",
+   "name": {
+    "pt": "Gelo Negro",
+    "en": "Dark Ice"
+   },
+   "color": "#101828",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "planet_nine"
+   ]
+  },
+  {
+   "id": "ammonia_ice",
+   "name": {
+    "pt": "Gelo de Amônia",
+    "en": "Ammonia Ice"
+   },
+   "color": "#E8F0D8",
+   "group": "gelo",
+   "stack": 64,
+   "from": [
+    "hardcloud"
+   ]
+  },
+  {
+   "id": "dust_fur",
+   "name": {
+    "pt": "Pelo de Pó",
+    "en": "Dust Fur"
+   },
+   "color": "#8E8F94",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "moon"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "glide_membrane",
+   "name": {
+    "pt": "Membrana de Planar",
+    "en": "Glide Membrane"
+   },
+   "color": "#D99B6C",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "mars"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "buoyant_membrane",
+   "name": {
+    "pt": "Membrana Flutuante",
+    "en": "Buoyant Membrane"
+   },
+   "color": "#F0E2C0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "venus"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "ion_filament",
+   "name": {
+    "pt": "Filamento Iônico",
+    "en": "Ion Filament"
+   },
+   "color": "#7C6CF0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "asteroid_belt"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "kitling_fluff",
+   "name": {
+    "pt": "Penugem de Filhote",
+    "en": "Kitling Fluff"
+   },
+   "color": "#C8B8A8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "deimos"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "gale_wing",
+   "name": {
+    "pt": "Asa de Vendaval",
+    "en": "Gale Wing"
+   },
+   "color": "#C87848",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "jupiter"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "charged_down",
+   "name": {
+    "pt": "Pluma Carregada",
+    "en": "Charged Down"
+   },
+   "color": "#F0F0A0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "jupiter"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "lift_bladder",
+   "name": {
+    "pt": "Bolsa de Flutuar",
+    "en": "Lift Bladder"
+   },
+   "color": "#E8D0A8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "jupiter"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "ribbon_feather",
+   "name": {
+    "pt": "Pena-Fita",
+    "en": "Ribbon Feather"
+   },
+   "color": "#D8F0F8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "enceladus"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "steam_pouch",
+   "name": {
+    "pt": "Bolsa de Vapor",
+    "en": "Steam Pouch"
+   },
+   "color": "#A8D0E0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "enceladus"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "two_tone_pelt",
+   "name": {
+    "pt": "Pele de Dois Tons",
+    "en": "Two-Tone Pelt"
+   },
+   "color": "#8A8A8A",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "iapetus"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "haze_silk",
+   "name": {
+    "pt": "Seda de Névoa",
+    "en": "Haze Silk"
+   },
+   "color": "#E0A050",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "titan"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "strider_pad",
+   "name": {
+    "pt": "Sola de Andarilho",
+    "en": "Strider Pad"
+   },
+   "color": "#6A4A30",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "titan"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "frost_thread",
+   "name": {
+    "pt": "Fio de Geada",
+    "en": "Frost Thread"
+   },
+   "color": "#C8E4F4",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "miranda"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "chime_thread",
+   "name": {
+    "pt": "Fio de Sino",
+    "en": "Chime Thread"
+   },
+   "color": "#A0E8E0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "uranus"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "jet_feather",
+   "name": {
+    "pt": "Pena de Jato",
+    "en": "Jet Feather"
+   },
+   "color": "#3C6CD8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "neptune"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "soot_silk",
+   "name": {
+    "pt": "Seda de Fuligem",
+    "en": "Soot Silk"
+   },
+   "color": "#3A3438",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "triton"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "cream_fur",
+   "name": {
+    "pt": "Pelo Creme",
+    "en": "Cream Fur"
+   },
+   "color": "#F0DCC0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "pluto"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "gulper_bladder",
+   "name": {
+    "pt": "Bolsa de Engolidor",
+    "en": "Gulper Bladder"
+   },
+   "color": "#D8A0B0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "triton"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "sleeper_wool",
+   "name": {
+    "pt": "Lã de Dorminhoco",
+    "en": "Sleeper Wool"
+   },
+   "color": "#58708A",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "kuiper_belt"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "comet_veil",
+   "name": {
+    "pt": "Véu de Cometa",
+    "en": "Comet Veil"
+   },
+   "color": "#B0F0E4",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "kuiper_belt"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "starless_hide",
+   "name": {
+    "pt": "Couro sem Estrelas",
+    "en": "Starless Hide"
+   },
+   "color": "#0C0E18",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "planet_nine"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "warm_leather",
+   "name": {
+    "pt": "Couro Morno",
+    "en": "Warm Leather"
+   },
+   "color": "#A0502C",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "planet_nine"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "dust_wool",
+   "name": {
+    "pt": "Lã de Poeira",
+    "en": "Dust Wool"
+   },
+   "color": "#D8C49C",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "daybreak"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "cloud_fur",
+   "name": {
+    "pt": "Pelo de Nuvem",
+    "en": "Cloud Fur"
+   },
+   "color": "#EEF4F8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "hardcloud"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "mantle_film",
+   "name": {
+    "pt": "Película de Manto",
+    "en": "Mantle Film"
+   },
+   "color": "#5080E0",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "hd_189733_b"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "parasol_leather",
+   "name": {
+    "pt": "Couro de Sombrinha",
+    "en": "Parasol Leather"
+   },
+   "color": "#5A2C3C",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "proxima_b"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "matte_hide",
+   "name": {
+    "pt": "Couro Fosco",
+    "en": "Matte Hide"
+   },
+   "color": "#3C4048",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "sirius_mirror"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "salt_hide",
+   "name": {
+    "pt": "Couro Salgado",
+    "en": "Salt Hide"
+   },
+   "color": "#E8D8C8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "twinshade"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "shadow_cloth",
+   "name": {
+    "pt": "Pano de Sombra",
+    "en": "Shadow Cloth"
+   },
+   "color": "#28203C",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "twinshade"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "plume_tail",
+   "name": {
+    "pt": "Cauda de Pluma",
+    "en": "Plume Tail"
+   },
+   "color": "#F0A060",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "twinshade"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "snare_silk",
+   "name": {
+    "pt": "Seda de Laço",
+    "en": "Snare Silk"
+   },
+   "color": "#E890B8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "trappist_1f"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "wind_ribbon",
+   "name": {
+    "pt": "Fita de Vento",
+    "en": "Wind Ribbon"
+   },
+   "color": "#B0E0B8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "trappist_1e"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "heron_quill",
+   "name": {
+    "pt": "Cálamo de Garça",
+    "en": "Heron Quill"
+   },
+   "color": "#D0445C",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "trappist_1e"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "restless_thread",
+   "name": {
+    "pt": "Fio Inquieto",
+    "en": "Restless Thread"
+   },
+   "color": "#9C8CD8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "poltergeist"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "golden_leaf",
+   "name": {
+    "pt": "Folha Dourada",
+    "en": "Golden Leaf"
+   },
+   "color": "#E8B83C",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "farewell"
+   ],
+   "tag": "space_fiber",
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`."
+  },
+  {
+   "id": "rust_plate",
+   "name": {
+    "pt": "Placa de Ferrugem",
+    "en": "Rust Plate"
+   },
+   "color": "#A84E2C",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "mars"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "maw_tooth",
+   "name": {
+    "pt": "Dente da Duna",
+    "en": "Dune Tooth"
+   },
+   "color": "#F0E0C0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "mars"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "glass_fang",
+   "name": {
+    "pt": "Presa de Vidro",
+    "en": "Glass Fang"
+   },
+   "color": "#3A3038",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "moon"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "ember_shell",
+   "name": {
+    "pt": "Casca de Brasa",
+    "en": "Ember Shell"
+   },
+   "color": "#4A2018",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "venus"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "mirror_scale",
+   "name": {
+    "pt": "Escama-Espelho",
+    "en": "Mirror Scale"
+   },
+   "color": "#E8F0F4",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "mercury"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "focus_lens_shell",
+   "name": {
+    "pt": "Casca-Lente",
+    "en": "Lens Shell"
+   },
+   "color": "#F0D080",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "mercury"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "roller_plate",
+   "name": {
+    "pt": "Placa de Rolador",
+    "en": "Roller Plate"
+   },
+   "color": "#6A5A50",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "phobos"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "hunter_chitin",
+   "name": {
+    "pt": "Quitina de Caçador",
+    "en": "Hunter Chitin"
+   },
+   "color": "#E8F0F4",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "europa"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "polar_antler",
+   "name": {
+    "pt": "Galhada Polar",
+    "en": "Polar Antler"
+   },
+   "color": "#7888B0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "ganymede"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "echo_scale",
+   "name": {
+    "pt": "Escama de Eco",
+    "en": "Echo Scale"
+   },
+   "color": "#70685C",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "callisto"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "ferry_scute",
+   "name": {
+    "pt": "Escudo de Balsa",
+    "en": "Ferry Scute"
+   },
+   "color": "#8A7A2C",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "io"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "brimstone_quill",
+   "name": {
+    "pt": "Espinho de Enxofre",
+    "en": "Brimstone Quill"
+   },
+   "color": "#F0E060",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "io"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "skipper_spring",
+   "name": {
+    "pt": "Mola de Saltador",
+    "en": "Skipper Spring"
+   },
+   "color": "#D0E8F0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "saturn"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "hex_petal",
+   "name": {
+    "pt": "Pétala Hexagonal",
+    "en": "Hex Petal"
+   },
+   "color": "#E0B060",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "saturn"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "right_angle_horn",
+   "name": {
+    "pt": "Chifre Reto",
+    "en": "Right-Angle Horn"
+   },
+   "color": "#C8C0B0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "iapetus"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "lamprey_tooth",
+   "name": {
+    "pt": "Dente de Lampreia",
+    "en": "Lamprey Tooth"
+   },
+   "color": "#B0F0F0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "uranus"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "bone_hook",
+   "name": {
+    "pt": "Gancho de Osso",
+    "en": "Bone Hook"
+   },
+   "color": "#E0E0D0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "neptune"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "storm_scale",
+   "name": {
+    "pt": "Escama de Tempestade",
+    "en": "Storm Scale"
+   },
+   "color": "#2C4CA0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "neptune"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "net_shell",
+   "name": {
+    "pt": "Casca Rendada",
+    "en": "Net Shell"
+   },
+   "color": "#E8B8B0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "triton"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "oar_beak",
+   "name": {
+    "pt": "Bico-Remo",
+    "en": "Oar Beak"
+   },
+   "color": "#6A4048",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "charon"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "echo_glass",
+   "name": {
+    "pt": "Vidro de Eco",
+    "en": "Echo Glass"
+   },
+   "color": "#7090A0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "planet_nine"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "prowler_fang",
+   "name": {
+    "pt": "Presa de Rondador",
+    "en": "Prowler Fang"
+   },
+   "color": "#E8DCC8",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "daybreak"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "hollow_visor",
+   "name": {
+    "pt": "Viseira Vazia",
+    "en": "Hollow Visor"
+   },
+   "color": "#606C80",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "draugr"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "kintsugi_plate",
+   "name": {
+    "pt": "Placa Remendada em Ouro",
+    "en": "Gold-Mended Plate"
+   },
+   "color": "#D8C8A0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "farewell"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "echo_horn",
+   "name": {
+    "pt": "Chifre de Eco",
+    "en": "Echo Horn"
+   },
+   "color": "#A8BCD0",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "hardcloud"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "facet_shell",
+   "name": {
+    "pt": "Casca Facetada",
+    "en": "Facet Shell"
+   },
+   "color": "#80E0E8",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "janssen"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "ceramic_limb",
+   "name": {
+    "pt": "Perna de Cerâmica",
+    "en": "Ceramic Limb"
+   },
+   "color": "#E8E0D8",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "janssen"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "crest_fin",
+   "name": {
+    "pt": "Barbatana de Crista",
+    "en": "Crest Fin"
+   },
+   "color": "#4C8890",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "shallows"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "glint_scale",
+   "name": {
+    "pt": "Escama de Lampejo",
+    "en": "Glint Scale"
+   },
+   "color": "#FFFFFF",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "sirius_mirror"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "lurker_bark",
+   "name": {
+    "pt": "Casca de Espreitador",
+    "en": "Lurker Bark"
+   },
+   "color": "#3C2430",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "proxima_b"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "terrace_shell",
+   "name": {
+    "pt": "Casco em Degraus",
+    "en": "Terrace Shell"
+   },
+   "color": "#8C9C70",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "trappist_1e"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "stilt_leg",
+   "name": {
+    "pt": "Perna de Pau",
+    "en": "Stilt Leg"
+   },
+   "color": "#D88070",
+   "group": "casca",
+   "stack": 64,
+   "from": [
+    "trappist_1f"
+   ],
+   "tag": "space_shell",
+   "use": "Entra em `heat_shield_tile`, `hull_plating` e pontas de ferramenta."
+  },
+  {
+   "id": "biolume_gel",
+   "name": {
+    "pt": "Gel de Luz Viva",
+    "en": "Biolume Gel"
+   },
+   "color": "#40E8D0",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "europa"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "brine_gland",
+   "name": {
+    "pt": "Glândula de Salmoura",
+    "en": "Brine Gland"
+   },
+   "color": "#C0D8C8",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "ceres"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "pilgrim_light",
+   "name": {
+    "pt": "Luz de Peregrino",
+    "en": "Pilgrim Light"
+   },
+   "color": "#F05040",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "charon"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "haze_wisp",
+   "name": {
+    "pt": "Fiapo de Névoa",
+    "en": "Haze Wisp"
+   },
+   "color": "#A8C8F8",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "pluto"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "leviathan_oil",
+   "name": {
+    "pt": "Óleo de Leviatã",
+    "en": "Leviathan Oil"
+   },
+   "color": "#C88020",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "titan"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "otter_oil",
+   "name": {
+    "pt": "Óleo de Lontra",
+    "en": "Otter Oil"
+   },
+   "color": "#E8C870",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "trappist_1f"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "pale_wick",
+   "name": {
+    "pt": "Pavio Pálido",
+    "en": "Pale Wick"
+   },
+   "color": "#D8E8D0",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "draugr"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "blue_wick",
+   "name": {
+    "pt": "Pavio Azul",
+    "en": "Blue Wick"
+   },
+   "color": "#5090FF",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "farewell"
+   ],
+   "tag": "living_light",
+   "use": "Entra em `led_lamp`, tinta luminosa e `anti_radiation_pills`."
+  },
+  {
+   "id": "lunar_tear",
+   "name": {
+    "pt": "Lágrima Lunar",
+    "en": "Lunar Tear"
+   },
+   "color": "#E8F4FF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "moon"
+   ],
+   "use": "Lente do primeiro sextante estelar: navega sem mapa.",
+   "look": "Gota de gelo prateado com um ponto de luz dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "mars_opal",
+   "name": {
+    "pt": "Opala de Marte",
+    "en": "Mars Opal"
+   },
+   "color": "#F0E8F0",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "mars"
+   ],
+   "use": "Prisma do computador de navegação de nível 3.",
+   "look": "Pedra leitosa com fogo azul, verde e laranja.",
+   "rarity": "epic"
+  },
+  {
+   "id": "monolith_shard",
+   "name": {
+    "pt": "Lasca do Monólito",
+    "en": "Monolith Shard"
+   },
+   "color": "#0A0A10",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "phobos"
+   ],
+   "use": "Chave que faz o rádio de longo alcance ouvir o sinal do buraco de minhoca.",
+   "look": "Lasca preta que não reflete a luz da sala, e sim a de outro céu.",
+   "rarity": "epic"
+  },
+  {
+   "id": "phosphine_pearl",
+   "name": {
+    "pt": "Pérola de Fosfina",
+    "en": "Phosphine Pearl"
+   },
+   "color": "#A8F0B0",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "venus"
+   ],
+   "use": "Filtro vivo que recicla o ar: oxigênio quase infinito no traje avançado.",
+   "look": "Pérola verde-clara com névoa girando dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "sun_diamond",
+   "name": {
+    "pt": "Diamante do Sol",
+    "en": "Sun Diamond"
+   },
+   "color": "#FFF0B0",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "mercury"
+   ],
+   "use": "Lente da broca a laser, que corta os minérios mais duros.",
+   "look": "Diamante cor de mel com um sol branco preso no meio.",
+   "rarity": "epic"
+  },
+  {
+   "id": "pallasite_gem",
+   "name": {
+    "pt": "Gema de Palasito",
+    "en": "Pallasite Gem"
+   },
+   "color": "#9ED14B",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "asteroid_belt"
+   ],
+   "use": "Cristal do reator de fusão da nave de nível 4.",
+   "look": "Metal prateado com janelas verdes de olivina.",
+   "rarity": "epic"
+  },
+  {
+   "id": "brine_heart",
+   "name": {
+    "pt": "Coração de Salmoura",
+    "en": "Brine Heart"
+   },
+   "color": "#F0B8A8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "ceres"
+   ],
+   "use": "Aquecedor que nunca esfria: mantém base e traje quentes nos mundos gelados sem gastar energia.",
+   "look": "Bolha turquesa dentro de um cubo de sal, batendo devagar.",
+   "rarity": "epic"
+  },
+  {
+   "id": "metallic_hydrogen",
+   "name": {
+    "pt": "Hidrogênio Metálico",
+    "en": "Metallic Hydrogen"
+   },
+   "color": "#E8ECF4",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "jupiter"
+   ],
+   "use": "Combustível do motor de dobra: uma gota dá um salto curto, de até 12 anos-luz.",
+   "look": "Gota de espelho líquido que nunca para quieta.",
+   "rarity": "epic"
+  },
+  {
+   "id": "living_obsidian",
+   "name": {
+    "pt": "Obsidiana Viva",
+    "en": "Living Obsidian"
+   },
+   "color": "#2C1838",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "io"
+   ],
+   "use": "Placa de casco que se conserta sozinha.",
+   "look": "Obsidiana com veias laranja que se fecham quando você risca.",
+   "rarity": "epic"
+  },
+  {
+   "id": "abyssal_pearl",
+   "name": {
+    "pt": "Pérola do Abismo",
+    "en": "Abyssal Pearl"
+   },
+   "color": "#142A5C",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "europa"
+   ],
+   "use": "Núcleo do cérebro de bordo, que guarda o mapa mesmo quando a energia cai.",
+   "look": "Esfera azul-noite com um céu estrelado dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "aurora_shard",
+   "name": {
+    "pt": "Lasca de Aurora",
+    "en": "Aurora Shard"
+   },
+   "color": "#5CF0A8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "ganymede"
+   ],
+   "use": "Gerador de escudo da nave: desvia radiação e micrometeoros.",
+   "look": "Lasca de vidro onde verde e rosa escorrem sem se misturar.",
+   "rarity": "epic"
+  },
+  {
+   "id": "primordial_amber",
+   "name": {
+    "pt": "Âmbar Primordial",
+    "en": "Primordial Amber"
+   },
+   "color": "#E89020",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "callisto"
+   ],
+   "use": "Cápsula de hibernação: dormir em viagens longas sem gastar ar nem comida.",
+   "look": "Âmbar escuro com uma bolha e, dentro dela, um grão de poeira mais velho que o Sol.",
+   "rarity": "epic"
+  },
+  {
+   "id": "ring_pearl",
+   "name": {
+    "pt": "Pérola de Anel",
+    "en": "Ring Pearl"
+   },
+   "color": "#F8F4E8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "saturn"
+   ],
+   "use": "Giroscópio da gravidade artificial: liga o peso normal dentro de naves e estações.",
+   "look": "Pérola branca com um anel fininho que nunca para de girar em volta.",
+   "rarity": "epic"
+  },
+  {
+   "id": "cryo_orchid",
+   "name": {
+    "pt": "Orquídea Criogênica",
+    "en": "Cryo Orchid"
+   },
+   "color": "#B0A0F8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "titan"
+   ],
+   "use": "Base do soro de recuperação: salva quem morreria de frio, pressão ou radiação, uma vez.",
+   "look": "Flor de pétalas de vidro alaranjado com miolo azul que solta frio.",
+   "rarity": "epic"
+  },
+  {
+   "id": "geyser_heart",
+   "name": {
+    "pt": "Coração de Gêiser",
+    "en": "Geyser Heart"
+   },
+   "color": "#80E0F8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "enceladus"
+   ],
+   "use": "Motor de pulso da mochila a jato, que se recarrega com gelo.",
+   "look": "Esfera de água morna que não congela, com um jato em miniatura subindo e descendo dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "ridge_relic",
+   "name": {
+    "pt": "Relíquia da Muralha",
+    "en": "Ridge Relic"
+   },
+   "color": "#808080",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "iapetus"
+   ],
+   "use": "Peça central da bússola do portal: mantém a rota certa dentro do buraco de minhoca.",
+   "look": "Chave sem dentes, metade preta e metade branca, que se encaixa em tudo e não abre nada daqui.",
+   "rarity": "epic"
+  },
+  {
+   "id": "storm_sapphire",
+   "name": {
+    "pt": "Safira da Tempestade",
+    "en": "Storm Sapphire"
+   },
+   "color": "#2C58E0",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "uranus"
+   ],
+   "use": "Bússola que não erra em campo magnético nenhum, peça do painel da nave de nível 5.",
+   "look": "Safira azul-escura com um raio branco congelado dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "verona_crystal",
+   "name": {
+    "pt": "Cristal de Verona",
+    "en": "Verona Crystal"
+   },
+   "color": "#E8A0C8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "miranda"
+   ],
+   "use": "Lente dupla do amortecedor de inércia: a nave freia sem jogar ninguém na parede.",
+   "look": "Dois cristais lilás gêmeos crescendo um para o outro, sem se tocar.",
+   "rarity": "epic"
+  },
+  {
+   "id": "abyss_blue",
+   "name": {
+    "pt": "Azul do Abismo",
+    "en": "Abyss Blue"
+   },
+   "color": "#1030A8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "neptune"
+   ],
+   "use": "Tinta viva do casco: escudo que fica mais forte quanto mais rápido a nave vai.",
+   "look": "Gota de azul tão fundo que as bordas do quadro parecem claras em volta.",
+   "rarity": "epic"
+  },
+  {
+   "id": "retrograde_stone",
+   "name": {
+    "pt": "Pedra Retrógrada",
+    "en": "Retrograde Stone"
+   },
+   "color": "#D8B0A8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "triton"
+   ],
+   "use": "Giroscópio de reversão: a nave inverte o sentido sem gastar combustível de freio.",
+   "look": "Seixo rosa e preto em espiral; a espiral gira devagar para o lado errado.",
+   "rarity": "epic"
+  },
+  {
+   "id": "pluto_heart",
+   "name": {
+    "pt": "Coração de Plutão",
+    "en": "Pluto Heart"
+   },
+   "color": "#F0D0C0",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "pluto"
+   ],
+   "use": "Farol de casa: presente dentro da nave, aponta sempre para a última cama em que você dormiu, mesmo com o mapa morto.",
+   "look": "Coração irregular de gelo creme com luz quente que pulsa no centro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "ferryman_coin",
+   "name": {
+    "pt": "Moeda do Barqueiro",
+    "en": "Ferryman's Coin"
+   },
+   "color": "#A07830",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "charon"
+   ],
+   "use": "Gasta sozinha na hora da morte: em vez de perder tudo, você acorda no barco, com seus itens, a caminho do último porto seguro. Uma vez por moeda.",
+   "look": "Moeda escura gasta, barco de um lado e um rosto apagado do outro, borda vermelha.",
+   "rarity": "epic"
+  },
+  {
+   "id": "origin_stone",
+   "name": {
+    "pt": "Pedra da Origem",
+    "en": "Origin Stone"
+   },
+   "color": "#B08870",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "kuiper_belt"
+   ],
+   "use": "Semente do motor de dobra: a parte mais antiga da nave de nível 5.",
+   "look": "Duas pedrinhas fundidas, uma vermelha e uma creme, com um anel claro entre elas.",
+   "rarity": "epic"
+  },
+  {
+   "id": "ninth_ember",
+   "name": {
+    "pt": "Brasa Nona",
+    "en": "Ninth Ember"
+   },
+   "color": "#E05018",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "planet_nine"
+   ],
+   "use": "Coração de base eterna: luz e calor sem combustível em qualquer mundo, para nunca precisar voltar.",
+   "look": "Brasa laranja em forma de noz, com nove rachaduras claras.",
+   "rarity": "epic"
+  },
+  {
+   "id": "corona_thread",
+   "name": {
+    "pt": "Fio da Coroa",
+    "en": "Corona Thread"
+   },
+   "color": "#FFE070",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "sun"
+   ],
+   "use": "Fio da vela estelar e da bobina do motor de dobra: nunca derrete nem perde força.",
+   "look": "Fio branco-dourado enrolado em si, flutuando sem encostar em nada.",
+   "rarity": "epic"
+  },
+  {
+   "id": "flare_heart",
+   "name": {
+    "pt": "Coração da Erupção",
+    "en": "Flare Heart"
+   },
+   "color": "#FF3018",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "proxima_b"
+   ],
+   "use": "Capacitor do motor de dobra: guarda a carga de um salto inteiro.",
+   "look": "Semente preta rachada com luz vermelha batendo como coração.",
+   "rarity": "epic"
+  },
+  {
+   "id": "sevenfold_prism",
+   "name": {
+    "pt": "Prisma dos Sete",
+    "en": "Sevenfold Prism"
+   },
+   "color": "#C0F0E8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "trappist_1e"
+   ],
+   "use": "Lente do mapa estelar completo: mostra sistemas gerados num raio de 50 anos-luz.",
+   "look": "Prisma com sete faces, cada uma da cor de um mundo.",
+   "rarity": "epic"
+  },
+  {
+   "id": "tide_pearl",
+   "name": {
+    "pt": "Pérola da Maré",
+    "en": "Tide Pearl"
+   },
+   "color": "#70C8D8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "trappist_1f"
+   ],
+   "use": "Núcleo do amortecedor de inércia: a nave de nível 5 vira sem matar quem está em pé.",
+   "look": "Pérola verde com uma linha de água que sobe e desce dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "double_dawn_gem",
+   "name": {
+    "pt": "Gema da Aurora Dupla",
+    "en": "Double Dawn Gem"
+   },
+   "color": "#FFA060",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "twinshade"
+   ],
+   "use": "Cristal do holofote duplo e do escudo de calor da nave de nível 5.",
+   "look": "Losango cortado ao meio: metade laranja, metade carmim.",
+   "rarity": "epic"
+  },
+  {
+   "id": "star_carbon",
+   "name": {
+    "pt": "Carbono de Estrela",
+    "en": "Star Carbon"
+   },
+   "color": "#E0F8FF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "janssen"
+   ],
+   "use": "Ponta da broca de nível 6 e bico do motor estelar.",
+   "look": "Diamante preto com estrela branca de seis pontas que se move com a luz.",
+   "rarity": "epic"
+  },
+  {
+   "id": "exotic_glass",
+   "name": {
+    "pt": "Vidro Exótico",
+    "en": "Exotic Glass"
+   },
+   "color": "#3C70FF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "hd_189733_b"
+   ],
+   "use": "Janelas e casco da nave de nível 6: não racha com maré de buraco negro.",
+   "look": "Lasca azul que mostra atrás dela uma paisagem um pouco diferente da real.",
+   "rarity": "epic"
+  },
+  {
+   "id": "supernova_seed",
+   "name": {
+    "pt": "Semente de Supernova",
+    "en": "Supernova Seed"
+   },
+   "color": "#FF7038",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "farewell"
+   ],
+   "use": "Acendimento do reator estelar portátil, energia para uma base inteira.",
+   "look": "Noz dourada com rachadura azul e um sol minúsculo dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "white_ember",
+   "name": {
+    "pt": "Brasa Branca",
+    "en": "White Ember"
+   },
+   "color": "#F8FCFF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "sirius_mirror"
+   ],
+   "use": "Fonte de calor que não acaba: núcleo do aquecedor e do forno estelar.",
+   "look": "Grão branco com cruz de luz de quatro pontas.",
+   "rarity": "epic"
+  },
+  {
+   "id": "still_second",
+   "name": {
+    "pt": "Segundo Parado",
+    "en": "Still Second"
+   },
+   "color": "#B8D8C8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "shallows"
+   ],
+   "use": "Peça da `chrono_anchor` avançada: escolhe quais máquinas recebem o salto. Também congela 1 forno ou planta sem prazo.",
+   "look": "Gota d'água parada no meio da queda.",
+   "rarity": "epic"
+  },
+  {
+   "id": "frozen_breath",
+   "name": {
+    "pt": "Sopro Congelado",
+    "en": "Frozen Breath"
+   },
+   "color": "#D0ECFC",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "hardcloud"
+   ],
+   "use": "Cápsula de hibernação: pular uma viagem longa ou esperar uma noite inteira em segurança.",
+   "look": "Baforada branca presa numa bolha de vidro, ainda se mexendo.",
+   "rarity": "epic"
+  },
+  {
+   "id": "first_seed",
+   "name": {
+    "pt": "Primeira Semente",
+    "en": "First Seed"
+   },
+   "color": "#90C850",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "daybreak"
+   ],
+   "use": "Plantada em qualquer mundo com pressão acima de 0, cria bolha de ar respirável de 12 blocos enquanto for regada. Uma por bolha.",
+   "look": "Semente verde simples, com brilho dourado bem fraco.",
+   "rarity": "epic"
+  },
+  {
+   "id": "restless_core",
+   "name": {
+    "pt": "Núcleo Inquieto",
+    "en": "Restless Core"
+   },
+   "color": "#8060E8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "poltergeist"
+   ],
+   "use": "Gera gravidade artificial em nave e estação num raio de 24 blocos.",
+   "look": "Esfera violeta que nunca toca na mão: flutua 2 pixels acima do espaço do inventário.",
+   "rarity": "epic"
+  },
+  {
+   "id": "singularity_shard",
+   "name": {
+    "pt": "Lasca de Singularidade",
+    "en": "Singularity Shard"
+   },
+   "color": "#181018",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gargantua_hole"
+   ],
+   "use": "Coração do motor profundo da Ciranda (melhoria depois de pronta) e chave da Estante Sem Fim.",
+   "look": "Lasca preta sem brilho; os pixels vizinhos do inventário parecem puxados para ela.",
+   "rarity": "epic"
+  },
+  {
+   "id": "closed_loop",
+   "name": {
+    "pt": "Laço Fechado",
+    "en": "Closed Loop"
+   },
+   "color": "#FFD890",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "endless_shelf"
+   ],
+   "use": "Bússola que sempre aponta para a primeira cama, de qualquer sistema, mesmo com o mapa desligado.",
+   "look": "Anel de fio dourado sem começo nem ponta, girando sobre si.",
+   "rarity": "epic"
+  },
+  {
+   "id": "deimos_pebble",
+   "name": {
+    "pt": "Pedrinha de Deimos",
+    "en": "Deimos Pebble"
+   },
+   "color": "#A09080",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "deimos"
+   ],
+   "use": "Não serve para fabricar nada. Na mão ou na moldura, ela gira e aponta para o último lugar onde você dormiu, mesmo a anos-luz.",
+   "look": "Seixo cor de pêssego, liso, com uma marquinha em forma de sorriso.",
+   "rarity": "epic"
+  },
+  {
+   "id": "deuterium_canister",
+   "name": {
+    "pt": "Cilindro de Deutério",
+    "en": "Deuterium Canister"
+   },
+   "color": "#B0A0F0",
+   "group": "útil",
+   "stack": 64,
+   "from": [
+    "jupiter"
+   ]
+  },
+  {
+   "id": "acid_bucket",
+   "name": {
+    "pt": "Balde de Ácido",
+    "en": "Acid Bucket"
+   },
+   "color": "#C8D040",
+   "group": "útil",
+   "stack": 1,
+   "from": [
+    "venus"
+   ]
+  },
+  {
+   "id": "methane_bucket",
+   "name": {
+    "pt": "Balde de Metano",
+    "en": "Methane Bucket"
+   },
+   "color": "#C08840",
+   "group": "útil",
+   "stack": 1,
+   "from": [
+    "titan"
+   ]
+  },
+  {
+   "id": "carbon_magma_bucket",
+   "name": {
+    "pt": "Balde de Magma de Carbono",
+    "en": "Carbon Magma Bucket"
+   },
+   "color": "#FF5818",
+   "group": "útil",
+   "stack": 1,
+   "from": [
+    "janssen"
+   ]
+  },
+  {
+   "id": "star_chart_fragment",
+   "name": {
+    "pt": "Fragmento de Carta Estelar",
+    "en": "Star Chart Fragment"
+   },
+   "color": "#3C5CA8",
+   "group": "útil",
+   "stack": 64,
+   "from": [
+    "asteroid_belt",
+    "callisto",
+    "ceres",
+    "charon",
+    "daybreak",
+    "deimos",
+    "draugr",
+    "enceladus",
+    "endless_shelf",
+    "europa",
+    "farewell",
+    "ganymede",
+    "gargantua_hole",
+    "hardcloud",
+    "hd_189733_b",
+    "iapetus",
+    "io",
+    "janssen",
+    "jupiter",
+    "kuiper_belt",
+    "mars",
+    "mercury",
+    "miranda",
+    "moon",
+    "neptune",
+    "phobos",
+    "planet_nine",
+    "pluto",
+    "poltergeist",
+    "proxima_b",
+    "saturn",
+    "shallows",
+    "sirius_mirror",
+    "sun",
+    "titan",
+    "trappist_1e",
+    "trappist_1f",
+    "triton",
+    "twinshade",
+    "uranus",
+    "venus"
+   ]
+  },
+  {
+   "id": "signal_recorder",
+   "name": {
+    "pt": "Gravador de Sinal",
+    "en": "Signal Recorder"
+   },
+   "color": "#58685C",
+   "group": "útil",
+   "stack": 64,
+   "from": [
+    "callisto",
+    "ceres",
+    "draugr",
+    "farewell",
+    "hardcloud",
+    "hd_189733_b",
+    "iapetus",
+    "jupiter",
+    "kuiper_belt",
+    "moon",
+    "phobos",
+    "proxima_b",
+    "saturn",
+    "sun",
+    "titan",
+    "triton"
+   ]
+  },
+  {
+   "id": "dobra_crystal",
+   "name": {
+    "pt": "Cristal de Dobra",
+    "en": "Warp Crystal"
+   },
+   "color": "#9B5CFF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Combustível do salto entre estrelas. Um cristal = um salto de até 80 anos-luz.",
+   "look": "Prisma violeta com um risco preto no meio que nunca aponta para o mesmo lado.",
+   "rarity": "epic"
+  },
+  {
+   "id": "strange_matter",
+   "name": {
+    "pt": "Matéria Estranha",
+    "en": "Strange Matter"
+   },
+   "color": "#E8F0FF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Motor profundo da Ciranda (melhoria depois de pronta) e gerador que não apaga.",
+   "look": "Bolinha preta com contorno que troca de cor, tremendo sem sair do lugar.",
+   "rarity": "epic"
+  },
+  {
+   "id": "frozen_light",
+   "name": {
+    "pt": "Luz Congelada",
+    "en": "Frozen Light"
+   },
+   "color": "#FFE9A0",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Tela do mapa que funciona sem energia.",
+   "look": "Fio dourado parado no ar, dentro de gelo transparente.",
+   "rarity": "epic"
+  },
+  {
+   "id": "degenerate_diamond",
+   "name": {
+    "pt": "Diamante Degenerado",
+    "en": "Degenerate Diamond"
+   },
+   "color": "#CFEFFF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Ponta de broca que não gasta.",
+   "look": "Octaedro azul-branco pequeno demais para o peso que tem.",
+   "rarity": "epic"
+  },
+  {
+   "id": "star_seed",
+   "name": {
+    "pt": "Semente de Estrela",
+    "en": "Star Seed"
+   },
+   "color": "#FFF6D0",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Acende um sol portátil para estufa e base.",
+   "look": "Caroço branco quente com casca rachada.",
+   "rarity": "epic"
+  },
+  {
+   "id": "helium_flash_gem",
+   "name": {
+    "pt": "Gema do Clarão",
+    "en": "Helium Flash Gem"
+   },
+   "color": "#FF8A3C",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Reserva de energia: descarrega tudo de uma vez para fugir.",
+   "look": "Esfera cor de brasa com um clarão que dá volta por dentro.",
+   "rarity": "epic"
+  },
+  {
+   "id": "twin_sun_opal",
+   "name": {
+    "pt": "Opala dos Dois Sóis",
+    "en": "Twin Sun Opal"
+   },
+   "color": "#FFB87A",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Lente do painel solar duplo.",
+   "look": "Opala com metade azul e metade laranja; as metades giram conforme a hora.",
+   "rarity": "epic"
+  },
+  {
+   "id": "living_alloy",
+   "name": {
+    "pt": "Liga Viva",
+    "en": "Living Alloy"
+   },
+   "color": "#D8E0EA",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Casco que se conserta sozinho durante o voo.",
+   "look": "Gota prateada com ondas em círculo.",
+   "rarity": "epic"
+  },
+  {
+   "id": "singing_shard",
+   "name": {
+    "pt": "Lasca Cantora",
+    "en": "Singing Shard"
+   },
+   "color": "#5CE8D8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Rádio que alcança outro sistema.",
+   "look": "Lasca turquesa que vibra e borra o contorno em 1 pixel.",
+   "rarity": "epic"
+  },
+  {
+   "id": "titan_marrow",
+   "name": {
+    "pt": "Medula de Titã",
+    "en": "Titan Marrow"
+   },
+   "color": "#C23A4A",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Módulo de traje que recupera vida devagar.",
+   "look": "Favo vermelho-escuro com luz pulsando a cada 2 s.",
+   "rarity": "epic"
+  },
+  {
+   "id": "void_amber",
+   "name": {
+    "pt": "Âmbar do Vazio",
+    "en": "Void Amber"
+   },
+   "color": "#5A3A20",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Guarda um bicho pequeno vivo, para levar a outro mundo.",
+   "look": "Âmbar preto; contra a luz, aparece um inseto que não existe em lugar nenhum.",
+   "rarity": "epic"
+  },
+  {
+   "id": "gravity_lens",
+   "name": {
+    "pt": "Lente de Gravidade",
+    "en": "Gravity Lens"
+   },
+   "color": "#A8C8FF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Piso de gravidade ajustável para nave e estação.",
+   "look": "Disco transparente que entorta o que está atrás.",
+   "rarity": "epic"
+  },
+  {
+   "id": "feather_stone",
+   "name": {
+    "pt": "Pedra-Pena",
+    "en": "Feather Stone"
+   },
+   "color": "#F0EAD8",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Bota de planar e plataforma sem apoio.",
+   "look": "Pedra clara cheia de furos, com sombra maior do que ela.",
+   "rarity": "epic"
+  },
+  {
+   "id": "storm_core",
+   "name": {
+    "pt": "Coração de Tempestade",
+    "en": "Storm Core"
+   },
+   "color": "#B06CFF",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Arma de arco elétrico e bateria grande.",
+   "look": "Nó de luz roxa preso num anel de vidro torcido.",
+   "rarity": "epic"
+  },
+  {
+   "id": "mapmaker_heart",
+   "name": {
+    "pt": "Coração de Cartógrafo",
+    "en": "Mapmaker Heart"
+   },
+   "color": "#FFD36A",
+   "group": "raro",
+   "stack": 16,
+   "from": [
+    "gerados"
+   ],
+   "use": "Refaz o mapa perdido: mostra os 27 setores em volta.",
+   "look": "Caixinha de latão com uma estrela de luz que aponta para casa.",
+   "rarity": "epic"
+  },
+  {
+   "id": "woven_fur",
+   "name": {
+    "pt": "Pelo Mineral",
+    "en": "Mineral Fur"
+   },
+   "color": "#B8A890",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Forro térmico do traje.",
+   "tag": "space_fiber"
+  },
+  {
+   "id": "elastic_hide",
+   "name": {
+    "pt": "Couro Elástico",
+    "en": "Elastic Hide"
+   },
+   "color": "#C08878",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Selo de porta e juntas do traje.",
+   "tag": "space_fiber"
+  },
+  {
+   "id": "chitin_plate",
+   "name": {
+    "pt": "Placa de Casca",
+    "en": "Chitin Plate"
+   },
+   "color": "#6A5848",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Placa leve de armadura.",
+   "tag": "space_shell"
+  },
+  {
+   "id": "living_gravel",
+   "name": {
+    "pt": "Cascalho Vivo",
+    "en": "Living Gravel"
+   },
+   "color": "#888078",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Tijolo que se conserta sozinho.",
+   "tag": "space_shell"
+  },
+  {
+   "id": "bio_metal_scale",
+   "name": {
+    "pt": "Escama de Metal",
+    "en": "Metal Scale"
+   },
+   "color": "#B0B8C0",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Liga para casco de nave.",
+   "tag": "space_shell"
+  },
+  {
+   "id": "hard_wax",
+   "name": {
+    "pt": "Cera Dura",
+    "en": "Hard Wax"
+   },
+   "color": "#E8D088",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Isolante de fio e vela que não apaga."
+  },
+  {
+   "id": "hum_crystal",
+   "name": {
+    "pt": "Cristal que Zumbe",
+    "en": "Humming Crystal"
+   },
+   "color": "#80D8E8",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Peça de rádio e sensor."
+  },
+  {
+   "id": "never_ice_chip",
+   "name": {
+    "pt": "Lasca de Gelo Eterno",
+    "en": "Never-Ice Chip"
+   },
+   "color": "#C8F0FF",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Resfriador que não derrete."
+  },
+  {
+   "id": "flex_glass",
+   "name": {
+    "pt": "Vidro Flexível",
+    "en": "Flexible Glass"
+   },
+   "color": "#D8F0E8",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Janela que aguenta ressonância e impacto leve."
+  },
+  {
+   "id": "clear_membrane",
+   "name": {
+    "pt": "Membrana Clara",
+    "en": "Clear Membrane"
+   },
+   "color": "#E8E8F8",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Vela solar e balão.",
+   "tag": "space_fiber"
+  },
+  {
+   "id": "alien_meat",
+   "name": {
+    "pt": "Carne Estranha",
+    "en": "Strange Meat"
+   },
+   "color": "#B05068",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados",
+    "daybreak",
+    "enceladus",
+    "europa",
+    "ganymede",
+    "hardcloud",
+    "io",
+    "mars",
+    "miranda",
+    "moon",
+    "neptune",
+    "pluto",
+    "proxima_b",
+    "saturn",
+    "trappist_1f",
+    "triton",
+    "twinshade",
+    "venus"
+   ],
+   "use": "Comida; assar antes."
+  },
+  {
+   "id": "gland_glow",
+   "name": {
+    "pt": "Glândula de Luz",
+    "en": "Light Gland"
+   },
+   "color": "#A0F080",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Lâmpada fria e tinta luminosa.",
+   "tag": "living_light"
+  },
+  {
+   "id": "core_mote",
+   "name": {
+    "pt": "Faísca de Núcleo",
+    "en": "Core Mote"
+   },
+   "color": "#FFB850",
+   "group": "bicho gerado",
+   "stack": 64,
+   "from": [
+    "gerados"
+   ],
+   "use": "Peça de bateria.",
+   "tag": "living_light"
+  },
+  {
+   "id": "mission_log_belt",
+   "name": {
+    "pt": "Diário de Missão: Cinturão de Asteroides",
+    "en": "Mission Log: Asteroid Belt"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "asteroid_belt"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_asteroid_belt",
+   "name": {
+    "pt": "Sinfonia: Cinturão de Asteroides",
+    "en": "Symphony: Asteroid Belt"
+   },
+   "color": "#B0A088",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "asteroid_belt"
+   ],
+   "use": "O único disco deste mundo. Na janela que dá para o vazio, no asteroide habitado."
+  },
+  {
+   "id": "mission_log_callisto",
+   "name": {
+    "pt": "Diário de Missão: Calisto",
+    "en": "Mission Log: Callisto"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "callisto"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_callisto",
+   "name": {
+    "pt": "Sinfonia: Calisto",
+    "en": "Symphony: Callisto"
+   },
+   "color": "#C9D3D8",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "callisto"
+   ],
+   "use": "O único disco deste mundo. No bloco mais fundo do poço dos anais, onde ninguém falou por eras."
+  },
+  {
+   "id": "mission_log_ceres",
+   "name": {
+    "pt": "Diário de Missão: Ceres",
+    "en": "Mission Log: Ceres"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "ceres"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_ceres",
+   "name": {
+    "pt": "Sinfonia: Ceres",
+    "en": "Symphony: Ceres"
+   },
+   "color": "#F4F7F2",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "ceres"
+   ],
+   "use": "O único disco deste mundo. No topo do farol de sal, no lugar da lâmpada queimada."
+  },
+  {
+   "id": "mission_log_charon",
+   "name": {
+    "pt": "Diário de Missão: Caronte",
+    "en": "Mission Log: Charon"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "charon"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_charon",
+   "name": {
+    "pt": "Sinfonia: Caronte",
+    "en": "Symphony: Charon"
+   },
+   "color": "#8C8A8E",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "charon"
+   ],
+   "use": "O único disco deste mundo. Na ponta do píer que termina no nada."
+  },
+  {
+   "id": "mission_log_daybreak",
+   "name": {
+    "pt": "Diário de Missão: Alvorada",
+    "en": "Mission Log: Daybreak"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "daybreak"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_daybreak",
+   "name": {
+    "pt": "Sinfonia: Alvorada",
+    "en": "Symphony: Daybreak"
+   },
+   "color": "#7AB060",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "daybreak"
+   ],
+   "use": "O único disco deste mundo. Debaixo da segunda cama feita."
+  },
+  {
+   "id": "mission_log_deimos",
+   "name": {
+    "pt": "Diário de Missão: Deimos",
+    "en": "Mission Log: Deimos"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "deimos"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_deimos",
+   "name": {
+    "pt": "Sinfonia: Deimos",
+    "en": "Symphony: Deimos"
+   },
+   "color": "#EBD0B6",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "deimos"
+   ],
+   "use": "O único disco deste mundo. Embaixo da cadeira do pôr do sol."
+  },
+  {
+   "id": "mission_log_draugr",
+   "name": {
+    "pt": "Diário de Missão: Draugr",
+    "en": "Mission Log: Draugr"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "draugr"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_draugr",
+   "name": {
+    "pt": "Sinfonia: Draugr",
+    "en": "Symphony: Draugr"
+   },
+   "color": "#B4C0B4",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "draugr"
+   ],
+   "use": "O único disco deste mundo. Na parede dos tracinhos, no compasso do pulsar."
+  },
+  {
+   "id": "music_disc_earth",
+   "name": {
+    "pt": "Sinfonia: Terra",
+    "en": "Symphony: Earth"
+   },
+   "color": "#D8C890",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "kuiper_belt"
+   ],
+   "use": "O único disco deste mundo. Não está na Terra: está pregado na sonda que saúda, no Cinturão de Kuiper, indo embora para sempre. Quem se perdeu acha a música de casa no lugar mais longe dela."
+  },
+  {
+   "id": "mission_log_enceladus",
+   "name": {
+    "pt": "Diário de Missão: Encélado",
+    "en": "Mission Log: Enceladus"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "enceladus"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_enceladus",
+   "name": {
+    "pt": "Sinfonia: Encélado",
+    "en": "Symphony: Enceladus"
+   },
+   "color": "#EAF6FB",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "enceladus"
+   ],
+   "use": "O único disco deste mundo. Dentro da cúpula de neve; só entra quem voa num gêiser."
+  },
+  {
+   "id": "mission_log_endless_shelf",
+   "name": {
+    "pt": "Diário de Missão: Estante Sem Fim",
+    "en": "Mission Log: The Endless Shelf"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "endless_shelf"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_endless_shelf",
+   "name": {
+    "pt": "Sinfonia: Estante Sem Fim",
+    "en": "Symphony: The Endless Shelf"
+   },
+   "color": "#FFE4AC",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "endless_shelf"
+   ],
+   "use": "O único disco deste mundo. No meio do livro em branco: é a música do primeiro dia, tocada por você."
+  },
+  {
+   "id": "mission_log_europa",
+   "name": {
+    "pt": "Diário de Missão: Europa",
+    "en": "Mission Log: Europa"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "europa"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_europa",
+   "name": {
+    "pt": "Sinfonia: Europa",
+    "en": "Symphony: Europa"
+   },
+   "color": "#F2F8FA",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "europa"
+   ],
+   "use": "O único disco deste mundo. No fundo do poço, já embaixo d'água: o Cantor do Abismo conhece a melodia."
+  },
+  {
+   "id": "mission_log_farewell",
+   "name": {
+    "pt": "Diário de Missão: Adeus",
+    "en": "Mission Log: Farewell"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "farewell"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_farewell",
+   "name": {
+    "pt": "Sinfonia: Adeus",
+    "en": "Symphony: Farewell"
+   },
+   "color": "#F8D880",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "farewell"
+   ],
+   "use": "O único disco deste mundo. No último cofre do povo que se despediu."
+  },
+  {
+   "id": "mission_log_ganymede",
+   "name": {
+    "pt": "Diário de Missão: Ganimedes",
+    "en": "Mission Log: Ganymede"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "ganymede"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_ganymede",
+   "name": {
+    "pt": "Sinfonia: Ganimedes",
+    "en": "Symphony: Ganymede"
+   },
+   "color": "#4FE0A0",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "ganymede"
+   ],
+   "use": "O único disco deste mundo. No centro do anel magnético, flutuando."
+  },
+  {
+   "id": "mission_log_gargantua_hole",
+   "name": {
+    "pt": "Diário de Missão: Gargântua",
+    "en": "Mission Log: Gargantua"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "gargantua_hole"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_gargantua_hole",
+   "name": {
+    "pt": "Sinfonia: Gargântua",
+    "en": "Symphony: Gargantua"
+   },
+   "color": "#FFD08A",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "gargantua_hole"
+   ],
+   "use": "O único disco deste mundo. Na estação da espera longa, no meio dos recados acumulados."
+  },
+  {
+   "id": "mission_log_hardcloud",
+   "name": {
+    "pt": "Diário de Missão: Nuvem Dura",
+    "en": "Mission Log: Hardcloud"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "hardcloud"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_hardcloud",
+   "name": {
+    "pt": "Sinfonia: Nuvem Dura",
+    "en": "Symphony: Hardcloud"
+   },
+   "color": "#FAFCFC",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "hardcloud"
+   ],
+   "use": "O único disco deste mundo. No Posto do Relatório Bonito, atrás do relatório."
+  },
+  {
+   "id": "mission_log_hd_189733_b",
+   "name": {
+    "pt": "Diário de Missão: Vendaval de Vidro (HD 189733 b)",
+    "en": "Mission Log: Glassgale (HD 189733 b)"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "hd_189733_b"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_hd_189733_b",
+   "name": {
+    "pt": "Sinfonia: Vendaval de Vidro (HD 189733 b)",
+    "en": "Symphony: Glassgale (HD 189733 b)"
+   },
+   "color": "#C8ECFF",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "hd_189733_b"
+   ],
+   "use": "O único disco deste mundo. No vitral mais alto da torre; a chuva de vidro toca a mesma nota."
+  },
+  {
+   "id": "mission_log_iapetus",
+   "name": {
+    "pt": "Diário de Missão: Jápeto",
+    "en": "Mission Log: Iapetus"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "iapetus"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_iapetus",
+   "name": {
+    "pt": "Sinfonia: Jápeto",
+    "en": "Symphony: Iapetus"
+   },
+   "color": "#E9E4DA",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "iapetus"
+   ],
+   "use": "O único disco deste mundo. No acampamento do alto da Muralha, metade preto, metade branco."
+  },
+  {
+   "id": "mission_log_io",
+   "name": {
+    "pt": "Diário de Missão: Io",
+    "en": "Mission Log: Io"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "io"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_io",
+   "name": {
+    "pt": "Sinfonia: Io",
+    "en": "Symphony: Io"
+   },
+   "color": "#FBF2A8",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "io"
+   ],
+   "use": "O único disco deste mundo. Na bigorna da ilha-forja, quente demais para pegar sem luva térmica."
+  },
+  {
+   "id": "mission_log_janssen",
+   "name": {
+    "pt": "Diário de Missão: Janssen (55 Cancri e)",
+    "en": "Mission Log: Janssen (55 Cancri e)"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "janssen"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_janssen",
+   "name": {
+    "pt": "Sinfonia: Janssen (55 Cancri e)",
+    "en": "Symphony: Janssen (55 Cancri e)"
+   },
+   "color": "#FF9A28",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "janssen"
+   ],
+   "use": "O único disco deste mundo. No cofre do joalheiro, cortado em diamante."
+  },
+  {
+   "id": "mission_log_jupiter",
+   "name": {
+    "pt": "Diário de Missão: Júpiter",
+    "en": "Mission Log: Jupiter"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "jupiter"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_jupiter",
+   "name": {
+    "pt": "Sinfonia: Júpiter",
+    "en": "Symphony: Jupiter"
+   },
+   "color": "#EBD3AC",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "jupiter"
+   ],
+   "use": "O único disco deste mundo. Na sonda que ainda bipa, abaixo das nuvens de água."
+  },
+  {
+   "id": "mission_log_kuiper_belt",
+   "name": {
+    "pt": "Diário de Missão: Cinturão de Kuiper",
+    "en": "Mission Log: Kuiper Belt"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "kuiper_belt"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_kuiper_belt",
+   "name": {
+    "pt": "Sinfonia: Cinturão de Kuiper",
+    "en": "Symphony: Kuiper Belt"
+   },
+   "color": "#CFE6EE",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "kuiper_belt"
+   ],
+   "use": "O único disco deste mundo. No último farol, antes de não haver mais nada."
+  },
+  {
+   "id": "mission_log_mars",
+   "name": {
+    "pt": "Diário de Missão: Marte",
+    "en": "Mission Log: Mars"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "mars"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_mars",
+   "name": {
+    "pt": "Sinfonia: Marte",
+    "en": "Symphony: Mars"
+   },
+   "color": "#E0A070",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "mars"
+   ],
+   "use": "O único disco deste mundo. No toca-discos ao lado da horta de batatas, já no fim da faixa."
+  },
+  {
+   "id": "mission_log_mercury",
+   "name": {
+    "pt": "Diário de Missão: Mercúrio",
+    "en": "Mission Log: Mercury"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "mercury"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_mercury",
+   "name": {
+    "pt": "Sinfonia: Mercúrio",
+    "en": "Symphony: Mercury"
+   },
+   "color": "#F2A23A",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "mercury"
+   ],
+   "use": "O único disco deste mundo. No refúgio que anda na frente da luz, na parede do lado da sombra."
+  },
+  {
+   "id": "mission_log_miranda",
+   "name": {
+    "pt": "Diário de Missão: Miranda",
+    "en": "Mission Log: Miranda"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "miranda"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_miranda",
+   "name": {
+    "pt": "Sinfonia: Miranda",
+    "en": "Symphony: Miranda"
+   },
+   "color": "#D4DDE2",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "miranda"
+   ],
+   "use": "O único disco deste mundo. Entre as duas cadeiras da sacada."
+  },
+  {
+   "id": "mission_log_moon",
+   "name": {
+    "pt": "Diário de Missão: Lua",
+    "en": "Mission Log: Moon"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "moon"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_moon",
+   "name": {
+    "pt": "Sinfonia: Lua",
+    "en": "Symphony: Moon"
+   },
+   "color": "#BFC0C2",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "moon"
+   ],
+   "use": "O único disco deste mundo. Dentro do prato da antena, no Lado Oculto. A antena só ouvia uma coisa."
+  },
+  {
+   "id": "mission_log_neptune",
+   "name": {
+    "pt": "Diário de Missão: Netuno",
+    "en": "Mission Log: Neptune"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "neptune"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_neptune",
+   "name": {
+    "pt": "Sinfonia: Netuno",
+    "en": "Symphony: Neptune"
+   },
+   "color": "#8FB8F4",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "neptune"
+   ],
+   "use": "O único disco deste mundo. Sobre as teclas do órgão do capitão."
+  },
+  {
+   "id": "mission_log_phobos",
+   "name": {
+    "pt": "Diário de Missão: Fobos",
+    "en": "Mission Log: Phobos"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "phobos"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_phobos",
+   "name": {
+    "pt": "Sinfonia: Fobos",
+    "en": "Symphony: Phobos"
+   },
+   "color": "#8E7058",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "phobos"
+   ],
+   "use": "O único disco deste mundo. Aparece aos pés da laje negra só quando ela canta, no alinhamento."
+  },
+  {
+   "id": "mission_log_planet_nine",
+   "name": {
+    "pt": "Diário de Missão: Planeta Nove",
+    "en": "Mission Log: Planet Nine"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "planet_nine"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_planet_nine",
+   "name": {
+    "pt": "Sinfonia: Planeta Nove",
+    "en": "Symphony: Planet Nine"
+   },
+   "color": "#8C1F14",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "planet_nine"
+   ],
+   "use": "O único disco deste mundo. No Campo das Lanternas; só se vê com a sua luz apagada."
+  },
+  {
+   "id": "mission_log_pluto",
+   "name": {
+    "pt": "Diário de Missão: Plutão",
+    "en": "Mission Log: Pluto"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "pluto"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_pluto",
+   "name": {
+    "pt": "Sinfonia: Plutão",
+    "en": "Symphony: Pluto"
+   },
+   "color": "#F5ECDC",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "pluto"
+   ],
+   "use": "O único disco deste mundo. Na caixa de correio, endereçado a você."
+  },
+  {
+   "id": "mission_log_poltergeist",
+   "name": {
+    "pt": "Diário de Missão: Poltergeist",
+    "en": "Mission Log: Poltergeist"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "poltergeist"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_poltergeist",
+   "name": {
+    "pt": "Sinfonia: Poltergeist",
+    "en": "Symphony: Poltergeist"
+   },
+   "color": "#D8B8F0",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "poltergeist"
+   ],
+   "use": "O único disco deste mundo. No Quarto Quieto, o único lugar onde nada se mexe."
+  },
+  {
+   "id": "mission_log_proxima_b",
+   "name": {
+    "pt": "Diário de Missão: Próxima b",
+    "en": "Mission Log: Proxima b"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "proxima_b"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_proxima_b",
+   "name": {
+    "pt": "Sinfonia: Próxima b",
+    "en": "Symphony: Proxima b"
+   },
+   "color": "#E8704A",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "proxima_b"
+   ],
+   "use": "O único disco deste mundo. Preso na vela prateada, no alto da mata."
+  },
+  {
+   "id": "mission_log_saturn",
+   "name": {
+    "pt": "Diário de Missão: Saturno",
+    "en": "Mission Log: Saturn"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "saturn"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_saturn",
+   "name": {
+    "pt": "Sinfonia: Saturno",
+    "en": "Symphony: Saturn"
+   },
+   "color": "#E8EEF2",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "saturn"
+   ],
+   "use": "O único disco deste mundo. No salão vazio do hotel em roda, tocando para ninguém."
+  },
+  {
+   "id": "mission_log_shallows",
+   "name": {
+    "pt": "Diário de Missão: Mar Raso",
+    "en": "Mission Log: The Shallows"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "shallows"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_shallows",
+   "name": {
+    "pt": "Sinfonia: Mar Raso",
+    "en": "Symphony: The Shallows"
+   },
+   "color": "#E4E8DC",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "shallows"
+   ],
+   "use": "O único disco deste mundo. No mosteiro da onda, no degrau que só a maré baixa mostra."
+  },
+  {
+   "id": "mission_log_sirius_mirror",
+   "name": {
+    "pt": "Diário de Missão: Espelho",
+    "en": "Mission Log: Mirrorfall"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "sirius_mirror"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_sirius_mirror",
+   "name": {
+    "pt": "Sinfonia: Espelho",
+    "en": "Symphony: Mirrorfall"
+   },
+   "color": "#F4FAFF",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "sirius_mirror"
+   ],
+   "use": "O único disco deste mundo. Na estalagem da sombra, no balcão."
+  },
+  {
+   "id": "mission_log_sun",
+   "name": {
+    "pt": "Diário de Missão: Sol",
+    "en": "Mission Log: Sun"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "sun"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_sun",
+   "name": {
+    "pt": "Sinfonia: Sol",
+    "en": "Symphony: Sun"
+   },
+   "color": "#FFD45A",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "sun"
+   ],
+   "use": "O único disco deste mundo. Na casca que chegou perto demais do Sol, em órbita na Coroa."
+  },
+  {
+   "id": "mission_log_titan",
+   "name": {
+    "pt": "Diário de Missão: Titã",
+    "en": "Mission Log: Titan"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "titan"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_titan",
+   "name": {
+    "pt": "Sinfonia: Titã",
+    "en": "Symphony: Titan"
+   },
+   "color": "#E9B04E",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "titan"
+   ],
+   "use": "O único disco deste mundo. Dobrado dentro do paraquedas laranja."
+  },
+  {
+   "id": "mission_log_trappist_1e",
+   "name": {
+    "pt": "Diário de Missão: TRAPPIST-1e",
+    "en": "Mission Log: TRAPPIST-1e"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "trappist_1e"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_trappist_1e",
+   "name": {
+    "pt": "Sinfonia: TRAPPIST-1e",
+    "en": "Symphony: TRAPPIST-1e"
+   },
+   "color": "#FFB890",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "trappist_1e"
+   ],
+   "use": "O único disco deste mundo. No centro dos sete relógios, quando os sete planetas aparecem."
+  },
+  {
+   "id": "mission_log_trappist_1f",
+   "name": {
+    "pt": "Diário de Missão: TRAPPIST-1f",
+    "en": "Mission Log: TRAPPIST-1f"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "trappist_1f"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_trappist_1f",
+   "name": {
+    "pt": "Sinfonia: TRAPPIST-1f",
+    "en": "Symphony: TRAPPIST-1f"
+   },
+   "color": "#E8D890",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "trappist_1f"
+   ],
+   "use": "O único disco deste mundo. Na última casa da vila que boia."
+  },
+  {
+   "id": "mission_log_triton",
+   "name": {
+    "pt": "Diário de Missão: Tritão",
+    "en": "Mission Log: Triton"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "triton"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_triton",
+   "name": {
+    "pt": "Sinfonia: Tritão",
+    "en": "Symphony: Triton"
+   },
+   "color": "#F3CFC4",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "triton"
+   ],
+   "use": "O único disco deste mundo. Dentro do relógio que anda para trás; sai tocando ao contrário."
+  },
+  {
+   "id": "mission_log_twinshade",
+   "name": {
+    "pt": "Diário de Missão: Duas-Sombras",
+    "en": "Mission Log: Twinshade"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "twinshade"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_twinshade",
+   "name": {
+    "pt": "Sinfonia: Duas-Sombras",
+    "en": "Symphony: Twinshade"
+   },
+   "color": "#FFF6E8",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "twinshade"
+   ],
+   "use": "O único disco deste mundo. Ao lado da cadeira, no fim do pôr dos dois sóis."
+  },
+  {
+   "id": "mission_log_uranus",
+   "name": {
+    "pt": "Diário de Missão: Urano",
+    "en": "Mission Log: Uranus"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "uranus"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_uranus",
+   "name": {
+    "pt": "Sinfonia: Urano",
+    "en": "Symphony: Uranus"
+   },
+   "color": "#CDEFE8",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "uranus"
+   ],
+   "use": "O único disco deste mundo. Na torre deitada, encaixado de lado."
+  },
+  {
+   "id": "mission_log_venus",
+   "name": {
+    "pt": "Diário de Missão: Vênus",
+    "en": "Mission Log: Venus"
+   },
+   "color": "#C8B890",
+   "group": "diário",
+   "stack": 1,
+   "from": [
+    "venus"
+   ],
+   "use": "Livro curto com a história do lugar e uma dica de onde está o raro."
+  },
+  {
+   "id": "music_disc_venus",
+   "name": {
+    "pt": "Sinfonia: Vênus",
+    "en": "Symphony: Venus"
+   },
+   "color": "#F0C060",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "venus"
+   ],
+   "use": "O único disco deste mundo. No laboratório inclinado, preso na mesa para não escorregar."
+  },
+  {
+   "id": "music_disc_uncharted",
+   "name": {
+    "pt": "Sinfonia sem Mapa",
+    "en": "Uncharted Symphony"
+   },
+   "color": "#8060C0",
+   "group": "disco",
+   "stack": 1,
+   "from": [
+    "gerados"
+   ],
+   "use": "Guarda o id do mundo gerado de onde veio; a etiqueta mostra o nome dele e a cor do chão dele."
+  },
+  {
+   "id": "mission_data_orbit",
+   "name": {
+    "pt": "Dados de Órbita",
+    "en": "Orbit Data"
+   },
+   "color": "#3C7CC8",
+   "group": "dados",
+   "stack": 1,
+   "from": [
+    "sondas e satélites"
+   ],
+   "use": "Voltou de uma sonda ou satélite. É peça do computador da próxima nave: sem explorar antes, não se vai."
+  },
+  {
+   "id": "mission_data_inner",
+   "name": {
+    "pt": "Dados dos Mundos Internos",
+    "en": "Inner Worlds Data"
+   },
+   "color": "#C96F42",
+   "group": "dados",
+   "stack": 1,
+   "from": [
+    "sondas e satélites"
+   ],
+   "use": "Voltou de uma sonda ou satélite. É peça do computador da próxima nave: sem explorar antes, não se vai."
+  },
+  {
+   "id": "mission_data_outer",
+   "name": {
+    "pt": "Dados dos Mundos Externos",
+    "en": "Outer Worlds Data"
+   },
+   "color": "#D8B080",
+   "group": "dados",
+   "stack": 1,
+   "from": [
+    "sondas e satélites"
+   ],
+   "use": "Voltou de uma sonda ou satélite. É peça do computador da próxima nave: sem explorar antes, não se vai."
+  },
+  {
+   "id": "mission_data_edge",
+   "name": {
+    "pt": "Dados da Beira",
+    "en": "Edge Data"
+   },
+   "color": "#506CA8",
+   "group": "dados",
+   "stack": 1,
+   "from": [
+    "sondas e satélites"
+   ],
+   "use": "Voltou de uma sonda ou satélite. É peça do computador da próxima nave: sem explorar antes, não se vai."
+  },
+  {
+   "id": "mission_data_stars",
+   "name": {
+    "pt": "Dados das Estrelas",
+    "en": "Star Data"
+   },
+   "color": "#FFF0C8",
+   "group": "dados",
+   "stack": 1,
+   "from": [
+    "sondas e satélites"
+   ],
+   "use": "Voltou de uma sonda ou satélite. É peça do computador da próxima nave: sem explorar antes, não se vai."
+  },
+  {
+   "id": "star_sextant",
+   "name": {
+    "pt": "Sextante Estelar",
+    "en": "Star Sextant"
+   },
+   "color": "#C8A860",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Acha sua posição sem mapa: mirar 3 estrelas conhecidas, 20 s cada."
+  },
+  {
+   "id": "aerostat_platform",
+   "name": {
+    "pt": "Plataforma-Balão",
+    "en": "Aerostat Platform"
+   },
+   "color": "#F0E2C0",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Bloco que flutua em ar denso: chão para Vênus e gigantes."
+  },
+  {
+   "id": "pressure_module",
+   "name": {
+    "pt": "Módulo de Pressão",
+    "en": "Pressure Module"
+   },
+   "color": "#707C90",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Traje aguenta esmagamento."
+  },
+  {
+   "id": "tether_reel",
+   "name": {
+    "pt": "Carretel de Corda",
+    "en": "Tether Reel"
+   },
+   "color": "#E0A030",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Corda de 48 blocos presa ao traje e à nave."
+  },
+  {
+   "id": "refractory_module",
+   "name": {
+    "pt": "Módulo Refratário",
+    "en": "Refractory Module"
+   },
+   "color": "#E87830",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Traje aguenta Janssen e lava."
+  },
+  {
+   "id": "light_visor",
+   "name": {
+    "pt": "Viseira de Luz",
+    "en": "Light Visor"
+   },
+   "color": "#F8F0C0",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Protege do clarão do Espelho de Sírius."
+  },
+  {
+   "id": "diamond_net",
+   "name": {
+    "pt": "Rede de Diamante",
+    "en": "Diamond Net"
+   },
+   "color": "#A8ECF0",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Apara a chuva de diamante de Urano."
+  },
+  {
+   "id": "magnetic_trap",
+   "name": {
+    "pt": "Armadilha Magnética",
+    "en": "Magnetic Trap"
+   },
+   "color": "#4A5A7A",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Prende antimatéria e fios da coroa do Sol sem encostar."
+  },
+  {
+   "id": "plasma_collector",
+   "name": {
+    "pt": "Coletor de Plasma",
+    "en": "Plasma Collector"
+   },
+   "color": "#FFB02E",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Junta plasma solar no Ponto da Vela."
+  },
+  {
+   "id": "grav_anchor",
+   "name": {
+    "pt": "Âncora de Gravidade",
+    "en": "Gravity Anchor"
+   },
+   "color": "#283048",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Segura você perto de buraco negro e em onda gigante."
+  },
+  {
+   "id": "chrono_anchor",
+   "name": {
+    "pt": "Âncora do Tempo",
+    "en": "Chrono Anchor"
+   },
+   "color": "#B8D8C8",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Protege plantas e máquinas do salto de tempo."
+  },
+  {
+   "id": "companion_robot",
+   "name": {
+    "pt": "Prumo",
+    "en": "Prumo"
+   },
+   "color": "#A8AEB8",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Robô companheiro. Ficha em 02-REFERENCIAS.md."
+  },
+  {
+   "id": "black_box_navigator",
+   "name": {
+    "pt": "Cérebro de Bordo",
+    "en": "Onboard Brain"
+   },
+   "color": "#142A5C",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Melhoria de nave: guarda o mapa quando a energia cai. Uma falha a menos."
+  },
+  {
+   "id": "shield_generator",
+   "name": {
+    "pt": "Gerador de Escudo",
+    "en": "Shield Generator"
+   },
+   "color": "#5CF0A8",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Melhoria de nave: segura radiação e pedra pequena."
+  },
+  {
+   "id": "gravity_plate",
+   "name": {
+    "pt": "Placa de Gravidade",
+    "en": "Gravity Plate"
+   },
+   "color": "#F8F4E8",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Peso normal num raio de 12 blocos, em nave ou estação."
+  },
+  {
+   "id": "hibernation_pod",
+   "name": {
+    "pt": "Cápsula de Hibernação",
+    "en": "Hibernation Pod"
+   },
+   "color": "#E89020",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Pula viagem longa sem gastar ar nem comida."
+  },
+  {
+   "id": "home_beacon",
+   "name": {
+    "pt": "Farol de Casa",
+    "en": "Home Beacon"
+   },
+   "color": "#F0D0C0",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Aponta sempre para a última cama, mesmo com o mapa morto."
+  },
+  {
+   "id": "wormhole_compass",
+   "name": {
+    "pt": "Bússola do Portal",
+    "en": "Wormhole Compass"
+   },
+   "color": "#808080",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Zera a chance de sair no ponto errado do buraco de minhoca."
+  },
+  {
+   "id": "solar_sail",
+   "name": {
+    "pt": "Vela Estelar",
+    "en": "Star Sail"
+   },
+   "color": "#FFE070",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Melhoria de nave: anda sem combustível e carrega um salto curto de graça em 3 dias parado perto de estrela."
+  },
+  {
+   "id": "deep_drive",
+   "name": {
+    "pt": "Motor Profundo",
+    "en": "Deep Drive"
+   },
+   "color": "#181018",
+   "group": "equipamento",
+   "stack": 1,
+   "from": [
+    "fabricado"
+   ],
+   "use": "Melhoria da Ciranda: salto de 800 vira 6000 anos-luz por cristal."
+  },
+  {
+   "id": "earthshine_scale",
+   "name": {
+    "pt": "Escama do Clarão",
+    "en": "Earthshine Scale"
+   },
+   "color": "#6C94D8",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "moon"
+   ],
+   "tag": "living_light",
+   "use": "Peça de bateria."
+  },
+  {
+   "id": "tube_glow",
+   "name": {
+    "pt": "Brilho de Tubo",
+    "en": "Tube Glow"
+   },
+   "color": "#F0B070",
+   "group": "luz",
+   "stack": 64,
+   "from": [
+    "moon"
+   ],
+   "tag": "living_light",
+   "use": "Peça de bateria."
+  },
+  {
+   "id": "desert_fur",
+   "name": {
+    "pt": "Pelo do Deserto",
+    "en": "Desert Fur"
+   },
+   "color": "#C87040",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "mars"
+   ],
+   "tag": "space_fiber",
+   "use": "Vela solar e balão."
+  },
+  {
+   "id": "canyon_hide",
+   "name": {
+    "pt": "Couro Listrado",
+    "en": "Striped Hide"
+   },
+   "color": "#A85838",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "mars"
+   ],
+   "tag": "space_fiber",
+   "use": "Vela solar e balão."
+  },
+  {
+   "id": "storm_feather",
+   "name": {
+    "pt": "Pena da Tempestade",
+    "en": "Storm Feather"
+   },
+   "color": "#2C2428",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "mars"
+   ],
+   "tag": "space_fiber",
+   "use": "Vela solar e balão."
+  },
+  {
+   "id": "galena_wool",
+   "name": {
+    "pt": "Lã de Chumbo",
+    "en": "Galena Wool"
+   },
+   "color": "#B8BCC8",
+   "group": "fibra",
+   "stack": 64,
+   "from": [
+    "venus"
+   ],
+   "tag": "space_fiber",
+   "use": "Vela solar e balão."
+  },
+  {
+   "id": "resonant_copper",
+   "name": {
+    "pt": "Cobre Ressonante",
+    "en": "Resonant Copper"
+   },
+   "color": "#4C8C78",
+   "group": "metal bruto",
+   "stack": 64,
+   "use": "Antenas e rádios de longo alcance.",
+   "from": [
+    "tarval"
+   ]
+  },
+  {
+   "id": "hush_silver",
+   "name": {
+    "pt": "Prata Muda",
+    "en": "Hush Silver"
+   },
+   "color": "#8C8894",
+   "group": "metal bruto",
+   "stack": 64,
+   "use": "Forro que esconde máquina: não dá sinal para os Tarv.",
+   "from": [
+    "tarval"
+   ]
+  },
+  {
+   "id": "felt_dust",
+   "name": {
+    "pt": "Pó de Feltro",
+    "en": "Felt Dust"
+   },
+   "color": "#6A5470",
+   "group": "fibra",
+   "stack": 64,
+   "use": "Entra no lugar da lã em `pressure_fabric` e `thermal_fabric`.",
+   "from": [
+    "tarval"
+   ],
+   "tag": "space_fiber"
+  },
+  {
+   "id": "first_answer",
+   "name": {
+    "pt": "Primeira Resposta",
+    "en": "First Answer"
+   },
+   "color": "#E8B070",
+   "group": "raro",
+   "stack": 16,
+   "use": "Fala com os Tarv: uma vez por invasão, manda todos embora sem luta.",
+   "from": [
+    "tarval"
+   ],
+   "rarity": "epic",
+   "look": "Diapasão de cobre com uma ponta branca que treme sozinha."
+  },
+  {
+   "id": "music_disc_tarval",
+   "name": {
+    "pt": "Sinfonia: Tarval",
+    "en": "Symphony: Tarval"
+   },
+   "color": "#C88A4A",
+   "group": "disco",
+   "stack": 1,
+   "use": "O único disco deste mundo. Na base da Primeira Torre: a resposta que faltava, 72 segundos.",
+   "from": [
+    "tarval"
+   ]
+  },
+  {
+   "id": "elder_acorn",
+   "name": {
+    "pt": "Noz Anciã",
+    "en": "Elder Acorn"
+   },
+   "color": "#8A5C30",
+   "group": "raro",
+   "stack": 16,
+   "use": "Plantada em qualquer mundo com ar, cresce uma árvore-barril que nunca morre e marca o ponto de renascer daquele mundo.",
+   "from": [
+    "kepler_452b"
+   ],
+   "rarity": "epic",
+   "look": "Noz marrom larga com um anel dourado na ponta."
+  },
+  {
+   "id": "amber_honey",
+   "name": {
+    "pt": "Mel de Âmbar",
+    "en": "Amber Honey"
+   },
+   "color": "#F0A030",
+   "group": "raro",
+   "stack": 16,
+   "use": "Cura tudo e dá 10 minutos sem fome; uma gota faz qualquer planta crescer inteira.",
+   "from": [
+    "kepler_442b"
+   ],
+   "rarity": "epic",
+   "look": "Gota de mel sólida com uma luz dentro."
+  },
+  {
+   "id": "hearth_pearl",
+   "name": {
+    "pt": "Pérola-Lareira",
+    "en": "Hearth Pearl"
+   },
+   "color": "#E07040",
+   "group": "raro",
+   "stack": 16,
+   "use": "No bolso, mantém você em temperatura boa em qualquer mundo de -150 a 60 °C, sem gastar bateria.",
+   "from": [
+    "kepler_186f"
+   ],
+   "rarity": "epic",
+   "look": "Pérola laranja com brasa girando dentro."
+  },
+  {
+   "id": "still_feather",
+   "name": {
+    "pt": "Pena Parada",
+    "en": "Still Feather"
+   },
+   "color": "#A0A4A8",
+   "group": "raro",
+   "stack": 16,
+   "use": "Na mão, corta o vento em volta e deixa planar 60 blocos sem élitro.",
+   "from": [
+    "toi_700d"
+   ],
+   "rarity": "epic",
+   "look": "Pena cinza que não se mexe nunca, nem na mão."
+  },
+  {
+   "id": "night_eye",
+   "name": {
+    "pt": "Olho da Noite",
+    "en": "Night Eye"
+   },
+   "color": "#48C0A0",
+   "group": "raro",
+   "stack": 16,
+   "use": "No capacete, dá visão no escuro para sempre e mostra bichos quentes através de parede fina.",
+   "from": [
+    "teegarden_b"
+   ],
+   "rarity": "epic",
+   "look": "Esfera preta com íris verde-água."
+  },
+  {
+   "id": "whale_song_shell",
+   "name": {
+    "pt": "Concha de Baleia",
+    "en": "Whale Song Shell"
+   },
+   "color": "#7C8C94",
+   "group": "raro",
+   "stack": 16,
+   "use": "Tocada debaixo d'água, chama uma baleia que carrega você e a carga para onde olhar.",
+   "from": [
+    "kepler_62f"
+   ],
+   "rarity": "epic",
+   "look": "Concha comprida, cinza por fora e laranja por dentro."
+  },
+  {
+   "id": "music_disc_kepler_452b",
+   "name": {
+    "pt": "Sinfonia: Kepler-452 b",
+    "en": "Symphony: Kepler-452 b"
+   },
+   "color": "#A88A5C",
+   "group": "disco",
+   "stack": 1,
+   "use": "O único disco deste mundo. Enterrado no centro do Anel dos Velhos.",
+   "from": [
+    "kepler_452b"
+   ]
+  },
+  {
+   "id": "music_disc_kepler_442b",
+   "name": {
+    "pt": "Sinfonia: Kepler-442 b",
+    "en": "Symphony: Kepler-442 b"
+   },
+   "color": "#D89048",
+   "group": "disco",
+   "stack": 1,
+   "use": "O único disco deste mundo. Na estante mais alta da Biblioteca do Brejo.",
+   "from": [
+    "kepler_442b"
+   ]
+  },
+  {
+   "id": "music_disc_kepler_186f",
+   "name": {
+    "pt": "Sinfonia: Kepler-186 f",
+    "en": "Symphony: Kepler-186 f"
+   },
+   "color": "#C88C94",
+   "group": "disco",
+   "stack": 1,
+   "use": "O único disco deste mundo. Na cabine do Barco no Gelo.",
+   "from": [
+    "kepler_186f"
+   ]
+  },
+  {
+   "id": "music_disc_toi_700d",
+   "name": {
+    "pt": "Sinfonia: TOI-700 d",
+    "en": "Symphony: TOI-700 d"
+   },
+   "color": "#D8C088",
+   "group": "disco",
+   "stack": 1,
+   "use": "O único disco deste mundo. O Muro solta o disco quando a melodia toca certa.",
+   "from": [
+    "toi_700d"
+   ]
+  },
+  {
+   "id": "music_disc_teegarden_b",
+   "name": {
+    "pt": "Sinfonia: Teegarden b",
+    "en": "Symphony: Teegarden's Star b"
+   },
+   "color": "#6C3C30",
+   "group": "disco",
+   "stack": 1,
+   "use": "O único disco deste mundo. No pé do telescópio.",
+   "from": [
+    "teegarden_b"
+   ]
+  },
+  {
+   "id": "music_disc_kepler_62f",
+   "name": {
+    "pt": "Sinfonia: Kepler-62 f",
+    "en": "Symphony: Kepler-62 f"
+   },
+   "color": "#A8BCC0",
+   "group": "disco",
+   "stack": 1,
+   "use": "O único disco deste mundo. Pregado na tábua mais funda do Cais Virado.",
+   "from": [
+    "kepler_62f"
+   ]
+  },
+  {
+   "id": "condition_scanner",
+   "name": {
+    "pt": "Leitor de Condições",
+    "en": "Condition Scanner"
+   },
+   "color": "#4C8C78",
+   "group": "equipamento",
+   "stack": 1,
+   "use": "Lê o mundo em volta: gases, pressão, gravidade, dia e noite, radiação, campo magnético, minerais e formações, e explica por que os bichos dali são como são.",
+   "from": [
+    "earth"
+   ],
+   "look": "Caixa de latão com ponteiros de verdade e uma vareta que sai de cima."
+  }
+ ]
+}

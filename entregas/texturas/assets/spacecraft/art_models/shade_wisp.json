@@ -1,0 +1,624 @@
+{
+ "texture": [
+  128,
+  64
+ ],
+ "bones": [
+  {
+   "name": "head",
+   "pivot": [
+    0,
+    2,
+    0
+   ],
+   "rotation": [
+    6,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -4,
+      -7,
+      -4
+     ],
+     "size": [
+      8,
+      7,
+      8
+     ],
+     "uv": [
+      64,
+      0
+     ]
+    },
+    {
+     "from": [
+      -3,
+      -6,
+      -3.5
+     ],
+     "size": [
+      6,
+      6,
+      1
+     ],
+     "uv": [
+      16,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hood_tip",
+   "parent": "head",
+   "pivot": [
+    0,
+    -5.4,
+    2.5
+   ],
+   "rotation": [
+    -14,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -3,
+      -1.5,
+      0
+     ],
+     "size": [
+      6,
+      4,
+      5
+     ],
+     "uv": [
+      27,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hood_tip_2",
+   "parent": "hood_tip",
+   "pivot": [
+    0,
+    0.3,
+    4.5
+   ],
+   "rotation": [
+    -34,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -1.5,
+      -1,
+      0
+     ],
+     "size": [
+      3,
+      2,
+      5
+     ],
+     "uv": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_back",
+   "pivot": [
+    0,
+    1.5,
+    3.5
+   ],
+   "rotation": [
+    13,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -5,
+      0,
+      0
+     ],
+     "size": [
+      10,
+      10,
+      0
+     ],
+     "uv": [
+      106,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_back_lower",
+   "parent": "veil_back",
+   "pivot": [
+    0,
+    10,
+    0
+   ],
+   "rotation": [
+    12,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -5,
+      0,
+      0
+     ],
+     "size": [
+      10,
+      11,
+      0
+     ],
+     "uv": [
+      100,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_side_r",
+   "pivot": [
+    -3.8,
+    1.5,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    11
+   ],
+   "cubes": [
+    {
+     "from": [
+      0,
+      0,
+      -4
+     ],
+     "size": [
+      0,
+      10,
+      8
+     ],
+     "uv": [
+      32,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_side_r_lower",
+   "parent": "veil_side_r",
+   "pivot": [
+    0,
+    10,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    8
+   ],
+   "cubes": [
+    {
+     "from": [
+      0,
+      0,
+      -4
+     ],
+     "size": [
+      0,
+      11,
+      8
+     ],
+     "uv": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_side_l",
+   "pivot": [
+    3.8,
+    1.5,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    -11
+   ],
+   "cubes": [
+    {
+     "from": [
+      0,
+      0,
+      -4
+     ],
+     "size": [
+      0,
+      10,
+      8
+     ],
+     "uv": [
+      48,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_side_l_lower",
+   "parent": "veil_side_l",
+   "pivot": [
+    0,
+    10,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    -8
+   ],
+   "cubes": [
+    {
+     "from": [
+      0,
+      0,
+      -4
+     ],
+     "size": [
+      0,
+      11,
+      8
+     ],
+     "uv": [
+      16,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_front_r",
+   "pivot": [
+    -5,
+    1.5,
+    -3.5
+   ],
+   "rotation": [
+    -12,
+    0,
+    3
+   ],
+   "cubes": [
+    {
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      3,
+      10,
+      0
+     ],
+     "uv": [
+      73,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_front_r_lower",
+   "parent": "veil_front_r",
+   "pivot": [
+    0,
+    10,
+    0
+   ],
+   "rotation": [
+    -9,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      3,
+      11,
+      0
+     ],
+     "uv": [
+      120,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_front_l",
+   "pivot": [
+    5,
+    1.5,
+    -3.5
+   ],
+   "rotation": [
+    -12,
+    0,
+    -3
+   ],
+   "cubes": [
+    {
+     "from": [
+      -3,
+      0,
+      0
+     ],
+     "size": [
+      3,
+      10,
+      0
+     ],
+     "uv": [
+      79,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "veil_front_l_lower",
+   "parent": "veil_front_l",
+   "pivot": [
+    0,
+    10,
+    0
+   ],
+   "rotation": [
+    -9,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -3,
+      0,
+      0
+     ],
+     "size": [
+      3,
+      11,
+      0
+     ],
+     "uv": [
+      100,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crystals",
+   "pivot": [
+    0,
+    11,
+    0
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "cubes": []
+  },
+  {
+   "name": "crystal_core",
+   "parent": "crystals",
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    25,
+    8
+   ],
+   "cubes": [
+    {
+     "from": [
+      -1.5,
+      -3.5,
+      -1.5
+     ],
+     "size": [
+      3,
+      7,
+      3
+     ],
+     "uv": [
+      61,
+      15
+     ]
+    },
+    {
+     "from": [
+      -0.5,
+      -5.5,
+      -0.5
+     ],
+     "size": [
+      1,
+      11,
+      1
+     ],
+     "uv": [
+      96,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crystal_1",
+   "parent": "crystals",
+   "pivot": [
+    0,
+    -3.5,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -0.5,
+      -2,
+      -4.5
+     ],
+     "size": [
+      1,
+      4,
+      1
+     ],
+     "uv": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crystal_2",
+   "parent": "crystals",
+   "pivot": [
+    0,
+    1.5,
+    0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -0.5,
+      -2,
+      -4.5
+     ],
+     "size": [
+      1,
+      4,
+      1
+     ],
+     "uv": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crystal_3",
+   "parent": "crystals",
+   "pivot": [
+    0,
+    -1,
+    0
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -0.5,
+      -2,
+      -4.5
+     ],
+     "size": [
+      1,
+      4,
+      1
+     ],
+     "uv": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "crystal_4",
+   "parent": "crystals",
+   "pivot": [
+    0,
+    3,
+    0
+   ],
+   "rotation": [
+    0,
+    270,
+    0
+   ],
+   "cubes": [
+    {
+     "from": [
+      -0.5,
+      -2,
+      -4.5
+     ],
+     "size": [
+      1,
+      4,
+      1
+     ],
+     "uv": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

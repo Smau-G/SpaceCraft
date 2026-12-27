@@ -1,0 +1,20 @@
+{
+    "vertex": "spacecraft:ceu",
+    "fragment": "spacecraft:sol",
+    "samplers": [],
+    "uniforms": [
+        { "name": "SkyMat", "type": "matrix4x4", "count": 16, "values": [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "HostC", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "HostGeo", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "HostAir", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "HostNear", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "HostSun", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "BodyC", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "BodyGeo", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "ColDark", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "ColMid", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "ColLight", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "Time", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Behind", "type": "float", "count": 1, "values": [ 0.0 ] }
+    ]
+}

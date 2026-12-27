@@ -1,0 +1,132 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 5,
+ "result": {
+  "id": "spacecraft:harpy",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "estrutura",
+   "ticks": 9600,
+   "energy": 400,
+   "items": [
+    {
+     "item": "spacecraft:macaw",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:aerospace_frame",
+     "count": 64
+    },
+    {
+     "item": "spacecraft:iridium_alloy_plate",
+     "count": 64
+    },
+    {
+     "item": "spacecraft:pressed_diamond",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "name": "motor de dobra",
+   "ticks": 12000,
+   "energy": 600,
+   "items": [
+    {
+     "item": "spacecraft:warp_coil",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:origin_stone",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:corona_thread",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "contenção",
+   "ticks": 7200,
+   "energy": 500,
+   "items": [
+    {
+     "item": "spacecraft:antimatter_cell",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:superionic_ice",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:magnetic_trap",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "casco",
+   "ticks": 6000,
+   "energy": 400,
+   "items": [
+    {
+     "item": "spacecraft:radiation_shielding",
+     "count": 64
+    },
+    {
+     "item": "spacecraft:nitrogen_ice",
+     "count": 64
+    },
+    {
+     "item": "spacecraft:red_tholin",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "name": "casa",
+   "ticks": 7200,
+   "energy": 300,
+   "items": [
+    {
+     "item": "spacecraft:life_support_core",
+     "count": 3
+    },
+    {
+     "item": "spacecraft:hydroponic_bay",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:fractured_quartz",
+     "count": 32
+    },
+    {
+     "item": "spacecraft:hibernation_pod",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 6000,
+   "energy": 500,
+   "items": [
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 16
+    },
+    {
+     "item": "spacecraft:storm_sapphire",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:mission_data_edge",
+     "count": 3
+    }
+   ]
+  }
+ ]
+}

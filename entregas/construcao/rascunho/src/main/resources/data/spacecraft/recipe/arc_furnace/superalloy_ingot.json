@@ -1,0 +1,26 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "spacecraft:nickel_ingot",
+   "count": 2
+  },
+  {
+   "item": "spacecraft:chromium_ingot",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:cobalt_ingot",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:superalloy_ingot",
+   "count": 3
+  }
+ ],
+ "ticks": 600,
+ "energy": 90
+}

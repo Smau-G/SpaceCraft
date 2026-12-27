@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "tag": "minecraft:iron_for_steel",
+   "count": 1
+  },
+  {
+   "tag": "spacecraft:carbon",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:steel_ingot",
+   "count": 1
+  }
+ ],
+ "ticks": 400,
+ "energy": 50
+}

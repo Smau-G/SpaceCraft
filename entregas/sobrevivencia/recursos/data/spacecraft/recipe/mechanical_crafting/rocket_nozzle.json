@@ -1,0 +1,24 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "  S  ",
+  " SCS ",
+  "SCCCS",
+  "S   S"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "C": {
+   "tag": "c:plates/copper"
+  }
+ },
+ "result": {
+  "id": "spacecraft:rocket_nozzle",
+  "count": 1
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 2,
+ "result": {
+  "id": "spacecraft:armadillo_rover",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "chassi",
+   "ticks": 800,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 12
+    },
+    {
+     "item": "spacecraft:electric_motor",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "rodas",
+   "ticks": 600,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:steel_plate",
+     "count": 18
+    },
+    {
+     "item": "spacecraft:copper_wire",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "name": "casca",
+   "ticks": 800,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:aluminum_plate",
+     "count": 16
+    },
+    {
+     "tag": "spacecraft:space_fiber",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:oxygen_filter",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "energia",
+   "ticks": 400,
+   "energy": 60,
+   "items": [
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:solar_cell",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:advanced_circuit",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 5,
+ "result": {
+  "id": "spacecraft:dandelion_probe",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "corpo",
+   "ticks": 2400,
+   "energy": 300,
+   "items": [
+    {
+     "item": "spacecraft:carbon_fiber",
+     "count": 12
+    },
+    {
+     "item": "spacecraft:iridium_alloy_plate",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "salto",
+   "ticks": 3000,
+   "energy": 300,
+   "items": [
+    {
+     "item": "spacecraft:warp_coil",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:antimatter_cell",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "sementes",
+   "ticks": 2400,
+   "energy": 300,
+   "items": [
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 3
+    },
+    {
+     "item": "spacecraft:pressed_diamond",
+     "count": 12
+    }
+   ]
+  }
+ ]
+}

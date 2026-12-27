@@ -1,0 +1,500 @@
+{
+ "note": "Equipamentos que usam materiais dos mundos. station: bancada (bancada do jogo ou Hangar, a escolher no código), suit_station ou vehicle_assembler. tier N = dá para fabricar quando você já tem a nave de nível N-1; tier 7 = só depois da Ciranda pronta.",
+ "recipes": [
+  {
+   "result": "condition_scanner",
+   "tier": 1,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "create:brass_casing",
+     "count": 1
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:basic_circuit",
+     "count": 2
+    },
+    {
+     "item": "minecraft:compass",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "result": "star_sextant",
+   "tier": 2,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:lunar_tear",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:gold_plate",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:gyroscope",
+     "count": 1
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "result": "aerostat_platform",
+   "tier": 2,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:aluminum_plate",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:polymer",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:helium3_dust",
+     "count": 1
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "result": "pressure_module",
+   "tier": 2,
+   "station": "suit_station",
+   "items": [
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:pressure_valve",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:steel_plate",
+     "count": 4
+    },
+    {
+     "item": "create:brass_sheet",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "tether_reel",
+   "tier": 2,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:steel_ingot",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:polymer",
+     "count": 3
+    },
+    {
+     "item": "spacecraft:electric_motor",
+     "count": 1
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "result": "refractory_module",
+   "tier": 6,
+   "station": "suit_station",
+   "items": [
+    {
+     "item": "spacecraft:raw_niobium",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:tungsten_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:double_dawn_gem",
+     "count": 1
+    },
+    {
+     "item": "create:brass_sheet",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "result": "light_visor",
+   "tier": 6,
+   "station": "suit_station",
+   "items": [
+    {
+     "item": "spacecraft:mirror_scale",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:glint_scale",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:polymer",
+     "count": 2
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "diamond_net",
+   "tier": 4,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:carbon_fiber",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:steel_ingot",
+     "count": 2
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 2
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "result": "magnetic_trap",
+   "tier": 4,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:natural_magnet",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:copper_wire",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:advanced_circuit",
+     "count": 1
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "plasma_collector",
+   "tier": 4,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:natural_magnet",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:tungsten_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:solar_cell",
+     "count": 8
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "grav_anchor",
+   "tier": 5,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:natural_magnet",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:iridium_alloy_plate",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 2
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "chrono_anchor",
+   "tier": 6,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:grav_anchor",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:raw_hafnium",
+     "count": 4
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "result": "companion_robot",
+   "tier": 4,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:basic_circuit",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:signal_recorder",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:titanium_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:pallasite_gem",
+     "count": 1
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "black_box_navigator",
+   "tier": 4,
+   "station": "vehicle_assembler",
+   "items": [
+    {
+     "item": "spacecraft:abyssal_pearl",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:navigation_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 1
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "result": "shield_generator",
+   "tier": 4,
+   "station": "vehicle_assembler",
+   "items": [
+    {
+     "item": "spacecraft:aurora_shard",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:natural_magnet",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:fusion_core",
+     "count": 1
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "result": "gravity_plate",
+   "tier": 4,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:ring_pearl",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:gyroscope",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 1
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "result": "hibernation_pod",
+   "tier": 4,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:primordial_amber",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:life_support_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:hull_window",
+     "count": 4
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "home_beacon",
+   "tier": 5,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:pluto_heart",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:signal_recorder",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:gold_plate",
+     "count": 8
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "wormhole_compass",
+   "tier": 4,
+   "station": "bancada",
+   "items": [
+    {
+     "item": "spacecraft:ridge_relic",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:monolith_shard",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 1
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "result": "solar_sail",
+   "tier": 4,
+   "station": "vehicle_assembler",
+   "items": [
+    {
+     "item": "spacecraft:corona_thread",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:glide_membrane",
+     "count": 8
+    },
+    {
+     "item": "spacecraft:carbon_fiber",
+     "count": 8
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "result": "deep_drive",
+   "tier": 7,
+   "station": "vehicle_assembler",
+   "items": [
+    {
+     "item": "spacecraft:singularity_shard",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:neutron_matter",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:strange_matter",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:singularity_core",
+     "count": 2
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 8
+    }
+   ]
+  }
+ ]
+}

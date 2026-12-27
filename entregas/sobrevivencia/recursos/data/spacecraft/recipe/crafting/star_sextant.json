@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:lunar_tear"
+  },
+  {
+   "tag": "c:plates/gold"
+  },
+  {
+   "tag": "c:plates/gold"
+  },
+  {
+   "tag": "c:plates/gold"
+  },
+  {
+   "tag": "c:plates/gold"
+  },
+  {
+   "item": "spacecraft:gyroscope"
+  },
+  {
+   "item": "create:precision_mechanism"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:star_sextant",
+  "count": 1
+ }
+}

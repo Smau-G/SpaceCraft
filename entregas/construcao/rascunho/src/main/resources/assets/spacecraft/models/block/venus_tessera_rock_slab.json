@@ -1,0 +1,8 @@
+{
+ "parent": "block/slab",
+ "textures": {
+  "bottom": "spacecraft:block/venus_tessera_rock",
+  "top": "spacecraft:block/venus_tessera_rock",
+  "side": "spacecraft:block/venus_tessera_rock"
+ }
+}

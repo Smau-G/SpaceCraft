@@ -1,0 +1,678 @@
+{
+ "id": "io",
+ "name": {
+  "pt": "Io",
+  "en": "Io"
+ },
+ "system": "sol",
+ "kind": "moon",
+ "parent": "jupiter",
+ "tier": 3,
+ "theme": "Um mundo pintado de enxofre que se refaz toda semana, sempre em erupção.",
+ "wow": "Um vulcão abre atrás de você e joga um guarda-chuva azul de 300 blocos de altura no céu preto; minutos depois, começa a nevar amarelo.",
+ "orbit": {
+  "radius_u": 1100,
+  "period_days": 2,
+  "body_radius_u": 125,
+  "tilt_deg": 0,
+  "parking_u": 185
+ },
+ "gravity": 0.18,
+ "day_ticks": 42460,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 0,
+  "wind": 0.1,
+  "sound": "Tremor constante nas botas; estouros abafados vindos do chão.",
+  "gases": {
+   "SO2": 90
+  }
+ },
+ "temperature": {
+  "day": -130,
+  "night": -180,
+  "swing_s": 20
+ },
+ "radiation": 3,
+ "sky": {
+  "top": "#06050A",
+  "horizon": "#1E1A0C",
+  "fog": "#2A240E",
+  "fog_end_chunks": 24,
+  "stars_by_day": true,
+  "sun_scale": 0.22,
+  "bodies": [
+   {
+    "id": "jupiter",
+    "scale": 22,
+    "note": "Gigante e parado, com raios piscando no lado escuro."
+   },
+   {
+    "id": "europa",
+    "scale": 0.9,
+    "note": "Branca, passa a cada dois dias."
+   }
+  ],
+  "note": "De noite o ar ralo brilha em verde e azul fraco, e jatos de vulcão aparecem além do horizonte."
+ },
+ "descent": "Uma bola amarela cheia de pintas vermelhas e pretas, parecendo queijo queimado; a nave desvia de um jato e pousa numa planície que ainda não estava no mapa.",
+ "palette": [
+  "#1C1410",
+  "#C23A1E",
+  "#F08A24",
+  "#F6D33C",
+  "#FBF2A8",
+  "#8DAF4A"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 80,
+  "amplitude": 30,
+  "recipe": "Planícies de enxofre em manchas de cor pela distância do vulcão: preto, vermelho, laranja, amarelo, branco. Caldeiras (buracos de borda reta, 40 a 120 de raio, 20 de fundo) com lago de lava. Montanhas raras e isoladas em bloco inclinado, de até 200. O chão muda: cada erupção cobre 3 a 6 chunks com 1 a 3 blocos novos e troca os minérios de lugar; construções do jogador nunca são soterradas acima de 1 bloco.",
+  "caves": "Canos de enxofre derretido que secaram, lisos e coloridos em anéis."
+ },
+ "biomes": [
+  {
+   "id": "io_sulfur_plains",
+   "name": "Planície Amarela",
+   "share": 0.45,
+   "surface": "io_yellow_sulfur",
+   "under": "io_rock",
+   "features": [
+    "neve de enxofre",
+    "poças coloridas"
+   ],
+   "mood": "alegre e venenoso"
+  },
+  {
+   "id": "io_red_ring",
+   "name": "Anel Vermelho",
+   "share": 0.2,
+   "surface": "io_red_sulfur",
+   "under": "io_rock",
+   "features": [
+    "cinza vermelha caindo",
+    "jatos constantes"
+   ],
+   "mood": "alerta",
+   "temperature": {
+    "day": 60,
+    "night": -20
+   }
+  },
+  {
+   "id": "io_patera",
+   "name": "Caldeira Loki",
+   "share": 0.2,
+   "surface": "io_black_crust",
+   "under": "io_rock",
+   "features": [
+    "lago de lava com crosta que vira",
+    "ilhas que afundam"
+   ],
+   "mood": "preto e fogo",
+   "temperature": {
+    "day": 900,
+    "night": 850
+   }
+  },
+  {
+   "id": "io_frost_field",
+   "name": "Campo de Geada Doce",
+   "share": 0.15,
+   "surface": "io_sulfur_frost",
+   "under": "io_yellow_sulfur",
+   "features": [
+    "geada branca",
+    "gêiseres pequenos que servem de trampolim"
+   ],
+   "mood": "frio de repente"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "io_yellow_sulfur",
+   "name": "Enxofre Amarelo",
+   "kind": "soft",
+   "colors": [
+    "#F6D33C",
+    "#E6BF2A",
+    "#FBE36A",
+    "#CFA31E"
+   ],
+   "look": "Crosta com bolhas estouradas e grãos claros.",
+   "hardness": 0.5,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  },
+  {
+   "id": "io_red_sulfur",
+   "name": "Enxofre Vermelho",
+   "kind": "soft",
+   "colors": [
+    "#C23A1E",
+    "#A82E17",
+    "#D9552F",
+    "#F08A24"
+   ],
+   "look": "Pó em leque, com respingos laranja.",
+   "hardness": 0.5
+  },
+  {
+   "id": "io_sulfur_frost",
+   "name": "Geada de Enxofre",
+   "kind": "soft",
+   "colors": [
+    "#FBF9EC",
+    "#EFEBCB",
+    "#FFFFFF",
+    "#D9DDA8"
+   ],
+   "look": "Penas de gelo brancas com ponta verde-limão.",
+   "hardness": 0.3
+  },
+  {
+   "id": "io_black_crust",
+   "name": "Crosta Negra",
+   "kind": "stone",
+   "colors": [
+    "#1C1410",
+    "#2A1E17",
+    "#120C09",
+    "#F08A24"
+   ],
+   "look": "Placas pretas com fio laranja na emenda. Sobre lava, cede 3 s depois de pisada.",
+   "hardness": 1.2,
+   "light": 4
+  },
+  {
+   "id": "io_rock",
+   "name": "Rocha de Io",
+   "kind": "stone",
+   "colors": [
+    "#5C4A2E",
+    "#4E3E26",
+    "#6C5838",
+    "#8DAF4A"
+   ],
+   "look": "Marrom-oliva com veios verdes.",
+   "hardness": 2.0,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "io_ionite_ore",
+   "drops": "ionite",
+   "host": "io_rock",
+   "y": [
+    -30,
+    90
+   ],
+   "vein": 4,
+   "per_chunk": 4,
+   "tool": "diamond",
+   "look": "Cristais violeta com faísca entre as pontas; acendem quando a Corrente de Júpiter vem chegando."
+  },
+  {
+   "block": "io_sulfur_ore",
+   "drops": "sulfur",
+   "host": "io_yellow_sulfur",
+   "y": [
+    60,
+    130
+   ],
+   "vein": 16,
+   "per_chunk": 16,
+   "tool": "stone",
+   "look": "Agulhas amarelo-limão em leque."
+  },
+  {
+   "block": "io_gold_ore",
+   "drops": "minecraft:raw_gold",
+   "host": "io_rock",
+   "y": [
+    -64,
+    20
+   ],
+   "vein": 6,
+   "per_chunk": 4,
+   "tool": "iron",
+   "look": "Fios de ouro enrolados na pedra oliva."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "crust_ferry",
+   "name": "Balsa-Casco",
+   "look": "Tartaruga achatada de 6 blocos, casco de crosta preta com emendas laranja, focinho curto amarelo.",
+   "size": [
+    4.0,
+    1.4
+   ],
+   "hp": 120,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Nada na lava de margem a margem da caldeira. Dê enxofre e ela leva você. Afunda 2 blocos se for assustada, mas avisa bufando.",
+   "spawn": "Caldeira, 1 a 2",
+   "drops": [
+    {
+     "item": "ferry_scute",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Remadas lentas alternadas; a lava escorre do casco e escurece."
+  },
+  {
+   "id": "brimstone_heron",
+   "name": "Garça de Enxofre",
+   "look": "Ave de pernas muito longas, corpo amarelo em degradê até vermelho nas pontas, bico preto fino.",
+   "size": [
+    0.8,
+    2.6
+   ],
+   "hp": 20,
+   "damage": 4,
+   "temper": "neutro",
+   "behavior": "Pesca cristais na borda da lava. Levanta voo em bando 20 s antes de uma erupção: é o melhor alarme de Io.",
+   "spawn": "Planícies e margens, 3 a 7",
+   "drops": [
+    {
+     "item": "brimstone_quill",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "sulfur",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.5
+    }
+   ],
+   "anim": "Passo pausado de uma perna por vez; bicada em 3 ticks; voo com as pernas esticadas para trás."
+  },
+  {
+   "id": "vent_imp",
+   "name": "Fagulhento",
+   "look": "Diabrete redondo de crosta preta, braços curtos, boca larga laranja, cabelo de faíscas violeta.",
+   "size": [
+    0.9,
+    1.0
+   ],
+   "hp": 26,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Sai de rachaduras em grupo, cospe bolas de enxofre derretido e pega carona nos jatos para cair em cima de você. A geada de enxofre deixa ele lento e azul.",
+   "spawn": "Anel Vermelho e Caldeira, 2 a 5",
+   "drops": [
+    {
+     "item": "ionite",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.35
+    },
+    {
+     "item": "sulfur",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Incha as bochechas por 12 ticks antes de cuspir; quica ao cair."
+  },
+  {
+   "id": "lava_dipper",
+   "name": "Mergulhão da Caldeira",
+   "look": "Pato preto de bico comprido, barriga vermelha de quente.",
+   "size": [
+    0.8,
+    0.8
+   ],
+   "hp": 16,
+   "damage": 3,
+   "temper": "pacífico",
+   "behavior": "Mergulha na lava e traz ionita no bico; troca por gelo de qualquer tipo.",
+   "spawn": "Caldeira Loki, 2 a 5",
+   "drops": [
+    {
+     "item": "ionite",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.4
+    }
+   ],
+   "anim": "Mergulho reto; sai sacudindo gotas acesas."
+  },
+  {
+   "id": "frost_snapper",
+   "name": "Bocarra da Geada",
+   "look": "Crocodilo achatado branco e amarelo, dentes de cristal de enxofre.",
+   "size": [
+    2.4,
+    0.8
+   ],
+   "hp": 44,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Fica sob a geada branca com só os olhos de fora. Os dois pontos pretos na neve são a pista.",
+   "spawn": "Campo de Geada Doce, 1 a 2",
+   "drops": [
+    {
+     "item": "sulfur",
+     "count": [
+      2,
+      5
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Desliza sem erguer a geada; morde girando."
+  },
+  {
+   "id": "ember_shellback",
+   "name": "Casca-Brasa",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de pedra, borda de placa; testa-escudo, bolsas de luz.",
+   "size": [
+    2.3,
+    3.9
+   ],
+   "hp": 7,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Atravessa lava devagar; dá para ir em cima dele.",
+   "spawn": "Caldeira Loki, 2 a 6",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "shield_brow",
+    "back": "light_sacs",
+    "skin": "stone",
+    "pattern": "plate_edges",
+    "behavior": "carry_seeds",
+    "attack": "ram",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "sulfur_worm",
+   "name": "Verme do Enxofre",
+   "look": "Cilindro grosso com anéis e coroa de placas na frente. Pele de pedra, mármore; coroa de chifres, cristais.",
+   "size": [
+    4.3,
+    6.5
+   ],
+   "hp": 29,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "O chão estufa amarelo 2 s antes.",
+   "spawn": "Planície Amarela, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Montinho de terra corre pelo chão antes de sair; salta em arco e entra de cabeça.",
+   "build": {
+    "body": "burrower",
+    "niche": "predator",
+    "medium": "sand",
+    "head": "horn_crown",
+    "back": "crystal_growth",
+    "skin": "stone",
+    "pattern": "marble",
+    "behavior": "circle_hunt",
+    "attack": "burst_up",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "red_pincer",
+   "name": "Pinça Rubra",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de pedra, borda de placa; luz no peito, fileira de espinhos.",
+   "size": [
+    1.4,
+    1.4
+   ],
+   "hp": 10,
+   "damage": 3,
+   "temper": "territorial",
+   "behavior": "Protege os jatos do anel vermelho.",
+   "spawn": "Anel Vermelho, 1 a 2",
+   "drops": [
+    {
+     "item": "living_gravel",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "guardian",
+    "medium": "ground",
+    "head": "core_light",
+    "back": "spine_row",
+    "skin": "stone",
+    "pattern": "plate_edges",
+    "behavior": "test_guest",
+    "attack": "claw",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "ash_mite",
+   "name": "Mosca de Cinza",
+   "look": "Casquinha do tamanho de um punho, oito patas-gancho; anda em fila. Pele de vidro, facetas; sem cabeça, cristais.",
+   "size": [
+    0.4,
+    0.5
+   ],
+   "hp": 2,
+   "damage": 1,
+   "temper": "neutro",
+   "behavior": "Nuvem de vidro fino depois da erupção.",
+   "spawn": "Anel Vermelho, 6 a 14",
+   "drops": [
+    {
+     "item": "flex_glass",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "Patinhas em tremor, corpo firme; a fila passa informação: um para, todos param em onda.",
+   "build": {
+    "body": "swarm_mite",
+    "niche": "swarm",
+    "medium": "ground",
+    "head": "bare",
+    "back": "crystal_growth",
+    "skin": "glass",
+    "pattern": "facets",
+    "behavior": "startle_wave",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "io_eruption",
+   "name": "Erupção em guarda-chuva",
+   "trigger": "A cada 10 a 25 minutos em algum vulcão da região",
+   "effect": "Bombas de lava por 60 s, depois neve quente que recobre o chão.",
+   "warning": "Garças levantam voo, o chão incha e racha em estrela por 20 s.",
+   "counter": "Afastar 100 blocos, entrar em cano seco, ou subir na borda do jato para voar."
+  },
+  {
+   "id": "flux_storm",
+   "name": "Corrente de Júpiter",
+   "trigger": "Quando Júpiter fica mais claro, uma vez por dia",
+   "effect": "Raios violeta caem no ponto metálico mais alto por 2 minutos; radiação dobra o dano.",
+   "warning": "Cristais de ionita acendem juntos e zumbem 30 s antes.",
+   "counter": "Para-raios de cobre, `radiation_module`, ficar abaixo do nível do chão. O para-raios carrega baterias."
+  }
+ ],
+ "structures": [
+  {
+   "id": "buried_observatory",
+   "name": "Observatório Soterrado",
+   "look": "Só a cúpula e a antena aparecem; o resto está dentro de sete camadas coloridas de enxofre, uma por ano.",
+   "rarity": "1 a cada 250 chunks",
+   "loot": [
+    "basic_circuit",
+    "ionite",
+    "mission_log_io"
+   ]
+  },
+  {
+   "id": "forge_island",
+   "name": "Ilha da Forja",
+   "look": "Bigorna do tamanho de uma casa numa ilha no centro da caldeira, com pilares tortos em volta.",
+   "rarity": "1 a cada 450 chunks",
+   "loot": [
+    "minecraft:gold_ingot",
+    "battery_cell",
+    "star_chart_fragment"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "living_obsidian",
+  "where": "No centro dos lagos de lava, em ilhas que só aparecem quando a crosta inteira vira, por 3 minutos a cada 2 dias. Cerca de 1 a cada 400 chunks.",
+  "use": "Placa de casco que se conserta sozinha.",
+  "look": "Obsidiana com veias laranja que se fecham quando você risca."
+ },
+ "music": "Percussão de metal e pedra, ritmo quebrado.",
+ "disc": {
+  "item": "music_disc_io",
+  "structure": "forge_island",
+  "where": "Na bigorna da ilha-forja, quente demais para pegar sem luva térmica."
+ },
+ "conditions": {
+  "magnetic_field": 0,
+  "sea": false,
+  "formations": [
+   "caldera",
+   "shield_volcano",
+   "spires"
+  ],
+  "minerals": [
+   "ionite",
+   "minecraft:raw_gold",
+   "sulfur"
+  ],
+  "life": [
+   "light",
+   "vacuum",
+   "frozen",
+   "radiation"
+  ]
+ }
+}

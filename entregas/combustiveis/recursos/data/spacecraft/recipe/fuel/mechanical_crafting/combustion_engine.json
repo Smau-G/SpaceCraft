@@ -1,0 +1,39 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "E": {
+   "item": "create:steam_engine"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "C": {
+   "item": "spacecraft:combustion_chamber"
+  },
+  "I": {
+   "item": "create:industrial_iron_block"
+  },
+  "F": {
+   "item": "create:flywheel"
+  },
+  "R": {
+   "item": "create:railway_casing"
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "pattern": [
+  "EPPPE",
+  "CPEPC",
+  "IIFII",
+  "RRSRR"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:combustion_engine"
+ },
+ "show_notification": false
+}

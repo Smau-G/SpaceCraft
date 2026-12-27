@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FAF",
+  "F F",
+  "F F"
+ ],
+ "key": {
+  "F": {
+   "item": "spacecraft:pressure_fabric"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  }
+ },
+ "result": {
+  "id": "spacecraft:space_suit_leggings",
+  "count": 1
+ }
+}

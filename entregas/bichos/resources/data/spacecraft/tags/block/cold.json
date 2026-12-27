@@ -1,0 +1,24 @@
+{
+ "values": [
+  "#minecraft:ice",
+  "minecraft:snow",
+  "minecraft:snow_block",
+  "minecraft:powder_snow",
+  {
+   "id": "spacecraft:europa_ice",
+   "required": false
+  },
+  {
+   "id": "spacecraft:europa_deep_ice",
+   "required": false
+  },
+  {
+   "id": "spacecraft:mars_dry_ice",
+   "required": false
+  },
+  {
+   "id": "spacecraft:mars_buried_ice",
+   "required": false
+  }
+ ]
+}

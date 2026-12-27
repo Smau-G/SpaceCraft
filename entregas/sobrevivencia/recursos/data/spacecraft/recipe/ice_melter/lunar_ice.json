@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "ice_melter",
+ "inputs": [
+  {
+   "item": "spacecraft:lunar_ice",
+   "count": 1
+  }
+ ],
+ "ticks": 100,
+ "energy": 25,
+ "fluid_out": [
+  {
+   "id": "minecraft:water",
+   "amount": 1000
+  }
+ ]
+}

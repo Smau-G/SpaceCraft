@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "refinery",
+ "inputs": [
+  {
+   "item": "spacecraft:algae",
+   "count": 4
+  }
+ ],
+ "ticks": 160,
+ "energy": 40,
+ "fluid_in": {
+  "id": "spacecraft:hydrogen",
+  "amount": 500
+ },
+ "fluid_out": [
+  {
+   "id": "spacecraft:rocket_fuel",
+   "amount": 250
+  }
+ ]
+}

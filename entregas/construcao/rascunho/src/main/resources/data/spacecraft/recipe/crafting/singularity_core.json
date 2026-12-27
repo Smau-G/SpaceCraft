@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "NWN",
+  "GSG",
+  "NWN"
+ ],
+ "key": {
+  "N": {
+   "item": "spacecraft:raw_niobium"
+  },
+  "W": {
+   "item": "spacecraft:warp_coil"
+  },
+  "G": {
+   "item": "spacecraft:exotic_glass"
+  },
+  "S": {
+   "item": "spacecraft:star_carbon"
+  }
+ },
+ "result": {
+  "id": "spacecraft:singularity_core",
+  "count": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "arc_furnace",
+ "inputs": [
+  {
+   "item": "minecraft:quartz",
+   "count": 2
+  },
+  {
+   "tag": "spacecraft:carbon",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:silicon",
+   "count": 3
+  }
+ ],
+ "ticks": 200,
+ "energy": 40
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "T T",
+  "WTW",
+  " C "
+ ],
+ "key": {
+  "T": {
+   "item": "spacecraft:titanium_plate"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "C": {
+   "item": "spacecraft:advanced_circuit"
+  }
+ },
+ "result": {
+  "id": "spacecraft:radar_dish",
+  "count": 1
+ }
+}

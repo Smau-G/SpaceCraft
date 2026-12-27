@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GLG",
+  "DBD",
+  "APA"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "L": {
+   "item": "spacecraft:led_lamp"
+  },
+  "D": {
+   "item": "minecraft:dirt"
+  },
+  "B": {
+   "item": "spacecraft:basic_circuit"
+  },
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "P": {
+   "item": "spacecraft:pump"
+  }
+ },
+ "result": {
+  "id": "spacecraft:hydroponic_bay",
+  "count": 1
+ }
+}

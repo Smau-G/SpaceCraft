@@ -1,0 +1,12 @@
+{
+ "values": [
+  "spacecraft:galena_frost",
+  "spacecraft:helium3_regolith",
+  "spacecraft:mars_clay",
+  "spacecraft:mars_sand",
+  "spacecraft:moon_dark_regolith",
+  "spacecraft:moon_frosted_regolith",
+  "spacecraft:moon_regolith",
+  "spacecraft:perchlorate_crust"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:primordial_amber"
+  },
+  {
+   "item": "spacecraft:life_support_core"
+  },
+  {
+   "item": "spacecraft:hull_window"
+  },
+  {
+   "item": "spacecraft:hull_window"
+  },
+  {
+   "item": "spacecraft:hull_window"
+  },
+  {
+   "item": "spacecraft:hull_window"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:hibernation_pod",
+  "count": 1
+ }
+}

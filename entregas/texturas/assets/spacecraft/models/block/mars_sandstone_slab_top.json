@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/slab_top", "textures": {"top": "spacecraft:block/mars_sandstone_top", "bottom": "spacecraft:block/mars_sandstone_bottom", "side": "spacecraft:block/mars_sandstone_side"}}

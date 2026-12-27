@@ -1,0 +1,18 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "crusher",
+ "inputs": [
+  {
+   "item": "minecraft:raw_copper",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:copper_dust",
+   "count": 2
+  }
+ ],
+ "ticks": 160,
+ "energy": 20
+}

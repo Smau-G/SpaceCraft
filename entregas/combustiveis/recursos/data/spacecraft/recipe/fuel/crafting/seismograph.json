@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " N ",
+  "BEB",
+  "CCC"
+ ],
+ "key": {
+  "N": {
+   "tag": "c:nuggets/iron"
+  },
+  "B": {
+   "item": "create:brass_sheet"
+  },
+  "E": {
+   "item": "create:electron_tube"
+  },
+  "C": {
+   "item": "create:andesite_casing"
+  }
+ },
+ "result": {
+  "id": "spacecraft:seismograph",
+  "count": 1
+ }
+}

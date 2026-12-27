@@ -1,0 +1,19 @@
+{
+  "values": [
+    {
+      "id": "spacecraft:moon_regolith",
+      "required": false
+    },
+    {
+      "id": "spacecraft:moon_dark_regolith",
+      "required": false
+    },
+    {
+      "id": "spacecraft:moon_frosted_regolith",
+      "required": false
+    },
+    "#minecraft:sand",
+    "#minecraft:concrete_powder",
+    "minecraft:gravel"
+  ]
+}

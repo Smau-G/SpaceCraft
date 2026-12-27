@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "WFW",
+  "SRS"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  },
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "id": "spacecraft:ice_melter",
+  "count": 1
+ }
+}

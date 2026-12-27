@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "WBW",
+  "IMI"
+ ],
+ "key": {
+  "A": {
+   "item": "create:shaft"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "B": {
+   "item": "create:brass_casing"
+  },
+  "I": {
+   "tag": "c:plates/iron"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  }
+ },
+ "result": {
+  "id": "spacecraft:dynamo",
+  "count": 1
+ }
+}

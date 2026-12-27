@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:aluminum_plate"
+  },
+  {
+   "item": "spacecraft:aluminum_plate"
+  },
+  {
+   "item": "spacecraft:aluminum_plate"
+  },
+  {
+   "item": "spacecraft:aluminum_plate"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:helium3_dust"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:aerostat_platform",
+  "count": 1
+ }
+}

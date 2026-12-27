@@ -1,0 +1,31 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  " LQL ",
+  "LDDDL",
+  "QDCDQ",
+  "LDDDL",
+  " LQL "
+ ],
+ "key": {
+  "L": {
+   "item": "spacecraft:iridium_alloy_plate"
+  },
+  "Q": {
+   "item": "spacecraft:quantum_circuit"
+  },
+  "D": {
+   "item": "spacecraft:pressed_diamond"
+  },
+  "C": {
+   "item": "spacecraft:antimatter_cell"
+  }
+ },
+ "result": {
+  "id": "spacecraft:warp_coil",
+  "count": 1
+ }
+}

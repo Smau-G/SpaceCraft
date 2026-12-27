@@ -1,0 +1,79 @@
+{
+ "type": "create:sequenced_assembly",
+ "ingredient": {
+  "item": "spacecraft:tungsten_plate"
+ },
+ "loops": 2,
+ "transitional_item": {
+  "id": "spacecraft:incomplete_radiation_shielding"
+ },
+ "sequence": [
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_radiation_shielding"
+    },
+    {
+     "item": "spacecraft:polymer"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_radiation_shielding"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_radiation_shielding"
+    },
+    {
+     "item": "spacecraft:carbon_fiber"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_radiation_shielding"
+    }
+   ]
+  },
+  {
+   "type": "create:deploying",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_radiation_shielding"
+    },
+    {
+     "item": "spacecraft:tungsten_plate"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_radiation_shielding"
+    }
+   ]
+  },
+  {
+   "type": "create:pressing",
+   "ingredients": [
+    {
+     "item": "spacecraft:incomplete_radiation_shielding"
+    }
+   ],
+   "results": [
+    {
+     "id": "spacecraft:incomplete_radiation_shielding"
+    }
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:radiation_shielding",
+   "count": 1
+  }
+ ]
+}

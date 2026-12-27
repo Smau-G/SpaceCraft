@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "refinery",
+ "inputs": [
+  {
+   "item": "spacecraft:algae",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:nutrient_paste",
+   "count": 1
+  }
+ ],
+ "ticks": 120,
+ "energy": 20,
+ "fluid_in": {
+  "id": "minecraft:water",
+  "amount": 100
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 2,
+ "result": {
+  "id": "spacecraft:aerostat_platform",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 80,
+   "items": [
+    {
+     "item": "spacecraft:aluminum_plate",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:polymer",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:helium3_dust",
+     "count": 1
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

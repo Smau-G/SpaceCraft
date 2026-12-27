@@ -1,0 +1,37 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  "UUAUU",
+  "UHMHU",
+  "AMCMA",
+  "UHBHU",
+  "UUAUU"
+ ],
+ "key": {
+  "U": {
+   "item": "spacecraft:superalloy_plate"
+  },
+  "A": {
+   "item": "spacecraft:advanced_circuit"
+  },
+  "H": {
+   "item": "spacecraft:radiation_shielding"
+  },
+  "M": {
+   "item": "spacecraft:natural_magnet"
+  },
+  "C": {
+   "item": "spacecraft:fusion_core"
+  },
+  "B": {
+   "item": "spacecraft:battery_bank"
+  }
+ },
+ "result": {
+  "id": "spacecraft:fusion_generator",
+  "count": 1
+ }
+}

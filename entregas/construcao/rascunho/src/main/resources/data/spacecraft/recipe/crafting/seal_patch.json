@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:aluminum_plate"
+  },
+  {
+   "item": "minecraft:slime_ball"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:seal_patch",
+  "count": 4
+ }
+}

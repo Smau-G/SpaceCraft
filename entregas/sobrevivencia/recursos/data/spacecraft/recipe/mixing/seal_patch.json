@@ -1,0 +1,23 @@
+{
+ "type": "create:mixing",
+ "ingredients": [
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:polymer"
+  },
+  {
+   "item": "spacecraft:aluminum_plate"
+  },
+  {
+   "item": "minecraft:slime_ball"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:seal_patch",
+   "count": 4
+  }
+ ]
+}

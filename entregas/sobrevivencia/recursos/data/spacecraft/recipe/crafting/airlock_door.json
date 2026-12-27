@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SS",
+  "GM",
+  "KS"
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "G": {
+   "item": "spacecraft:hull_window"
+  },
+  "M": {
+   "item": "spacecraft:electric_motor"
+  },
+  "K": {
+   "item": "create:cogwheel"
+  }
+ },
+ "result": {
+  "id": "spacecraft:airlock_door",
+  "count": 1
+ }
+}

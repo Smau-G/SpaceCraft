@@ -1,0 +1,5 @@
+import dev.spacecraft.music.*; import java.util.*;
+public class Survey { public static void main(String[] a){ float lo=1e9f,hi=0; Map<String,Integer> k=new TreeMap<>(); Set<String> mel=new HashSet<>(); Random r=new Random(5); int bad=0;
+ for(int i=0;i<3000;i++){ Traits t=new Traits(r.nextLong(),r.nextFloat()<.3f?0:r.nextFloat()*2,r.nextFloat(),r.nextFloat()*700-250,.1f+r.nextFloat()*1.6f,r.nextFloat(),r.nextFloat()<.2f); Score s=Composer.compose(t); lo=Math.min(lo,s.seconds());hi=Math.max(hi,s.seconds()); k.merge(s.summary().split(",")[0]+s.summary().split(",")[1],1,Integer::sum);
+  StringBuilder b=new StringBuilder(); float base=-1; for(var n:s.notes()) { if(n.length()<=0||n.pitch()<20||n.pitch()>100||!(n.gain()>=0)) bad++; if(n.start()+n.length()+n.release()>s.seconds()+3) bad++; if(b.length()<120&&n.start()>12&&n.start()<45) b.append(Math.round(n.pitch())).append(' ').append(n.instrument().charAt(0)); } mel.add(b.toString()); }
+ System.out.println("duracao "+lo+" a "+hi+" | combinacoes "+k.size()+" "+k+" | comecos diferentes "+mel.size()+" de 3000 | notas ruins "+bad);}}

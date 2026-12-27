@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ACA",
+  "PCP",
+  "ACA"
+ ],
+ "key": {
+  "A": {
+   "item": "spacecraft:aluminum_plate"
+  },
+  "C": {
+   "tag": "spacecraft:carbon"
+  },
+  "P": {
+   "item": "spacecraft:polymer"
+  }
+ },
+ "result": {
+  "id": "spacecraft:oxygen_filter",
+  "count": 2
+ }
+}

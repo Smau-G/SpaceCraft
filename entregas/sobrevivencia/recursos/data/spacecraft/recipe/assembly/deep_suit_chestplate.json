@@ -1,0 +1,48 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 4,
+ "result": {
+  "id": "spacecraft:deep_suit_chestplate",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "shell",
+   "ticks": 400,
+   "energy": 120,
+   "items": [
+    {
+     "item": "spacecraft:explorer_suit_chestplate",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:iridium_alloy_plate",
+     "count": 6
+    },
+    {
+     "item": "spacecraft:radiation_shielding",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "systems",
+   "ticks": 600,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:life_support_core",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:battery_cell",
+     "count": 8
+    }
+   ]
+  }
+ ]
+}

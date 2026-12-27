@@ -1,0 +1,18 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/europa_ice"
+   },
+   {
+    "model": "spacecraft:block/europa_ice_1"
+   },
+   {
+    "model": "spacecraft:block/europa_ice_2"
+   },
+   {
+    "model": "spacecraft:block/europa_ice_3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 4,
+ "result": {
+  "id": "spacecraft:long_eye",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "espelhos",
+   "ticks": 2400,
+   "energy": 200,
+   "items": [
+    {
+     "item": "spacecraft:gold_plate",
+     "count": 36
+    },
+    {
+     "item": "spacecraft:silica_pearl",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "name": "corpo",
+   "ticks": 1800,
+   "energy": 160,
+   "items": [
+    {
+     "item": "spacecraft:carbon_fiber",
+     "count": 16
+    },
+    {
+     "item": "spacecraft:thermal_fabric",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "name": "comando",
+   "ticks": 1800,
+   "energy": 200,
+   "items": [
+    {
+     "item": "spacecraft:quantum_circuit",
+     "count": 2
+    },
+    {
+     "item": "spacecraft:gyroscope",
+     "count": 4
+    },
+    {
+     "item": "spacecraft:solar_cell",
+     "count": 16
+    }
+   ]
+  }
+ ]
+}

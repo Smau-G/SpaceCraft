@@ -1,0 +1,22 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "fuel_tower",
+ "ticks": 10,
+ "heat": "none",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:ethanol",
+   "amount": 50
+  },
+  {
+   "fluid": "spacecraft:liquid_oxygen",
+   "amount": 50
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:ethanol_fuel",
+   "amount": 100
+  }
+ ]
+}

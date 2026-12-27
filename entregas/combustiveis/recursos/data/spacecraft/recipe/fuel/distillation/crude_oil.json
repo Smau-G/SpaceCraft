@@ -1,0 +1,30 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "distillation_tower",
+ "ticks": 20,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:crude_oil",
+   "amount": 100
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:diesel",
+   "amount": 35
+  },
+  {
+   "id": "spacecraft:heavy_oil",
+   "amount": 25
+  },
+  {
+   "id": "spacecraft:kerosene",
+   "amount": 25
+  },
+  {
+   "id": "spacecraft:naphtha",
+   "amount": 15
+  }
+ ]
+}

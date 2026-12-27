@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/wreck_plating",
+    "weight": 3
+   },
+   {
+    "model": "spacecraft:block/wreck_plating_1"
+   }
+  ]
+ }
+}

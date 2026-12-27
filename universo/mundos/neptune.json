@@ -1,0 +1,625 @@
+{
+ "id": "neptune",
+ "name": {
+  "pt": "Netuno",
+  "en": "Neptune"
+ },
+ "system": "sol",
+ "kind": "ice_giant",
+ "parent": "sun",
+ "tier": 4,
+ "theme": "Azul sem fundo e vento mais rápido que o som.",
+ "wow": "Você abre a asa na beira de uma ilha, o rio de vento pega, o som some atrás de um estouro branco e o planeta azul inteiro passa correndo embaixo.",
+ "orbit": {
+  "radius_u": 150000,
+  "period_days": 8360,
+  "body_radius_u": 590,
+  "tilt_deg": 28,
+  "region_radius_u": 320,
+  "parking_u": 767
+ },
+ "gravity": 1.14,
+ "day_ticks": 16100,
+ "atmosphere": {
+  "breathable": false,
+  "pressure": 3,
+  "wind": 1.0,
+  "sound": "Rugido grave que nunca para, assobio nas quinas. Dentro do rio de vento, silêncio total.",
+  "gases": {
+   "H2": 80,
+   "He": 19,
+   "CH4": 1.5
+  }
+ },
+ "temperature": {
+  "day": -201,
+  "night": -218,
+  "swing_s": 240
+ },
+ "radiation": 1,
+ "sky": {
+  "top": "#0B1E5C",
+  "horizon": "#3E74E0",
+  "fog": "#2450B4",
+  "fog_end_chunks": 16,
+  "stars_by_day": false,
+  "sun_scale": 0.07,
+  "bodies": [
+   {
+    "id": "triton",
+    "scale": 0.7,
+    "note": "Bolinha rosada que cruza o céu ao contrário das outras luas."
+   }
+  ],
+  "note": "Riscos brancos de nuvem de metano, muito altos, fazem sombra nas nuvens azuis de baixo."
+ },
+ "descent": "O azul toma a janela sem ficar maior, até que uma nuvem branca passa e mostra a velocidade. A nave entra de lado, acompanhando o vento; quem entra contra ele perde escudo.",
+ "palette": [
+  "#071338",
+  "#0B1E5C",
+  "#1B3F9E",
+  "#3E74E0",
+  "#8FB8F4",
+  "#F1F7FF"
+ ],
+ "terrain": {
+  "y": [
+   -64,
+   320
+  ],
+  "base_y": 210,
+  "amplitude": 70,
+  "recipe": "Ilhas de gelo entalhadas pelo vento entre y 150 e 290, com forma de gota: ponta fina para o vento, barriga larga atrás, 20 a 90 de comprimento. Entre elas correm rios de vento visíveis, tubos de 12 a 24 de raio marcados por riscos brancos, em curva suave (ruído de baixa frequência) e sempre para oeste. No y -40 a 30, crosta escura e quente de gelo superiônico sob nuvem preta.",
+  "caves": "Buracos passantes na ponta das ilhas, polidos, que assobiam notas.",
+  "movement": "Planar: dentro do rio de vento a asa chega a 60 blocos por segundo; na sombra de vento atrás das ilhas, para em 2 s. Pousar é cair fora do tubo na hora certa."
+ },
+ "biomes": [
+  {
+   "id": "neptune_wind_isles",
+   "name": "Ilhas-Gota",
+   "share": 0.45,
+   "surface": "neptune_carved_ice",
+   "under": "neptune_carved_ice",
+   "features": [
+    "rios de vento",
+    "buracos que assobiam"
+   ],
+   "mood": "rápido e azul"
+  },
+  {
+   "id": "neptune_scooter_clouds",
+   "name": "Nuvens Corredoras",
+   "share": 0.25,
+   "surface": "neptune_cirrus",
+   "under": "neptune_carved_ice",
+   "features": [
+    "nuvens brancas sólidas que andam 1 bloco por segundo"
+   ],
+   "mood": "claro, em movimento"
+  },
+  {
+   "id": "neptune_dark_spot",
+   "name": "Mancha Escura",
+   "share": 0.1,
+   "surface": "neptune_storm_glass",
+   "under": "neptune_storm_glass",
+   "features": [
+    "parede de tempestade em anel",
+    "olho parado no centro"
+   ],
+   "mood": "azul-noite, medo e calma"
+  },
+  {
+   "id": "neptune_hot_deep",
+   "name": "Fundo Quente",
+   "share": 0.2,
+   "surface": "neptune_deep_crust",
+   "under": "neptune_deep_crust",
+   "features": [
+    "crosta preta",
+    "brasa azul",
+    "gelo que queima"
+   ],
+   "mood": "peso e calor",
+   "temperature": {
+    "day": 240,
+    "night": 240
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "neptune_carved_ice",
+   "name": "Gelo Entalhado",
+   "kind": "ice",
+   "colors": [
+    "#3E74E0",
+    "#2F5FC6",
+    "#5C8DEB",
+    "#1B3F9E"
+   ],
+   "look": "Linhas curvas finas, todas no sentido do vento.",
+   "hardness": 1.4,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab",
+    "wall"
+   ]
+  },
+  {
+   "id": "neptune_cirrus",
+   "name": "Nuvem de Metano",
+   "kind": "soft",
+   "colors": [
+    "#F1F7FF",
+    "#DCE9FC",
+    "#C3D8F8",
+    "#FFFFFF"
+   ],
+   "look": "Fiapos brancos compridos; amortece qualquer queda.",
+   "hardness": 0.3
+  },
+  {
+   "id": "neptune_storm_glass",
+   "name": "Vidro de Tempestade",
+   "kind": "glass",
+   "colors": [
+    "#0B1E5C",
+    "#16307C",
+    "#071338",
+    "#3E74E0"
+   ],
+   "look": "Vidro azul-noite com um redemoinho de 1 pixel que muda de lugar em 4 quadros.",
+   "hardness": 1.0
+  },
+  {
+   "id": "neptune_deep_crust",
+   "name": "Crosta do Fundo",
+   "kind": "stone",
+   "colors": [
+    "#071338",
+    "#101C48",
+    "#050C24",
+    "#1F55D8"
+   ],
+   "look": "Quase preta com rachaduras azul-vivas. Queima sem bota térmica.",
+   "hardness": 3.0,
+   "light": 4,
+   "family": [
+    "bricks",
+    "polished",
+    "stairs",
+    "slab"
+   ]
+  }
+ ],
+ "ores": [
+  {
+   "block": "superionic_ice_ore",
+   "drops": "superionic_ice",
+   "host": "neptune_deep_crust",
+   "y": [
+    -40,
+    30
+   ],
+   "vein": 5,
+   "per_chunk": 5,
+   "tool": "diamond",
+   "look": "Gelo preto em cubos perfeitos com pontos claros correndo entre eles. É quente."
+  },
+  {
+   "block": "neptune_deuterium_ore",
+   "drops": "deuterium_ice",
+   "host": "neptune_carved_ice",
+   "y": [
+    150,
+    290
+   ],
+   "vein": 5,
+   "per_chunk": 3,
+   "tool": "iron",
+   "look": "Bolhas violeta alinhadas com o vento."
+  }
+ ],
+ "creatures": [
+  {
+   "id": "jet_swift",
+   "name": "Andorinhão de Jato",
+   "look": "Ave-peixe azul-prata, asas em foice, sem pés, cauda em V que solta um risco branco.",
+   "size": [
+    0.9,
+    0.4
+   ],
+   "hp": 10,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "O bando voa em V dentro dos rios de vento e mostra o caminho. Encaixar atrás do último dá 20% de velocidade.",
+   "spawn": "Rios de vento, 7 a 15",
+   "drops": [
+    {
+     "item": "jet_feather",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Asa quase parada, correções de 2 ticks; o bando troca de líder em curva."
+  },
+  {
+   "id": "anchor_squid",
+   "name": "Lula-Âncora",
+   "look": "Lula azul-escura achatada, um gancho de osso pesado em cada um dos 3 braços longos, olho amarelo único.",
+   "size": [
+    1.8,
+    1.4
+   ],
+   "hp": 52,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Crava-se na ponta das ilhas e lança o braço em quem passa planando. Acertar o gancho faz ela soltar e o vento leva embora.",
+   "spawn": "Ilhas-Gota, 1 a 2",
+   "drops": [
+    {
+     "item": "bone_hook",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 1.0
+    },
+    {
+     "item": "minecraft:ink_sac",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Braço gira duas vezes antes do lance, 18 ticks de aviso."
+  },
+  {
+   "id": "spot_leviathan",
+   "name": "Dono da Mancha",
+   "look": "Serpente larga de 30 blocos, escamas de vidro de tempestade, barbatanas como velas rasgadas, seis olhos brancos em fila.",
+   "size": [
+    5.0,
+    5.0
+   ],
+   "hp": 320,
+   "damage": 14,
+   "temper": "territorial",
+   "behavior": "Nada em círculos na parede da Mancha Escura e só ataca quem corta o anel contra o vento. A favor dele, deixa passar.",
+   "spawn": "Mancha Escura, 1 por mancha",
+   "drops": [
+    {
+     "item": "storm_scale",
+     "count": [
+      3,
+      6
+     ],
+     "chance": 1.0
+    }
+   ],
+   "anim": "Volta completa no anel em 40 s; o corpo some e reaparece entre as nuvens."
+  },
+  {
+   "id": "gust_eel",
+   "name": "Enguia de Rajada",
+   "look": "Enguia azul comprida com nadadeira de vela.",
+   "size": [
+    3.0,
+    0.6
+   ],
+   "hp": 34,
+   "damage": 6,
+   "temper": "hostil",
+   "behavior": "Vive dentro dos rios de vento e ataca quem voa nele. Sair do tubo já basta: ela não consegue.",
+   "spawn": "Nuvens Corredoras, 1 a 2",
+   "drops": [
+    {
+     "item": "storm_scale",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.2
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.8
+    }
+   ],
+   "anim": "Parada contra o vento, só a cauda trabalha."
+  },
+  {
+   "id": "barnacle_ox",
+   "name": "Lapa-Casa",
+   "look": "Lapa gigante com ilhas de musgo azul no casco.",
+   "size": [
+    3.0,
+    2.0
+   ],
+   "hp": 90,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Prende a ilha-gota no lugar. Se três morrem, a ilha começa a andar com o vento.",
+   "spawn": "Ilhas-Gota, 1 a 4",
+   "drops": [
+    {
+     "item": "bone_hook",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.3
+    }
+   ],
+   "anim": "Abre uma fresta, olha, fecha."
+  },
+  {
+   "id": "gust_barnacle",
+   "name": "Craca de Rajada",
+   "look": "Pé largo de lesma sob uma concha em espiral, dois tentáculos moles. Pele de casca, faixas; anel de olhos, bolsas de luz.",
+   "size": [
+    1.1,
+    1.1
+   ],
+   "hp": 18,
+   "damage": 0,
+   "temper": "pacífico",
+   "behavior": "Só sai da concha entre duas rajadas.",
+   "spawn": "Ilhas de Vento, 2 a 6",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "O pé ondula de trás para a frente; recolhe em 10 ticks e tampa a entrada.",
+   "build": {
+    "body": "snail",
+    "niche": "grazer",
+    "medium": "ground",
+    "head": "eye_ring",
+    "back": "light_sacs",
+    "skin": "shell",
+    "pattern": "bands",
+    "behavior": "startle_wave",
+    "attack": null,
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "cold_sidler",
+   "name": "Lateral de Diamante Frio",
+   "look": "Casco oval, oito pernas, duas pinças de tamanhos diferentes, olhos em haste. Pele de cristal, rachaduras; focinho macio, fileira de espinhos.",
+   "size": [
+    0.5,
+    0.3
+   ],
+   "hp": 18,
+   "damage": 6,
+   "temper": "neutro",
+   "behavior": "Cata diamante de chuva e enfeita a toca.",
+   "spawn": "Ilhas de Vento, 1 a 4",
+   "drops": [
+    {
+     "item": "hum_crystal",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Só anda de lado; a pinça grande acena, a pequena leva comida à boca.",
+   "build": {
+    "body": "crab",
+    "niche": "scavenger",
+    "medium": "ground",
+    "head": "soft_muzzle",
+    "back": "spine_row",
+    "skin": "crystal",
+    "pattern": "cracks",
+    "behavior": "trade_shiny",
+    "attack": "claw",
+    "main_tint": "plant"
+   }
+  },
+  {
+   "id": "sonic_ray",
+   "name": "Raia Supersônica",
+   "look": "Corpo chato em losango, duas asas inteiras, cauda fina. Pele de couro, linhas acesas; mandíbula partida, bolsa de filhotes.",
+   "size": [
+    7.4,
+    1.7
+   ],
+   "hp": 40,
+   "damage": 9,
+   "temper": "hostil",
+   "behavior": "Ouve-se depois que ela já passou.",
+   "spawn": "Nuvens Velozes, 1 a 2",
+   "drops": [
+    {
+     "item": "elastic_hide",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    }
+   ],
+   "anim": "Asa ondula do ombro à ponta; bate 1 vez a cada 2 s e plana o resto. Vira inclinando o corpo.",
+   "build": {
+    "body": "glider",
+    "niche": "predator",
+    "medium": "air",
+    "head": "split_jaw",
+    "back": "egg_pouch",
+    "skin": "skin",
+    "pattern": "glow_lines",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  },
+  {
+   "id": "deep_dart",
+   "name": "Dardo do Fundo",
+   "look": "Corpo de torpedo, nadadeira dorsal inteira, cauda em meia-lua. Pele de casca, olhos falsos; coroa de chifres, cristais.",
+   "size": [
+    2.1,
+    1.5
+   ],
+   "hp": 26,
+   "damage": 8,
+   "temper": "hostil",
+   "behavior": "Sobe da parte quente atrás de luz.",
+   "spawn": "Fundo Quente, 1 a 2",
+   "drops": [
+    {
+     "item": "chitin_plate",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.85
+    },
+    {
+     "item": "alien_meat",
+     "count": [
+      1,
+      3
+     ],
+     "chance": 0.9
+    },
+    {
+     "item": "gland_glow",
+     "count": [
+      1,
+      1
+     ],
+     "chance": 0.6
+    }
+   ],
+   "anim": "A onda vai da cabeça à cauda; na arrancada o corpo fica reto.",
+   "build": {
+    "body": "long_fish",
+    "niche": "predator",
+    "medium": "water",
+    "head": "horn_crown",
+    "back": "crystal_growth",
+    "skin": "shell",
+    "pattern": "false_eyes",
+    "behavior": "circle_hunt",
+    "attack": "tail_sweep",
+    "main_tint": "accent"
+   }
+  }
+ ],
+ "hazards": [
+  {
+   "id": "sonic_gust",
+   "name": "Rajada supersônica",
+   "trigger": "Fora da sombra das ilhas, a cada 4 a 8 minutos, por 25 s",
+   "effect": "Arrasta 20 blocos por segundo para oeste, 6 de dano ao bater em parede, arranca blocos moles.",
+   "warning": "Os buracos das ilhas sobem de tom, como chaleira, 12 s antes.",
+   "counter": "Ficar atrás da barriga da ilha, prender gancho ou abrir a asa e ir junto."
+  },
+  {
+   "id": "deep_heat",
+   "name": "Calor do fundo",
+   "trigger": "Abaixo do y 40",
+   "effect": "300 °C e pressão alta: 4% do traje por segundo sem `pressure_module` e módulo térmico.",
+   "warning": "Névoa vira preta, gotas fervem no visor.",
+   "counter": "Mergulhar com a nave, minerar por 3 minutos e subir por um rio de vento."
+  }
+ ],
+ "structures": [
+  {
+   "id": "wind_lighthouse",
+   "name": "Farol do Vento",
+   "look": "Farol inclinado com hélices em vez de lâmpada; a luz pisca conforme a rajada.",
+   "rarity": "1 a cada 300 chunks",
+   "loot": [
+    "battery_cell",
+    "jet_feather",
+    "mission_log_neptune"
+   ]
+  },
+  {
+   "id": "captains_organ",
+   "name": "Submarino do Capitão",
+   "look": "Submarino de ferro rebitado preso na ponta de uma ilha, janela redonda enorme, biblioteca e um órgão de tubos que o vento toca sozinho.",
+   "rarity": "1 a cada 800 chunks",
+   "loot": [
+    "star_chart_fragment",
+    "minecraft:heart_of_the_sea",
+    "minecraft:book"
+   ]
+  }
+ ],
+ "rare": {
+  "item": "abyss_blue",
+  "where": "Flutuando no olho da Mancha Escura, no ponto exato do centro. A mancha anda, some e nasce em outro lugar a cada 5 a 10 dias da Terra; o rádio chia mais forte na direção dela.",
+  "use": "Tinta viva do casco: escudo que fica mais forte quanto mais rápido a nave vai.",
+  "look": "Gota de azul tão fundo que as bordas do quadro parecem claras em volta."
+ },
+ "music": "Órgão ao longe e percussão de vento; dentro do rio, um acorde só.",
+ "disc": {
+  "item": "music_disc_neptune",
+  "structure": "captains_organ",
+  "where": "Sobre as teclas do órgão do capitão."
+ },
+ "conditions": {
+  "magnetic_field": 0.6,
+  "sea": false,
+  "formations": [],
+  "minerals": [
+   "deuterium_ice",
+   "superionic_ice"
+  ],
+  "life": [
+   "thick",
+   "frozen",
+   "windy"
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "type": "create:mechanical_crafting",
+ "accept_mirrored": false,
+ "category": "misc",
+ "key": {
+  "H": {
+   "item": "create:hose_pulley"
+  },
+  "R": {
+   "item": "create:railway_casing"
+  },
+  "G": {
+   "item": "create:metal_girder"
+  },
+  "P": {
+   "item": "create:spout"
+  },
+  "T": {
+   "item": "create:fluid_tank"
+  },
+  "L": {
+   "item": "create:fluid_pipe"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "M": {
+   "item": "create:precision_mechanism"
+  }
+ },
+ "pattern": [
+  "HRRG",
+  "P  G",
+  "T LG",
+  "T LG",
+  "CMCG"
+ ],
+ "result": {
+  "count": 1,
+  "id": "spacecraft:fuel_tower"
+ },
+ "show_notification": false
+}

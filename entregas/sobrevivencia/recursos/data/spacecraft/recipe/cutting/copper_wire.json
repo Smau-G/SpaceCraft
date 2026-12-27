@@ -1,0 +1,15 @@
+{
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "tag": "c:plates/copper"
+  }
+ ],
+ "results": [
+  {
+   "id": "spacecraft:copper_wire",
+   "count": 4
+  }
+ ],
+ "processing_time": 60
+}

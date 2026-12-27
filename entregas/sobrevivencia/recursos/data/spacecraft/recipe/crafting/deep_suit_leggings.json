@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LSL",
+  "SHS",
+  "L L"
+ ],
+ "key": {
+  "L": {
+   "item": "spacecraft:iridium_alloy_plate"
+  },
+  "S": {
+   "item": "spacecraft:radiation_shielding"
+  },
+  "H": {
+   "item": "spacecraft:explorer_suit_leggings"
+  }
+ },
+ "result": {
+  "id": "spacecraft:deep_suit_leggings",
+  "count": 1
+ }
+}

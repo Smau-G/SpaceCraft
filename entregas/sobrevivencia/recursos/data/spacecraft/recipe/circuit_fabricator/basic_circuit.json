@@ -1,0 +1,26 @@
+{
+ "type": "spacecraft:machine",
+ "machine": "circuit_fabricator",
+ "inputs": [
+  {
+   "item": "spacecraft:silicon_wafer",
+   "count": 1
+  },
+  {
+   "item": "spacecraft:copper_wire",
+   "count": 3
+  },
+  {
+   "item": "create:electron_tube",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "id": "spacecraft:basic_circuit",
+   "count": 1
+  }
+ ],
+ "ticks": 200,
+ "energy": 25
+}

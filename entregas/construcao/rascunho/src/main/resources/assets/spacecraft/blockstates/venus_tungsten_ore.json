@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "spacecraft:block/venus_tungsten_ore"
+   },
+   {
+    "model": "spacecraft:block/venus_tungsten_ore_1"
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "type": "spacecraft:assembly",
+ "tier": 5,
+ "result": {
+  "id": "spacecraft:home_beacon",
+  "count": 1
+ },
+ "stages": [
+  {
+   "name": "final",
+   "ticks": 400,
+   "energy": 200,
+   "items": [
+    {
+     "item": "spacecraft:pluto_heart",
+     "count": 1
+    },
+    {
+     "item": "spacecraft:signal_recorder",
+     "count": 1
+    },
+    {
+     "tag": "c:plates/gold",
+     "count": 8
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 2
+    }
+   ]
+  }
+ ]
+}

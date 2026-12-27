@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "spacecraft:grav_anchor"
+  },
+  {
+   "item": "spacecraft:quantum_circuit"
+  },
+  {
+   "item": "spacecraft:quantum_circuit"
+  },
+  {
+   "item": "spacecraft:raw_hafnium"
+  },
+  {
+   "item": "spacecraft:raw_hafnium"
+  },
+  {
+   "item": "spacecraft:raw_hafnium"
+  },
+  {
+   "item": "spacecraft:raw_hafnium"
+  }
+ ],
+ "result": {
+  "id": "spacecraft:chrono_anchor",
+  "count": 1
+ }
+}

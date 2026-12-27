@@ -1,0 +1,43 @@
+{
+ "type": "create:mechanical_crafting",
+ "category": "misc",
+ "accept_mirrored": true,
+ "show_notification": false,
+ "pattern": [
+  " STS ",
+  "SPMPS",
+  "WTBTW",
+  "SPCPS",
+  " SAS "
+ ],
+ "key": {
+  "S": {
+   "item": "spacecraft:steel_plate"
+  },
+  "T": {
+   "item": "create:fluid_tank"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "M": {
+   "item": "create:mechanical_mixer"
+  },
+  "W": {
+   "item": "spacecraft:copper_wire"
+  },
+  "B": {
+   "item": "create:basin"
+  },
+  "C": {
+   "item": "create:copper_casing"
+  },
+  "A": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "id": "spacecraft:refinery",
+  "count": 1
+ }
+}

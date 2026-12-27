@@ -1,0 +1,26 @@
+{
+ "type": "spacecraft:fuel_process",
+ "machine": "chemical_reactor",
+ "ticks": 40,
+ "heat": "heated",
+ "fluid_inputs": [
+  {
+   "fluid": "spacecraft:ammonia",
+   "amount": 100
+  },
+  {
+   "fluid": "spacecraft:oxygen",
+   "amount": 200
+  }
+ ],
+ "fluid_outputs": [
+  {
+   "id": "spacecraft:nitrogen_tetroxide",
+   "amount": 100
+  },
+  {
+   "id": "minecraft:water",
+   "amount": 100
+  }
+ ]
+}
